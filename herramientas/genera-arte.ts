@@ -30,9 +30,9 @@ for (const [id, f] of Object.entries(ESCENAS)) {
 const fu = generaFuente(); guarda('fuente', fu.lienzo, fu.json);
 guarda('elio', hojaElio(), { fw: FW, fh: FH, anims: ANIMS_ELIO });
 for (const id of Object.keys(ASPECTOS)) if (id !== 'elio') guarda('pnj_' + id, hojaPnj(id), { fw: FW, fh: FH, anims: { quieto: { fila: 0, col: 0, n: 1 }, hablar: { fila: 0, col: 0, n: 2 } } });
-const hoja = (d: Record<string, (l: Lienzo) => void>) => { const ks = Object.keys(d), l = new Lienzo(16 * ks.length, 16); ks.forEach((k, i) => { const t = new Lienzo(16, 16); d[k](t); l.pegar(t, i * 16, 0); }); return { l, indice: Object.fromEntries(ks.map((k, i) => [k, i])) }; };
-const ic = hoja(ICONOS); guarda('iconos', ic.l, { fw: 16, fh: 16, indice: ic.indice });
-const cu = hoja(CURSORES); guarda('cursores', cu.l, { fw: 16, fh: 16, indice: cu.indice });
+const hoja = (d: Record<string, (l: Lienzo) => void>, borde: number) => { const ks = Object.keys(d), l = new Lienzo(16 * ks.length, 16); ks.forEach((k, i) => { const t = new Lienzo(16, 16); d[k](t); t.contorno(borde); l.pegar(t, i * 16, 0); }); return { l, indice: Object.fromEntries(ks.map((k, i) => [k, i])) }; };
+const ic = hoja(ICONOS, R.sombra); guarda('iconos', ic.l, { fw: 16, fh: 16, indice: ic.indice });
+const cu = hoja(CURSORES, UI.negro); guarda('cursores', cu.l, { fw: 16, fh: 16, indice: cu.indice });
 for (const [id, [w, h, d]] of Object.entries(ESCENA)) { const l = new Lienzo(w, h); d(l); guarda(id, l); }
 guarda('pp_mapa_vacio', primerPlanoMapa(false)); guarda('pp_mapa_nadaquever', primerPlanoMapa(true));
 writeFileSync(join(out, 'manifiesto.json'), JSON.stringify(manifiesto, null, 1));

@@ -195,8 +195,10 @@ function taller(): Escena {
   mesa(f, 96, 96, 80, 34); f.poli([[104, 97], [150, 97], [154, 102], [102, 102]], 'papel', 0.85); f.linea(110, 99, 140, 99, c('tela', 3)); f.linea(115, 101, 135, 100, c('teja', 3));
   f.rect(166, 88, 2, 8, c('hueso', 6)); f.set(166, 86, 236); f.set(167, 86, 238); f.set(166, 87, 234); // vela
   // sillón y escabel
-  f.zona(214, 84, 262, 134, 'vino', (x, y) => (y < 100 && (x < 220 || x > 256) ? null : 0.6 - 0.3 * ((x - 214) / 48) - 0.1 * ((y - 84) / 50)));
-  f.rect(214, 110, 8, 24, c('vino', 2)); f.rect(254, 110, 8, 24, c('vino', 1));
+  f.zona(218, 80, 258, 134, 'vino', (x, y) => { const u = (x - 238) / 20, top = 84 + 6 * u * u; return y < top ? null : 0.66 - 0.26 * u - 0.12 * ((y - 84) / 50) + 0.1 * (fbm(x * 0.3, y * 0.3, 8) - 0.5) - ((Math.abs(((x - 224) % 9) - 4.5) < 0.4 && Math.abs(((y - 90) % 9) - 4.5) < 0.4 && y < 110) ? 0.3 : 0); }); // respaldo capitoné
+  f.zona(222, 112, 254, 122, 'vino', (x, y) => 0.72 - 0.2 * ((x - 222) / 32) - 0.05 * (y - 112)); f.matiz(222, 106, 32, 6, (_x, y) => -1.5 * ((y - 106) / 6));
+  for (const [x, t] of [[212, 0.6], [252, 0.42]] as [number, number][]) { f.zona(x, 104, x + 11, 134, 'vino', (xx, yy) => { const u = (xx - x - 5.5) / 5.5, top = 108 - 4 * Math.sqrt(Math.max(0, 1 - u * u)); return yy < top ? null : t - 0.2 * u - 0.004 * (yy - 104); }); }
+  f.zona(214, 122, 262, 134, 'vino', (x, y) => 0.45 - 0.15 * ((x - 214) / 48) - 0.015 * (y - 122)); for (const x of [216, 258]) f.zona(x, 133, x + 3, 136, 'cuero', () => 0.25);
   f.deg(268, 120, 22, 6, 'tela', 0.6, 0.4); f.rect(270, 126, 3, 8, c('madera', 2)); f.rect(285, 126, 3, 8, c('madera', 2));
   f.linea(262, 96, 270, 132, c('madera', 5), 2); f.rect(258, 94, 10, 2, c('madera', 5)); // muleta
   puerta(f, 286, 56, 28, 76);

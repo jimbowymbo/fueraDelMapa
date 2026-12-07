@@ -1,6 +1,6 @@
 // Fuente bitmap propia, proporcional. Cada glifo: filas de '#' y '.', de arriba abajo.
 // Cuerpo de 7 filas (mayúsculas) + 2 de descendente; 2 filas extra arriba para acentos de mayúscula.
-import { Lienzo } from './lienzo';
+import { Lienzo, K } from './lienzo';
 const G: Record<string, string> = {
   A: '.###./#...#/#...#/#####/#...#/#...#/#...#', B: '####./#...#/#...#/####./#...#/#...#/####.', C: '.###./#...#/#..../#..../#..../#...#/.###.',
   D: '####./#...#/#...#/#...#/#...#/#...#/####.', E: '#####/#..../#..../####./#..../#..../#####', F: '#####/#..../#..../####./#..../#..../#....',
@@ -57,7 +57,13 @@ export function generaFuente() {
     const g = GLIFOS[c], x0 = (i % CELDA.cols) * CELDA.w, y0 = Math.floor(i / CELDA.cols) * CELDA.h + CELDA.base - g.sube;
     const w = Math.max(...g.filas.map((f) => f.length));
     if (w > CELDA.w) throw new Error('glifo ancho ' + c);
-    g.filas.forEach((f, y) => [...f].forEach((p, x) => { if (p === '#') l.set(x0 + x, y0 + y, 1); }));
+    // Suavizado EPX (Scale2x): cada píxel del diseño se convierte en 2x2 redondeando las diagonales.
+    const en = (x: number, y: number) => y >= 0 && y < g.filas.length && x >= 0 && x < g.filas[y].length && g.filas[y][x] === '#';
+    for (let y = 0; y < g.filas.length; y++) for (let x = 0; x < w; x++) {
+      const P = en(x, y), A = en(x, y - 1), B = en(x + 1, y), C = en(x - 1, y), D = en(x, y + 1);
+      const q = [C === A && C !== D && A !== B ? A : P, A === B && A !== C && B !== D ? B : P, D === C && D !== B && C !== A ? C : P, B === D && B !== A && D !== C ? D : P];
+      q.forEach((v, k) => { if (v) l.px((x0 + x) * K + (k % 2), (y0 + y) * K + Math.floor(k / 2), 1); });
+    }
     info[c] = { i, w };
   });
   return { lienzo: l, json: { celda: CELDA, glifos: info } };
