@@ -1,1 +1,1 @@
-{"fw": 12, "fh": 21, "zoom": 0.6667, "anims": {"quieto": {"fila": 0, "col": 0, "n": 1}, "hablar": {"fila": 0, "col": 0, "n": 2}}}
+{"zoom": 0.6667, "fw": 18.0, "fh": 24.0, "anims": {"quieto": {"fila": 0, "col": 0, "n": 1, "gesto": 4}, "hablar": {"fila": 0, "col": 1, "n": 6, "bocas": 3}}}

@@ -1,6 +1,6 @@
 // Animación de actores: elige el fotograma (paso sincronizado con el suelo, parpadeo, bocas, gestos de una sola vez)
 // y lleva las deformaciones que el sprite aplica en su shader: respiración, inercia al arrancar y frenar, y asentamiento.
-export type Anim = { fila: number; col?: number; n: number; fps?: number; una?: boolean; clave?: number; ciclo?: number; parpadeo?: boolean; bocas?: number };
+export type Anim = { fila: number; col?: number; n: number; fps?: number; una?: boolean; clave?: number; ciclo?: number; parpadeo?: boolean; bocas?: number; gesto?: number };
 export interface EstadoAnim { fase: number; vel: number; inc: number; vInc: number; est: number; vEst: number; resp: number; ritmo: number; parp: number; tParp: number; semilla: number; quieto: number; previo: string }
 
 export function nuevoEstado(): EstadoAnim {
@@ -23,6 +23,8 @@ export function fotograma(s: EstadoAnim, an: Anim, nombre: string, t: number, dt
     if (Math.floor((t - dt) * 5.5) !== Math.floor(t * 5.5)) { if (b > 0) s.vEst += 0.1 + 0.06 * b; s.parp = 100 + b; }
     const posturas = Math.floor(an.n / bocas); return Math.min(an.n - 1, b + bocas * (posturas > 1 && azar(frase) > 0.55 ? 1 : 0));
   }
+  // de vez en cuando, un gesto: la postura ladeada durante un momento
+  if (an.gesto !== undefined && !hablando) { const cada = 9 + azar(s.semilla) * 9; if ((t + s.semilla) % cada > cada - 1.4) return an.gesto; }
   if (an.parpadeo) {
     s.tParp -= dt;
     if (s.tParp <= 0) { const k = Math.floor(-s.tParp * 18); if (k < PARPADEO.length) return PARPADEO[k]; s.tParp = azar(t + s.semilla) < 0.2 ? 0.25 : 2.2 + azar(t * 3 + s.semilla) * 3.5; }
