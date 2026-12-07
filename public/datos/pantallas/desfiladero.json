@@ -45,7 +45,8 @@
    "x": 94,
    "y": 80,
    "color": 255,
-   "base": 500
+   "base": 500,
+   "escala": 0.9
   },
   {
    "id": "gargola2",
@@ -53,7 +54,8 @@
    "x": 226,
    "y": 64,
    "color": 255,
-   "base": 500
+   "base": 500,
+   "escala": 0.9
   }
  ],
  "puntos": [
@@ -61,10 +63,10 @@
    "id": "gargola",
    "nombre": "desfiladero.gargola.nombre",
    "rect": [
-    80,
-    44,
-    30,
-    38
+    83,
+    37,
+    22,
+    43
    ],
    "ir": [
     150,
@@ -175,10 +177,10 @@
    "id": "gargola2",
    "nombre": "desfiladero.gargola2.nombre",
    "rect": [
-    212,
-    28,
-    30,
-    38
+    215,
+    21,
+    22,
+    43
    ],
    "ir": [
     200,

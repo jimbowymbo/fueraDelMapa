@@ -9,7 +9,7 @@ import { aplicar, cumple, entrarInicial, estadoInicial, opcionesVisibles } from 
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
 
 type Anim = { fila: number; col?: number; n: number };
-interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean }
+interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
@@ -68,7 +68,7 @@ export class Juego {
   }
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); this.escena.push(sp);
-    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false };
+    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala };
     this.actores.set(a.id, ac); return ac;
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
@@ -84,7 +84,7 @@ export class Juego {
 
   private async di(quien: string, clave: string) {
     const ac = this.actores.get(quien), t = this.T(clave), lineas = this.capa.parte(t, 190);
-    const cx = ac ? ac.x : 160, arriba = ac ? ac.y - 50 * this.escalaEn(ac.y) : 40;
+    const cx = ac ? ac.x : 160, arriba = ac ? ac.y - 50 * (ac.escala ?? this.escalaEn(ac.y)) : 40;
     const an = Math.max(...lineas.map((l) => this.capa.ancho(l)));
     this.bocadillo = { lineas, x: Math.max(4 + an / 2, Math.min(ANCHO - 4 - an / 2, cx)), y: Math.max(24, arriba - lineas.length * 11), color: this.hablantes[quien] ?? this.ui.blanco };
     if (ac) ac.hablando = true;
@@ -233,7 +233,7 @@ export class Juego {
       if (el.anim !== 'coger') el.anim = this.ruta.length ? 'andar' : 'quieto';
     } else if (el.anim === 'andar') el.anim = 'quieto';
     for (const a of this.actores.values()) {
-      a.t += dt; const e = this.escalaEn(a.y); let nombre: string, espejo = false;
+      a.t += dt; const e = a.escala ?? this.escalaEn(a.y); let nombre: string, espejo = false;
       if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
       else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }
       const an = a.anims[nombre] ?? Object.values(a.anims)[0], cuadro = Math.floor(a.t * (a.hablando ? 6 : 8)) % an.n;

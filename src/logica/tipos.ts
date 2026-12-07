@@ -20,7 +20,7 @@ export interface Punto {
   si?: string; sprite?: { arte: string; x: number; y: number; base?: number };
   mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
 }
-export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number }
+export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
   capas?: string[]; escala: { y0: number; e0: number; y1: number; e1: number };
