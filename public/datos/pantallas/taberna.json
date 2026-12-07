@@ -3,7 +3,7 @@
  "nombre": "taberna.nombre",
  "fondo": "fondo_taberna",
  "mascara": "mascara_taberna",
- "musica": "nadaquever",
+ "musica": "taberna",
  "capas": [
   "capa_taberna_mesa",
   "capa_taberna_barra"
@@ -50,8 +50,8 @@
     40
    ],
    "ir": [
-    220,
-    140
+    222,
+    141
    ],
    "cursor": "hablar",
    "mirar": [
@@ -110,7 +110,7 @@
     145
    ],
    "ir": [
-    56,
+    57,
     164
    ],
    "cursor": "usar",
@@ -165,8 +165,8 @@
     35
    ],
    "ir": [
-    93,
-    144
+    94,
+    145
    ],
    "cursor": "coger",
    "mirar": [
@@ -259,7 +259,7 @@
    ],
    "ir": [
     224,
-    136
+    138
    ],
    "cursor": "coger",
    "mirar": [

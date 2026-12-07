@@ -3,7 +3,7 @@
  "nombre": "mirador.nombre",
  "fondo": "fondo_mirador",
  "mascara": "mascara_mirador",
- "musica": "nadaquever",
+ "musica": "cruce",
  "escala": {
   "y0": 137,
   "e0": 0.625,
@@ -55,8 +55,8 @@
     110
    ],
    "ir": [
-    132,
-    136
+    134,
+    138
    ],
    "cursor": "coger",
    "mirar": [
@@ -139,8 +139,8 @@
     70
    ],
    "ir": [
-    80,
-    180
+    81,
+    181
    ],
    "cursor": "mirar",
    "mirar": [

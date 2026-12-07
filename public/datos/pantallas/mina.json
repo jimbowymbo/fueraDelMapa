@@ -3,7 +3,7 @@
  "nombre": "mina.nombre",
  "fondo": "fondo_mina",
  "mascara": "mascara_mina",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 92,
   "e0": 0.4,
@@ -99,7 +99,7 @@
    ],
    "ir": [
     167,
-    152
+    153
    ],
    "cursor": "usar",
    "mirar": [

@@ -3,7 +3,7 @@
  "nombre": "avenida.nombre",
  "fondo": "fondo_avenida",
  "mascara": "mascara_avenida",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 125,
   "e0": 0.458,
@@ -43,8 +43,8 @@
     80
    ],
    "ir": [
-    56,
-    156
+    58,
+    158
    ],
    "cursor": "usar",
    "mirar": [
@@ -132,8 +132,8 @@
     85
    ],
    "ir": [
-    96,
-    128
+    97,
+    129
    ],
    "cursor": "salir",
    "mirar": [
@@ -205,7 +205,7 @@
    ],
    "ir": [
     158,
-    124
+    126
    ],
    "cursor": "salir",
    "mirar": [

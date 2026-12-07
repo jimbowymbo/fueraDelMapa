@@ -18,6 +18,9 @@ for carpeta in ('arte', 'datos'):
             d = open(os.path.join(r, f), 'rb').read()
             if len(buf) + len(d) > LIM: cierra()
             indice[os.path.relpath(os.path.join(r, f), dist).replace(os.sep, '/')] = [n, len(buf), len(d)]; buf += d
-cierra(); json.dump(indice, open(os.path.join(dest, 'paq.json'), 'w'), separators=(',', ':'))
+cierra()
+for f in sorted(os.listdir(os.path.join(dist, 'musica'))) if os.path.isdir(os.path.join(dist, 'musica')) else []:  # cada tema en su paquete: se descarga solo cuando suena
+    d = open(os.path.join(dist, 'musica', f), 'rb').read(); indice['musica/' + f] = [n, 0, len(d)]; buf += d; cierra()
+json.dump(indice, open(os.path.join(dest, 'paq.json'), 'w'), separators=(',', ':'))
 shutil.copy(os.path.join(dist, 'index.html'), os.path.join(dest, 'index.html'))
 print(sorted(os.listdir(dest)), n, 'paquetes', len(indice), 'archivos')

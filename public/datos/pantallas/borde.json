@@ -3,7 +3,7 @@
  "nombre": "borde.nombre",
  "fondo": "fondo_borde",
  "mascara": "mascara_borde",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 120,
   "e0": 0.4,
@@ -62,8 +62,8 @@
     50
    ],
    "ir": [
-    116,
-    136
+    118,
+    138
    ],
    "cursor": "mirar",
    "mirar": [
@@ -87,7 +87,7 @@
    ],
    "ir": [
     119,
-    136
+    138
    ],
    "cursor": "mirar",
    "mirar": [

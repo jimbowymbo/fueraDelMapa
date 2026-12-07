@@ -3,7 +3,7 @@
  "nombre": "trono.nombre",
  "fondo": "fondo_trono",
  "mascara": "mascara_trono",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 150,
   "e0": 0.921,
@@ -115,7 +115,7 @@
    ],
    "ir": [
     143,
-    148
+    149
    ],
    "cursor": "mirar",
    "mirar": [
@@ -171,7 +171,7 @@
    ],
    "ir": [
     42,
-    152
+    153
    ],
    "cursor": "salir",
    "mirar": [

@@ -277,5 +277,32 @@
     }
    ]
   }
- }
+ },
+ "grabadas": [
+  "camino",
+  "cienaga",
+  "ciudadela",
+  "cofradia",
+  "creditos",
+  "cruce",
+  "durmiente",
+  "final_comico",
+  "final_heroico",
+  "final_rebelde",
+  "final_tercera",
+  "gremio",
+  "hondaforja",
+  "menu",
+  "mesa",
+  "muerte",
+  "nadaquever",
+  "olvidanza",
+  "peligro",
+  "posada",
+  "prueba",
+  "puertoluengo",
+  "taberna",
+  "templo",
+  "torre"
+ ]
 }

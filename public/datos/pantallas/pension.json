@@ -3,7 +3,7 @@
  "nombre": "pension.nombre",
  "fondo": "fondo_pension",
  "mascara": "mascara_pension",
- "musica": "nadaquever",
+ "musica": "puertoluengo",
  "escala": {
   "y0": 140,
   "e0": 0.812,
@@ -101,7 +101,7 @@
    ],
    "ir": [
     84,
-    136
+    138
    ],
    "cursor": "mirar",
    "mirar": [

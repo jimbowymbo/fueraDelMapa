@@ -86,6 +86,7 @@ for (const [id, k] of Object.entries(CRIATURAS)) guarda('pnj_' + id, hojaCriatur
 const hoja = (d: Record<string, (l: Lienzo) => void>, borde: number) => { const ks = Object.keys(d), l = new Lienzo(16 * ks.length, 16); ks.forEach((k, i) => { const t = new Lienzo(16, 16); d[k](t); t.contorno(borde); l.pegar(t, i * 16, 0); }); return { l, indice: Object.fromEntries(ks.map((k, i) => [k, i])) }; };
 // Arte provisional para lo que los datos piden y todavía no existe (se anota en el manifiesto con «provisional»).
 const provisionales: string[] = [];
+if (existsSync(join(manual, 'fondo_inicio.png'))) guarda('fondo_inicio', new Lienzo(320, 200)); // pantalla de título (ilustración con el logo ya compuesto)
 { const dd = join(raiz, 'public', 'datos'), objetos = JSON.parse(readFileSync(join(dd, 'objetos.json'), 'utf8'));
   for (const o of Object.keys(objetos)) if (!ICONOS[o]) { ICONOS[o] = Object.values(ICONOS2)[0]; provisionales.push('icono ' + o); }
   const hay = new Set(pend.map((p) => p.id)), genericos = Object.keys(ASPECTOS).filter((a) => a !== 'elio');

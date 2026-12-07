@@ -3,7 +3,7 @@
  "nombre": "cerrajeria.nombre",
  "fondo": "fondo_cerrajeria",
  "mascara": "mascara_cerrajeria",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 148,
   "e0": 0.807,
@@ -100,7 +100,7 @@
    ],
    "ir": [
     194,
-    148
+    150
    ],
    "cursor": "mirar",
    "mirar": [
@@ -131,7 +131,7 @@
    ],
    "ir": [
     183,
-    148
+    149
    ],
    "cursor": "mirar",
    "mirar": [
@@ -152,7 +152,7 @@
    ],
    "ir": [
     64,
-    148
+    150
    ],
    "cursor": "usar",
    "mirar": [

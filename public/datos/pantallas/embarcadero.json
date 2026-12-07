@@ -3,7 +3,7 @@
  "nombre": "embarcadero.nombre",
  "fondo": "fondo_embarcadero",
  "mascara": "mascara_embarcadero",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 118,
   "e0": 0.729,
@@ -102,7 +102,7 @@
    ],
    "ir": [
     261,
-    148
+    150
    ],
    "cursor": "usar",
    "mirar": [
@@ -141,8 +141,8 @@
     40
    ],
    "ir": [
-    136,
-    124
+    137,
+    126
    ],
    "cursor": "mirar",
    "mirar": [
@@ -163,7 +163,7 @@
    ],
    "ir": [
     212,
-    116
+    117
    ],
    "cursor": "mirar",
    "mirar": [

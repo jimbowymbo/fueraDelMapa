@@ -3,7 +3,7 @@
  "nombre": "cerradura1.nombre",
  "fondo": "fondo_cerradura1",
  "mascara": "mascara_cerradura1",
- "musica": "durmiente",
+ "musica": "prueba",
  "escala": {
   "y0": 148,
   "e0": 1.125,
@@ -29,7 +29,7 @@
    ],
    "ir": [
     140,
-    144
+    146
    ],
    "cursor": "usar",
    "mirar": [
@@ -163,7 +163,7 @@
    ],
    "ir": [
     158,
-    144
+    146
    ],
    "cursor": "mirar",
    "mirar": [

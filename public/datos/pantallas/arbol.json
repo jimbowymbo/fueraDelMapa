@@ -3,7 +3,7 @@
  "nombre": "arbol.nombre",
  "fondo": "fondo_arbol",
  "mascara": "mascara_arbol",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 137,
   "e0": 0.583,
@@ -34,7 +34,7 @@
    ],
    "ir": [
     108,
-    136
+    138
    ],
    "cursor": "mirar",
    "mirar": [
@@ -58,7 +58,7 @@
    ],
    "ir": [
     161,
-    136
+    137
    ],
    "cursor": "mirar",
    "mirar": [
@@ -79,7 +79,7 @@
    ],
    "ir": [
     52,
-    144
+    146
    ],
    "cursor": "salir",
    "mirar": [

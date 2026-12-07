@@ -3,7 +3,7 @@
  "nombre": "fraguas.nombre",
  "fondo": "fondo_fraguas",
  "mascara": "mascara_fraguas",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 148,
   "e0": 0.825,
@@ -117,7 +117,7 @@
    ],
    "ir": [
     88,
-    148
+    150
    ],
    "cursor": "mirar",
    "mirar": [

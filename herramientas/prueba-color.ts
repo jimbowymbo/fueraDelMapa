@@ -23,7 +23,7 @@ try {
     // Con clics reales: título, nueva partida, hablar con Orsolo.
     const clic = async (x: number, y: number, boton: 'left' | 'right' = 'left') => { await pag.mouse.move(x * 4 + 1, y * 4 + 1); await pag.mouse.click(x * 4 + 1, y * 4 + 1, { button: boton }); };
     await pag.mouse.move(640, 400); await pag.waitForTimeout(300); await pag.screenshot({ path: 'docs/capturas/01-titulo.png' });
-    await clic(160, 100); await pag.waitForTimeout(600);
+    await clic(222, 102); await pag.waitForTimeout(600);
     if (await pag.evaluate('window.__fdm.modo') !== 'juego') fallo('el clic en «Nueva partida» no arranca');
     await pag.waitForFunction('!window.__fdm.ocupado', null, { timeout: 60000 });
     await pag.mouse.move(700, 500); await pag.keyboard.down('Space'); await pag.waitForTimeout(200); await pag.screenshot({ path: 'docs/capturas/02-taller-puntos.png' }); await pag.keyboard.up('Space');

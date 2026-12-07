@@ -3,7 +3,7 @@
  "nombre": "jardin.nombre",
  "fondo": "fondo_jardin",
  "mascara": "mascara_jardin",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 125,
   "e0": 1.042,
@@ -106,8 +106,8 @@
     16
    ],
    "ir": [
-    216,
-    132
+    218,
+    133
    ],
    "cursor": "mirar",
    "mirar": [

@@ -3,7 +3,7 @@
  "nombre": "bodega.nombre",
  "fondo": "fondo_bodega",
  "mascara": "mascara_bodega",
- "musica": "durmiente",
+ "musica": "posada",
  "escala": {
   "y0": 140,
   "e0": 1.0,
@@ -101,7 +101,7 @@
    ],
    "ir": [
     187,
-    144
+    145
    ],
    "cursor": "mirar",
    "mirar": [
@@ -126,8 +126,8 @@
     20
    ],
    "ir": [
-    172,
-    156
+    174,
+    158
    ],
    "cursor": "mirar",
    "mirar": [

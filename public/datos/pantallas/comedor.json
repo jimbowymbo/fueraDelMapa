@@ -3,7 +3,7 @@
  "nombre": "comedor.nombre",
  "fondo": "fondo_comedor",
  "mascara": "mascara_comedor",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 130,
   "e0": 1.042,
@@ -163,7 +163,7 @@
    ],
    "ir": [
     264,
-    132
+    133
    ],
    "cursor": "mirar",
    "mirar": [

@@ -3,7 +3,7 @@
  "nombre": "poblado.nombre",
  "fondo": "fondo_poblado",
  "mascara": "mascara_poblado",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 82,
   "e0": 0.36,
@@ -147,8 +147,8 @@
     60
    ],
    "ir": [
-    96,
-    108
+    98,
+    110
    ],
    "cursor": "mirar",
    "mirar": [

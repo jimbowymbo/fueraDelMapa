@@ -3,7 +3,7 @@
  "nombre": "teatro.nombre",
  "fondo": "fondo_teatro",
  "mascara": "mascara_teatro",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 125,
   "e0": 0.458,
@@ -82,8 +82,8 @@
     75
    ],
    "ir": [
-    69,
-    156
+    70,
+    157
    ],
    "cursor": "mirar",
    "mirar": [

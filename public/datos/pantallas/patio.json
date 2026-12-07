@@ -3,7 +3,7 @@
  "nombre": "patio.nombre",
  "fondo": "fondo_patio",
  "mascara": "mascara_patio",
- "musica": "nadaquever",
+ "musica": "posada",
  "escala": {
   "y0": 150,
   "e0": 0.848,
@@ -245,7 +245,7 @@
    ],
    "ir": [
     138,
-    148
+    150
    ],
    "cursor": "mirar",
    "mirar": [
@@ -287,7 +287,7 @@
    ],
    "ir": [
     38,
-    171
+    170
    ],
    "cursor": "salir",
    "mirar": [

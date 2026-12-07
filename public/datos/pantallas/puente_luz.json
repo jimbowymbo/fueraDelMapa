@@ -3,7 +3,7 @@
  "nombre": "puente_luz.nombre",
  "fondo": "fondo_puente_luz",
  "mascara": "mascara_puente_luz",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 72,
   "e0": 0.4,
@@ -133,8 +133,8 @@
     50
    ],
    "ir": [
-    188,
-    80
+    190,
+    82
    ],
    "cursor": "mirar",
    "mirar": [

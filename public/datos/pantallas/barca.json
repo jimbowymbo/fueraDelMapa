@@ -3,7 +3,7 @@
  "nombre": "barca.nombre",
  "fondo": "fondo_barca",
  "mascara": "mascara_barca",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 75,
   "e0": 0.4,
@@ -204,7 +204,7 @@
    ],
    "ir": [
     44,
-    116
+    118
    ],
    "cursor": "salir",
    "mirar": [

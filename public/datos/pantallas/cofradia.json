@@ -3,7 +3,7 @@
  "nombre": "cofradia.nombre",
  "fondo": "fondo_cofradia",
  "mascara": "mascara_cofradia",
- "musica": "durmiente",
+ "musica": "cofradia",
  "escala": {
   "y0": 145,
   "e0": 0.85,
@@ -119,8 +119,8 @@
     75
    ],
    "ir": [
-    263,
-    149
+    262,
+    150
    ],
    "cursor": "salir",
    "mirar": [

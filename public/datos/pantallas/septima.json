@@ -3,7 +3,7 @@
  "nombre": "septima.nombre",
  "fondo": "fondo_septima",
  "mascara": "mascara_septima",
- "musica": "nadaquever",
+ "musica": "taberna",
  "escala": {
   "y0": 125,
   "e0": 1.098,
@@ -130,7 +130,7 @@
     10
    ],
    "ir": [
-    159,
+    158,
     140
    ],
    "cursor": "coger",
@@ -170,7 +170,7 @@
    ],
    "ir": [
     233,
-    152
+    154
    ],
    "cursor": "mirar",
    "mirar": [
@@ -203,7 +203,7 @@
    ],
    "ir": [
     230,
-    152
+    154
    ],
    "cursor": "mirar",
    "mirar": [

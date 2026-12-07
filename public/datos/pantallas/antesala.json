@@ -3,7 +3,7 @@
  "nombre": "antesala.nombre",
  "fondo": "fondo_antesala",
  "mascara": "mascara_antesala",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 138,
   "e0": 1.414,
@@ -161,7 +161,7 @@
    ],
    "ir": [
     103,
-    136
+    138
    ],
    "cursor": "mirar",
    "mirar": [

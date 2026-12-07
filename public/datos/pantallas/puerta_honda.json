@@ -3,7 +3,7 @@
  "nombre": "puerta_honda.nombre",
  "fondo": "fondo_puerta_honda",
  "mascara": "mascara_puerta_honda",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 152,
   "e0": 0.792,
@@ -147,7 +147,7 @@
    ],
    "ir": [
     99,
-    148
+    150
    ],
    "cursor": "mirar",
    "mirar": [

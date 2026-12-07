@@ -3,7 +3,7 @@
  "nombre": "faro.nombre",
  "fondo": "fondo_faro",
  "mascara": "mascara_faro",
- "musica": "durmiente",
+ "musica": "puertoluengo",
  "escala": {
   "y0": 145,
   "e0": 0.992,
@@ -150,7 +150,7 @@
    ],
    "ir": [
     22,
-    160
+    161
    ],
    "cursor": "salir",
    "mirar": [

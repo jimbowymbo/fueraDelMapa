@@ -3,7 +3,7 @@
  "nombre": "biblio_rota.nombre",
  "fondo": "fondo_biblio_rota",
  "mascara": "mascara_biblio_rota",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 148,
   "e0": 1.188,
@@ -34,7 +34,7 @@
    ],
    "ir": [
     149,
-    144
+    146
    ],
    "cursor": "usar",
    "mirar": [
@@ -143,7 +143,7 @@
    ],
    "ir": [
     145,
-    144
+    146
    ],
    "cursor": "salir",
    "mirar": [

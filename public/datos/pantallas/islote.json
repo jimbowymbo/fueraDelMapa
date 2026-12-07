@@ -3,7 +3,7 @@
  "nombre": "islote.nombre",
  "fondo": "fondo_islote",
  "mascara": "mascara_islote",
- "musica": "durmiente",
+ "musica": "cienaga",
  "escala": {
   "y0": 100,
   "e0": 0.6,
@@ -177,7 +177,7 @@
    ],
    "ir": [
     44,
-    151
+    149
    ],
    "cursor": "salir",
    "mirar": [

@@ -3,7 +3,7 @@
  "nombre": "tesoro.nombre",
  "fondo": "fondo_tesoro",
  "mascara": "mascara_tesoro",
- "musica": "gremio",
+ "musica": "hondaforja",
  "escala": {
   "y0": 100,
   "e0": 0.6,
@@ -196,7 +196,7 @@
     80
    ],
    "ir": [
-    52,
+    53,
     110
    ],
    "cursor": "salir",

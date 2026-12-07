@@ -2,7 +2,7 @@
 // tarjetas OPL2/OPL3, sobre Web Audio. No es una emulación exacta del chip: es síntesis FM con los mismos principios.
 export interface Parche { c: number; m: number; indice: number; a: number; d: number; s: number; r: number; vol: number; caida?: number; ruido?: boolean }
 export interface Tema { bpm: number; pistas: { instr: string; notas: string }[] }
-export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<string, { instr: string; notas: string; bpm: number }>; temas: Record<string, Tema> }
+export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<string, { instr: string; notas: string; bpm: number }>; temas: Record<string, Tema>; grabadas?: string[] }
 const NOTAS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function midi(n: string) { const m = /^([A-G])(#|b)?(-?\d)$/.exec(n)!; return 12 * (parseInt(m[3]) + 1) + NOTAS[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); }
 /** "G4:2 B4+D5:4 -:2" -> eventos [paso, duración, notas midi]. La duración va en semicorcheas. */
@@ -11,7 +11,18 @@ export class Audio {
   ctx: AudioContext | null = null; private salida!: GainNode; private musicaG!: GainNode;
   activo = true; private tema: string | null = null; private temporizador = 0; private pistas: { instr: string; ev: [number, number, number[]][]; total: number }[] = [];
   private t0 = 0; private paso = 0; private total = 0; private durPaso = 0.1;
+  /** Música grabada (public/musica/<id>.ogg): se carga al pedirla y suena en bucle; si falta o no se puede decodificar, suena el tema FM. */
+  trae: ((u: string) => Promise<ArrayBuffer>) | null = null; private grab = new Map<string, Promise<AudioBuffer | null>>(); private fuente: { n: AudioBufferSourceNode; g: GainNode } | null = null;
   constructor(private datos: DatosAudio) {}
+  private para() { clearInterval(this.temporizador); const f = this.fuente; this.fuente = null; if (f && this.ctx) { const t = this.ctx.currentTime; f.g.gain.setTargetAtTime(0, t, 0.15); f.n.stop(t + 0.8); } }
+  private grabada(id: string) {
+    let p = this.grab.get(id); if (!p) { p = this.trae!(`musica/${id}.ogg`).then((b) => this.ctx!.decodeAudioData(b.slice(0))).catch(() => null); this.grab.set(id, p); }
+    void p.then((buf) => {
+      if (this.tema !== id || !this.ctx || this.fuente) return; if (!buf) { this.fm(id); return; }
+      const n = this.ctx.createBufferSource(), g = this.ctx.createGain(); n.buffer = buf; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(1.6, this.ctx.currentTime, 0.2); n.connect(g); g.connect(this.musicaG); n.start(); this.fuente = { n, g };
+    });
+  }
+
   /** Los navegadores solo dejan sonar tras un gesto del usuario. */
   arranca() {
     if (this.ctx) { if (this.ctx.state === 'suspended') void this.ctx.resume(); return; }
@@ -37,8 +48,11 @@ export class Audio {
     for (const [ini, dur, notas] of parsea(s.notas).ev) for (const n of notas) this.voz(this.datos.parches[s.instr], n, t + ini * paso, dur * paso * 0.9, this.salida);
   }
   musica(id: string | null) {
-    if (id === this.tema) return; this.tema = id; clearInterval(this.temporizador);
-    if (!id || !this.ctx) return; const tema = this.datos.temas[id]; if (!tema) return;
+    if (id === this.tema) return; this.tema = id; this.para();
+    if (!id || !this.ctx) return; if (this.trae && this.datos.grabadas?.includes(id)) this.grabada(id); else this.fm(id);
+  }
+  private fm(id: string) {
+    const tema = this.datos.temas[id]; if (!tema || !this.ctx) return;
     this.pistas = tema.pistas.map((p) => ({ instr: p.instr, ...parsea(p.notas) })); this.total = Math.max(...this.pistas.map((p) => p.total));
     this.durPaso = 60 / tema.bpm / 4; this.t0 = this.ctx.currentTime + 0.1; this.paso = 0;
     this.temporizador = window.setInterval(() => this.programa(), 80); this.programa();

@@ -3,7 +3,7 @@
  "nombre": "camara.nombre",
  "fondo": "fondo_camara",
  "mascara": "mascara_camara",
- "musica": "durmiente",
+ "musica": "cofradia",
  "escala": {
   "y0": 140,
   "e0": 1.546,
@@ -29,7 +29,7 @@
    ],
    "ir": [
     133,
-    140
+    141
    ],
    "cursor": "usar",
    "mirar": [

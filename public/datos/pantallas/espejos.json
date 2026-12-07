@@ -3,7 +3,7 @@
  "nombre": "espejos.nombre",
  "fondo": "fondo_espejos",
  "mascara": "mascara_espejos",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 132,
   "e0": 1.292,
@@ -34,7 +34,7 @@
    ],
    "ir": [
     85,
-    132
+    133
    ],
    "cursor": "mirar",
    "mirar": [

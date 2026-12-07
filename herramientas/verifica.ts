@@ -2,7 +2,7 @@
 //  1. Integridad de datos (textos en los dos idiomas, arte en el manifiesto, glifos, puntos pisables).
 //  2. Recorrido completo del espacio de estados: desde cualquier estado alcanzable se puede llegar al final.
 //  3. Jugador automático: ejecuta la solución escrita y comprueba que termina.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
@@ -10,6 +10,12 @@ import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial } from '
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 
 const { datos, juego, textos, solucion } = cargaDatos();
+// Verificación por etapas (el espacio entero con el Acto III no cabe en una pasada):
+//  ETAPA=1: llegar al Cruce por primera vez cuenta como final y se guardan los estados de llegada.
+//  ETAPA=2: se parte de esos estados de llegada y se explora el juego entero hasta el final.
+const ETAPA = Number(process.env.ETAPA ?? 0), LLEGADAS = process.env.LLEGADAS ?? '/tmp/fdm-llegadas.json', CORTE_ETAPA = 'cruce3';
+if (ETAPA === 1) { const cambia = (l: Cmd[]): Cmd[] => l.map((c) => ('ir' in c && c.ir === CORTE_ETAPA ? ({ fin: true } as Cmd) : 'si' in c ? { ...c, entonces: cambia(c.entonces), sino: c.sino && cambia(c.sino) } : c));
+  for (const [pid, p] of Object.entries(datos.pantallas)) { if (pid === CORTE_ETAPA) continue; for (const q of p.puntos) { if (q.usar) q.usar = cambia(q.usar); for (const o of Object.keys(q.con ?? {})) q.con![o] = cambia(q.con![o]); } } }
 const err: string[] = [];
 const man = existsSync(join(RAIZ, 'public/arte/manifiesto.json')) ? JSON.parse(readFileSync(join(RAIZ, 'public/arte/manifiesto.json'), 'utf8')) : null;
 if (!man) err.push('falta public/arte/manifiesto.json: ejecuta `npm run arte`');
@@ -160,7 +166,8 @@ const normal = (s: Estado) => { const k = reducida(s); let r = cacheNormal.get(k
 const s0 = estadoInicial(datos); entrarInicial(datos, s0);
 const ids = new Map<string, number>(); const est: Estado[] = []; const fin: number[] = []; const predL: number[][] = [];
 const alta = (s: Estado) => { const k = reducida(s); let i = ids.get(k); if (i === undefined) { i = est.length; ids.set(k, i); est.push(s); predL.push([]); if (s.vars.fin_porcion) fin.push(i); } return i; };
-alta(normal(s0)); const LIMITE = 3_000_000; const sinVuelta = new Set<string>(); const pendientes: number[][] = []; let atascos = 0, nDlg = 0;
+if (ETAPA === 2) { for (const e of JSON.parse(readFileSync(LLEGADAS, 'utf8')) as Estado[]) { delete e.vars.fin_porcion; e.pantalla = CORTE_ETAPA; entrarInicial(datos, e); alta(normal(e)); } } else alta(normal(s0));
+const sembrados = est.length; const LIMITE = 3_000_000; const sinVuelta = new Set<string>(); const pendientes: number[][] = []; let atascos = 0, nDlg = 0;
 /** Recorre un diálogo abierto sin registrar sus estados: devuelve los estados del mundo a los que se puede salir. */
 function salidasDialogo(raiz: Estado): Estado[] {
   const loc = new Map<string, number>(), nodos: Estado[] = [], suc: (number | Estado)[][] = [];
@@ -194,12 +201,15 @@ function expande(desde: number) { for (let i = desde; i < est.length; i++) {
 expande(0); const nReducido = est.length;
 // Contraste con el juego sin reducir: paseos al azar que arrancan tras tramos distintos de la solución. Cada muestra real se
 // normaliza; si no cae en un estado ya explorado, se añade y se explora también, así que la comprobación final las cubre todas.
+const datosReales = ETAPA === 1 ? cargaDatos().datos : datos; let pasoCorte = 0;
+{ let s = estadoInicial(datosReales); entrarInicial(datosReales, s); for (const a of solucion as Accion[]) { s = aplicar(datosReales, s, a).estado; pasoCorte++; if (s.pantalla === CORTE_ETAPA) break; } }
 let paseos = 0, fuera = 0; const muestras: number[] = [];
 { let sem = 12345; const rnd = () => { sem = (sem + 0x6d2b79f5) >>> 0; let t = sem; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const N = Number(process.env.PASEOS ?? 400), L = Number(process.env.PASOS ?? 100);
   for (; paseos < N; paseos++) {
     let s = estadoInicial(datos); entrarInicial(datos, s);
-    for (const a of (solucion as Accion[]).slice(0, Math.floor((paseos * solucion.length) / N))) s = aplicar(datos, s, a).estado;
+    const hasta = ETAPA === 2 ? pasoCorte + Math.floor((paseos * (solucion.length - pasoCorte)) / N) : Math.floor((paseos * (ETAPA === 1 ? pasoCorte : solucion.length)) / N);
+    for (const a of (solucion as Accion[]).slice(0, hasta)) s = aplicar(datosReales, s, a).estado;
     for (let i = 1; i <= L && !s.vars.fin_porcion; i++) {
       const ac = acciones(datos, s); if (!ac.length) break;
       let r = s; for (let k = 0; k < 8; k++) { r = aplicar(datos, s, ac[Math.floor(rnd() * ac.length)]).estado; if (reducida(r) !== reducida(s)) break; }
@@ -223,9 +233,11 @@ if (sinSalida) err.push(`contraste: ${sinSalida} muestras reales caen en estados
 
 // 3. jugador automático
 let s = estadoInicial(datos); entrarInicial(datos, s); let pasos = 0;
-for (const a of solucion as Accion[]) { const r = aplicar(datos, s, a); if (clave(r.estado) === clave(s) && !r.eventos.length) err.push(`solución: el paso ${pasos} no hace nada: ${JSON.stringify(a)}`); s = r.estado; pasos++; }
+for (const a of solucion as Accion[]) { if (s.vars.fin_porcion) break; const r = aplicar(datos, s, a); if (clave(r.estado) === clave(s) && !r.eventos.length) err.push(`solución: el paso ${pasos} no hace nada: ${JSON.stringify(a)}`); s = r.estado; pasos++; }
 if (!s.vars.fin_porcion) err.push('el jugador automático no llega al final con la solución escrita');
 
+if (ETAPA === 1) { writeFileSync(LLEGADAS, JSON.stringify(fin.map((i) => est[i]))); console.log(`etapa 1: ${fin.length} estados de llegada al Cruce guardados`); }
+if (ETAPA === 2) console.log(`etapa 2: ${sembrados} estados de partida`);
 console.log(`pantallas: ${Object.keys(datos.pantallas).length} · objetos: ${Object.keys(datos.objetos).length} · textos: ${Object.keys(textos.es).length} por idioma`);
 console.log(`estados (espacio reducido): ${nReducido} · acciones ávidas aplicadas: ${nAvidas} · estados finales: ${finales} · estados sin salida: ${muertos.length}`);
 console.log(`contraste al azar sin reducir: ${paseos} paseos, ${muestras.length} muestras; ${fuera} no estaban en el espacio reducido y se exploraron aparte (${est.length - nReducido} estados más); ${sinSalida} sin salida`);

@@ -3,7 +3,7 @@
  "nombre": "torre_lirio.nombre",
  "fondo": "fondo_torre_lirio",
  "mascara": "mascara_torre_lirio",
- "musica": "torre",
+ "musica": "olvidanza",
  "escala": {
   "y0": 140,
   "e0": 0.825,
@@ -79,8 +79,8 @@
     80
    ],
    "ir": [
-    196,
-    136
+    198,
+    138
    ],
    "cursor": "mirar",
    "mirar": [
@@ -101,7 +101,7 @@
    ],
    "ir": [
     258,
-    144
+    145
    ],
    "cursor": "salir",
    "mirar": [
@@ -137,8 +137,8 @@
     150
    ],
    "ir": [
-    64,
-    188
+    65,
+    190
    ],
    "cursor": "salir",
    "mirar": [

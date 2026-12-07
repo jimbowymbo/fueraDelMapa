@@ -3,7 +3,7 @@
  "nombre": "encrucijada.nombre",
  "fondo": "fondo_encrucijada",
  "mascara": "mascara_encrucijada",
- "musica": "nadaquever",
+ "musica": "camino",
  "escala": {
   "y0": 80,
   "e0": 0.56,
@@ -104,8 +104,8 @@
     12
    ],
    "ir": [
-    216,
-    100
+    218,
+    102
    ],
    "cursor": "hablar",
    "mirar": [

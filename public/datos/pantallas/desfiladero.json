@@ -3,7 +3,7 @@
  "nombre": "desfiladero.nombre",
  "fondo": "fondo_desfiladero",
  "mascara": "mascara_desfiladero",
- "musica": "durmiente",
+ "musica": "peligro",
  "escala": {
   "y0": 158,
   "e0": 0.833,
@@ -67,8 +67,8 @@
     26
    ],
    "ir": [
-    108,
-    156
+    110,
+    158
    ],
    "cursor": "hablar",
    "mirar": [
