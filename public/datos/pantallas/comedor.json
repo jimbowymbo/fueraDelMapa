@@ -12,8 +12,8 @@
  },
  "entradas": {
   "gran_escalera": {
-   "x": 160,
-   "y": 188,
+   "x": 45,
+   "y": 140,
    "dir": "arriba"
   }
  },
@@ -22,14 +22,14 @@
    "id": "mesa",
    "nombre": "comedor.mesa.nombre",
    "rect": [
-    104,
-    116,
     100,
-    36
+    115,
+    120,
+    45
    ],
    "ir": [
-    150,
-    166
+    160,
+    162
    ],
    "cursor": "usar",
    "mirar": [
@@ -126,14 +126,14 @@
    "id": "comensales",
    "nombre": "comedor.comensales.nombre",
    "rect": [
-    70,
-    84,
-    180,
-    34
+    85,
+    130,
+    145,
+    30
    ],
    "ir": [
-    160,
-    160
+    157,
+    162
    ],
    "cursor": "hablar",
    "mirar": [
@@ -156,14 +156,14 @@
    "id": "olla",
    "nombre": "comedor.olla.nombre",
    "rect": [
-    240,
-    110,
-    44,
-    40
+    250,
+    92,
+    35,
+    35
    ],
    "ir": [
-    240,
-    160
+    264,
+    132
    ],
    "cursor": "mirar",
    "mirar": [
@@ -177,14 +177,14 @@
    "id": "salida",
    "nombre": "comedor.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    15,
+    65,
+    45,
+    70
    ],
    "ir": [
-    160,
-    192
+    37,
+    137
    ],
    "cursor": "salir",
    "mirar": [

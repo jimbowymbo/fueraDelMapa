@@ -12,8 +12,8 @@
  },
  "entradas": {
   "laboratorio": {
-   "x": 40,
-   "y": 168,
+   "x": 75,
+   "y": 165,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "custodia",
    "nombre": "observatorio.custodia.nombre",
    "rect": [
-    99,
-    114,
-    22,
+    248,
+    112,
+    24,
     46
    ],
    "ir": [
-    130,
-    166
+    260,
+    160
    ],
    "cursor": "hablar",
    "mirar": [
@@ -48,14 +48,14 @@
    "id": "telescopio",
    "nombre": "observatorio.telescopio.nombre",
    "rect": [
-    176,
-    70,
-    60,
-    70
+    165,
+    75,
+    68,
+    100
    ],
    "ir": [
-    200,
-    162
+    199,
+    177
    ],
    "cursor": "usar",
    "mirar": [
@@ -131,14 +131,14 @@
    "id": "cupula",
    "nombre": "observatorio.cupula.nombre",
    "rect": [
-    90,
-    10,
-    140,
+    105,
+    0,
+    80,
     50
    ],
    "ir": [
-    160,
-    160
+    164,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -152,14 +152,14 @@
    "id": "cartas",
    "nombre": "observatorio.cartas.nombre",
    "rect": [
-    250,
-    96,
-    44,
-    44
+    235,
+    62,
+    45,
+    42
    ],
    "ir": [
-    270,
-    160
+    224,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -173,14 +173,14 @@
    "id": "salida",
    "nombre": "observatorio.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    15,
+    50,
+    75,
+    110
    ],
    "ir": [
-    12,
-    168
+    52,
+    162
    ],
    "cursor": "salir",
    "mirar": [
@@ -200,8 +200,8 @@
   {
    "id": "custodia",
    "arte": "pnj_custodia",
-   "x": 110,
-   "y": 160,
+   "x": 255,
+   "y": 170,
    "color": 253
   }
  ],

@@ -12,13 +12,13 @@
  },
  "entradas": {
   "encrucijada": {
-   "x": 14,
-   "y": 156,
+   "x": 15,
+   "y": 175,
    "dir": "der"
   },
   "campamento": {
-   "x": 300,
-   "y": 112,
+   "x": 135,
+   "y": 128,
    "dir": "izq"
   }
  },
@@ -39,8 +39,8 @@
   {
    "id": "trol",
    "arte": "pnj_trol",
-   "x": 146,
-   "y": 146,
+   "x": 170,
+   "y": 165,
    "color": 252
   }
  ],
@@ -49,14 +49,14 @@
    "id": "trol",
    "nombre": "puente.trol.nombre",
    "rect": [
-    127,
-    90,
-    38,
-    56
+    150,
+    95,
+    40,
+    60
    ],
    "ir": [
-    120,
-    150
+    170,
+    157
    ],
    "cursor": "hablar",
    "mirar": [
@@ -136,14 +136,14 @@
    "id": "cartel",
    "nombre": "puente.cartel.nombre",
    "rect": [
-    84,
+    112,
     78,
-    30,
-    36
+    36,
+    32
    ],
    "ir": [
-    98,
-    140
+    126,
+    116
    ],
    "cursor": "mirar",
    "mirar": [
@@ -176,14 +176,14 @@
    "id": "garita",
    "nombre": "puente.garita.nombre",
    "rect": [
-    20,
-    60,
+    30,
     58,
-    50
+    75,
+    85
    ],
    "ir": [
-    60,
-    140
+    67,
+    145
    ],
    "cursor": "mirar",
    "mirar": [
@@ -202,14 +202,14 @@
    "id": "rio",
    "nombre": "puente.rio.nombre",
    "rect": [
-    170,
-    160,
-    150,
+    200,
+    125,
+    120,
     40
    ],
    "ir": [
-    126,
-    164
+    260,
+    167
    ],
    "cursor": "mirar",
    "mirar": [
@@ -223,14 +223,14 @@
    "id": "paso_este",
    "nombre": "puente.paso_este.nombre",
    "rect": [
-    292,
-    84,
-    28,
-    44
+    240,
+    75,
+    80,
+    45
    ],
    "ir": [
-    304,
-    112
+    238,
+    164
    ],
    "cursor": "salir",
    "mirar": [
@@ -264,13 +264,13 @@
    "nombre": "puente.paso_oeste.nombre",
    "rect": [
     0,
-    128,
-    12,
-    60
+    145,
+    25,
+    53
    ],
    "ir": [
-    8,
-    156
+    12,
+    199
    ],
    "cursor": "salir",
    "mirar": [

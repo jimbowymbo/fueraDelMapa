@@ -12,8 +12,8 @@
  },
  "entradas": {
   "mina": {
-   "x": 40,
-   "y": 168,
+   "x": 80,
+   "y": 172,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "cerrajero",
    "nombre": "cerrajeria.cerrajero.nombre",
    "rect": [
-    151,
-    123,
-    17,
-    36
+    140,
+    112,
+    24,
+    42
    ],
    "ir": [
-    138,
-    166
+    152,
+    156
    ],
    "cursor": "hablar",
    "mirar": [
@@ -93,14 +93,14 @@
    "id": "torno",
    "nombre": "cerrajeria.torno.nombre",
    "rect": [
-    196,
-    96,
-    56,
-    50
+    180,
+    95,
+    70,
+    30
    ],
    "ir": [
-    200,
-    160
+    194,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -124,14 +124,14 @@
    "id": "llaves",
    "nombre": "cerrajeria.llaves.nombre",
    "rect": [
-    70,
-    60,
-    80,
-    60
+    190,
+    42,
+    95,
+    50
    ],
    "ir": [
-    110,
-    156
+    183,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -145,14 +145,14 @@
    "id": "vagoneta",
    "nombre": "cerrajeria.vagoneta.nombre",
    "rect": [
-    4,
-    124,
+    45,
+    100,
     50,
     40
    ],
    "ir": [
-    52,
-    170
+    64,
+    148
    ],
    "cursor": "usar",
    "mirar": [
@@ -175,8 +175,8 @@
   {
    "id": "cerrajero",
    "arte": "pnj_cerrajero",
-   "x": 160,
-   "y": 160,
+   "x": 150,
+   "y": 170,
    "color": 252,
    "escala": 0.8
   }

@@ -12,13 +12,13 @@
  },
  "entradas": {
   "cruce3": {
-   "x": 16,
-   "y": 170,
+   "x": 30,
+   "y": 178,
    "dir": "der"
   },
   "borde": {
-   "x": 236,
-   "y": 160,
+   "x": 190,
+   "y": 130,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "barquero",
    "nombre": "embarcadero.barquero.nombre",
    "rect": [
-    185,
-    114,
-    22,
-    46
+    190,
+    85,
+    25,
+    45
    ],
    "ir": [
-    176,
-    166
+    202,
+    132
    ],
    "cursor": "hablar",
    "mirar": [
@@ -95,14 +95,14 @@
    "id": "barca",
    "nombre": "embarcadero.barca.nombre",
    "rect": [
-    214,
-    128,
-    80,
-    34
+    225,
+    95,
+    75,
+    50
    ],
    "ir": [
-    214,
-    164
+    261,
+    148
    ],
    "cursor": "usar",
    "mirar": [
@@ -135,14 +135,14 @@
    "id": "niebla",
    "nombre": "embarcadero.niebla.nombre",
    "rect": [
-    120,
-    40,
-    190,
-    70
+    60,
+    50,
+    140,
+    40
    ],
    "ir": [
-    200,
-    160
+    136,
+    124
    ],
    "cursor": "mirar",
    "mirar": [
@@ -156,14 +156,14 @@
    "id": "cartel",
    "nombre": "embarcadero.cartel.nombre",
    "rect": [
+    203,
     40,
-    100,
-    30,
-    30
+    77,
+    45
    ],
    "ir": [
-    56,
-    152
+    212,
+    116
    ],
    "cursor": "mirar",
    "mirar": [
@@ -178,13 +178,13 @@
    "nombre": "embarcadero.cruce.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    140,
+    30,
+    58
    ],
    "ir": [
-    10,
-    170
+    15,
+    199
    ],
    "cursor": "salir",
    "mirar": [
@@ -204,8 +204,8 @@
   {
    "id": "barquero",
    "arte": "pnj_barquero",
-   "x": 196,
-   "y": 160,
+   "x": 200,
+   "y": 128,
    "color": 252
   }
  ]

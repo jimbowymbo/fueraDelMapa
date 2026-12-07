@@ -12,18 +12,18 @@
  },
  "entradas": {
   "patio": {
-   "x": 40,
-   "y": 172,
+   "x": 90,
+   "y": 188,
    "dir": "der"
   },
   "plaza_gremio": {
-   "x": 176,
-   "y": 152,
+   "x": 160,
+   "y": 142,
    "dir": "abajo"
   },
   "cruce3": {
-   "x": 300,
-   "y": 170,
+   "x": 308,
+   "y": 158,
    "dir": "izq"
   }
  },
@@ -32,14 +32,14 @@
    "id": "aduanero",
    "nombre": "puerta_ciudad.aduanero.nombre",
    "rect": [
-    203,
-    112,
-    22,
+    205,
+    100,
+    24,
     46
    ],
    "ir": [
-    196,
-    164
+    217,
+    148
    ],
    "cursor": "hablar",
    "mirar": [
@@ -102,14 +102,14 @@
    "id": "puerta",
    "nombre": "puerta_ciudad.puerta.nombre",
    "rect": [
-    156,
-    70,
-    44,
-    74
+    135,
+    78,
+    48,
+    58
    ],
    "ir": [
-    176,
-    150
+    159,
+    138
    ],
    "cursor": "salir",
    "mirar": [
@@ -146,14 +146,14 @@
    "id": "diligencia",
    "nombre": "puerta_ciudad.diligencia.nombre",
    "rect": [
-    14,
-    112,
-    58,
-    48
+    45,
+    125,
+    72,
+    52
    ],
    "ir": [
-    52,
-    172
+    81,
+    179
    ],
    "cursor": "usar",
    "mirar": [
@@ -178,14 +178,14 @@
    "id": "tablon",
    "nombre": "puerta_ciudad.tablon.nombre",
    "rect": [
-    84,
-    96,
-    34,
-    34
+    8,
+    72,
+    52,
+    50
    ],
    "ir": [
-    100,
-    152
+    56,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -199,14 +199,14 @@
    "id": "muralla",
    "nombre": "puerta_ciudad.muralla.nombre",
    "rect": [
-    230,
-    40,
-    80,
+    235,
+    65,
+    65,
     60
    ],
    "ir": [
-    250,
-    152
+    258,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -220,13 +220,13 @@
    "id": "camino_cruce",
    "nombre": "puerta_ciudad.camino_cruce.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    290,
+    138,
+    30,
+    30
    ],
    "ir": [
-    306,
+    305,
     170
    ],
    "cursor": "salir",
@@ -267,8 +267,8 @@
   {
    "id": "aduanero",
    "arte": "pnj_aduanero",
-   "x": 214,
-   "y": 158,
+   "x": 195,
+   "y": 146,
    "color": 251
   }
  ],

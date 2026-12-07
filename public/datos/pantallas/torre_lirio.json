@@ -12,13 +12,13 @@
  },
  "entradas": {
   "biblio_rota": {
-   "x": 16,
-   "y": 170,
+   "x": 90,
+   "y": 180,
    "dir": "der"
   },
   "puente_luz": {
-   "x": 304,
-   "y": 170,
+   "x": 262,
+   "y": 160,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "lirio",
    "nombre": "torre_lirio.lirio.nombre",
    "rect": [
-    165,
-    114,
-    22,
+    205,
+    115,
+    24,
     46
    ],
    "ir": [
-    152,
-    166
+    217,
+    163
    ],
    "cursor": "hablar",
    "mirar": [
@@ -73,14 +73,14 @@
    "id": "estantes",
    "nombre": "torre_lirio.estantes.nombre",
    "rect": [
-    30,
-    40,
-    90,
-    100
+    105,
+    25,
+    120,
+    80
    ],
    "ir": [
-    90,
-    156
+    196,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -94,14 +94,14 @@
    "id": "puente",
    "nombre": "torre_lirio.puente.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    250,
+    20,
+    60,
+    100
    ],
    "ir": [
-    310,
-    170
+    258,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -132,13 +132,13 @@
    "nombre": "torre_lirio.biblioteca.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    20,
+    95,
+    150
    ],
    "ir": [
-    10,
-    170
+    64,
+    188
    ],
    "cursor": "salir",
    "mirar": [
@@ -158,8 +158,8 @@
   {
    "id": "lirio",
    "arte": "pnj_lirio",
-   "x": 176,
-   "y": 160,
+   "x": 218,
+   "y": 162,
    "color": 251
   }
  ]

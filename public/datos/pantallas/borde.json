@@ -12,13 +12,13 @@
  },
  "entradas": {
   "embarcadero": {
-   "x": 40,
-   "y": 166,
+   "x": 30,
+   "y": 178,
    "dir": "der"
   },
   "pasarelas": {
-   "x": 304,
-   "y": 170,
+   "x": 262,
+   "y": 138,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "barca",
    "nombre": "borde.barca.nombre",
    "rect": [
-    4,
-    130,
-    62,
-    34
+    38,
+    90,
+    95,
+    50
    ],
    "ir": [
-    52,
-    168
+    85,
+    142
    ],
    "cursor": "usar",
    "mirar": [
@@ -56,14 +56,14 @@
    "id": "aviso",
    "nombre": "borde.aviso.nombre",
    "rect": [
-    120,
-    90,
-    44,
-    40
+    88,
+    50,
+    40,
+    50
    ],
    "ir": [
-    142,
-    152
+    116,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -80,14 +80,14 @@
    "id": "juncos",
    "nombre": "borde.juncos.nombre",
    "rect": [
-    200,
-    110,
-    70,
+    120,
+    78,
+    30,
     40
    ],
    "ir": [
-    230,
-    156
+    119,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -101,14 +101,14 @@
    "id": "pasarelas",
    "nombre": "borde.pasarelas.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    165,
+    78,
+    140,
+    72
    ],
    "ir": [
-    310,
-    170
+    235,
+    152
    ],
    "cursor": "salir",
    "mirar": [

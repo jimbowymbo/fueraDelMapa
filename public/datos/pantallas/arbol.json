@@ -12,13 +12,13 @@
  },
  "entradas": {
   "islote": {
-   "x": 16,
-   "y": 170,
+   "x": 30,
+   "y": 180,
    "dir": "der"
   },
   "barca": {
-   "x": 304,
-   "y": 170,
+   "x": 225,
+   "y": 162,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "nido",
    "nombre": "arbol.nido.nombre",
    "rect": [
-    150,
-    40,
-    40,
-    26
+    88,
+    5,
+    62,
+    45
    ],
    "ir": [
-    166,
-    152
+    108,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -51,14 +51,14 @@
    "id": "tronco",
    "nombre": "arbol.tronco.nombre",
    "rect": [
-    120,
-    70,
-    70,
-    76
+    150,
+    50,
+    50,
+    70
    ],
    "ir": [
-    150,
-    154
+    161,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -72,14 +72,14 @@
    "id": "islote",
    "nombre": "arbol.islote.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    10,
+    85,
+    80,
+    35
    ],
    "ir": [
-    10,
-    170
+    52,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -98,14 +98,14 @@
    "id": "barca",
    "nombre": "arbol.barca.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    228,
+    68,
+    90,
+    75
    ],
    "ir": [
-    310,
-    170
+    251,
+    167
    ],
    "cursor": "salir",
    "mirar": [

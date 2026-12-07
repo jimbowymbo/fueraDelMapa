@@ -12,18 +12,18 @@
  },
  "entradas": {
   "claro": {
-   "x": 14,
-   "y": 176,
+   "x": 40,
+   "y": 168,
    "dir": "der"
   },
   "salon": {
-   "x": 176,
-   "y": 144,
+   "x": 135,
+   "y": 156,
    "dir": "abajo"
   },
   "puerta_ciudad": {
-   "x": 232,
-   "y": 182,
+   "x": 255,
+   "y": 168,
    "dir": "izq"
   }
  },
@@ -44,8 +44,8 @@
   {
    "id": "cochero",
    "arte": "pnj_cochero",
-   "x": 208,
-   "y": 176,
+   "x": 212,
+   "y": 162,
    "color": 251
   }
  ],
@@ -54,14 +54,14 @@
    "id": "cochero",
    "nombre": "patio.cochero.nombre",
    "rect": [
-    197,
-    132,
+    205,
+    112,
     22,
-    46
+    44
    ],
    "ir": [
-    186,
-    180
+    216,
+    158
    ],
    "cursor": "hablar",
    "mirar": [
@@ -80,14 +80,14 @@
    "id": "diligencia",
    "nombre": "patio.diligencia.nombre",
    "rect": [
-    224,
-    96,
-    86,
-    70
+    220,
+    88,
+    72,
+    72
    ],
    "ir": [
-    232,
-    182
+    256,
+    162
    ],
    "cursor": "usar",
    "mirar": [
@@ -209,14 +209,14 @@
    "id": "puerta",
    "nombre": "patio.puerta.nombre",
    "rect": [
-    160,
-    84,
-    28,
-    48
+    122,
+    118,
+    22,
+    32
    ],
    "ir": [
-    176,
-    140
+    133,
+    152
    ],
    "cursor": "salir",
    "mirar": [
@@ -238,14 +238,14 @@
    "id": "rotulo",
    "nombre": "patio.rotulo.nombre",
    "rect": [
-    122,
-    70,
-    30,
-    26
+    168,
+    80,
+    32,
+    20
    ],
    "ir": [
-    150,
-    142
+    138,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -259,14 +259,14 @@
    "id": "abrevadero",
    "nombre": "patio.abrevadero.nombre",
    "rect": [
-    18,
-    156,
-    46,
-    22
+    60,
+    142,
+    30,
+    16
    ],
    "ir": [
-    70,
-    180
+    75,
+    160
    ],
    "cursor": "mirar",
    "mirar": [
@@ -281,13 +281,13 @@
    "nombre": "patio.paso_oeste.nombre",
    "rect": [
     0,
-    140,
-    12,
-    58
+    150,
+    20,
+    48
    ],
    "ir": [
-    8,
-    176
+    38,
+    171
    ],
    "cursor": "salir",
    "mirar": [

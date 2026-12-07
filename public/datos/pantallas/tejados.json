@@ -12,13 +12,13 @@
  },
  "entradas": {
   "cofradia": {
-   "x": 40,
-   "y": 170,
+   "x": 45,
+   "y": 142,
    "dir": "der"
   },
   "sotano": {
-   "x": 250,
-   "y": 168,
+   "x": 140,
+   "y": 180,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "carbonera",
    "nombre": "tejados.carbonera.nombre",
    "rect": [
-    236,
-    110,
-    36,
-    36
+    200,
+    112,
+    50,
+    42
    ],
    "ir": [
-    250,
-    164
+    167,
+    192
    ],
    "cursor": "usar",
    "mirar": [
@@ -95,14 +95,14 @@
    "id": "ciudad",
    "nombre": "tejados.ciudad.nombre",
    "rect": [
-    20,
-    30,
-    180,
-    70
+    115,
+    15,
+    160,
+    75
    ],
    "ir": [
-    110,
-    164
+    127,
+    160
    ],
    "cursor": "mirar",
    "mirar": [
@@ -116,14 +116,14 @@
    "id": "gato",
    "nombre": "tejados.gato.nombre",
    "rect": [
-    150,
-    120,
-    20,
-    16
+    188,
+    45,
+    28,
+    20
    ],
    "ir": [
-    160,
-    166
+    117,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -137,14 +137,14 @@
    "id": "salida",
    "nombre": "tejados.salida.nombre",
    "rect": [
-    0,
-    120,
-    30,
-    70
+    20,
+    128,
+    40,
+    40
    ],
    "ir": [
-    30,
-    170
+    52,
+    158
    ],
    "cursor": "salir",
    "mirar": [

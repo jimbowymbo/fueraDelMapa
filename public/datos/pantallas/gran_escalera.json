@@ -12,23 +12,23 @@
  },
  "entradas": {
   "puerta_honda": {
-   "x": 160,
-   "y": 188,
+   "x": 40,
+   "y": 172,
    "dir": "arriba"
   },
   "fraguas": {
-   "x": 56,
-   "y": 152,
+   "x": 90,
+   "y": 168,
    "dir": "abajo"
   },
   "comedor": {
-   "x": 124,
-   "y": 152,
+   "x": 250,
+   "y": 172,
    "dir": "abajo"
   },
   "trono": {
-   "x": 214,
-   "y": 152,
+   "x": 160,
+   "y": 166,
    "dir": "abajo"
   }
  },
@@ -37,13 +37,13 @@
    "id": "pozo",
    "nombre": "gran_escalera.pozo.nombre",
    "rect": [
-    254,
-    116,
-    44,
-    32
+    105,
+    45,
+    80,
+    110
    ],
    "ir": [
-    244,
+    142,
     160
    ],
    "cursor": "usar",
@@ -149,14 +149,14 @@
    "id": "fraguas",
    "nombre": "gran_escalera.fraguas.nombre",
    "rect": [
-    42,
-    92,
-    30,
-    56
+    40,
+    50,
+    45,
+    48
    ],
    "ir": [
-    56,
-    150
+    28,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -185,14 +185,14 @@
    "id": "comedor",
    "nombre": "gran_escalera.comedor.nombre",
    "rect": [
-    110,
-    92,
-    30,
-    56
+    240,
+    48,
+    60,
+    52
    ],
    "ir": [
-    124,
-    150
+    212,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -211,14 +211,14 @@
    "id": "trono",
    "nombre": "gran_escalera.trono.nombre",
    "rect": [
-    198,
-    84,
-    34,
-    64
+    148,
+    35,
+    22,
+    25
    ],
    "ir": [
-    214,
-    150
+    61,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -237,14 +237,14 @@
    "id": "salida",
    "nombre": "gran_escalera.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    22,
+    128,
+    28,
+    42
    ],
    "ir": [
-    160,
-    192
+    36,
+    172
    ],
    "cursor": "salir",
    "mirar": [

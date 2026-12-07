@@ -12,13 +12,13 @@
  },
  "entradas": {
   "vestibulo": {
-   "x": 30,
-   "y": 170,
+   "x": 42,
+   "y": 152,
    "dir": "der"
   },
   "sotano": {
-   "x": 276,
-   "y": 152,
+   "x": 238,
+   "y": 150,
    "dir": "abajo"
   }
  },
@@ -28,13 +28,13 @@
    "nombre": "practicas.golem.nombre",
    "rect": [
     150,
-    84,
-    46,
-    72
+    108,
+    34,
+    54
    ],
    "ir": [
-    132,
-    170
+    167,
+    164
    ],
    "cursor": "usar",
    "mirar": [
@@ -133,14 +133,14 @@
    "id": "tablon",
    "nombre": "practicas.tablon.nombre",
    "rect": [
-    60,
-    96,
-    40,
-    40
+    142,
+    90,
+    44,
+    42
    ],
    "ir": [
-    80,
-    160
+    150,
+    148
    ],
    "cursor": "coger",
    "mirar": [
@@ -181,14 +181,14 @@
    "id": "munecos",
    "nombre": "practicas.munecos.nombre",
    "rect": [
-    230,
-    110,
-    36,
-    40
+    198,
+    98,
+    82,
+    56
    ],
    "ir": [
-    236,
-    166
+    239,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -202,14 +202,14 @@
    "id": "p_sotano",
    "nombre": "practicas.p_sotano.nombre",
    "rect": [
-    262,
-    96,
-    28,
-    50
+    218,
+    82,
+    40,
+    58
    ],
    "ir": [
-    276,
-    152
+    236,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -241,14 +241,14 @@
    "id": "salida",
    "nombre": "practicas.salida.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    20,
+    78,
+    40,
+    65
    ],
    "ir": [
-    10,
-    170
+    40,
+    145
    ],
    "cursor": "salir",
    "mirar": [
@@ -268,8 +268,8 @@
   {
    "id": "golem",
    "arte": "pnj_golem",
-   "x": 172,
-   "y": 158,
+   "x": 170,
+   "y": 170,
    "color": 255
   }
  ]

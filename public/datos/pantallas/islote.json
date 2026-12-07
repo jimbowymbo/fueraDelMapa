@@ -12,13 +12,13 @@
  },
  "entradas": {
   "pasarelas": {
-   "x": 16,
-   "y": 170,
+   "x": 30,
+   "y": 125,
    "dir": "der"
   },
   "arbol": {
-   "x": 304,
-   "y": 170,
+   "x": 215,
+   "y": 130,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "fatuos",
    "nombre": "islote.fatuos.nombre",
    "rect": [
-    112,
-    70,
-    96,
-    60
+    78,
+    58,
+    125,
+    65
    ],
    "ir": [
-    160,
-    158
+    140,
+    125
    ],
    "cursor": "usar",
    "mirar": [
@@ -149,14 +149,14 @@
    "id": "piedra",
    "nombre": "islote.piedra.nombre",
    "rect": [
-    40,
-    120,
-    40,
-    26
+    110,
+    48,
+    48,
+    72
    ],
    "ir": [
-    70,
-    156
+    134,
+    122
    ],
    "cursor": "mirar",
    "mirar": [
@@ -171,13 +171,13 @@
    "nombre": "islote.pasarelas.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    90,
+    70,
+    100
    ],
    "ir": [
-    10,
-    170
+    44,
+    151
    ],
    "cursor": "salir",
    "mirar": [
@@ -196,14 +196,14 @@
    "id": "arbol",
    "nombre": "islote.arbol.nombre",
    "rect": [
-    308,
+    200,
+    0,
     120,
-    12,
-    76
+    110
    ],
    "ir": [
-    310,
-    170
+    240,
+    132
    ],
    "cursor": "salir",
    "mirar": [

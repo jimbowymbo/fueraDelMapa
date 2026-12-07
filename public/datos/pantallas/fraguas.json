@@ -12,13 +12,13 @@
  },
  "entradas": {
   "gran_escalera": {
-   "x": 16,
-   "y": 170,
+   "x": 75,
+   "y": 180,
    "dir": "der"
   },
   "mina": {
-   "x": 304,
-   "y": 170,
+   "x": 265,
+   "y": 158,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "herrera",
    "nombre": "fraguas.herrera.nombre",
    "rect": [
-    161,
-    123,
-    17,
-    36
+    185,
+    105,
+    24,
+    44
    ],
    "ir": [
-    148,
-    166
+    197,
+    151
    ],
    "cursor": "hablar",
    "mirar": [
@@ -89,14 +89,14 @@
    "id": "fragua",
    "nombre": "fraguas.fragua.nombre",
    "rect": [
-    60,
-    80,
-    70,
-    66
+    100,
+    25,
+    105,
+    125
    ],
    "ir": [
-    100,
-    156
+    152,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -110,14 +110,14 @@
    "id": "espadas",
    "nombre": "fraguas.espadas.nombre",
    "rect": [
-    220,
-    90,
-    60,
+    20,
+    20,
+    62,
     50
    ],
    "ir": [
-    240,
-    156
+    88,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -132,13 +132,13 @@
    "nombre": "fraguas.escalera.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    90,
+    100,
+    90
    ],
    "ir": [
-    10,
-    170
+    50,
+    182
    ],
    "cursor": "salir",
    "mirar": [
@@ -157,14 +157,14 @@
    "id": "mina",
    "nombre": "fraguas.mina.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    248,
+    85,
+    45,
+    60
    ],
    "ir": [
-    310,
-    170
+    269,
+    148
    ],
    "cursor": "salir",
    "mirar": [
@@ -184,8 +184,8 @@
   {
    "id": "herrera",
    "arte": "pnj_herrera",
-   "x": 170,
-   "y": 160,
+   "x": 215,
+   "y": 162,
    "color": 253,
    "escala": 0.8
   }

@@ -12,8 +12,8 @@
  },
  "entradas": {
   "vestibulo": {
-   "x": 30,
-   "y": 168,
+   "x": 45,
+   "y": 140,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "colegiado",
    "nombre": "despacho.colegiado.nombre",
    "rect": [
-    189,
-    104,
-    22,
-    46
+    232,
+    70,
+    28,
+    48
    ],
    "ir": [
-    176,
-    164
+    218,
+    148
    ],
    "cursor": "hablar",
    "mirar": [
@@ -160,14 +160,14 @@
    "id": "vera",
    "nombre": "despacho.vera.nombre",
    "rect": [
-    99,
-    114,
+    120,
+    105,
     22,
     46
    ],
    "ir": [
-    128,
-    166
+    131,
+    153
    ],
    "cursor": "hablar",
    "mirar": [
@@ -188,14 +188,14 @@
    "id": "retratos",
    "nombre": "despacho.retratos.nombre",
    "rect": [
-    40,
-    40,
-    100,
-    50
+    82,
+    52,
+    50,
+    30
    ],
    "ir": [
-    90,
-    160
+    67,
+    124
    ],
    "cursor": "mirar",
    "mirar": [
@@ -209,14 +209,14 @@
    "id": "escritorio",
    "nombre": "despacho.escritorio.nombre",
    "rect": [
-    160,
-    128,
-    80,
-    24
+    178,
+    100,
+    112,
+    45
    ],
    "ir": [
-    176,
-    166
+    233,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -230,14 +230,14 @@
    "id": "salida",
    "nombre": "despacho.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    15,
+    35,
+    45,
+    100
    ],
    "ir": [
-    12,
-    168
+    37,
+    137
    ],
    "cursor": "salir",
    "mirar": [
@@ -257,15 +257,15 @@
   {
    "id": "colegiado",
    "arte": "pnj_colegiado",
-   "x": 200,
-   "y": 150,
+   "x": 290,
+   "y": 160,
    "color": 250
   },
   {
    "id": "vera",
    "arte": "pnj_vera",
-   "x": 110,
-   "y": 160,
+   "x": 130,
+   "y": 152,
    "color": 253,
    "si": "impugnado&!licenciado"
   }

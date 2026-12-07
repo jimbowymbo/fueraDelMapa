@@ -12,13 +12,13 @@
  },
  "entradas": {
   "puente_luz": {
-   "x": 16,
-   "y": 170,
+   "x": 30,
+   "y": 145,
    "dir": "der"
   },
   "cerradura3": {
    "x": 160,
-   "y": 152,
+   "y": 140,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "cielo",
    "nombre": "espejos.cielo.nombre",
    "rect": [
-    90,
-    6,
-    140,
+    110,
+    0,
+    110,
     50
    ],
    "ir": [
-    160,
-    156
+    85,
+    132
    ],
    "cursor": "mirar",
    "mirar": [
@@ -91,14 +91,14 @@
    "id": "espejos",
    "nombre": "espejos.espejos.nombre",
    "rect": [
-    60,
-    70,
-    60,
+    48,
+    85,
+    235,
     70
    ],
    "ir": [
-    110,
-    160
+    165,
+    157
    ],
    "cursor": "usar",
    "mirar": [
@@ -159,14 +159,14 @@
    "id": "espejo_pudo",
    "nombre": "espejos.espejo_pudo.nombre",
    "rect": [
-    236,
-    80,
-    40,
-    66
+    140,
+    105,
+    42,
+    45
    ],
    "ir": [
-    230,
-    160
+    161,
+    152
    ],
    "cursor": "usar",
    "mirar": [
@@ -188,14 +188,14 @@
    "id": "puerta",
    "nombre": "espejos.puerta.nombre",
    "rect": [
-    142,
-    84,
-    38,
-    62
+    138,
+    62,
+    45,
+    58
    ],
    "ir": [
-    160,
-    150
+    150,
+    132
    ],
    "cursor": "salir",
    "mirar": [
@@ -225,13 +225,13 @@
    "nombre": "espejos.puente.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    68,
+    60,
+    70
    ],
    "ir": [
-    10,
-    170
+    30,
+    140
    ],
    "cursor": "salir",
    "mirar": [

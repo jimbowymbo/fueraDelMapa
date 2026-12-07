@@ -16,8 +16,8 @@
  },
  "entradas": {
   "plaza": {
-   "x": 294,
-   "y": 148,
+   "x": 268,
+   "y": 146,
    "dir": "izq"
   }
  },
@@ -25,16 +25,16 @@
   {
    "id": "ramona",
    "arte": "pnj_ramona",
-   "x": 244,
-   "y": 132,
+   "x": 240,
+   "y": 152,
    "color": 253,
    "base": 100
   },
   {
    "id": "parroquiano",
    "arte": "pnj_parroquiano",
-   "x": 138,
-   "y": 130,
+   "x": 300,
+   "y": 160,
    "color": 252,
    "base": 100
   }
@@ -44,14 +44,14 @@
    "id": "ramona",
    "nombre": "taberna.ramona.nombre",
    "rect": [
-    234,
+    170,
     62,
-    20,
-    36
+    24,
+    40
    ],
    "ir": [
-    244,
-    146
+    220,
+    140
    ],
    "cursor": "hablar",
    "mirar": [
@@ -78,14 +78,14 @@
    "id": "parroquiano",
    "nombre": "taberna.parroquiano.nombre",
    "rect": [
-    128,
-    86,
-    20,
-    26
+    295,
+    105,
+    24,
+    50
    ],
    "ir": [
-    176,
-    146
+    307,
+    157
    ],
    "cursor": "hablar",
    "mirar": [
@@ -104,14 +104,14 @@
    "id": "chimenea",
    "nombre": "taberna.chimenea.nombre",
    "rect": [
-    28,
-    84,
-    38,
-    48
+    5,
+    10,
+    95,
+    145
    ],
    "ir": [
-    60,
-    142
+    56,
+    164
    ],
    "cursor": "usar",
    "mirar": [
@@ -159,14 +159,14 @@
    "id": "atizador",
    "nombre": "taberna.atizador.nombre",
    "rect": [
-    80,
-    98,
+    95,
+    100,
     10,
-    34
+    35
    ],
    "ir": [
-    94,
-    142
+    93,
+    144
    ],
    "cursor": "coger",
    "mirar": [
@@ -198,8 +198,8 @@
    "si": "!cogido_atizador",
    "sprite": {
     "arte": "e_atizador",
-    "x": 82,
-    "y": 102
+    "x": 95,
+    "y": 100
    },
    "dir": "izq"
   },
@@ -207,14 +207,14 @@
    "id": "vinagre",
    "nombre": "taberna.vinagre.nombre",
    "rect": [
-    266,
-    54,
-    10,
+    137,
+    82,
+    14,
     18
    ],
    "ir": [
-    272,
-    146
+    102,
+    144
    ],
    "cursor": "coger",
    "mirar": [
@@ -243,8 +243,8 @@
    "si": "!cogido_vinagre",
    "sprite": {
     "arte": "e_vinagre",
-    "x": 268,
-    "y": 56
+    "x": 137,
+    "y": 82
    },
    "dir": "arriba"
   },
@@ -252,14 +252,14 @@
    "id": "pan",
    "nombre": "taberna.pan.nombre",
    "rect": [
-    200,
+    192,
     88,
-    14,
-    9
+    28,
+    10
    ],
    "ir": [
-    208,
-    146
+    224,
+    136
    ],
    "cursor": "coger",
    "mirar": [
@@ -287,8 +287,8 @@
    "si": "!cogido_pan",
    "sprite": {
     "arte": "e_pan",
-    "x": 201,
-    "y": 90,
+    "x": 192,
+    "y": 88,
     "base": 150
    },
    "dir": "arriba"
@@ -297,14 +297,14 @@
    "id": "dado",
    "nombre": "taberna.dado.nombre",
    "rect": [
-    222,
-    89,
-    9,
-    9
+    150,
+    122,
+    8,
+    6
    ],
    "ir": [
-    226,
-    146
+    120,
+    164
    ],
    "cursor": "mirar",
    "mirar": [
@@ -323,8 +323,8 @@
    "si": "!dado_ganado",
    "sprite": {
     "arte": "e_dado",
-    "x": 223,
-    "y": 90,
+    "x": 150,
+    "y": 122,
     "base": 150
    },
    "dir": "arriba"
@@ -333,14 +333,14 @@
    "id": "puerta",
    "nombre": "taberna.puerta.nombre",
    "rect": [
-    296,
-    60,
-    20,
-    74
+    245,
+    48,
+    55,
+    90
    ],
    "ir": [
-    298,
-    146
+    272,
+    140
    ],
    "cursor": "salir",
    "mirar": [

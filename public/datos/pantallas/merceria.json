@@ -12,13 +12,13 @@
  },
  "entradas": {
   "mercado": {
-   "x": 30,
-   "y": 168,
+   "x": 40,
+   "y": 188,
    "dir": "der"
   },
   "alcantarillas": {
-   "x": 266,
-   "y": 152,
+   "x": 270,
+   "y": 182,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "mercera",
    "nombre": "merceria.mercera.nombre",
    "rect": [
-    139,
-    112,
-    22,
+    150,
+    100,
+    24,
     46
    ],
    "ir": [
-    132,
-    166
+    146,
+    164
    ],
    "cursor": "hablar",
    "mirar": [
@@ -61,14 +61,14 @@
    "id": "botones",
    "nombre": "merceria.botones.nombre",
    "rect": [
-    40,
-    70,
-    80,
-    60
+    62,
+    62,
+    50,
+    112
    ],
    "ir": [
-    80,
-    160
+    87,
+    176
    ],
    "cursor": "mirar",
    "mirar": [
@@ -87,14 +87,14 @@
    "id": "maniqui",
    "nombre": "merceria.maniqui.nombre",
    "rect": [
-    200,
-    90,
-    26,
-    60
+    192,
+    75,
+    42,
+    105
    ],
    "ir": [
-    212,
-    164
+    213,
+    182
    ],
    "cursor": "mirar",
    "mirar": [
@@ -108,14 +108,14 @@
    "id": "trastienda",
    "nombre": "merceria.trastienda.nombre",
    "rect": [
-    252,
-    90,
-    30,
-    58
+    232,
+    22,
+    78,
+    150
    ],
    "ir": [
-    266,
-    152
+    271,
+    174
    ],
    "cursor": "salir",
    "mirar": [
@@ -145,14 +145,14 @@
    "id": "salida",
    "nombre": "merceria.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    8,
+    45,
+    52,
+    135
    ],
    "ir": [
-    12,
-    168
+    34,
+    182
    ],
    "cursor": "salir",
    "mirar": [
@@ -173,7 +173,7 @@
    "id": "mercera",
    "arte": "pnj_mercera",
    "x": 150,
-   "y": 158,
+   "y": 180,
    "color": 253
   }
  ]

@@ -12,8 +12,8 @@
  },
  "entradas": {
   "vestibulo": {
-   "x": 30,
-   "y": 168,
+   "x": 35,
+   "y": 152,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "registrador",
    "nombre": "registro.registrador.nombre",
    "rect": [
-    159,
-    112,
-    22,
-    46
+    75,
+    100,
+    24,
+    44
    ],
    "ir": [
-    152,
-    166
+    85,
+    148
    ],
    "cursor": "hablar",
    "mirar": [
@@ -134,14 +134,14 @@
    "id": "armarios",
    "nombre": "registro.armarios.nombre",
    "rect": [
-    30,
-    50,
-    90,
-    90
+    58,
+    58,
+    80,
+    80
    ],
    "ir": [
-    80,
-    160
+    90,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -155,14 +155,14 @@
    "id": "tinta_oficial",
    "nombre": "registro.tinta_oficial.nombre",
    "rect": [
-    214,
-    124,
-    12,
-    14
+    123,
+    114,
+    8,
+    10
    ],
    "ir": [
-    220,
-    162
+    105,
+    148
    ],
    "cursor": "coger",
    "mirar": [
@@ -205,13 +205,13 @@
    "id": "libro",
    "nombre": "registro.libro.nombre",
    "rect": [
-    236,
-    96,
-    46,
+    188,
+    102,
+    62,
     40
    ],
    "ir": [
-    256,
+    203,
     160
    ],
    "cursor": "mirar",
@@ -234,14 +234,14 @@
    "id": "salida",
    "nombre": "registro.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    12,
+    48,
+    32,
+    90
    ],
    "ir": [
-    12,
-    168
+    28,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -261,8 +261,8 @@
   {
    "id": "registrador",
    "arte": "pnj_registrador",
-   "x": 170,
-   "y": 158,
+   "x": 95,
+   "y": 162,
    "color": 254
   }
  ]

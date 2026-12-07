@@ -12,13 +12,13 @@
  },
  "entradas": {
   "poblado": {
-   "x": 16,
-   "y": 170,
+   "x": 55,
+   "y": 146,
    "dir": "der"
   },
   "cerradura1": {
-   "x": 160,
-   "y": 152,
+   "x": 258,
+   "y": 144,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "esclusas",
    "nombre": "antesala.esclusas.nombre",
    "rect": [
-    60,
-    96,
-    70,
-    48
+    110,
+    92,
+    105,
+    45
    ],
    "ir": [
-    100,
-    156
+    162,
+    139
    ],
    "cursor": "usar",
    "mirar": [
@@ -118,14 +118,14 @@
    "id": "puerta",
    "nombre": "antesala.puerta.nombre",
    "rect": [
-    142,
-    84,
-    38,
-    62
+    235,
+    45,
+    50,
+    90
    ],
    "ir": [
-    160,
-    150
+    260,
+    137
    ],
    "cursor": "salir",
    "mirar": [
@@ -154,14 +154,14 @@
    "id": "relieve",
    "nombre": "antesala.relieve.nombre",
    "rect": [
-    210,
-    70,
-    70,
-    60
+    115,
+    28,
+    78,
+    55
    ],
    "ir": [
-    240,
-    156
+    103,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -175,14 +175,14 @@
    "id": "poblado",
    "nombre": "antesala.poblado.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    25,
+    30,
+    65,
+    108
    ],
    "ir": [
-    10,
-    170
+    57,
+    140
    ],
    "cursor": "salir",
    "mirar": [

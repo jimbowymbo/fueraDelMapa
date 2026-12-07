@@ -12,8 +12,8 @@
  },
  "entradas": {
   "muelle": {
-   "x": 300,
-   "y": 170,
+   "x": 45,
+   "y": 160,
    "dir": "izq"
   }
  },
@@ -22,14 +22,14 @@
    "id": "farero",
    "nombre": "faro.farero.nombre",
    "rect": [
-    99,
-    114,
-    22,
+    105,
+    105,
+    24,
     46
    ],
    "ir": [
-    128,
-    166
+    117,
+    153
    ],
    "cursor": "hablar",
    "mirar": [
@@ -48,14 +48,14 @@
    "id": "lente",
    "nombre": "faro.lente.nombre",
    "rect": [
-    170,
+    142,
+    55,
     40,
-    44,
-    50
+    88
    ],
    "ir": [
-    190,
-    160
+    162,
+    145
    ],
    "cursor": "usar",
    "mirar": [
@@ -122,14 +122,14 @@
    "id": "cartas",
    "nombre": "faro.cartas.nombre",
    "rect": [
-    236,
-    100,
-    50,
-    40
+    208,
+    110,
+    90,
+    45
    ],
    "ir": [
-    256,
-    160
+    246,
+    164
    ],
    "cursor": "mirar",
    "mirar": [
@@ -143,14 +143,14 @@
    "id": "salida",
    "nombre": "faro.salida.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    8,
+    45,
+    35,
+    110
    ],
    "ir": [
-    310,
-    170
+    22,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -170,8 +170,8 @@
   {
    "id": "farero",
    "arte": "pnj_farero",
-   "x": 110,
-   "y": 160,
+   "x": 120,
+   "y": 165,
    "color": 251
   }
  ]

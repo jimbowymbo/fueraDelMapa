@@ -12,23 +12,23 @@
  },
  "entradas": {
   "borde": {
-   "x": 16,
-   "y": 170,
+   "x": 160,
+   "y": 186,
    "dir": "der"
   },
   "choza": {
-   "x": 70,
-   "y": 152,
+   "x": 98,
+   "y": 93,
    "dir": "abajo"
   },
   "islote": {
-   "x": 304,
-   "y": 170,
+   "x": 165,
+   "y": 124,
    "dir": "izq"
   },
   "poblado": {
-   "x": 160,
-   "y": 188,
+   "x": 226,
+   "y": 90,
    "dir": "arriba"
   }
  },
@@ -37,14 +37,14 @@
    "id": "fango",
    "nombre": "pasarelas.fango.nombre",
    "rect": [
+    0,
+    120,
     110,
-    150,
-    100,
-    26
+    70
    ],
    "ir": [
-    100,
-    172
+    108,
+    184
    ],
    "cursor": "usar",
    "mirar": [
@@ -141,14 +141,14 @@
    "id": "tabla",
    "nombre": "pasarelas.tabla.nombre",
    "rect": [
-    226,
-    150,
-    36,
-    18
+    135,
+    145,
+    50,
+    35
    ],
    "ir": [
-    214,
-    172
+    160,
+    182
    ],
    "cursor": "usar",
    "mirar": [
@@ -170,14 +170,14 @@
    "id": "vera",
    "nombre": "pasarelas.vera.nombre",
    "rect": [
-    239,
-    140,
+    155,
+    90,
     22,
     46
    ],
    "ir": [
-    226,
-    188
+    166,
+    138
    ],
    "cursor": "hablar",
    "mirar": [
@@ -197,14 +197,14 @@
    "id": "choza",
    "nombre": "pasarelas.choza.nombre",
    "rect": [
-    54,
-    92,
-    34,
-    54
+    40,
+    22,
+    80,
+    70
    ],
    "ir": [
-    70,
-    150
+    84,
+    90
    ],
    "cursor": "salir",
    "mirar": [
@@ -252,14 +252,14 @@
    "id": "islote",
    "nombre": "pasarelas.islote.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    135,
+    55,
+    55,
+    38
    ],
    "ir": [
-    310,
-    170
+    176,
+    112
    ],
    "cursor": "salir",
    "mirar": [
@@ -307,14 +307,14 @@
    "id": "poblado",
    "nombre": "pasarelas.poblado.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    200,
+    28,
+    95,
+    60
    ],
    "ir": [
-    160,
-    192
+    239,
+    84
    ],
    "cursor": "salir",
    "mirar": [
@@ -362,14 +362,14 @@
    "id": "borde",
    "nombre": "pasarelas.borde.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    110,
+    172,
+    100,
+    28
    ],
    "ir": [
-    10,
-    170
+    156,
+    195
    ],
    "cursor": "salir",
    "mirar": [
@@ -389,8 +389,8 @@
   {
    "id": "vera",
    "arte": "pnj_vera",
-   "x": 250,
-   "y": 186,
+   "x": 165,
+   "y": 136,
    "color": 253,
    "si": "paso_pasarelas&!v4"
   }

@@ -22,14 +22,14 @@
    "id": "cerradura",
    "nombre": "cerradura2.cerradura.nombre",
    "rect": [
-    116,
-    24,
-    88,
-    96
+    120,
+    28,
+    80,
+    90
    ],
    "ir": [
     160,
-    148
+    120
    ],
    "cursor": "usar",
    "mirar": [
@@ -68,14 +68,14 @@
    "id": "placa",
    "nombre": "cerradura2.placa.nombre",
    "rect": [
-    284,
-    128,
-    30,
-    24
+    55,
+    35,
+    25,
+    62
    ],
    "ir": [
-    276,
-    152
+    46,
+    120
    ],
    "cursor": "mirar",
    "mirar": [
@@ -118,14 +118,14 @@
    "id": "lava",
    "nombre": "cerradura2.lava.nombre",
    "rect": [
-    8,
-    156,
-    104,
-    24
+    0,
+    155,
+    320,
+    25
    ],
    "ir": [
-    100,
-    152
+    160,
+    182
    ],
    "cursor": "mirar",
    "mirar": [
@@ -140,13 +140,13 @@
    "nombre": "cerradura2.salida.nombre",
    "rect": [
     130,
-    190,
+    172,
     60,
-    10
+    26
    ],
    "ir": [
     160,
-    192
+    199
    ],
    "cursor": "salir",
    "mirar": [

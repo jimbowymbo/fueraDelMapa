@@ -12,8 +12,8 @@
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 30,
-   "y": 168,
+   "x": 55,
+   "y": 138,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "aprendiz",
    "nombre": "septima.aprendiz.nombre",
    "rect": [
-    203,
-    112,
+    118,
+    95,
     22,
-    46
+    44
    ],
    "ir": [
-    196,
-    166
+    129,
+    141
    ],
    "cursor": "hablar",
    "mirar": [
@@ -86,14 +86,14 @@
    "id": "vera",
    "nombre": "septima.vera.nombre",
    "rect": [
-    87,
-    114,
+    218,
+    115,
     22,
     46
    ],
    "ir": [
-    116,
-    166
+    229,
+    163
    ],
    "cursor": "hablar",
    "mirar": [
@@ -124,14 +124,14 @@
    "id": "tarro",
    "nombre": "septima.tarro.nombre",
    "rect": [
-    150,
-    112,
-    12,
-    16
+    190,
+    92,
+    10,
+    10
    ],
    "ir": [
-    156,
-    160
+    159,
+    140
    ],
    "cursor": "coger",
    "mirar": [
@@ -163,14 +163,14 @@
    "id": "gato",
    "nombre": "septima.gato.nombre",
    "rect": [
-    258,
-    96,
-    26,
-    22
+    272,
+    85,
+    20,
+    16
    ],
    "ir": [
-    262,
-    160
+    233,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -196,14 +196,14 @@
    "id": "barra",
    "nombre": "septima.barra.nombre",
    "rect": [
+    170,
+    95,
     120,
-    98,
-    100,
-    40
+    55
    ],
    "ir": [
-    170,
-    160
+    230,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -217,14 +217,14 @@
    "id": "salida",
    "nombre": "septima.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    25,
+    38,
+    45,
+    100
    ],
    "ir": [
-    12,
-    168
+    47,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -244,15 +244,15 @@
   {
    "id": "aprendiz",
    "arte": "pnj_aprendiz",
-   "x": 214,
-   "y": 158,
+   "x": 125,
+   "y": 142,
    "color": 252
   },
   {
    "id": "vera",
    "arte": "pnj_vera",
-   "x": 98,
-   "y": 160,
+   "x": 225,
+   "y": 165,
    "color": 253
   }
  ]

@@ -12,13 +12,13 @@
  },
  "entradas": {
   "desfiladero": {
-   "x": 14,
-   "y": 172,
+   "x": 12,
+   "y": 165,
    "dir": "der"
   },
   "patio": {
-   "x": 304,
-   "y": 170,
+   "x": 308,
+   "y": 172,
    "dir": "izq"
   }
  },
@@ -52,14 +52,14 @@
    "id": "estatua",
    "nombre": "claro.estatua.nombre",
    "rect": [
-    150,
-    78,
-    28,
-    50
+    62,
+    68,
+    30,
+    65
    ],
    "ir": [
-    164,
-    160
+    68,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -142,14 +142,14 @@
    "id": "pedestal",
    "nombre": "claro.pedestal.nombre",
    "rect": [
-    140,
-    122,
-    48,
-    26
+    55,
+    128,
+    42,
+    16
    ],
    "ir": [
-    164,
-    160
+    76,
+    146
    ],
    "cursor": "mirar",
    "mirar": [
@@ -164,14 +164,14 @@
    "id": "sello",
    "nombre": "claro.sello.nombre",
    "rect": [
-    206,
-    166,
-    12,
-    12
+    135,
+    112,
+    55,
+    28
    ],
    "ir": [
-    204,
-    178
+    160,
+    144
    ],
    "cursor": "coger",
    "mirar": [
@@ -200,8 +200,8 @@
    "si": "!sello_cogido",
    "sprite": {
     "arte": "e_sello",
-    "x": 208,
-    "y": 168,
+    "x": 135,
+    "y": 112,
     "base": 178
    }
   },
@@ -209,14 +209,14 @@
    "id": "compania",
    "nombre": "claro.compania.nombre",
    "rect": [
-    26,
-    92,
-    76,
-    52
+    195,
+    62,
+    35,
+    72
    ],
    "ir": [
-    70,
-    160
+    208,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -235,14 +235,14 @@
    "id": "compania2",
    "nombre": "claro.compania2.nombre",
    "rect": [
-    236,
-    96,
-    64,
-    58
+    237,
+    82,
+    30,
+    65
    ],
    "ir": [
-    250,
-    166
+    252,
+    149
    ],
    "cursor": "mirar",
    "mirar": [
@@ -256,14 +256,14 @@
    "id": "paso_este",
    "nombre": "claro.paso_este.nombre",
    "rect": [
-    308,
-    130,
-    12,
-    60
+    300,
+    140,
+    20,
+    58
    ],
    "ir": [
-    306,
-    170
+    310,
+    199
    ],
    "cursor": "salir",
    "mirar": [
@@ -293,13 +293,13 @@
    "nombre": "claro.paso_oeste.nombre",
    "rect": [
     0,
-    136,
-    12,
+    130,
+    20,
     60
    ],
    "ir": [
-    8,
-    172
+    10,
+    192
    ],
    "cursor": "salir",
    "mirar": [

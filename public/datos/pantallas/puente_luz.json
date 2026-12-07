@@ -12,13 +12,13 @@
  },
  "entradas": {
   "torre_lirio": {
-   "x": 16,
-   "y": 170,
+   "x": 78,
+   "y": 138,
    "dir": "der"
   },
   "espejos": {
-   "x": 304,
-   "y": 170,
+   "x": 240,
+   "y": 78,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "espejo",
    "nombre": "puente_luz.espejo.nombre",
    "rect": [
-    140,
-    50,
-    40,
-    60
+    105,
+    68,
+    32,
+    80
    ],
    "ir": [
-    150,
-    160
+    121,
+    150
    ],
    "cursor": "usar",
    "mirar": [
@@ -127,14 +127,14 @@
    "id": "vacio",
    "nombre": "puente_luz.vacio.nombre",
    "rect": [
-    200,
-    120,
-    100,
-    40
+    150,
+    20,
+    90,
+    50
    ],
    "ir": [
-    220,
-    170
+    188,
+    80
    ],
    "cursor": "mirar",
    "mirar": [
@@ -158,14 +158,14 @@
    "id": "espejos",
    "nombre": "puente_luz.espejos.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    240,
+    10,
+    60,
+    60
    ],
    "ir": [
-    310,
-    170
+    247,
+    76
    ],
    "cursor": "salir",
    "mirar": [
@@ -194,14 +194,14 @@
    "id": "torre",
    "nombre": "puente_luz.torre.nombre",
    "rect": [
+    35,
     0,
-    120,
-    12,
-    76
+    60,
+    130
    ],
    "ir": [
-    10,
-    170
+    65,
+    132
    ],
    "cursor": "salir",
    "mirar": [

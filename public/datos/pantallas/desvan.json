@@ -12,8 +12,8 @@
  },
  "entradas": {
   "taller": {
-   "x": 140,
-   "y": 182,
+   "x": 160,
+   "y": 158,
    "dir": "abajo"
   }
  },
@@ -22,14 +22,14 @@
    "id": "ventana",
    "nombre": "desvan.ventana.nombre",
    "rect": [
-    134,
-    34,
-    32,
-    32
+    142,
+    42,
+    38,
+    38
    ],
    "ir": [
-    150,
-    152
+    99,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -46,14 +46,14 @@
    "id": "baul",
    "nombre": "desvan.baul.nombre",
    "rect": [
-    40,
-    112,
-    51,
-    34
+    35,
+    95,
+    68,
+    50
    ],
    "ir": [
-    70,
-    152
+    68,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -67,14 +67,14 @@
    "id": "caja",
    "nombre": "desvan.caja.nombre",
    "rect": [
-    206,
-    125,
-    22,
-    15
+    15,
+    133,
+    34,
+    24
    ],
    "ir": [
-    200,
-    154
+    32,
+    159
    ],
    "cursor": "coger",
    "mirar": [
@@ -102,8 +102,8 @@
    "si": "!cogida_caja",
    "sprite": {
     "arte": "e_caja",
-    "x": 209,
-    "y": 127
+    "x": 15,
+    "y": 133
    },
    "dir": "der"
   },
@@ -111,14 +111,14 @@
    "id": "mapas",
    "nombre": "desvan.mapas.nombre",
    "rect": [
-    240,
-    96,
-    58,
-    48
+    205,
+    105,
+    100,
+    52
    ],
    "ir": [
-    236,
-    154
+    255,
+    159
    ],
    "cursor": "mirar",
    "mirar": [
@@ -138,14 +138,14 @@
    "id": "telarana",
    "nombre": "desvan.telarana.nombre",
    "rect": [
-    20,
-    30,
-    44,
-    40
+    200,
+    15,
+    80,
+    50
    ],
    "ir": [
-    52,
-    152
+    163,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -159,14 +159,14 @@
    "id": "trampilla",
    "nombre": "desvan.trampilla.nombre",
    "rect": [
-    112,
-    152,
-    56,
-    22
+    125,
+    120,
+    72,
+    26
    ],
    "ir": [
-    140,
-    182
+    161,
+    148
    ],
    "cursor": "salir",
    "mirar": [

@@ -12,13 +12,13 @@
  },
  "entradas": {
   "escalera": {
-   "x": 30,
-   "y": 168,
+   "x": 40,
+   "y": 152,
    "dir": "der"
   },
   "observatorio": {
    "x": 262,
-   "y": 152,
+   "y": 158,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "frasco",
    "nombre": "laboratorio.frasco.nombre",
    "rect": [
-    104,
-    112,
-    12,
-    18
+    98,
+    48,
+    14,
+    22
    ],
    "ir": [
-    110,
-    160
+    64,
+    140
    ],
    "cursor": "coger",
    "mirar": [
@@ -66,14 +66,14 @@
    "id": "alambiques",
    "nombre": "laboratorio.alambiques.nombre",
    "rect": [
-    60,
-    70,
-    90,
-    50
+    85,
+    78,
+    105,
+    35
    ],
    "ir": [
-    100,
-    160
+    112,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -92,14 +92,14 @@
    "id": "caldero",
    "nombre": "laboratorio.caldero.nombre",
    "rect": [
-    176,
-    116,
+    138,
+    115,
     40,
-    34
+    38
    ],
    "ir": [
-    196,
-    164
+    158,
+    155
    ],
    "cursor": "mirar",
    "mirar": [
@@ -113,14 +113,14 @@
    "id": "pared",
    "nombre": "laboratorio.pared.nombre",
    "rect": [
-    244,
-    70,
-    40,
-    76
+    30,
+    25,
+    45,
+    35
    ],
    "ir": [
-    262,
-    152
+    64,
+    140
    ],
    "cursor": "usar",
    "mirar": [
@@ -153,14 +153,14 @@
    "id": "p_observatorio",
    "nombre": "laboratorio.p_observatorio.nombre",
    "rect": [
-    248,
-    84,
-    30,
-    62
+    240,
+    20,
+    75,
+    135
    ],
    "ir": [
-    262,
-    152
+    275,
+    159
    ],
    "cursor": "salir",
    "mirar": [
@@ -183,14 +183,14 @@
    "id": "salida",
    "nombre": "laboratorio.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    18,
+    62,
+    32,
+    88
    ],
    "ir": [
-    12,
-    168
+    34,
+    152
    ],
    "cursor": "salir",
    "mirar": [

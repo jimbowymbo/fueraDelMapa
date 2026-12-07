@@ -12,8 +12,8 @@
  },
  "entradas": {
   "plaza": {
-   "x": 306,
-   "y": 162,
+   "x": 150,
+   "y": 188,
    "dir": "izq"
   }
  },
@@ -21,8 +21,8 @@
   {
    "id": "molinero",
    "arte": "pnj_molinero",
-   "x": 120,
-   "y": 154,
+   "x": 222,
+   "y": 146,
    "color": 251
   }
  ],
@@ -39,14 +39,14 @@
    "id": "molinero",
    "nombre": "molino.molinero.nombre",
    "rect": [
-    110,
-    109,
-    20,
-    45
+    232,
+    98,
+    24,
+    44
    ],
    "ir": [
-    146,
-    160
+    243,
+    145
    ],
    "cursor": "hablar",
    "mirar": [
@@ -65,14 +65,14 @@
    "id": "rueda",
    "nombre": "molino.rueda.nombre",
    "rect": [
-    158,
-    72,
-    56,
-    56
+    115,
+    85,
+    75,
+    55
    ],
    "ir": [
-    186,
-    134
+    152,
+    142
    ],
    "cursor": "usar",
    "mirar": [
@@ -159,13 +159,13 @@
    "nombre": "molino.rio.nombre",
    "rect": [
     0,
-    98,
-    150,
-    24
+    82,
+    115,
+    55
    ],
    "ir": [
-    80,
-    134
+    52,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -179,14 +179,14 @@
    "id": "sacos",
    "nombre": "molino.sacos.nombre",
    "rect": [
-    244,
-    128,
-    44,
-    24
+    240,
+    122,
+    68,
+    30
    ],
    "ir": [
-    236,
-    160
+    251,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -200,14 +200,14 @@
    "id": "puerta_molino",
    "nombre": "molino.puerta_molino.nombre",
    "rect": [
-    232,
-    86,
-    22,
-    40
+    198,
+    98,
+    24,
+    38
    ],
    "ir": [
-    218,
-    134
+    210,
+    138
    ],
    "cursor": "mirar",
    "mirar": [
@@ -221,14 +221,14 @@
    "id": "camino",
    "nombre": "molino.camino.nombre",
    "rect": [
-    306,
-    132,
-    14,
-    60
+    110,
+    170,
+    90,
+    28
    ],
    "ir": [
-    312,
-    162
+    155,
+    199
    ],
    "cursor": "salir",
    "mirar": [

@@ -12,13 +12,13 @@
  },
  "entradas": {
   "gran_escalera": {
-   "x": 160,
-   "y": 188,
+   "x": 45,
+   "y": 162,
    "dir": "arriba"
   },
   "tesoro": {
-   "x": 304,
-   "y": 170,
+   "x": 275,
+   "y": 165,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "brocal",
    "nombre": "trono.brocal.nombre",
    "rect": [
-    121,
-    123,
-    17,
-    36
+    130,
+    118,
+    24,
+    42
    ],
    "ir": [
-    154,
-    166
+    142,
+    162
    ],
    "cursor": "hablar",
    "mirar": [
@@ -108,14 +108,14 @@
    "id": "trono",
    "nombre": "trono.trono.nombre",
    "rect": [
-    136,
-    60,
-    50,
-    70
+    125,
+    72,
+    55,
+    65
    ],
    "ir": [
-    160,
-    152
+    143,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -138,14 +138,14 @@
    "id": "tesoro",
    "nombre": "trono.tesoro.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    240,
+    80,
+    75,
+    75
    ],
    "ir": [
-    310,
-    170
+    277,
+    157
    ],
    "cursor": "salir",
    "mirar": [
@@ -164,14 +164,14 @@
    "id": "salida",
    "nombre": "trono.salida.nombre",
    "rect": [
-    120,
-    190,
+    25,
     80,
-    10
+    35,
+    70
    ],
    "ir": [
-    160,
-    192
+    42,
+    152
    ],
    "cursor": "salir",
    "mirar": [
@@ -191,8 +191,8 @@
   {
    "id": "brocal",
    "arte": "pnj_brocal",
-   "x": 130,
-   "y": 160,
+   "x": 150,
+   "y": 166,
    "color": 251,
    "escala": 0.8
   }

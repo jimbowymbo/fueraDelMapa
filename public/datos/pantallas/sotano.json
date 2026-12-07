@@ -12,13 +12,13 @@
  },
  "entradas": {
   "practicas": {
-   "x": 40,
-   "y": 168,
+   "x": 42,
+   "y": 162,
    "dir": "der"
   },
   "tejados": {
-   "x": 270,
-   "y": 168,
+   "x": 225,
+   "y": 172,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "copias",
    "nombre": "sotano.copias.nombre",
    "rect": [
-    100,
-    70,
-    110,
-    80
+    62,
+    82,
+    250,
+    82
    ],
    "ir": [
-    156,
-    164
+    187,
+    166
    ],
    "cursor": "coger",
    "mirar": [
@@ -83,14 +83,14 @@
    "id": "perdidos",
    "nombre": "sotano.perdidos.nombre",
    "rect": [
-    220,
-    84,
-    60,
-    60
+    98,
+    42,
+    70,
+    80
    ],
    "ir": [
-    250,
-    164
+    105,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -109,14 +109,14 @@
    "id": "carbonera",
    "nombre": "sotano.carbonera.nombre",
    "rect": [
-    258,
-    30,
-    40,
-    40
+    205,
+    22,
+    35,
+    38
    ],
    "ir": [
-    270,
-    164
+    196,
+    148
    ],
    "cursor": "salir",
    "mirar": [
@@ -138,14 +138,14 @@
    "id": "puerta",
    "nombre": "sotano.puerta.nombre",
    "rect": [
-    26,
-    96,
-    28,
-    52
+    20,
+    62,
+    35,
+    90
    ],
    "ir": [
-    40,
-    160
+    37,
+    154
    ],
    "cursor": "salir",
    "mirar": [

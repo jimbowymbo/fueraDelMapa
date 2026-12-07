@@ -12,28 +12,28 @@
  },
  "entradas": {
   "puerta_ciudad": {
-   "x": 16,
-   "y": 170,
+   "x": 20,
+   "y": 175,
    "dir": "der"
   },
   "embarcadero": {
-   "x": 160,
-   "y": 188,
+   "x": 215,
+   "y": 172,
    "dir": "arriba"
   },
   "mirador": {
-   "x": 60,
-   "y": 152,
+   "x": 100,
+   "y": 170,
    "dir": "abajo"
   },
   "puerta_honda": {
-   "x": 260,
-   "y": 152,
+   "x": 180,
+   "y": 175,
    "dir": "abajo"
   },
   "linde": {
-   "x": 304,
-   "y": 170,
+   "x": 300,
+   "y": 180,
    "dir": "izq"
   }
  },
@@ -42,14 +42,14 @@
    "id": "poste",
    "nombre": "cruce3.poste.nombre",
    "rect": [
-    150,
-    92,
-    22,
-    56
+    110,
+    60,
+    75,
+    125
    ],
    "ir": [
-    150,
-    156
+    147,
+    187
    ],
    "cursor": "mirar",
    "mirar": [
@@ -75,14 +75,14 @@
    "id": "ciudad",
    "nombre": "cruce3.ciudad.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    5,
+    20,
+    95,
+    50
    ],
    "ir": [
-    10,
-    170
+    0,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -101,14 +101,14 @@
    "id": "embarcadero",
    "nombre": "cruce3.embarcadero.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    180,
+    125,
+    95,
+    35
    ],
    "ir": [
-    160,
-    192
+    227,
+    162
    ],
    "cursor": "salir",
    "mirar": [
@@ -127,14 +127,14 @@
    "id": "mirador",
    "nombre": "cruce3.mirador.nombre",
    "rect": [
-    36,
-    74,
-    46,
-    66
+    118,
+    28,
+    32,
+    40
    ],
    "ir": [
-    60,
-    150
+    44,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -153,14 +153,14 @@
    "id": "honda",
    "nombre": "cruce3.honda.nombre",
    "rect": [
-    236,
-    62,
-    52,
-    76
+    178,
+    5,
+    80,
+    58
    ],
    "ir": [
-    260,
-    150
+    123,
+    160
    ],
    "cursor": "salir",
    "mirar": [
@@ -179,14 +179,14 @@
    "id": "este",
    "nombre": "cruce3.este.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    258,
+    20,
+    62,
+    140
    ],
    "ir": [
-    306,
-    170
+    289,
+    162
    ],
    "cursor": "salir",
    "mirar": [
@@ -225,14 +225,14 @@
    "id": "grieta",
    "nombre": "cruce3.grieta.nombre",
    "rect": [
-    118,
-    158,
-    84,
-    22
+    90,
+    150,
+    130,
+    45
    ],
    "ir": [
-    160,
-    186
+    155,
+    197
    ],
    "cursor": "usar",
    "mirar": [

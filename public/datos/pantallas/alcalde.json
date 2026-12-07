@@ -15,8 +15,8 @@
  },
  "entradas": {
   "plaza": {
-   "x": 26,
-   "y": 148,
+   "x": 45,
+   "y": 150,
    "dir": "der"
   }
  },
@@ -24,8 +24,8 @@
   {
    "id": "alcalde",
    "arte": "pnj_alcalde",
-   "x": 160,
-   "y": 134,
+   "x": 262,
+   "y": 162,
    "color": 254,
    "base": 100
   }
@@ -44,13 +44,13 @@
    "nombre": "alcalde.alcalde.nombre",
    "rect": [
     150,
-    64,
-    20,
-    38
+    62,
+    26,
+    46
    ],
    "ir": [
-    160,
-    148
+    101,
+    172
    ],
    "cursor": "hablar",
    "mirar": [
@@ -143,14 +143,14 @@
    "id": "tampon",
    "nombre": "alcalde.tampon.nombre",
    "rect": [
-    124,
-    95,
-    13,
+    117,
+    104,
+    14,
     10
    ],
    "ir": [
-    132,
-    148
+    83,
+    157
    ],
    "cursor": "usar",
    "mirar": [
@@ -235,14 +235,14 @@
    "id": "mapa_pared",
    "nombre": "alcalde.mapa_pared.nombre",
    "rect": [
-    38,
-    28,
-    74,
-    54
+    142,
+    12,
+    62,
+    62
    ],
    "ir": [
-    74,
-    144
+    236,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -259,14 +259,14 @@
    "id": "retrato",
    "nombre": "alcalde.retrato.nombre",
    "rect": [
-    228,
-    28,
-    34,
-    44
+    82,
+    10,
+    58,
+    78
    ],
    "ir": [
-    244,
-    144
+    69,
+    132
    ],
    "cursor": "mirar",
    "mirar": [
@@ -280,14 +280,14 @@
    "id": "archivador",
    "nombre": "alcalde.archivador.nombre",
    "rect": [
-    264,
-    62,
-    40,
-    72
+    275,
+    55,
+    45,
+    90
    ],
    "ir": [
-    272,
-    144
+    297,
+    147
    ],
    "cursor": "mirar",
    "mirar": [
@@ -301,14 +301,14 @@
    "id": "puerta",
    "nombre": "alcalde.puerta.nombre",
    "rect": [
-    6,
-    58,
-    24,
-    76
+    15,
+    22,
+    65,
+    115
    ],
    "ir": [
-    22,
-    146
+    47,
+    139
    ],
    "cursor": "salir",
    "mirar": [

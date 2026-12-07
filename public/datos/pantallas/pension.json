@@ -12,8 +12,8 @@
  },
  "entradas": {
   "callejon": {
-   "x": 30,
-   "y": 168,
+   "x": 60,
+   "y": 146,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "casera",
    "nombre": "pension.casera.nombre",
    "rect": [
-    81,
-    114,
-    22,
+    185,
+    95,
+    26,
     46
    ],
    "ir": [
-    110,
-    166
+    198,
+    143
    ],
    "cursor": "hablar",
    "mirar": [
@@ -48,14 +48,14 @@
    "id": "cuarto",
    "nombre": "pension.cuarto.nombre",
    "rect": [
-    220,
-    84,
-    34,
-    62
+    215,
+    10,
+    105,
+    140
    ],
    "ir": [
-    236,
-    154
+    267,
+    152
    ],
    "cursor": "usar",
    "mirar": [
@@ -94,14 +94,14 @@
    "id": "tablero",
    "nombre": "pension.tablero.nombre",
    "rect": [
-    130,
-    96,
-    40,
-    34
+    108,
+    58,
+    55,
+    25
    ],
    "ir": [
-    150,
-    160
+    84,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -115,14 +115,14 @@
    "id": "libro",
    "nombre": "pension.libro.nombre",
    "rect": [
-    176,
     128,
-    22,
-    14
+    98,
+    32,
+    8
    ],
    "ir": [
-    186,
-    160
+    112,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -136,14 +136,14 @@
    "id": "salida",
    "nombre": "pension.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    28,
+    42,
+    50,
+    95
    ],
    "ir": [
-    12,
-    168
+    53,
+    139
    ],
    "cursor": "salir",
    "mirar": [
@@ -163,8 +163,8 @@
   {
    "id": "casera",
    "arte": "pnj_casera",
-   "x": 92,
-   "y": 160,
+   "x": 198,
+   "y": 150,
    "color": 254
   }
  ]

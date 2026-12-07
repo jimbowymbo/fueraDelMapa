@@ -12,8 +12,8 @@
  },
  "entradas": {
   "muelle": {
-   "x": 30,
-   "y": 168,
+   "x": 55,
+   "y": 152,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "lonjista",
    "nombre": "lonja.lonjista.nombre",
    "rect": [
-    169,
-    112,
-    22,
+    225,
+    108,
+    24,
     46
    ],
    "ir": [
-    162,
-    166
+    237,
+    156
    ],
    "cursor": "hablar",
    "mirar": [
@@ -62,14 +62,14 @@
    "id": "mapas",
    "nombre": "lonja.mapas.nombre",
    "rect": [
-    40,
-    60,
-    110,
-    60
+    90,
+    30,
+    125,
+    70
    ],
    "ir": [
-    96,
-    160
+    192,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -96,14 +96,14 @@
    "id": "globo",
    "nombre": "lonja.globo.nombre",
    "rect": [
-    236,
-    104,
-    30,
-    40
+    188,
+    82,
+    45,
+    68
    ],
    "ir": [
-    250,
-    160
+    210,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -122,14 +122,14 @@
    "id": "salida",
    "nombre": "lonja.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    20,
+    30,
+    40,
+    115
    ],
    "ir": [
-    12,
-    168
+    40,
+    147
    ],
    "cursor": "salir",
    "mirar": [
@@ -149,8 +149,8 @@
   {
    "id": "lonjista",
    "arte": "pnj_lonjista",
-   "x": 180,
-   "y": 158,
+   "x": 255,
+   "y": 162,
    "color": 254
   }
  ],

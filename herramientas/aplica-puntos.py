@@ -4,7 +4,7 @@ Lee <carpeta>/<id>.json: {"puntos": {id: [x,y,w,h]}, "pisable": [[[x,y],...], ..
 (coordenadas lógicas 320x200) y actualiza public/datos/pantallas/<id>.json y arte-manual/<mascara>.png.
 Uso: python3 herramientas/aplica-puntos.py <carpeta> [id ...]"""
 import sys, os, json
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
 origen = sys.argv[1]; ids = sys.argv[2:] or sorted(f[:-5] for f in os.listdir(origen) if f.endswith('.json'))
 for i in ids:
@@ -13,8 +13,11 @@ for i in ids:
     r = json.load(open(os.path.join(origen, i + '.json'))); p = json.load(open(ruta)); avisos = []
     m = Image.new('L', (320 * K, 200 * K), 0); d = ImageDraw.Draw(m)
     for pol in r.get('pisable', []): d.polygon([(x * K, y * K) for x, y in pol], fill=255)
-    pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int(x * K), int(y * K))) > 0
+    m = m.filter(ImageFilter.MaxFilter(4 * K + 1))  # ensancha 2 px lógicos: une polígonos que solo se tocan por un borde
+    C = 4  # la rejilla de caminos del motor mira el centro de cada celda de 4x4
+    pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
     def cerca(x, y):  # el punto pisable más próximo
+        x, y = int(x), int(y)
         if pisa(x, y): return x, y
         for rad in range(1, 200):
             for dx in range(-rad, rad + 1):
@@ -34,6 +37,13 @@ for i in ids:
     for a in p.get('actores', []):
         if a['id'] in r.get('actores', {}): a['x'], a['y'] = r['actores'][a['id']]
         else: avisos.append('actor sin recolocar: ' + a['id'])
+    # si las entradas y los puntos de acción quedan en islas separadas, se tiende un pasillo recto entre ellas
+    sitios = [(e['x'], e['y']) for e in p.get('entradas', {}).values()] + [tuple(q['ir']) for q in p['puntos'] if 'ir' in q]
+    if r.get('pisable') and sitios:
+        px = lambda s: (int((s[0] // C * C + C / 2) * K), int((s[1] // C * C + C / 2) * K))
+        for s_ in sitios[1:]:
+            t = m.copy(); ImageDraw.floodfill(t, px(sitios[0]), 128)
+            if t.getpixel(px(s_)) != 128: ImageDraw.Draw(m).line([px(sitios[0]), px(s_)], fill=255, width=8 * K); avisos.append('pasillo añadido hasta (%d,%d)' % s_)
     if r.get('pisable'): m.save(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'))
     json.dump(p, open(ruta, 'w'), ensure_ascii=False, indent=1)
     print(i, '; '.join(avisos) if avisos else 'bien')

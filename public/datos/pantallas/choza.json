@@ -12,8 +12,8 @@
  },
  "entradas": {
   "pasarelas": {
-   "x": 300,
-   "y": 172,
+   "x": 155,
+   "y": 186,
    "dir": "izq"
   }
  },
@@ -22,14 +22,14 @@
    "id": "bruja",
    "nombre": "choza.bruja.nombre",
    "rect": [
-    85,
-    114,
+    100,
+    108,
     22,
     46
    ],
    "ir": [
-    120,
-    164
+    111,
+    156
    ],
    "cursor": "hablar",
    "mirar": [
@@ -93,14 +93,14 @@
    "id": "choza",
    "nombre": "choza.choza.nombre",
    "rect": [
-    14,
-    56,
-    66,
-    56
+    45,
+    25,
+    105,
+    80
    ],
    "ir": [
-    70,
-    150
+    56,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -114,14 +114,14 @@
    "id": "fatuos",
    "nombre": "choza.fatuos.nombre",
    "rect": [
-    130,
-    92,
-    170,
-    24
+    205,
+    95,
+    75,
+    35
    ],
    "ir": [
-    200,
-    152
+    226,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -135,14 +135,14 @@
    "id": "vuelta",
    "nombre": "choza.vuelta.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    100,
+    172,
+    110,
+    28
    ],
    "ir": [
-    310,
-    172
+    155,
+    199
    ],
    "cursor": "salir",
    "mirar": [
@@ -162,8 +162,8 @@
   {
    "id": "bruja",
    "arte": "pnj_bruja",
-   "x": 96,
-   "y": 160,
+   "x": 110,
+   "y": 156,
    "color": 252
   }
  ]

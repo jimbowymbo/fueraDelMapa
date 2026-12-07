@@ -12,13 +12,13 @@
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 160,
-   "y": 188,
+   "x": 100,
+   "y": 142,
    "dir": "arriba"
   },
   "merceria": {
-   "x": 264,
-   "y": 152,
+   "x": 258,
+   "y": 168,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "vendedor",
    "nombre": "mercado.vendedor.nombre",
    "rect": [
-    101,
+    60,
     112,
-    22,
+    24,
     46
    ],
    "ir": [
-    96,
-    166
+    81,
+    151
    ],
    "cursor": "hablar",
    "mirar": [
@@ -53,14 +53,14 @@
    "id": "yelmo",
    "nombre": "mercado.yelmo.nombre",
    "rect": [
-    150,
-    128,
+    20,
+    118,
     22,
-    20
+    18
    ],
    "ir": [
-    162,
-    160
+    72,
+    136
    ],
    "cursor": "usar",
    "mirar": [
@@ -121,14 +121,14 @@
    "id": "espadas",
    "nombre": "mercado.espadas.nombre",
    "rect": [
-    40,
-    104,
-    50,
-    40
+    25,
+    140,
+    45,
+    35
    ],
    "ir": [
-    70,
-    160
+    68,
+    192
    ],
    "cursor": "mirar",
    "mirar": [
@@ -147,14 +147,14 @@
    "id": "capas",
    "nombre": "mercado.capas.nombre",
    "rect": [
-    190,
-    96,
-    44,
-    50
+    130,
+    102,
+    40,
+    38
    ],
    "ir": [
-    212,
-    160
+    150,
+    142
    ],
    "cursor": "mirar",
    "mirar": [
@@ -175,14 +175,14 @@
    "id": "merceria",
    "nombre": "mercado.merceria.nombre",
    "rect": [
-    250,
+    242,
     92,
-    30,
-    54
+    40,
+    68
    ],
    "ir": [
-    264,
-    152
+    260,
+    164
    ],
    "cursor": "salir",
    "mirar": [
@@ -204,14 +204,14 @@
    "id": "plaza",
    "nombre": "mercado.plaza.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    75,
+    105,
+    45,
+    32
    ],
    "ir": [
-    160,
-    192
+    97,
+    139
    ],
    "cursor": "salir",
    "mirar": [
@@ -231,8 +231,8 @@
   {
    "id": "vendedor",
    "arte": "pnj_vendedor",
-   "x": 112,
-   "y": 158,
+   "x": 92,
+   "y": 165,
    "color": 254
   }
  ],

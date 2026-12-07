@@ -12,13 +12,13 @@
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 160,
-   "y": 188,
+   "x": 15,
+   "y": 160,
    "dir": "arriba"
   },
   "nave": {
-   "x": 160,
-   "y": 152,
+   "x": 164,
+   "y": 146,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "profeta",
    "nombre": "atrio.profeta.nombre",
    "rect": [
-    85,
-    114,
-    22,
+    95,
+    105,
+    24,
     46
    ],
    "ir": [
-    114,
-    166
+    107,
+    153
    ],
    "cursor": "hablar",
    "mirar": [
@@ -93,14 +93,14 @@
    "id": "profetas",
    "nombre": "atrio.profetas.nombre",
    "rect": [
-    200,
-    104,
-    70,
-    46
+    230,
+    102,
+    35,
+    52
    ],
    "ir": [
-    230,
-    166
+    247,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -123,14 +123,14 @@
    "id": "cepillo",
    "nombre": "atrio.cepillo.nombre",
    "rect": [
-    232,
     120,
-    18,
-    26
+    108,
+    22,
+    34
    ],
    "ir": [
-    240,
-    166
+    127,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -144,14 +144,14 @@
    "id": "p_nave",
    "nombre": "atrio.p_nave.nombre",
    "rect": [
-    142,
-    64,
+    146,
+    88,
     36,
-    82
+    52
    ],
    "ir": [
-    160,
-    152
+    164,
+    142
    ],
    "cursor": "salir",
    "mirar": [
@@ -173,14 +173,14 @@
    "id": "salida",
    "nombre": "atrio.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    0,
+    95,
+    30,
+    50
    ],
    "ir": [
-    160,
-    192
+    15,
+    147
    ],
    "cursor": "salir",
    "mirar": [
@@ -200,7 +200,7 @@
   {
    "id": "profeta",
    "arte": "pnj_profeta",
-   "x": 96,
+   "x": 110,
    "y": 160,
    "color": 252
   }

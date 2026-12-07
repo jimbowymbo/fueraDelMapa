@@ -12,13 +12,13 @@
  },
  "entradas": {
   "fraguas": {
-   "x": 16,
-   "y": 170,
+   "x": 50,
+   "y": 102,
    "dir": "der"
   },
   "cerrajeria": {
-   "x": 200,
-   "y": 166,
+   "x": 290,
+   "y": 172,
    "dir": "izq"
   }
  },
@@ -27,13 +27,13 @@
    "id": "palanca",
    "nombre": "mina.palanca.nombre",
    "rect": [
-    88,
-    108,
-    16,
-    40
+    105,
+    98,
+    32,
+    55
    ],
    "ir": [
-    102,
+    120,
     156
    ],
    "cursor": "usar",
@@ -92,14 +92,14 @@
    "id": "vagoneta",
    "nombre": "mina.vagoneta.nombre",
    "rect": [
-    176,
-    118,
-    56,
-    40
+    145,
+    95,
+    65,
+    45
    ],
    "ir": [
-    166,
-    166
+    167,
+    152
    ],
    "cursor": "usar",
    "mirar": [
@@ -140,14 +140,14 @@
    "id": "railes",
    "nombre": "mina.railes.nombre",
    "rect": [
-    240,
-    130,
-    70,
-    30
+    30,
+    90,
+    80,
+    45
    ],
    "ir": [
-    250,
-    170
+    70,
+    137
    ],
    "cursor": "mirar",
    "mirar": [
@@ -161,14 +161,14 @@
    "id": "fraguas",
    "nombre": "mina.fraguas.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    15,
+    45,
+    70,
+    55
    ],
    "ir": [
-    10,
-    170
+    50,
+    102
    ],
    "cursor": "salir",
    "mirar": [

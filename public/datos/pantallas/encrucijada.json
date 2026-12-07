@@ -12,13 +12,13 @@
  },
  "entradas": {
   "mojon": {
-   "x": 12,
-   "y": 160,
+   "x": 20,
+   "y": 100,
    "dir": "der"
   },
   "puente": {
-   "x": 238,
-   "y": 126,
+   "x": 300,
+   "y": 92,
    "dir": "abajo"
   }
  },
@@ -43,14 +43,14 @@
    "id": "poste",
    "nombre": "encrucijada.poste.nombre",
    "rect": [
-    124,
+    125,
+    25,
     58,
-    74,
-    80
+    92
    ],
    "ir": [
-    168,
-    146
+    154,
+    119
    ],
    "cursor": "mirar",
    "mirar": [
@@ -98,14 +98,14 @@
    "id": "cuervo",
    "nombre": "encrucijada.cuervo.nombre",
    "rect": [
-    152,
-    44,
+    150,
     20,
-    14
+    14,
+    12
    ],
    "ir": [
-    176,
-    146
+    216,
+    100
    ],
    "cursor": "hablar",
    "mirar": [
@@ -127,14 +127,14 @@
    "id": "piedra",
    "nombre": "encrucijada.piedra.nombre",
    "rect": [
+    255,
+    115,
     58,
-    132,
-    34,
-    20
+    42
    ],
    "ir": [
-    100,
-    150
+    279,
+    164
    ],
    "cursor": "mirar",
    "mirar": [
@@ -148,14 +148,14 @@
    "id": "camino_norte",
    "nombre": "encrucijada.camino_norte.nombre",
    "rect": [
-    222,
-    84,
-    46,
-    36
+    235,
+    75,
+    85,
+    30
    ],
    "ir": [
-    240,
-    122
+    277,
+    107
    ],
    "cursor": "salir",
    "mirar": [
@@ -185,13 +185,13 @@
    "nombre": "encrucijada.camino_oeste.nombre",
    "rect": [
     0,
-    130,
-    14,
-    64
+    80,
+    60,
+    35
    ],
    "ir": [
-    8,
-    160
+    30,
+    117
    ],
    "cursor": "salir",
    "mirar": [

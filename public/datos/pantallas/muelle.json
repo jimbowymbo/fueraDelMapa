@@ -12,18 +12,18 @@
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 304,
-   "y": 186,
+   "x": 60,
+   "y": 168,
    "dir": "izq"
   },
   "lonja": {
-   "x": 74,
-   "y": 146,
+   "x": 168,
+   "y": 142,
    "dir": "abajo"
   },
   "faro": {
-   "x": 16,
-   "y": 170,
+   "x": 255,
+   "y": 165,
    "dir": "der"
   }
  },
@@ -32,14 +32,14 @@
    "id": "picaro",
    "nombre": "muelle.picaro.nombre",
    "rect": [
-    139,
-    114,
+    215,
+    112,
     22,
-    46
+    44
    ],
    "ir": [
-    130,
-    166
+    226,
+    158
    ],
    "cursor": "hablar",
    "mirar": [
@@ -72,14 +72,14 @@
    "id": "sal",
    "nombre": "muelle.sal.nombre",
    "rect": [
-    224,
-    128,
-    54,
-    34
+    255,
+    145,
+    60,
+    50
    ],
    "ir": [
-    212,
-    162
+    267,
+    179
    ],
    "cursor": "coger",
    "mirar": [
@@ -117,14 +117,14 @@
    "id": "barco",
    "nombre": "muelle.barco.nombre",
    "rect": [
-    176,
-    10,
-    124,
-    112
+    200,
+    45,
+    50,
+    65
    ],
    "ir": [
-    190,
-    150
+    201,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -138,14 +138,14 @@
    "id": "lonja",
    "nombre": "muelle.lonja.nombre",
    "rect": [
-    50,
-    62,
-    52,
-    70
+    155,
+    100,
+    30,
+    35
    ],
    "ir": [
-    74,
-    144
+    170,
+    137
    ],
    "cursor": "salir",
    "mirar": [
@@ -167,14 +167,14 @@
    "id": "faro",
    "nombre": "muelle.faro.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    285,
+    8,
+    35,
+    75
    ],
    "ir": [
-    10,
-    170
+    239,
+    148
    ],
    "cursor": "salir",
    "mirar": [
@@ -193,14 +193,14 @@
    "id": "plaza",
    "nombre": "muelle.plaza.nombre",
    "rect": [
-    308,
-    174,
-    12,
-    24
+    0,
+    150,
+    20,
+    48
    ],
    "ir": [
-    310,
-    186
+    36,
+    173
    ],
    "cursor": "salir",
    "mirar": [
@@ -220,8 +220,8 @@
   {
    "id": "picaro",
    "arte": "pnj_picaro",
-   "x": 150,
-   "y": 160,
+   "x": 222,
+   "y": 156,
    "color": 252
   }
  ],

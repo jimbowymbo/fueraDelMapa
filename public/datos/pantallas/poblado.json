@@ -12,13 +12,13 @@
  },
  "entradas": {
   "pasarelas": {
-   "x": 160,
-   "y": 150,
+   "x": 158,
+   "y": 190,
    "dir": "abajo"
   },
   "antesala": {
-   "x": 304,
-   "y": 170,
+   "x": 228,
+   "y": 93,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "consejo",
    "nombre": "poblado.consejo.nombre",
    "rect": [
-    140,
-    110,
-    50,
-    42
+    108,
+    88,
+    115,
+    40
    ],
    "ir": [
-    130,
-    170
+    165,
+    130
    ],
    "cursor": "hablar",
    "mirar": [
@@ -106,13 +106,13 @@
    "nombre": "poblado.coro.nombre",
    "rect": [
     40,
-    120,
-    60,
-    30
+    118,
+    45,
+    38
    ],
    "ir": [
-    76,
-    160
+    101,
+    119
    ],
    "cursor": "usar",
    "mirar": [
@@ -141,14 +141,14 @@
    "id": "casas",
    "nombre": "poblado.casas.nombre",
    "rect": [
-    210,
-    96,
-    80,
-    50
+    0,
+    30,
+    180,
+    60
    ],
    "ir": [
-    240,
-    156
+    96,
+    108
    ],
    "cursor": "mirar",
    "mirar": [
@@ -162,14 +162,14 @@
    "id": "templo",
    "nombre": "poblado.templo.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    200,
+    10,
+    95,
+    85
    ],
    "ir": [
-    310,
-    170
+    247,
+    97
    ],
    "cursor": "salir",
    "mirar": [
@@ -199,14 +199,14 @@
    "id": "vuelta",
    "nombre": "poblado.vuelta.nombre",
    "rect": [
-    140,
-    96,
-    40,
-    10
+    120,
+    160,
+    75,
+    40
    ],
    "ir": [
-    160,
-    150
+    157,
+    199
    ],
    "cursor": "salir",
    "mirar": [
@@ -226,8 +226,8 @@
   {
    "id": "rana",
    "arte": "pnj_rana",
-   "x": 164,
-   "y": 150,
+   "x": 160,
+   "y": 126,
    "color": 252
   }
  ]

@@ -12,8 +12,8 @@
  },
  "entradas": {
   "avenida": {
-   "x": 16,
-   "y": 170,
+   "x": 110,
+   "y": 188,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "fantasmas",
    "nombre": "teatro.fantasmas.nombre",
    "rect": [
-    130,
-    80,
-    70,
-    70
+    190,
+    85,
+    90,
+    50
    ],
    "ir": [
-    124,
-    168
+    235,
+    137
    ],
    "cursor": "hablar",
    "mirar": [
@@ -76,13 +76,13 @@
    "id": "gradas",
    "nombre": "teatro.gradas.nombre",
    "rect": [
-    20,
-    40,
-    90,
-    80
+    0,
+    78,
+    140,
+    75
    ],
    "ir": [
-    70,
+    69,
     156
    ],
    "cursor": "mirar",
@@ -97,14 +97,14 @@
    "id": "salida",
    "nombre": "teatro.salida.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    60,
+    170,
+    100,
+    28
    ],
    "ir": [
-    10,
-    170
+    110,
+    199
    ],
    "cursor": "salir",
    "mirar": [
@@ -124,8 +124,8 @@
   {
    "id": "fantasma",
    "arte": "pnj_fantasma",
-   "x": 164,
-   "y": 150,
+   "x": 230,
+   "y": 134,
    "color": 251
   }
  ]

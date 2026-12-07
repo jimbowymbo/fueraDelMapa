@@ -12,8 +12,8 @@
  },
  "entradas": {
   "vestibulo": {
-   "x": 30,
-   "y": 168,
+   "x": 50,
+   "y": 152,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "examinador",
    "nombre": "examenes.examinador.nombre",
    "rect": [
-    203,
-    112,
-    22,
-    46
+    195,
+    95,
+    24,
+    48
    ],
    "ir": [
-    196,
-    166
+    207,
+    145
    ],
    "cursor": "hablar",
    "mirar": [
@@ -55,14 +55,14 @@
    "id": "tiza",
    "nombre": "examenes.tiza.nombre",
    "rect": [
-    108,
-    106,
-    10,
-    8
+    115,
+    95,
+    22,
+    6
    ],
    "ir": [
-    112,
-    160
+    124,
+    136
    ],
    "cursor": "coger",
    "mirar": [
@@ -94,14 +94,14 @@
    "id": "pizarra",
    "nombre": "examenes.pizarra.nombre",
    "rect": [
-    60,
-    56,
-    100,
-    50
+    95,
+    35,
+    125,
+    65
    ],
    "ir": [
-    110,
-    160
+    124,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -116,13 +116,13 @@
    "nombre": "examenes.pupitres.nombre",
    "rect": [
     40,
-    150,
-    120,
-    30
+    165,
+    240,
+    33
    ],
    "ir": [
-    100,
-    176
+    132,
+    171
    ],
    "cursor": "mirar",
    "mirar": [
@@ -136,14 +136,14 @@
    "id": "salida",
    "nombre": "examenes.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    18,
+    32,
+    40,
+    115
    ],
    "ir": [
-    12,
-    168
+    38,
+    149
    ],
    "cursor": "salir",
    "mirar": [
@@ -163,8 +163,8 @@
   {
    "id": "examinador",
    "arte": "pnj_examinador",
-   "x": 214,
-   "y": 158,
+   "x": 212,
+   "y": 150,
    "color": 252
   }
  ]

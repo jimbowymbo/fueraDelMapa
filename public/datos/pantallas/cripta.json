@@ -12,8 +12,8 @@
  },
  "entradas": {
   "nave": {
-   "x": 40,
-   "y": 168,
+   "x": 90,
+   "y": 160,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "tope",
    "nombre": "cripta.tope.nombre",
    "rect": [
-    66,
-    138,
-    18,
-    14
+    50,
+    100,
+    36,
+    55
    ],
    "ir": [
-    80,
-    164
+    68,
+    157
    ],
    "cursor": "coger",
    "mirar": [
@@ -104,14 +104,14 @@
    "id": "oscuridad",
    "nombre": "cripta.oscuridad.nombre",
    "rect": [
-    120,
-    60,
-    120,
-    80
+    110,
+    25,
+    115,
+    115
    ],
    "ir": [
-    170,
-    164
+    153,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -155,14 +155,14 @@
    "id": "lapida",
    "nombre": "cripta.lapida.nombre",
    "rect": [
-    250,
-    96,
-    44,
-    50
+    225,
+    88,
+    70,
+    82
    ],
    "ir": [
-    262,
-    164
+    260,
+    172
    ],
    "cursor": "mirar",
    "mirar": [
@@ -186,14 +186,14 @@
    "id": "salida",
    "nombre": "cripta.salida.nombre",
    "rect": [
-    0,
-    90,
-    30,
-    70
+    28,
+    22,
+    48,
+    100
    ],
    "ir": [
-    30,
-    168
+    36,
+    148
    ],
    "cursor": "salir",
    "mirar": [

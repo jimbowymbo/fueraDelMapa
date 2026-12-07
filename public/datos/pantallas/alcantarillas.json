@@ -12,13 +12,13 @@
  },
  "entradas": {
   "merceria": {
-   "x": 40,
-   "y": 168,
+   "x": 60,
+   "y": 135,
    "dir": "der"
   },
   "cofradia": {
-   "x": 290,
-   "y": 168,
+   "x": 275,
+   "y": 130,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "tuneles",
    "nombre": "alcantarillas.tuneles.nombre",
    "rect": [
-    110,
-    60,
-    110,
-    84
+    90,
+    58,
+    130,
+    65
    ],
    "ir": [
-    160,
-    164
+    155,
+    125
    ],
    "cursor": "usar",
    "mirar": [
@@ -142,14 +142,14 @@
    "id": "guardapelo",
    "nombre": "alcantarillas.guardapelo.nombre",
    "rect": [
-    70,
-    150,
-    12,
+    110,
+    115,
+    18,
     10
    ],
    "ir": [
-    80,
-    170
+    119,
+    127
    ],
    "cursor": "coger",
    "mirar": [
@@ -182,13 +182,13 @@
    "nombre": "alcantarillas.rata.nombre",
    "rect": [
     230,
-    146,
-    16,
-    10
+    112,
+    18,
+    12
    ],
    "ir": [
-    236,
-    170
+    239,
+    126
    ],
    "cursor": "mirar",
    "mirar": [
@@ -203,14 +203,14 @@
    "id": "p_cofradia",
    "nombre": "alcantarillas.p_cofradia.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    262,
+    72,
+    30,
+    50
    ],
    "ir": [
-    306,
-    168
+    277,
+    124
    ],
    "cursor": "salir",
    "mirar": [
@@ -239,14 +239,14 @@
    "id": "salida",
    "nombre": "alcantarillas.salida.nombre",
    "rect": [
-    0,
-    90,
+    25,
     30,
-    70
+    35,
+    95
    ],
    "ir": [
-    30,
-    168
+    42,
+    127
    ],
    "cursor": "salir",
    "mirar": [

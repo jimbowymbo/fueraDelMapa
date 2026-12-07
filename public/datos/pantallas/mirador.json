@@ -12,8 +12,8 @@
  },
  "entradas": {
   "cruce3": {
-   "x": 160,
-   "y": 188,
+   "x": 270,
+   "y": 185,
    "dir": "arriba"
   }
  },
@@ -22,14 +22,14 @@
    "id": "vera",
    "nombre": "mirador.vera.nombre",
    "rect": [
-    99,
-    116,
+    150,
+    120,
     22,
     46
    ],
    "ir": [
-    132,
-    166
+    161,
+    168
    ],
    "cursor": "hablar",
    "mirar": [
@@ -49,14 +49,14 @@
    "id": "asta",
    "nombre": "mirador.asta.nombre",
    "rect": [
-    232,
-    36,
-    12,
-    112
+    112,
+    15,
+    30,
+    110
    ],
    "ir": [
-    226,
-    154
+    132,
+    136
    ],
    "cursor": "coger",
    "mirar": [
@@ -133,14 +133,14 @@
    "id": "tienda",
    "nombre": "mirador.tienda.nombre",
    "rect": [
-    40,
-    96,
-    60,
-    54
+    22,
+    98,
+    95,
+    70
    ],
    "ir": [
-    86,
-    160
+    80,
+    180
    ],
    "cursor": "mirar",
    "mirar": [
@@ -154,14 +154,14 @@
    "id": "vista",
    "nombre": "mirador.vista.nombre",
    "rect": [
-    110,
-    30,
-    110,
+    150,
+    60,
+    170,
     60
    ],
    "ir": [
-    160,
-    152
+    217,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -175,14 +175,14 @@
    "id": "bajada",
    "nombre": "mirador.bajada.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    205,
+    150,
+    115,
+    50
    ],
    "ir": [
-    160,
-    192
+    262,
+    199
    ],
    "cursor": "salir",
    "mirar": [
@@ -202,8 +202,8 @@
   {
    "id": "vera",
    "arte": "pnj_vera",
-   "x": 110,
-   "y": 162,
+   "x": 160,
+   "y": 166,
    "color": 253,
    "si": "!paso_pasarelas"
   }

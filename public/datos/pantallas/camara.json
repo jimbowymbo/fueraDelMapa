@@ -12,8 +12,8 @@
  },
  "entradas": {
   "cofradia": {
-   "x": 40,
-   "y": 168,
+   "x": 38,
+   "y": 150,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "cerradura",
    "nombre": "camara.cerradura.nombre",
    "rect": [
-    140,
-    70,
-    44,
-    60
+    138,
+    68,
+    42,
+    44
    ],
    "ir": [
-    160,
-    160
+    133,
+    140
    ],
    "cursor": "usar",
    "mirar": [
@@ -116,14 +116,14 @@
    "id": "trampas",
    "nombre": "camara.trampas.nombre",
    "rect": [
+    60,
+    55,
     40,
-    80,
-    70,
-    60
+    85
    ],
    "ir": [
     80,
-    160
+    142
    ],
    "cursor": "mirar",
    "mirar": [
@@ -137,14 +137,14 @@
    "id": "diplomas",
    "nombre": "camara.diplomas.nombre",
    "rect": [
-    220,
-    70,
-    60,
-    40
+    215,
+    40,
+    80,
+    78
    ],
    "ir": [
-    250,
-    160
+    235,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -158,14 +158,14 @@
    "id": "salida",
    "nombre": "camara.salida.nombre",
    "rect": [
-    0,
-    100,
-    14,
-    96
+    20,
+    65,
+    30,
+    78
    ],
    "ir": [
-    12,
-    168
+    35,
+    145
    ],
    "cursor": "salir",
    "mirar": [

@@ -12,23 +12,23 @@
  },
  "entradas": {
   "linde": {
-   "x": 16,
-   "y": 170,
+   "x": 150,
+   "y": 190,
    "dir": "der"
   },
   "biblio_rota": {
-   "x": 70,
-   "y": 152,
+   "x": 130,
+   "y": 134,
    "dir": "abajo"
   },
   "jardin": {
-   "x": 250,
-   "y": 152,
+   "x": 225,
+   "y": 140,
    "dir": "abajo"
   },
   "teatro": {
-   "x": 304,
-   "y": 170,
+   "x": 200,
+   "y": 130,
    "dir": "izq"
   }
  },
@@ -37,14 +37,14 @@
    "id": "estatuas",
    "nombre": "avenida.estatuas.nombre",
    "rect": [
-    120,
-    60,
-    80,
-    86
+    20,
+    45,
+    28,
+    80
    ],
    "ir": [
-    160,
-    160
+    56,
+    156
    ],
    "cursor": "usar",
    "mirar": [
@@ -126,14 +126,14 @@
    "id": "biblioteca",
    "nombre": "avenida.biblioteca.nombre",
    "rect": [
-    54,
-    92,
-    34,
-    54
+    50,
+    35,
+    95,
+    85
    ],
    "ir": [
-    70,
-    150
+    96,
+    128
    ],
    "cursor": "salir",
    "mirar": [
@@ -162,14 +162,14 @@
    "id": "jardin",
    "nombre": "avenida.jardin.nombre",
    "rect": [
-    234,
-    92,
-    34,
-    54
+    220,
+    62,
+    35,
+    85
    ],
    "ir": [
-    250,
-    150
+    237,
+    149
    ],
    "cursor": "salir",
    "mirar": [
@@ -198,14 +198,14 @@
    "id": "teatro",
    "nombre": "avenida.teatro.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    150,
+    40,
+    60,
+    60
    ],
    "ir": [
-    310,
-    170
+    158,
+    124
    ],
    "cursor": "salir",
    "mirar": [
@@ -244,14 +244,14 @@
    "id": "linde",
    "nombre": "avenida.linde.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    90,
+    175,
+    130,
+    23
    ],
    "ir": [
-    10,
-    170
+    155,
+    199
    ],
    "cursor": "salir",
    "mirar": [

@@ -12,13 +12,13 @@
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 160,
-   "y": 188,
+   "x": 55,
+   "y": 150,
    "dir": "arriba"
   },
   "escalera": {
-   "x": 160,
-   "y": 152,
+   "x": 172,
+   "y": 162,
    "dir": "abajo"
   }
  },
@@ -27,13 +27,13 @@
    "id": "puerta",
    "nombre": "porteria.puerta.nombre",
    "rect": [
-    140,
-    60,
-    40,
-    86
+    142,
+    48,
+    58,
+    92
    ],
    "ir": [
-    160,
+    161,
     152
    ],
    "cursor": "hablar",
@@ -91,14 +91,14 @@
    "id": "aldaba",
    "nombre": "porteria.aldaba.nombre",
    "rect": [
-    152,
-    96,
-    16,
-    14
+    160,
+    102,
+    14,
+    18
    ],
    "ir": [
-    160,
-    152
+    143,
+    146
    ],
    "cursor": "usar",
    "mirar": [
@@ -118,14 +118,14 @@
    "id": "buzon",
    "nombre": "porteria.buzon.nombre",
    "rect": [
-    214,
-    112,
-    22,
-    34
+    228,
+    98,
+    62,
+    62
    ],
    "ir": [
-    224,
-    160
+    257,
+    164
    ],
    "cursor": "mirar",
    "mirar": [
@@ -139,14 +139,14 @@
    "id": "ventanas",
    "nombre": "porteria.ventanas.nombre",
    "rect": [
-    60,
-    20,
-    60,
-    60
+    105,
+    62,
+    25,
+    42
    ],
    "ir": [
-    90,
-    160
+    136,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -160,14 +160,14 @@
    "id": "salida",
    "nombre": "porteria.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    30,
+    65,
+    48,
+    75
    ],
    "ir": [
-    160,
-    192
+    54,
+    142
    ],
    "cursor": "salir",
    "mirar": [

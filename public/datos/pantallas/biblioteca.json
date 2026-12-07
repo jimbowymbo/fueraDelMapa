@@ -12,8 +12,8 @@
  },
  "entradas": {
   "escalera": {
-   "x": 280,
-   "y": 168,
+   "x": 52,
+   "y": 150,
    "dir": "izq"
   }
  },
@@ -22,14 +22,14 @@
    "id": "libro",
    "nombre": "biblioteca.libro.nombre",
    "rect": [
-    140,
-    112,
-    32,
-    26
+    105,
+    92,
+    28,
+    16
    ],
    "ir": [
-    156,
-    160
+    96,
+    136
    ],
    "cursor": "usar",
    "mirar": [
@@ -106,14 +106,14 @@
    "id": "estantes",
    "nombre": "biblioteca.estantes.nombre",
    "rect": [
+    200,
     20,
-    30,
-    100,
-    110
+    95,
+    135
    ],
    "ir": [
-    70,
-    160
+    247,
+    157
    ],
    "cursor": "mirar",
    "mirar": [
@@ -132,14 +132,14 @@
    "id": "fichero",
    "nombre": "biblioteca.fichero.nombre",
    "rect": [
-    200,
-    104,
+    146,
+    95,
     40,
-    40
+    45
    ],
    "ir": [
-    220,
-    160
+    166,
+    142
    ],
    "cursor": "mirar",
    "mirar": [
@@ -153,14 +153,14 @@
    "id": "salida",
    "nombre": "biblioteca.salida.nombre",
    "rect": [
-    306,
-    100,
-    14,
-    96
+    22,
+    40,
+    38,
+    105
    ],
    "ir": [
-    308,
-    168
+    41,
+    147
    ],
    "cursor": "salir",
    "mirar": [

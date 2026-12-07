@@ -15,28 +15,28 @@
  },
  "entradas": {
   "taller": {
-   "x": 44,
-   "y": 128,
+   "x": 84,
+   "y": 146,
    "dir": "abajo"
   },
   "taberna": {
-   "x": 226,
-   "y": 122,
+   "x": 130,
+   "y": 146,
    "dir": "abajo"
   },
   "alcalde": {
-   "x": 292,
-   "y": 124,
+   "x": 250,
+   "y": 146,
    "dir": "abajo"
   },
   "molino": {
-   "x": 12,
-   "y": 176,
+   "x": 10,
+   "y": 170,
    "dir": "der"
   },
   "mojon": {
-   "x": 306,
-   "y": 160,
+   "x": 310,
+   "y": 165,
    "dir": "izq"
   }
  },
@@ -45,14 +45,14 @@
    "id": "puerta_taller",
    "nombre": "plaza.puerta_taller.nombre",
    "rect": [
-    30,
-    80,
+    72,
+    104,
     22,
-    38
+    30
    ],
    "ir": [
-    44,
-    128
+    79,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -74,14 +74,14 @@
    "id": "tablon",
    "nombre": "plaza.tablon.nombre",
    "rect": [
-    96,
-    80,
-    34,
-    26
+    5,
+    100,
+    48,
+    45
    ],
    "ir": [
-    114,
-    130
+    29,
+    147
    ],
    "cursor": "mirar",
    "mirar": [
@@ -157,14 +157,14 @@
    "id": "pozo",
    "nombre": "plaza.pozo.nombre",
    "rect": [
-    146,
-    82,
-    42,
-    52
+    142,
+    105,
+    52,
+    55
    ],
    "ir": [
-    166,
-    140
+    168,
+    162
    ],
    "cursor": "mirar",
    "mirar": [
@@ -183,14 +183,14 @@
    "id": "puerta_taberna",
    "nombre": "plaza.puerta_taberna.nombre",
    "rect": [
-    216,
-    76,
+    120,
+    100,
     20,
-    34
+    30
    ],
    "ir": [
-    226,
-    122
+    122,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -212,14 +212,14 @@
    "id": "puerta_alcalde",
    "nombre": "plaza.puerta_alcalde.nombre",
    "rect": [
-    284,
-    80,
-    18,
+    240,
+    102,
+    20,
     32
    ],
    "ir": [
-    292,
-    124
+    246,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -244,11 +244,11 @@
     0,
     150,
     14,
-    50
+    48
    ],
    "ir": [
-    6,
-    176
+    19,
+    187
    ],
    "cursor": "salir",
    "mirar": [
@@ -268,13 +268,13 @@
    "nombre": "plaza.camino_mojon.nombre",
    "rect": [
     306,
-    128,
+    140,
     14,
-    62
+    58
    ],
    "ir": [
-    312,
-    160
+    301,
+    187
    ],
    "cursor": "salir",
    "mirar": [

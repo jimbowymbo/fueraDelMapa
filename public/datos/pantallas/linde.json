@@ -12,13 +12,13 @@
  },
  "entradas": {
   "cruce3": {
-   "x": 16,
-   "y": 170,
+   "x": 45,
+   "y": 125,
    "dir": "der"
   },
   "avenida": {
-   "x": 304,
-   "y": 170,
+   "x": 250,
+   "y": 160,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "arboles",
    "nombre": "linde.arboles.nombre",
    "rect": [
-    90,
-    20,
+    70,
+    0,
     140,
-    110
+    100
    ],
    "ir": [
-    160,
-    154
+    99,
+    143
    ],
    "cursor": "mirar",
    "mirar": [
@@ -48,14 +48,14 @@
    "id": "mojon",
    "nombre": "linde.mojon.nombre",
    "rect": [
-    40,
-    112,
-    26,
-    36
+    142,
+    95,
+    45,
+    55
    ],
    "ir": [
-    60,
-    156
+    164,
+    152
    ],
    "cursor": "mirar",
    "mirar": [
@@ -70,13 +70,13 @@
    "nombre": "linde.cruce.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    95,
+    70,
+    45
    ],
    "ir": [
-    10,
-    170
+    35,
+    142
    ],
    "cursor": "salir",
    "mirar": [
@@ -95,14 +95,14 @@
    "id": "avenida",
    "nombre": "linde.avenida.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    225,
+    85,
+    50,
+    65
    ],
    "ir": [
-    310,
-    170
+    250,
+    152
    ],
    "cursor": "salir",
    "mirar": [

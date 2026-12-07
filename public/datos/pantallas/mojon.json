@@ -12,13 +12,13 @@
  },
  "entradas": {
   "plaza": {
-   "x": 12,
+   "x": 20,
    "y": 160,
    "dir": "der"
   },
   "encrucijada": {
-   "x": 306,
-   "y": 156,
+   "x": 305,
+   "y": 172,
    "dir": "izq"
   }
  },
@@ -26,8 +26,8 @@
   {
    "id": "guardia",
    "arte": "pnj_guardia",
-   "x": 216,
-   "y": 154,
+   "x": 105,
+   "y": 152,
    "color": 251
   }
  ],
@@ -52,14 +52,14 @@
    "id": "guardia",
    "nombre": "mojon.guardia.nombre",
    "rect": [
-    206,
-    109,
-    20,
-    45
+    92,
+    105,
+    24,
+    46
    ],
    "ir": [
-    190,
-    158
+    104,
+    153
    ],
    "cursor": "hablar",
    "mirar": [
@@ -117,14 +117,14 @@
    "id": "mojon",
    "nombre": "mojon.mojon.nombre",
    "rect": [
-    148,
-    98,
-    20,
-    36
+    170,
+    95,
+    38,
+    46
    ],
    "ir": [
-    158,
-    142
+    188,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -141,14 +141,14 @@
    "id": "barrera",
    "nombre": "mojon.barrera.nombre",
    "rect": [
-    240,
-    96,
-    72,
-    44
+    5,
+    105,
+    150,
+    35
    ],
    "ir": [
-    300,
-    156
+    80,
+    142
    ],
    "cursor": "salir",
    "mirar": [
@@ -182,14 +182,14 @@
    "id": "espantapajaros",
    "nombre": "mojon.espantapajaros.nombre",
    "rect": [
-    56,
-    60,
-    32,
-    54
+    88,
+    76,
+    28,
+    30
    ],
    "ir": [
-    72,
-    134
+    70,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -204,13 +204,13 @@
    "nombre": "mojon.camino_plaza.nombre",
    "rect": [
     0,
-    130,
-    14,
-    62
+    95,
+    40,
+    40
    ],
    "ir": [
-    8,
-    160
+    17,
+    140
    ],
    "cursor": "salir",
    "mirar": [

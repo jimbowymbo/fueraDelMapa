@@ -12,13 +12,13 @@
  },
  "entradas": {
   "patio": {
-   "x": 20,
-   "y": 164,
+   "x": 35,
+   "y": 152,
    "dir": "der"
   },
   "bodega": {
-   "x": 286,
-   "y": 158,
+   "x": 225,
+   "y": 142,
    "dir": "izq"
   }
  },
@@ -39,15 +39,15 @@
   {
    "id": "vera",
    "arte": "pnj_vera",
-   "x": 96,
-   "y": 150,
+   "x": 82,
+   "y": 146,
    "color": 253
   },
   {
    "id": "posadero",
    "arte": "pnj_posadero",
-   "x": 226,
-   "y": 146,
+   "x": 240,
+   "y": 150,
    "color": 254
   }
  ],
@@ -56,14 +56,14 @@
    "id": "vera",
    "nombre": "salon.vera.nombre",
    "rect": [
-    85,
-    102,
+    72,
+    95,
     22,
-    50
+    48
    ],
    "ir": [
-    112,
-    160
+    83,
+    145
    ],
    "cursor": "hablar",
    "mirar": [
@@ -105,14 +105,14 @@
    "id": "posadero",
    "nombre": "salon.posadero.nombre",
    "rect": [
-    214,
-    96,
-    26,
-    52
+    185,
+    88,
+    28,
+    48
    ],
    "ir": [
-    204,
-    158
+    208,
+    136
    ],
    "cursor": "hablar",
    "mirar": [
@@ -166,14 +166,14 @@
    "id": "chimenea",
    "nombre": "salon.chimenea.nombre",
    "rect": [
-    22,
-    78,
-    56,
-    50
+    112,
+    15,
+    82,
+    108
    ],
    "ir": [
-    60,
-    150
+    114,
+    164
    ],
    "cursor": "mirar",
    "mirar": [
@@ -187,14 +187,14 @@
    "id": "mesa",
    "nombre": "salon.mesa.nombre",
    "rect": [
-    104,
-    100,
-    98,
-    34
+    105,
+    120,
+    105,
+    45
    ],
    "ir": [
-    150,
-    146
+    157,
+    167
    ],
    "cursor": "mirar",
    "mirar": [
@@ -208,14 +208,14 @@
    "id": "puerta_bodega",
    "nombre": "salon.puerta_bodega.nombre",
    "rect": [
-    284,
-    82,
-    28,
+    203,
+    85,
+    35,
     50
    ],
    "ir": [
-    288,
-    156
+    220,
+    137
    ],
    "cursor": "salir",
    "mirar": [
@@ -247,14 +247,14 @@
    "id": "salida",
    "nombre": "salon.salida.nombre",
    "rect": [
-    0,
-    110,
-    12,
+    15,
+    55,
+    30,
     90
    ],
    "ir": [
-    10,
-    164
+    30,
+    147
    ],
    "cursor": "salir",
    "mirar": [

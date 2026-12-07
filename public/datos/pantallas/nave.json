@@ -12,23 +12,23 @@
  },
  "entradas": {
   "atrio": {
-   "x": 160,
-   "y": 188,
+   "x": 60,
+   "y": 152,
    "dir": "arriba"
   },
   "claustro": {
-   "x": 20,
-   "y": 170,
+   "x": 222,
+   "y": 152,
    "dir": "der"
   },
   "cripta": {
-   "x": 84,
-   "y": 152,
+   "x": 102,
+   "y": 142,
    "dir": "abajo"
   },
   "campanario": {
-   "x": 300,
-   "y": 170,
+   "x": 250,
+   "y": 156,
    "dir": "izq"
   }
  },
@@ -37,14 +37,14 @@
    "id": "benigno",
    "nombre": "nave.benigno.nombre",
    "rect": [
-    179,
-    112,
-    22,
+    130,
+    98,
+    26,
     46
    ],
    "ir": [
-    172,
-    166
+    143,
+    146
    ],
    "cursor": "hablar",
    "mirar": [
@@ -113,14 +113,14 @@
    "id": "pila",
    "nombre": "nave.pila.nombre",
    "rect": [
-    110,
-    118,
+    198,
+    122,
     24,
-    30
+    26
    ],
    "ir": [
-    122,
-    160
+    210,
+    150
    ],
    "cursor": "usar",
    "mirar": [
@@ -163,14 +163,14 @@
    "id": "vela",
    "nombre": "nave.vela.nombre",
    "rect": [
-    226,
-    112,
-    30,
-    30
+    140,
+    105,
+    45,
+    14
    ],
    "ir": [
-    240,
-    160
+    143,
+    140
    ],
    "cursor": "coger",
    "mirar": [
@@ -211,14 +211,14 @@
    "id": "dados",
    "nombre": "nave.dados.nombre",
    "rect": [
-    140,
+    120,
     40,
-    60,
-    50
+    16,
+    12
    ],
    "ir": [
-    170,
-    160
+    72,
+    136
    ],
    "cursor": "mirar",
    "mirar": [
@@ -237,14 +237,14 @@
    "id": "p_cripta",
    "nombre": "nave.p_cripta.nombre",
    "rect": [
-    70,
-    92,
-    28,
-    56
+    90,
+    95,
+    24,
+    42
    ],
    "ir": [
-    84,
-    152
+    102,
+    139
    ],
    "cursor": "salir",
    "mirar": [
@@ -289,14 +289,14 @@
    "id": "claustro",
    "nombre": "nave.claustro.nombre",
    "rect": [
-    0,
-    120,
-    12,
-    76
+    205,
+    92,
+    34,
+    44
    ],
    "ir": [
-    10,
-    170
+    224,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -315,14 +315,14 @@
    "id": "campanario",
    "nombre": "nave.campanario.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    235,
+    55,
+    55,
+    95
    ],
    "ir": [
-    310,
-    170
+    262,
+    152
    ],
    "cursor": "salir",
    "mirar": [
@@ -341,14 +341,14 @@
    "id": "salida",
    "nombre": "nave.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    20,
+    78,
+    40,
+    70
    ],
    "ir": [
-    160,
-    192
+    44,
+    148
    ],
    "cursor": "salir",
    "mirar": [
@@ -368,8 +368,8 @@
   {
    "id": "benigno",
    "arte": "pnj_benigno",
-   "x": 190,
-   "y": 158,
+   "x": 160,
+   "y": 160,
    "color": 254
   }
  ]

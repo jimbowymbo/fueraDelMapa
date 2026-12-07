@@ -12,8 +12,8 @@
  },
  "entradas": {
   "antesala": {
-   "x": 160,
-   "y": 188,
+   "x": 55,
+   "y": 156,
    "dir": "arriba"
   }
  },
@@ -22,14 +22,14 @@
    "id": "cerradura",
    "nombre": "cerradura1.cerradura.nombre",
    "rect": [
-    124,
-    44,
-    72,
-    96
+    105,
+    25,
+    115,
+    95
    ],
    "ir": [
-    160,
-    152
+    140,
+    144
    ],
    "cursor": "usar",
    "mirar": [
@@ -156,14 +156,14 @@
    "id": "ofrendas",
    "nombre": "cerradura1.ofrendas.nombre",
    "rect": [
-    30,
+    100,
     120,
-    70,
-    30
+    125,
+    18
    ],
    "ir": [
-    80,
-    160
+    158,
+    144
    ],
    "cursor": "mirar",
    "mirar": [
@@ -177,14 +177,14 @@
    "id": "marca",
    "nombre": "cerradura1.marca.nombre",
    "rect": [
-    214,
-    100,
-    40,
-    30
+    122,
+    152,
+    82,
+    24
    ],
    "ir": [
-    230,
-    156
+    163,
+    178
    ],
    "cursor": "mirar",
    "mirar": [
@@ -210,14 +210,14 @@
    "id": "salida",
    "nombre": "cerradura1.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    25,
+    65,
+    35,
+    85
    ],
    "ir": [
-    160,
-    192
+    42,
+    152
    ],
    "cursor": "salir",
    "mirar": [

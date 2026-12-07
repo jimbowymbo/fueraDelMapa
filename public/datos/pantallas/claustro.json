@@ -12,8 +12,8 @@
  },
  "entradas": {
   "nave": {
-   "x": 300,
-   "y": 170,
+   "x": 35,
+   "y": 136,
    "dir": "izq"
   }
  },
@@ -22,14 +22,14 @@
    "id": "sacristan",
    "nombre": "claustro.sacristan.nombre",
    "rect": [
-    109,
-    114,
-    22,
-    46
+    200,
+    95,
+    24,
+    44
    ],
    "ir": [
-    140,
-    166
+    212,
+    141
    ],
    "cursor": "hablar",
    "mirar": [
@@ -65,14 +65,14 @@
    "id": "lechugas",
    "nombre": "claustro.lechugas.nombre",
    "rect": [
-    170,
-    140,
-    70,
-    24
+    115,
+    112,
+    80,
+    16
    ],
    "ir": [
-    204,
-    172
+    155,
+    130
    ],
    "cursor": "usar",
    "mirar": [
@@ -141,14 +141,14 @@
    "id": "pozo",
    "nombre": "claustro.pozo.nombre",
    "rect": [
-    40,
-    116,
-    36,
-    36
+    55,
+    100,
+    55,
+    58
    ],
    "ir": [
-    70,
-    166
+    82,
+    160
    ],
    "cursor": "mirar",
    "mirar": [
@@ -162,14 +162,14 @@
    "id": "arcos",
    "nombre": "claustro.arcos.nombre",
    "rect": [
-    60,
-    40,
-    200,
-    50
+    105,
+    45,
+    170,
+    80
    ],
    "ir": [
-    160,
-    160
+    189,
+    128
    ],
    "cursor": "mirar",
    "mirar": [
@@ -183,14 +183,14 @@
    "id": "salida",
    "nombre": "claustro.salida.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    15,
+    65,
+    40,
+    65
    ],
    "ir": [
-    310,
-    170
+    35,
+    132
    ],
    "cursor": "salir",
    "mirar": [
@@ -210,8 +210,8 @@
   {
    "id": "sacristan",
    "arte": "pnj_sacristan",
-   "x": 120,
-   "y": 160,
+   "x": 212,
+   "y": 140,
    "color": 251
   }
  ]

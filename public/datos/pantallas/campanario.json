@@ -12,8 +12,8 @@
  },
  "entradas": {
   "nave": {
-   "x": 40,
-   "y": 168,
+   "x": 115,
+   "y": 178,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "campana",
    "nombre": "campanario.campana.nombre",
    "rect": [
-    130,
-    40,
-    60,
-    70
+    132,
+    28,
+    54,
+    56
    ],
    "ir": [
-    160,
-    160
+    97,
+    148
    ],
    "cursor": "usar",
    "mirar": [
@@ -112,14 +112,14 @@
    "id": "veleta",
    "nombre": "campanario.veleta.nombre",
    "rect": [
-    232,
-    20,
-    36,
-    40
+    45,
+    25,
+    22,
+    25
    ],
    "ir": [
-    250,
-    160
+    96,
+    148
    ],
    "cursor": "usar",
    "mirar": [
@@ -180,14 +180,14 @@
    "id": "vistas",
    "nombre": "campanario.vistas.nombre",
    "rect": [
-    20,
-    60,
-    90,
-    60
+    110,
+    85,
+    180,
+    40
    ],
    "ir": [
-    70,
-    160
+    179,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -208,14 +208,14 @@
    "id": "salida",
    "nombre": "campanario.salida.nombre",
    "rect": [
-    0,
-    100,
-    24,
-    90
+    20,
+    112,
+    70,
+    70
    ],
    "ir": [
-    24,
-    168
+    96,
+    148
    ],
    "cursor": "salir",
    "mirar": [

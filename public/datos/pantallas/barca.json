@@ -12,8 +12,8 @@
  },
  "entradas": {
   "arbol": {
-   "x": 16,
-   "y": 170,
+   "x": 25,
+   "y": 182,
    "dir": "der"
   }
  },
@@ -22,13 +22,13 @@
    "id": "cofre",
    "nombre": "barca.cofre.nombre",
    "rect": [
-    136,
-    160,
-    44,
-    22
+    205,
+    125,
+    48,
+    28
    ],
    "ir": [
-    150,
+    224,
     160
    ],
    "cursor": "usar",
@@ -109,14 +109,14 @@
    "id": "cabrestante",
    "nombre": "barca.cabrestante.nombre",
    "rect": [
-    204,
-    104,
-    28,
-    42
+    165,
+    20,
+    60,
+    75
    ],
    "ir": [
-    212,
-    156
+    195,
+    97
    ],
    "cursor": "usar",
    "mirar": [
@@ -176,14 +176,14 @@
    "id": "casco",
    "nombre": "barca.casco.nombre",
    "rect": [
-    60,
-    96,
-    130,
-    50
+    80,
+    55,
+    195,
+    70
    ],
    "ir": [
-    100,
-    156
+    157,
+    107
    ],
    "cursor": "mirar",
    "mirar": [
@@ -198,13 +198,13 @@
    "nombre": "barca.arbol.nombre",
    "rect": [
     0,
-    120,
-    12,
-    76
+    0,
+    60,
+    90
    ],
    "ir": [
-    10,
-    170
+    44,
+    116
    ],
    "cursor": "salir",
    "mirar": [

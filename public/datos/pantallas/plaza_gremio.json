@@ -12,43 +12,43 @@
  },
  "entradas": {
   "puerta_ciudad": {
-   "x": 160,
-   "y": 188,
+   "x": 12,
+   "y": 172,
    "dir": "arriba"
   },
   "muelle": {
-   "x": 16,
-   "y": 170,
+   "x": 310,
+   "y": 165,
    "dir": "der"
   },
   "mercado": {
-   "x": 60,
-   "y": 152,
+   "x": 30,
+   "y": 155,
    "dir": "abajo"
   },
   "callejon": {
-   "x": 304,
-   "y": 170,
+   "x": 236,
+   "y": 146,
    "dir": "izq"
   },
   "septima": {
-   "x": 256,
-   "y": 152,
+   "x": 262,
+   "y": 148,
    "dir": "abajo"
   },
   "vestibulo": {
-   "x": 160,
-   "y": 150,
+   "x": 162,
+   "y": 170,
    "dir": "abajo"
   },
   "porteria": {
-   "x": 108,
-   "y": 150,
+   "x": 82,
+   "y": 146,
    "dir": "abajo"
   },
   "atrio": {
-   "x": 212,
-   "y": 150,
+   "x": 225,
+   "y": 148,
    "dir": "abajo"
   }
  },
@@ -57,14 +57,14 @@
    "id": "estatua",
    "nombre": "plaza_gremio.estatua.nombre",
    "rect": [
-    140,
-    96,
+    142,
+    78,
     40,
-    60
+    75
    ],
    "ir": [
-    160,
-    170
+    161,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -104,13 +104,13 @@
    "nombre": "plaza_gremio.vera.nombre",
    "rect": [
     195,
-    126,
+    112,
     22,
     46
    ],
    "ir": [
-    190,
-    176
+    206,
+    160
    ],
    "cursor": "hablar",
    "mirar": [
@@ -130,14 +130,14 @@
    "id": "gremio",
    "nombre": "plaza_gremio.gremio.nombre",
    "rect": [
-    142,
-    44,
-    36,
-    50
+    102,
+    15,
+    118,
+    125
    ],
    "ir": [
-    160,
-    150
+    147,
+    156
    ],
    "cursor": "salir",
    "mirar": [
@@ -159,14 +159,14 @@
    "id": "torre",
    "nombre": "plaza_gremio.torre.nombre",
    "rect": [
-    92,
-    20,
-    30,
-    76
+    52,
+    0,
+    35,
+    125
    ],
    "ir": [
-    108,
-    150
+    56,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -185,14 +185,14 @@
    "id": "templo",
    "nombre": "plaza_gremio.templo.nombre",
    "rect": [
-    196,
-    36,
-    34,
+    222,
+    22,
+    45,
     60
    ],
    "ir": [
-    212,
-    150
+    200,
+    140
    ],
    "cursor": "salir",
    "mirar": [
@@ -211,13 +211,13 @@
    "id": "mercado",
    "nombre": "plaza_gremio.mercado.nombre",
    "rect": [
-    44,
-    84,
-    30,
-    60
+    0,
+    100,
+    60,
+    50
    ],
    "ir": [
-    60,
+    30,
     152
    ],
    "cursor": "salir",
@@ -237,14 +237,14 @@
    "id": "taberna",
    "nombre": "plaza_gremio.taberna.nombre",
    "rect": [
-    242,
-    88,
-    30,
-    56
+    240,
+    105,
+    40,
+    40
    ],
    "ir": [
-    256,
-    152
+    260,
+    147
    ],
    "cursor": "salir",
    "mirar": [
@@ -266,14 +266,14 @@
    "id": "muelle",
    "nombre": "plaza_gremio.muelle.nombre",
    "rect": [
-    0,
+    300,
     120,
-    12,
-    76
+    20,
+    60
    ],
    "ir": [
-    10,
-    170
+    310,
+    182
    ],
    "cursor": "salir",
    "mirar": [
@@ -292,14 +292,14 @@
    "id": "callejon",
    "nombre": "plaza_gremio.callejon.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    228,
+    118,
+    14,
+    22
    ],
    "ir": [
-    310,
-    170
+    235,
+    142
    ],
    "cursor": "salir",
    "mirar": [
@@ -318,14 +318,14 @@
    "id": "salida",
    "nombre": "plaza_gremio.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    0,
+    160,
+    30,
+    38
    ],
    "ir": [
-    160,
-    192
+    28,
+    186
    ],
    "cursor": "salir",
    "mirar": [
@@ -345,8 +345,8 @@
   {
    "id": "vera",
    "arte": "pnj_vera",
-   "x": 206,
-   "y": 172,
+   "x": 205,
+   "y": 160,
    "color": 253,
    "si": "!impugnado"
   }

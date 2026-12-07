@@ -12,18 +12,18 @@
  },
  "entradas": {
   "porteria": {
-   "x": 160,
-   "y": 188,
+   "x": 65,
+   "y": 178,
    "dir": "arriba"
   },
   "biblioteca": {
-   "x": 60,
-   "y": 152,
+   "x": 105,
+   "y": 180,
    "dir": "abajo"
   },
   "laboratorio": {
-   "x": 260,
-   "y": 152,
+   "x": 250,
+   "y": 180,
    "dir": "abajo"
   }
  },
@@ -32,14 +32,14 @@
    "id": "peldanos",
    "nombre": "escalera.peldanos.nombre",
    "rect": [
-    110,
-    110,
-    100,
-    40
+    85,
+    48,
+    180,
+    125
    ],
    "ir": [
-    160,
-    160
+    175,
+    175
    ],
    "cursor": "usar",
    "mirar": [
@@ -131,14 +131,14 @@
    "id": "p_biblioteca",
    "nombre": "escalera.p_biblioteca.nombre",
    "rect": [
-    46,
-    92,
-    28,
-    56
+    68,
+    18,
+    22,
+    35
    ],
    "ir": [
-    60,
-    152
+    16,
+    168
    ],
    "cursor": "salir",
    "mirar": [
@@ -161,14 +161,14 @@
    "id": "p_laboratorio",
    "nombre": "escalera.p_laboratorio.nombre",
    "rect": [
-    246,
-    92,
-    28,
-    56
+    235,
+    45,
+    25,
+    38
    ],
    "ir": [
-    260,
-    152
+    164,
+    168
    ],
    "cursor": "salir",
    "mirar": [
@@ -191,14 +191,14 @@
    "id": "retrato",
    "nombre": "escalera.retrato.nombre",
    "rect": [
-    20,
     50,
-    24,
-    34
+    68,
+    32,
+    46
    ],
    "ir": [
-    40,
-    160
+    16,
+    168
    ],
    "cursor": "mirar",
    "mirar": [
@@ -212,14 +212,14 @@
    "id": "salida",
    "nombre": "escalera.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    52,
+    122,
+    25,
+    48
    ],
    "ir": [
-    160,
-    192
+    64,
+    172
    ],
    "cursor": "salir",
    "mirar": [

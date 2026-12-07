@@ -12,18 +12,18 @@
  },
  "entradas": {
   "inicio": {
-   "x": 150,
-   "y": 152,
+   "x": 160,
+   "y": 180,
    "dir": "abajo"
   },
   "desvan": {
-   "x": 82,
-   "y": 142,
+   "x": 225,
+   "y": 158,
    "dir": "abajo"
   },
   "plaza": {
-   "x": 288,
-   "y": 144,
+   "x": 280,
+   "y": 172,
    "dir": "izq"
   }
  },
@@ -31,8 +31,8 @@
   {
    "id": "orsolo",
    "arte": "pnj_orsolo",
-   "x": 238,
-   "y": 135,
+   "x": 150,
+   "y": 172,
    "color": 250
   }
  ],
@@ -58,14 +58,14 @@
    "id": "orsolo",
    "nombre": "taller.orsolo.nombre",
    "rect": [
-    228,
-    90,
-    20,
-    45
+    118,
+    100,
+    24,
+    46
    ],
    "ir": [
-    212,
-    150
+    118,
+    160
    ],
    "cursor": "hablar",
    "mirar": [
@@ -110,14 +110,14 @@
    "id": "tintero",
    "nombre": "taller.tintero.nombre",
    "rect": [
-    146,
-    88,
-    12,
-    12
+    176,
+    112,
+    10,
+    10
    ],
    "ir": [
-    150,
-    138
+    192,
+    152
    ],
    "cursor": "coger",
    "mirar": [
@@ -145,8 +145,8 @@
    "si": "!cogido_tintero",
    "sprite": {
     "arte": "e_tintero",
-    "x": 148,
-    "y": 90
+    "x": 176,
+    "y": 112
    },
    "dir": "arriba"
   },
@@ -154,14 +154,14 @@
    "id": "mesa",
    "nombre": "taller.mesa.nombre",
    "rect": [
-    96,
-    96,
-    80,
-    32
+    140,
+    95,
+    65,
+    65
    ],
    "ir": [
-    130,
-    138
+    172,
+    162
    ],
    "cursor": "mirar",
    "mirar": [
@@ -175,14 +175,14 @@
    "id": "estanteria",
    "nombre": "taller.estanteria.nombre",
    "rect": [
-    8,
-    28,
+    15,
+    25,
     60,
-    100
+    140
    ],
    "ir": [
-    40,
-    138
+    52,
+    172
    ],
    "cursor": "mirar",
    "mirar": [
@@ -196,14 +196,14 @@
    "id": "mapas",
    "nombre": "taller.mapas.nombre",
    "rect": [
-    68,
-    114,
-    26,
-    20
+    165,
+    85,
+    40,
+    25
    ],
    "ir": [
-    98,
-    142
+    220,
+    148
    ],
    "cursor": "usar",
    "mirar": [
@@ -228,8 +228,8 @@
    "si": "!rail_libre",
    "sprite": {
     "arte": "e_mapas",
-    "x": 68,
-    "y": 116,
+    "x": 165,
+    "y": 85,
     "base": 136
    },
    "dir": "izq"
@@ -238,14 +238,14 @@
    "id": "escalera",
    "nombre": "taller.escalera.nombre",
    "rect": [
-    72,
-    22,
-    14,
-    90
+    190,
+    25,
+    50,
+    120
    ],
    "ir": [
-    82,
-    138
+    210,
+    152
    ],
    "cursor": "usar",
    "mirar": [
@@ -284,14 +284,14 @@
    "id": "ventana",
    "nombre": "taller.ventana.nombre",
    "rect": [
-    135,
-    34,
-    44,
-    40
+    90,
+    40,
+    50,
+    45
    ],
    "ir": [
-    190,
-    138
+    72,
+    148
    ],
    "cursor": "mirar",
    "mirar": [
@@ -305,14 +305,14 @@
    "id": "puerta",
    "nombre": "taller.puerta.nombre",
    "rect": [
-    286,
-    56,
-    28,
-    78
+    258,
+    45,
+    55,
+    115
    ],
    "ir": [
-    292,
-    142
+    285,
+    162
    ],
    "cursor": "salir",
    "mirar": [

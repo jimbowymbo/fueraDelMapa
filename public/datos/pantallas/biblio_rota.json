@@ -12,13 +12,13 @@
  },
  "entradas": {
   "avenida": {
-   "x": 160,
-   "y": 188,
+   "x": 60,
+   "y": 154,
    "dir": "arriba"
   },
   "torre_lirio": {
-   "x": 304,
-   "y": 170,
+   "x": 225,
+   "y": 152,
    "dir": "izq"
   }
  },
@@ -28,13 +28,13 @@
    "nombre": "biblio_rota.libro.nombre",
    "rect": [
     130,
-    112,
-    44,
-    30
+    102,
+    62,
+    28
    ],
    "ir": [
-    150,
-    160
+    149,
+    144
    ],
    "cursor": "usar",
    "mirar": [
@@ -115,14 +115,14 @@
    "id": "estantes",
    "nombre": "biblio_rota.estantes.nombre",
    "rect": [
-    30,
-    60,
-    80,
-    80
+    240,
+    70,
+    55,
+    75
    ],
    "ir": [
-    80,
-    156
+    267,
+    147
    ],
    "cursor": "mirar",
    "mirar": [
@@ -136,14 +136,14 @@
    "id": "torre",
    "nombre": "biblio_rota.torre.nombre",
    "rect": [
-    308,
-    120,
-    12,
-    76
+    190,
+    10,
+    25,
+    75
    ],
    "ir": [
-    310,
-    170
+    145,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -172,14 +172,14 @@
    "id": "salida",
    "nombre": "biblio_rota.salida.nombre",
    "rect": [
-    120,
-    190,
-    80,
-    10
+    42,
+    65,
+    35,
+    82
    ],
    "ir": [
-    160,
-    192
+    59,
+    149
    ],
    "cursor": "salir",
    "mirar": [
