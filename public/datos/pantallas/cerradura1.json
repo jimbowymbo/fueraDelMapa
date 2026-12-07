@@ -1,0 +1,236 @@
+{
+ "id": "cerradura1",
+ "nombre": "cerradura1.nombre",
+ "fondo": "fondo_cerradura1",
+ "mascara": "mascara_cerradura1",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "antesala": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cerradura",
+   "nombre": "cerradura1.cerradura.nombre",
+   "rect": [
+    124,
+    44,
+    72,
+    96
+   ],
+   "ir": [
+    160,
+    152
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "tiene:llave_cienaga",
+     "entonces": [
+      {
+       "decir": "cerradura1.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerradura1.2"
+      },
+      {
+       "decir": "cerradura1.3"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:llave_cienaga",
+     "entonces": [
+      {
+       "decir": "cerradura1.4"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerradura1.5"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "tiene:llave_cienaga",
+      "entonces": [
+       {
+        "decir": "cerradura1.6"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "cerradura1.7"
+       },
+       {
+        "decir": "cerradura1.8"
+       },
+       {
+        "sonido": "campana"
+       },
+       {
+        "dar": "llave_cienaga"
+       },
+       {
+        "set": "cerradura1_abierta"
+       },
+       {
+        "decir": "cerradura1.9"
+       },
+       {
+        "decir": "cerradura1.10",
+        "quien": "fulgencio"
+       }
+      ]
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "cerradura1.11"
+     },
+     {
+      "decir": "cerradura1.12"
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "cerradura1.13"
+     },
+     {
+      "decir": "cerradura1.14"
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "cerradura1.15"
+     },
+     {
+      "decir": "cerradura1.16",
+      "quien": "fulgencio"
+     }
+    ],
+    "dado": [
+     {
+      "decir": "cerradura1.17"
+     },
+     {
+      "decir": "cerradura1.18"
+     }
+    ],
+    "insignia": [
+     {
+      "decir": "cerradura1.19"
+     },
+     {
+      "decir": "cerradura1.20"
+     }
+    ],
+    "pluma": [
+     {
+      "decir": "cerradura1.21"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "ofrendas",
+   "nombre": "cerradura1.ofrendas.nombre",
+   "rect": [
+    30,
+    120,
+    70,
+    30
+   ],
+   "ir": [
+    80,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerradura1.22"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "marca",
+   "nombre": "cerradura1.marca.nombre",
+   "rect": [
+    214,
+    100,
+    40,
+    30
+   ],
+   "ir": [
+    230,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerradura1.23"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "decir": "cerradura1.24"
+     }
+    ],
+    "polvo": [
+     {
+      "decir": "cerradura1.25"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "cerradura1.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cerradura1.26"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "antesala"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

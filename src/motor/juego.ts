@@ -57,7 +57,7 @@ export class Juego {
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara));
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.pon(x, y, orden); this.escena.push(s); return s; };
-    pon(p.fondo, 0, 0, -1);
+    this.r.paletaFondo(this.man[p.fondo]?.pal); pon(p.fondo, 0, 0, -1);
     for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });

@@ -1,0 +1,225 @@
+{
+ "id": "tesoro",
+ "nombre": "tesoro.nombre",
+ "fondo": "fondo_tesoro",
+ "mascara": "mascara_tesoro",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "trono": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "cerradura2": {
+   "x": 264,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "ascua",
+   "nombre": "tesoro.ascua.nombre",
+   "rect": [
+    150,
+    86,
+    70,
+    76
+   ],
+   "ir": [
+    130,
+    170
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "tesoro.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "ascua"
+    }
+   ],
+   "con": {
+    "moneda": [
+     {
+      "si": "cera_dada",
+      "entonces": [
+       {
+        "decir": "tesoro.2",
+        "quien": "ascua"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "tesoro.3"
+       },
+       {
+        "decir": "tesoro.4",
+        "quien": "ascua"
+       },
+       {
+        "quitar": "moneda"
+       },
+       {
+        "set": "cera_dada"
+       },
+       {
+        "dar": "cera"
+       },
+       {
+        "sonido": "sello"
+       },
+       {
+        "decir": "tesoro.5",
+        "quien": "ascua"
+       }
+      ]
+     }
+    ],
+    "dado": [
+     {
+      "decir": "tesoro.6",
+      "quien": "ascua"
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "tesoro.7",
+      "quien": "ascua"
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "tesoro.8",
+      "quien": "ascua"
+     },
+     {
+      "decir": "tesoro.9",
+      "quien": "fulgencio"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "tesoro",
+   "nombre": "tesoro.tesoro.nombre",
+   "rect": [
+    30,
+    100,
+    100,
+    46
+   ],
+   "ir": [
+    90,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "tesoro.10"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "tesoro.11"
+    },
+    {
+     "decir": "tesoro.12",
+     "quien": "ascua"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "cerradura",
+   "nombre": "tesoro.cerradura.nombre",
+   "rect": [
+    250,
+    92,
+    30,
+    56
+   ],
+   "ir": [
+    264,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "tesoro.13"
+    }
+   ],
+   "usar": [
+    {
+     "si": "cera_dada&mecanismo_ok",
+     "entonces": [
+      {
+       "ir": "cerradura2"
+      }
+     ],
+     "sino": [
+      {
+       "si": "cera_dada",
+       "entonces": [
+        {
+         "decir": "tesoro.14"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "tesoro.15",
+         "quien": "ascua"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "trono",
+   "nombre": "tesoro.trono.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "tesoro.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "trono"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "ascua",
+   "arte": "pnj_dragona",
+   "x": 186,
+   "y": 162,
+   "color": 254
+  }
+ ]
+}

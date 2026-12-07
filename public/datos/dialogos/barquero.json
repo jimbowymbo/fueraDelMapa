@@ -1,0 +1,46 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "barD.op.1",
+    "hacer": [
+     {
+      "decir": "barD.1",
+      "quien": "barquero"
+     },
+     {
+      "decir": "barD.2",
+      "quien": "barquero"
+     }
+    ],
+    "si": "!barquero_ok"
+   },
+   {
+    "texto": "barD.op.2",
+    "hacer": [
+     {
+      "decir": "barD.3",
+      "quien": "barquero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "barD.op.3",
+    "hacer": [
+     {
+      "decir": "barD.4",
+      "quien": "barquero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "barD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

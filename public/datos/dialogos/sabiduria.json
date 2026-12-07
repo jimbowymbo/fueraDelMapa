@@ -1,0 +1,77 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "sabD.op.1",
+    "hacer": [
+     {
+      "decir": "sabD.1",
+      "quien": "cerradura"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "sabD.op.2",
+    "hacer": [
+     {
+      "decir": "sabD.1",
+      "quien": "cerradura"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "sabD.op.3",
+    "hacer": [
+     {
+      "decir": "sabD.2",
+      "quien": "cerradura"
+     }
+    ],
+    "ir": "fin",
+    "si": "testimonio2"
+   },
+   {
+    "texto": "sabD.op.4",
+    "hacer": [
+     {
+      "decir": "sabD.3"
+     },
+     {
+      "sonido": "campana"
+     },
+     {
+      "dar": "llave_olvidanza"
+     },
+     {
+      "set": "cerradura3_abierta"
+     },
+     {
+      "decir": "sabD.4",
+      "quien": "cerradura"
+     },
+     {
+      "decir": "sabD.5"
+     },
+     {
+      "decir": "sabD.6",
+      "quien": "fulgencio"
+     }
+    ],
+    "ir": "fin",
+    "si": "tiene:mascara"
+   },
+   {
+    "texto": "sabD.op.5",
+    "hacer": [
+     {
+      "decir": "sabD.7"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "id": "gran_escalera",
+ "nombre": "gran_escalera.nombre",
+ "fondo": "fondo_gran_escalera",
+ "mascara": "mascara_gran_escalera",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "puerta_honda": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "fraguas": {
+   "x": 56,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "comedor": {
+   "x": 124,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "trono": {
+   "x": 214,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "pozo",
+   "nombre": "gran_escalera.pozo.nombre",
+   "rect": [
+    254,
+    116,
+    44,
+    32
+   ],
+   "ir": [
+    244,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "tuneles_dibujados",
+     "entonces": [
+      {
+       "decir": "gran_escalera.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "gran_escalera.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "ecos_medidos",
+     "entonces": [
+      {
+       "decir": "gran_escalera.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "gran_escalera.4"
+      },
+      {
+       "decir": "gran_escalera.5"
+      },
+      {
+       "decir": "gran_escalera.6"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "compas": [
+     {
+      "si": "ecos_medidos",
+      "entonces": [
+       {
+        "decir": "gran_escalera.7"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "gran_escalera.8"
+       },
+       {
+        "set": "ecos_medidos"
+       },
+       {
+        "sonido": "pluma"
+       }
+      ]
+     }
+    ],
+    "cuaderno": [
+     {
+      "si": "tuneles_dibujados",
+      "entonces": [
+       {
+        "decir": "gran_escalera.9"
+       }
+      ],
+      "sino": [
+       {
+        "si": "ecos_medidos",
+        "entonces": [
+         {
+          "sonido": "pluma"
+         },
+         {
+          "decir": "gran_escalera.10"
+         },
+         {
+          "set": "tuneles_dibujados"
+         },
+         {
+          "decir": "gran_escalera.11"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "gran_escalera.12"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "fraguas",
+   "nombre": "gran_escalera.fraguas.nombre",
+   "rect": [
+    42,
+    92,
+    30,
+    56
+   ],
+   "ir": [
+    56,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "gran_escalera.13"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tuneles_dibujados",
+     "entonces": [
+      {
+       "ir": "fraguas"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "gran_escalera.14"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "comedor",
+   "nombre": "gran_escalera.comedor.nombre",
+   "rect": [
+    110,
+    92,
+    30,
+    56
+   ],
+   "ir": [
+    124,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "gran_escalera.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "comedor"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "trono",
+   "nombre": "gran_escalera.trono.nombre",
+   "rect": [
+    198,
+    84,
+    34,
+    64
+   ],
+   "ir": [
+    214,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "gran_escalera.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "trono"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "gran_escalera.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "gran_escalera.17"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "puerta_honda"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_gran_escalera",
+   "entonces": [
+    {
+     "set": "vista_gran_escalera"
+    },
+    {
+     "decir": "gran_escalera.18"
+    }
+   ]
+  }
+ ]
+}

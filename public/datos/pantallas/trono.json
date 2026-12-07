@@ -1,0 +1,200 @@
+{
+ "id": "trono",
+ "nombre": "trono.nombre",
+ "fondo": "fondo_trono",
+ "mascara": "mascara_trono",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "gran_escalera": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "tesoro": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "brocal",
+   "nombre": "trono.brocal.nombre",
+   "rect": [
+    121,
+    123,
+    17,
+    36
+   ],
+   "ir": [
+    154,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "trono.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "brocal"
+    }
+   ],
+   "con": {
+    "insignia": [
+     {
+      "si": "testimonio1",
+      "entonces": [
+       {
+        "decir": "trono.2",
+        "quien": "brocal"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "trono.3"
+       },
+       {
+        "decir": "trono.4",
+        "quien": "brocal"
+       },
+       {
+        "decir": "trono.5",
+        "quien": "brocal"
+       },
+       {
+        "decir": "trono.6",
+        "quien": "brocal"
+       },
+       {
+        "set": "testimonio1"
+       },
+       {
+        "dar": "acta_brocal"
+       },
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "trono.7",
+        "quien": "brocal"
+       }
+      ]
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "trono.8",
+      "quien": "brocal"
+     }
+    ],
+    "moneda": [
+     {
+      "decir": "trono.9",
+      "quien": "brocal"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "trono",
+   "nombre": "trono.trono.nombre",
+   "rect": [
+    136,
+    60,
+    50,
+    70
+   ],
+   "ir": [
+    160,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "trono.10"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "trono.11"
+    },
+    {
+     "decir": "trono.12",
+     "quien": "brocal"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "tesoro",
+   "nombre": "trono.tesoro.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "trono.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "tesoro"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salida",
+   "nombre": "trono.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "trono.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "gran_escalera"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "brocal",
+   "arte": "pnj_brocal",
+   "x": 130,
+   "y": 160,
+   "color": 251,
+   "escala": 0.8
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "valD.op.1",
+    "hacer": [
+     {
+      "decir": "valD.1"
+     },
+     {
+      "muerte": "cerradura2.muerte"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "valD.op.2",
+    "hacer": [
+     {
+      "decir": "valD.2"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "valD.op.3",
+    "hacer": [
+     {
+      "decir": "valD.3"
+     },
+     {
+      "sonido": "campana"
+     },
+     {
+      "dar": "llave_montana"
+     },
+     {
+      "set": "cerradura2_abierta"
+     },
+     {
+      "decir": "valD.4"
+     },
+     {
+      "decir": "valD.5",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "valD.6"
+     }
+    ],
+    "ir": "fin",
+    "si": "inscripcion_leida"
+   },
+   {
+    "texto": "valD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

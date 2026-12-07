@@ -1,0 +1,198 @@
+{
+ "id": "biblio_rota",
+ "nombre": "biblio_rota.nombre",
+ "fondo": "fondo_biblio_rota",
+ "mascara": "mascara_biblio_rota",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "avenida": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "torre_lirio": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "libro",
+   "nombre": "biblio_rota.libro.nombre",
+   "rect": [
+    130,
+    112,
+    44,
+    30
+   ],
+   "ir": [
+    150,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "verso_leido",
+     "entonces": [
+      {
+       "decir": "biblio_rota.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "biblio_rota.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "verso_leido",
+     "entonces": [
+      {
+       "decir": "biblio_rota.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "biblio_rota.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "polvo": [
+     {
+      "si": "verso_leido",
+      "entonces": [
+       {
+        "decir": "biblio_rota.5"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "biblio_rota.6"
+       },
+       {
+        "decir": "biblio_rota.7"
+       },
+       {
+        "decir": "biblio_rota.8"
+       },
+       {
+        "set": "verso_leido"
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "biblio_rota.9"
+     }
+    ],
+    "tinta": [
+     {
+      "decir": "biblio_rota.10"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "estantes",
+   "nombre": "biblio_rota.estantes.nombre",
+   "rect": [
+    30,
+    60,
+    80,
+    80
+   ],
+   "ir": [
+    80,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "biblio_rota.11"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "torre",
+   "nombre": "biblio_rota.torre.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "biblio_rota.12"
+    }
+   ],
+   "usar": [
+    {
+     "si": "verso_leido",
+     "entonces": [
+      {
+       "ir": "torre_lirio"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "biblio_rota.13"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salida",
+   "nombre": "biblio_rota.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "biblio_rota.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "avenida"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

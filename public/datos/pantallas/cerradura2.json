@@ -1,0 +1,165 @@
+{
+ "id": "cerradura2",
+ "nombre": "cerradura2.nombre",
+ "fondo": "fondo_enana",
+ "mascara": "mascara_enana",
+ "musica": "gremio",
+ "escala": {
+  "y0": 144,
+  "e0": 0.86,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "tesoro": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cerradura",
+   "nombre": "cerradura2.cerradura.nombre",
+   "rect": [
+    116,
+    24,
+    88,
+    96
+   ],
+   "ir": [
+    160,
+    148
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "tiene:llave_montana",
+     "entonces": [
+      {
+       "decir": "cerradura2.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerradura2.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:llave_montana",
+     "entonces": [
+      {
+       "decir": "cerradura2.3"
+      }
+     ],
+     "sino": [
+      {
+       "dialogo": "valor"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "placa",
+   "nombre": "cerradura2.placa.nombre",
+   "rect": [
+    284,
+    128,
+    30,
+    24
+   ],
+   "ir": [
+    276,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerradura2.4"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "si": "inscripcion_leida",
+      "entonces": [
+       {
+        "decir": "cerradura2.5"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "cerradura2.6"
+       },
+       {
+        "set": "inscripcion_leida"
+       },
+       {
+        "decir": "cerradura2.7",
+        "quien": "fulgencio"
+       }
+      ]
+     }
+    ],
+    "polvo": [
+     {
+      "decir": "cerradura2.8"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "lava",
+   "nombre": "cerradura2.lava.nombre",
+   "rect": [
+    8,
+    156,
+    104,
+    24
+   ],
+   "ir": [
+    100,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerradura2.9"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salida",
+   "nombre": "cerradura2.salida.nombre",
+   "rect": [
+    130,
+    190,
+    60,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cerradura2.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "tesoro"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

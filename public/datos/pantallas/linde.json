@@ -1,0 +1,134 @@
+{
+ "id": "linde",
+ "nombre": "linde.nombre",
+ "fondo": "fondo_linde",
+ "mascara": "mascara_linde",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "cruce3": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "avenida": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "arboles",
+   "nombre": "linde.arboles.nombre",
+   "rect": [
+    90,
+    20,
+    140,
+    110
+   ],
+   "ir": [
+    160,
+    154
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "linde.1"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "mojon",
+   "nombre": "linde.mojon.nombre",
+   "rect": [
+    40,
+    112,
+    26,
+    36
+   ],
+   "ir": [
+    60,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "linde.2"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "cruce",
+   "nombre": "linde.cruce.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "linde.3"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cruce3"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "avenida",
+   "nombre": "linde.avenida.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "linde.4"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "avenida"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_linde",
+   "entonces": [
+    {
+     "set": "vista_linde"
+    },
+    {
+     "decir": "linde.5"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "id": "islote",
+ "nombre": "islote.nombre",
+ "fondo": "fondo_islote",
+ "mascara": "mascara_islote",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "pasarelas": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "arbol": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "fatuos",
+   "nombre": "islote.fatuos.nombre",
+   "rect": [
+    112,
+    70,
+    96,
+    60
+   ],
+   "ir": [
+    160,
+    158
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "tiene:fatuo",
+     "entonces": [
+      {
+       "decir": "islote.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "islote.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "fatuos_cerca",
+     "entonces": [
+      {
+       "decir": "islote.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "islote.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "fatuos_cerca",
+      "entonces": [
+       {
+        "decir": "islote.5"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "islote.6"
+       },
+       {
+        "set": "fatuos_cerca"
+       },
+       {
+        "decir": "islote.7"
+       }
+      ]
+     }
+    ],
+    "caja": [
+     {
+      "si": "tiene:fatuo",
+      "entonces": [
+       {
+        "decir": "islote.8"
+       }
+      ],
+      "sino": [
+       {
+        "si": "fatuos_cerca",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "decir": "islote.9"
+         },
+         {
+          "quitar": "caja"
+         },
+         {
+          "dar": "fatuo"
+         },
+         {
+          "sonido": "coger"
+         },
+         {
+          "decir": "islote.10"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "islote.11"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "islote.12"
+     }
+    ],
+    "vela": [
+     {
+      "decir": "islote.13"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "piedra",
+   "nombre": "islote.piedra.nombre",
+   "rect": [
+    40,
+    120,
+    40,
+    26
+   ],
+   "ir": [
+    70,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "islote.14"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "pasarelas",
+   "nombre": "islote.pasarelas.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "islote.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasarelas"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "arbol",
+   "nombre": "islote.arbol.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "islote.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "arbol"
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

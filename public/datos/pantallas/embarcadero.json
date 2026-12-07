@@ -1,0 +1,212 @@
+{
+ "id": "embarcadero",
+ "nombre": "embarcadero.nombre",
+ "fondo": "fondo_embarcadero",
+ "mascara": "mascara_embarcadero",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "cruce3": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "borde": {
+   "x": 236,
+   "y": 160,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "barquero",
+   "nombre": "embarcadero.barquero.nombre",
+   "rect": [
+    185,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    176,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "embarcadero.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "barquero"
+    }
+   ],
+   "con": {
+    "asta": [
+     {
+      "decir": "embarcadero.2"
+     },
+     {
+      "decir": "embarcadero.3",
+      "quien": "barquero"
+     },
+     {
+      "quitar": "asta"
+     },
+     {
+      "set": "barquero_ok"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "embarcadero.4",
+      "quien": "barquero"
+     }
+    ],
+    "atizador": [
+     {
+      "decir": "embarcadero.5",
+      "quien": "barquero"
+     }
+    ],
+    "cuerda": [
+     {
+      "decir": "embarcadero.6",
+      "quien": "barquero"
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "embarcadero.7",
+      "quien": "barquero"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "barca",
+   "nombre": "embarcadero.barca.nombre",
+   "rect": [
+    214,
+    128,
+    80,
+    34
+   ],
+   "ir": [
+    214,
+    164
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "embarcadero.8"
+    }
+   ],
+   "usar": [
+    {
+     "si": "barquero_ok",
+     "entonces": [
+      {
+       "sonido": "agua"
+      },
+      {
+       "ir": "borde"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "embarcadero.9",
+       "quien": "barquero"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "niebla",
+   "nombre": "embarcadero.niebla.nombre",
+   "rect": [
+    120,
+    40,
+    190,
+    70
+   ],
+   "ir": [
+    200,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "embarcadero.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "cartel",
+   "nombre": "embarcadero.cartel.nombre",
+   "rect": [
+    40,
+    100,
+    30,
+    30
+   ],
+   "ir": [
+    56,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "embarcadero.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "cruce",
+   "nombre": "embarcadero.cruce.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "embarcadero.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cruce3"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "barquero",
+   "arte": "pnj_barquero",
+   "x": 196,
+   "y": 160,
+   "color": 252
+  }
+ ]
+}

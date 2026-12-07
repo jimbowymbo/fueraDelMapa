@@ -1,0 +1,220 @@
+{
+ "id": "puente_luz",
+ "nombre": "puente_luz.nombre",
+ "fondo": "fondo_puente_luz",
+ "mascara": "mascara_puente_luz",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "torre_lirio": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "espejos": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "espejo",
+   "nombre": "puente_luz.espejo.nombre",
+   "rect": [
+    140,
+    50,
+    40,
+    60
+   ],
+   "ir": [
+    150,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "puente_ok",
+     "entonces": [
+      {
+       "decir": "puente_luz.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puente_luz.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "puente_ok",
+     "entonces": [
+      {
+       "decir": "puente_luz.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puente_luz.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "lente": [
+     {
+      "si": "puente_ok",
+      "entonces": [
+       {
+        "decir": "puente_luz.5"
+       }
+      ],
+      "sino": [
+       {
+        "si": "tiene:escudo",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "decir": "puente_luz.6"
+         },
+         {
+          "set": "puente_ok"
+         },
+         {
+          "sonido": "campana"
+         },
+         {
+          "decir": "puente_luz.7"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "puente_luz.8"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "escudo": [
+     {
+      "decir": "puente_luz.9"
+     }
+    ],
+    "catalejo_roto": [
+     {
+      "decir": "puente_luz.10"
+     }
+    ],
+    "fatuo": [
+     {
+      "decir": "puente_luz.11"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "vacio",
+   "nombre": "puente_luz.vacio.nombre",
+   "rect": [
+    200,
+    120,
+    100,
+    40
+   ],
+   "ir": [
+    220,
+    170
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "puente_ok",
+     "entonces": [
+      {
+       "decir": "puente_luz.12"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puente_luz.13"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "espejos",
+   "nombre": "puente_luz.espejos.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puente_luz.14"
+    }
+   ],
+   "usar": [
+    {
+     "si": "puente_ok",
+     "entonces": [
+      {
+       "ir": "espejos"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puente_luz.15"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "torre",
+   "nombre": "puente_luz.torre.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puente_luz.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "torre_lirio"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

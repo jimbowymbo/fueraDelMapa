@@ -1,0 +1,184 @@
+{
+ "id": "cerrajeria",
+ "nombre": "cerrajeria.nombre",
+ "fondo": "fondo_cerrajeria",
+ "mascara": "mascara_cerrajeria",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "mina": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cerrajero",
+   "nombre": "cerrajeria.cerrajero.nombre",
+   "rect": [
+    151,
+    123,
+    17,
+    36
+   ],
+   "ir": [
+    138,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "cerrajeria.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "cerrajero"
+    }
+   ],
+   "con": {
+    "cera": [
+     {
+      "decir": "cerrajeria.2"
+     },
+     {
+      "decir": "cerrajeria.3",
+      "quien": "cerrajero"
+     },
+     {
+      "quitar": "cera"
+     },
+     {
+      "sonido": "rueda"
+     },
+     {
+      "set": "mecanismo_ok"
+     },
+     {
+      "dar": "muelle"
+     },
+     {
+      "decir": "cerrajeria.4",
+      "quien": "cerrajero"
+     }
+    ],
+    "vinagre": [
+     {
+      "decir": "cerrajeria.5",
+      "quien": "cerrajero"
+     }
+    ],
+    "tinta": [
+     {
+      "decir": "cerrajeria.6",
+      "quien": "cerrajero"
+     }
+    ],
+    "garfio": [
+     {
+      "decir": "cerrajeria.7",
+      "quien": "cerrajero"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "torno",
+   "nombre": "cerrajeria.torno.nombre",
+   "rect": [
+    196,
+    96,
+    56,
+    50
+   ],
+   "ir": [
+    200,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "mecanismo_ok",
+     "entonces": [
+      {
+       "decir": "cerrajeria.8"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerrajeria.9"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "llaves",
+   "nombre": "cerrajeria.llaves.nombre",
+   "rect": [
+    70,
+    60,
+    80,
+    60
+   ],
+   "ir": [
+    110,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerrajeria.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "vagoneta",
+   "nombre": "cerrajeria.vagoneta.nombre",
+   "rect": [
+    4,
+    124,
+    50,
+    40
+   ],
+   "ir": [
+    52,
+    170
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "cerrajeria.11"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "rueda"
+    },
+    {
+     "ir": "mina"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "cerrajero",
+   "arte": "pnj_cerrajero",
+   "x": 160,
+   "y": 160,
+   "color": 252,
+   "escala": 0.8
+  }
+ ]
+}

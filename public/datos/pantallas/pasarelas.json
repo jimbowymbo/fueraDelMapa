@@ -1,0 +1,398 @@
+{
+ "id": "pasarelas",
+ "nombre": "pasarelas.nombre",
+ "fondo": "fondo_pasarelas",
+ "mascara": "mascara_pasarelas",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "borde": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "choza": {
+   "x": 70,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "islote": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  },
+  "poblado": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "fango",
+   "nombre": "pasarelas.fango.nombre",
+   "rect": [
+    110,
+    150,
+    100,
+    26
+   ],
+   "ir": [
+    100,
+    172
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "pasarelas.4"
+    }
+   ],
+   "usar": [
+    {
+     "si": "paso_pasarelas",
+     "entonces": [
+      {
+       "decir": "pasarelas.5"
+      }
+     ],
+     "sino": [
+      {
+       "si": "descalzo",
+       "entonces": [
+        {
+         "decir": "pasarelas.1"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "pasarelas.2"
+        },
+        {
+         "sonido": "agua"
+        },
+        {
+         "decir": "pasarelas.3"
+        },
+        {
+         "set": "descalzo"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "con": {
+    "bota": [
+     {
+      "si": "paso_pasarelas",
+      "entonces": [
+       {
+        "decir": "pasarelas.6"
+       }
+      ],
+      "sino": [
+       {
+        "si": "descalzo",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "decir": "pasarelas.7"
+         },
+         {
+          "quitar": "bota"
+         },
+         {
+          "set": "paso_pasarelas"
+         },
+         {
+          "decir": "pasarelas.8"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "pasarelas.9"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cuerda": [
+     {
+      "decir": "pasarelas.10"
+     }
+    ],
+    "asta": [
+     {
+      "decir": "pasarelas.11"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "tabla",
+   "nombre": "pasarelas.tabla.nombre",
+   "rect": [
+    226,
+    150,
+    36,
+    18
+   ],
+   "ir": [
+    214,
+    172
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "pasarelas.12"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "pasarelas.13"
+    },
+    {
+     "muerte": "pasarelas.muerte"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "vera",
+   "nombre": "pasarelas.vera.nombre",
+   "rect": [
+    239,
+    140,
+    22,
+    46
+   ],
+   "ir": [
+    226,
+    188
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "pasarelas.14"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "apuros"
+    }
+   ],
+   "dir": "der",
+   "si": "paso_pasarelas&!v4"
+  },
+  {
+   "id": "choza",
+   "nombre": "pasarelas.choza.nombre",
+   "rect": [
+    54,
+    92,
+    34,
+    54
+   ],
+   "ir": [
+    70,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasarelas.15"
+    }
+   ],
+   "usar": [
+    {
+     "si": "paso_pasarelas",
+     "entonces": [
+      {
+       "ir": "choza"
+      }
+     ],
+     "sino": [
+      {
+       "si": "descalzo",
+       "entonces": [
+        {
+         "decir": "pasarelas.1"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "pasarelas.2"
+        },
+        {
+         "sonido": "agua"
+        },
+        {
+         "decir": "pasarelas.3"
+        },
+        {
+         "set": "descalzo"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "islote",
+   "nombre": "pasarelas.islote.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasarelas.16"
+    }
+   ],
+   "usar": [
+    {
+     "si": "paso_pasarelas",
+     "entonces": [
+      {
+       "ir": "islote"
+      }
+     ],
+     "sino": [
+      {
+       "si": "descalzo",
+       "entonces": [
+        {
+         "decir": "pasarelas.1"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "pasarelas.2"
+        },
+        {
+         "sonido": "agua"
+        },
+        {
+         "decir": "pasarelas.3"
+        },
+        {
+         "set": "descalzo"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "poblado",
+   "nombre": "pasarelas.poblado.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasarelas.17"
+    }
+   ],
+   "usar": [
+    {
+     "si": "paso_pasarelas",
+     "entonces": [
+      {
+       "ir": "poblado"
+      }
+     ],
+     "sino": [
+      {
+       "si": "descalzo",
+       "entonces": [
+        {
+         "decir": "pasarelas.1"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "pasarelas.2"
+        },
+        {
+         "sonido": "agua"
+        },
+        {
+         "decir": "pasarelas.3"
+        },
+        {
+         "set": "descalzo"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "borde",
+   "nombre": "pasarelas.borde.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasarelas.18"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "borde"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 250,
+   "y": 186,
+   "color": 253,
+   "si": "paso_pasarelas&!v4"
+  }
+ ]
+}

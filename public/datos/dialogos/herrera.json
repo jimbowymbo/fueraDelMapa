@@ -1,0 +1,47 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "herD.op.1",
+    "hacer": [
+     {
+      "decir": "herD.1",
+      "quien": "herrera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "herD.op.2",
+    "hacer": [
+     {
+      "decir": "herD.2",
+      "quien": "herrera"
+     }
+    ],
+    "si": "tiene:atizador"
+   },
+   {
+    "texto": "herD.op.3",
+    "hacer": [
+     {
+      "decir": "herD.3",
+      "quien": "herrera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "herD.op.4",
+    "hacer": [
+     {
+      "decir": "herD.4",
+      "quien": "herrera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

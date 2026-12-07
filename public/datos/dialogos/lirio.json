@@ -1,0 +1,158 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "lirD.op.1",
+    "hacer": [
+     {
+      "decir": "lirD.2",
+      "quien": "lirio"
+     }
+    ],
+    "si": "!lente_dada"
+   },
+   {
+    "texto": "lirD.op.2",
+    "hacer": [
+     {
+      "decir": "lirD.3",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "p1",
+    "si": "!lente_dada"
+   },
+   {
+    "texto": "lirD.op.3",
+    "hacer": [
+     {
+      "decir": "lirD.4",
+      "quien": "lirio"
+     }
+    ],
+    "si": "lente_dada",
+    "unaVez": true
+   },
+   {
+    "texto": "lirD.op.4",
+    "hacer": [
+     {
+      "decir": "lirD.5",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "p1": [
+   {
+    "texto": "lirD.op.5",
+    "hacer": [
+     {
+      "decir": "lirD.1",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "lirD.op.6",
+    "hacer": [
+     {
+      "decir": "lirD.6",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "p2"
+   },
+   {
+    "texto": "lirD.op.7",
+    "hacer": [
+     {
+      "decir": "lirD.1",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "n0"
+   }
+  ],
+  "p2": [
+   {
+    "texto": "lirD.op.8",
+    "hacer": [
+     {
+      "decir": "lirD.1",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "lirD.op.9",
+    "hacer": [
+     {
+      "decir": "lirD.7",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "lirD.1",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "lirD.op.10",
+    "hacer": [
+     {
+      "decir": "lirD.8",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "p3"
+   }
+  ],
+  "p3": [
+   {
+    "texto": "lirD.op.11",
+    "hacer": [
+     {
+      "decir": "lirD.1",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "lirD.op.12",
+    "hacer": [
+     {
+      "sonido": "pluma"
+     },
+     {
+      "decir": "lirD.9",
+      "quien": "lirio"
+     },
+     {
+      "dar": "lente"
+     },
+     {
+      "dar": "acta_lirio"
+     },
+     {
+      "set": "lente_dada"
+     },
+     {
+      "set": "testimonio2"
+     },
+     {
+      "decir": "lirD.10",
+      "quien": "lirio"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

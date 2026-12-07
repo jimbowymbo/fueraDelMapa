@@ -1,0 +1,47 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ascD.op.1",
+    "hacer": [
+     {
+      "decir": "ascD.1",
+      "quien": "ascua"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ascD.op.2",
+    "hacer": [
+     {
+      "decir": "ascD.2",
+      "quien": "ascua"
+     }
+    ],
+    "si": "!cera_dada"
+   },
+   {
+    "texto": "ascD.op.3",
+    "hacer": [
+     {
+      "decir": "ascD.3",
+      "quien": "ascua"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ascD.op.4",
+    "hacer": [
+     {
+      "decir": "ascD.4",
+      "quien": "ascua"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "id": "cruce3",
+ "nombre": "cruce3.nombre",
+ "fondo": "fondo_cruce3",
+ "mascara": "mascara_cruce3",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "puerta_ciudad": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "embarcadero": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "mirador": {
+   "x": 60,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "puerta_honda": {
+   "x": 260,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "linde": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "poste",
+   "nombre": "cruce3.poste.nombre",
+   "rect": [
+    150,
+    92,
+    22,
+    56
+   ],
+   "ir": [
+    150,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cruce3.1"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "decir": "cruce3.2"
+     }
+    ],
+    "polvo": [
+     {
+      "decir": "cruce3.3"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "ciudad",
+   "nombre": "cruce3.ciudad.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cruce3.4"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "puerta_ciudad"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "embarcadero",
+   "nombre": "cruce3.embarcadero.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cruce3.5"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "embarcadero"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "mirador",
+   "nombre": "cruce3.mirador.nombre",
+   "rect": [
+    36,
+    74,
+    46,
+    66
+   ],
+   "ir": [
+    60,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cruce3.6"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mirador"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "honda",
+   "nombre": "cruce3.honda.nombre",
+   "rect": [
+    236,
+    62,
+    52,
+    76
+   ],
+   "ir": [
+    260,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cruce3.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "puerta_honda"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "este",
+   "nombre": "cruce3.este.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    306,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cruce3.8"
+    }
+   ],
+   "usar": [
+    {
+     "si": "senda_dibujada",
+     "entonces": [
+      {
+       "ir": "linde"
+      }
+     ],
+     "sino": [
+      {
+       "si": "senda_revelada",
+       "entonces": [
+        {
+         "decir": "cruce3.9"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "cruce3.10"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "grieta",
+   "nombre": "cruce3.grieta.nombre",
+   "rect": [
+    118,
+    158,
+    84,
+    22
+   ],
+   "ir": [
+    160,
+    186
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "cruce3.11"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "cruce3.12"
+    },
+    {
+     "decir": "cruce3.13",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "cruce3.14"
+    },
+    {
+     "decir": "cruce3.15"
+    },
+    {
+     "fin": true
+    }
+   ],
+   "dir": "abajo",
+   "si": "grieta_abierta"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_cruce3",
+   "entonces": [
+    {
+     "set": "vista_cruce3"
+    },
+    {
+     "decir": "cruce3.16"
+    },
+    {
+     "decir": "cruce3.17",
+     "quien": "fulgencio"
+    }
+   ]
+  },
+  {
+   "si": "tiene:llave_cienaga&tiene:llave_montana&tiene:llave_olvidanza&!grieta_abierta",
+   "entonces": [
+    {
+     "set": "grieta_abierta"
+    },
+    {
+     "sonido": "campana"
+    },
+    {
+     "decir": "cruce3.18"
+    },
+    {
+     "decir": "cruce3.19"
+    }
+   ]
+  }
+ ]
+}

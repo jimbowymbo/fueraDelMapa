@@ -1,0 +1,201 @@
+{
+ "id": "antesala",
+ "nombre": "antesala.nombre",
+ "fondo": "fondo_antesala",
+ "mascara": "mascara_antesala",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "poblado": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "cerradura1": {
+   "x": 160,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "esclusas",
+   "nombre": "antesala.esclusas.nombre",
+   "rect": [
+    60,
+    96,
+    70,
+    48
+   ],
+   "ir": [
+    100,
+    156
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "esclusas_abiertas",
+     "entonces": [
+      {
+       "decir": "antesala.1"
+      }
+     ],
+     "sino": [
+      {
+       "si": "esclusas_luz",
+       "entonces": [
+        {
+         "decir": "antesala.2"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "antesala.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "esclusas_abiertas",
+     "entonces": [
+      {
+       "decir": "antesala.4"
+      }
+     ],
+     "sino": [
+      {
+       "si": "esclusas_luz",
+       "entonces": [
+        {
+         "dialogo": "esclusas"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "antesala.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "con": {
+    "fatuo": [
+     {
+      "si": "esclusas_luz",
+      "entonces": [
+       {
+        "decir": "antesala.6"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "antesala.7"
+       },
+       {
+        "set": "esclusas_luz"
+       }
+      ]
+     }
+    ],
+    "vela": [
+     {
+      "decir": "antesala.8"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta",
+   "nombre": "antesala.puerta.nombre",
+   "rect": [
+    142,
+    84,
+    38,
+    62
+   ],
+   "ir": [
+    160,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "antesala.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "esclusas_abiertas",
+     "entonces": [
+      {
+       "ir": "cerradura1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "antesala.10"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "relieve",
+   "nombre": "antesala.relieve.nombre",
+   "rect": [
+    210,
+    70,
+    70,
+    60
+   ],
+   "ir": [
+    240,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "antesala.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "poblado",
+   "nombre": "antesala.poblado.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "antesala.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "poblado"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

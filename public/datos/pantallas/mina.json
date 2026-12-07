@@ -1,0 +1,187 @@
+{
+ "id": "mina",
+ "nombre": "mina.nombre",
+ "fondo": "fondo_mina",
+ "mascara": "mascara_mina",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "fraguas": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "cerrajeria": {
+   "x": 200,
+   "y": 166,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "palanca",
+   "nombre": "mina.palanca.nombre",
+   "rect": [
+    88,
+    108,
+    16,
+    40
+   ],
+   "ir": [
+    102,
+    156
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "agujas_ok",
+     "entonces": [
+      {
+       "decir": "mina.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mina.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "agujas_ok",
+     "entonces": [
+      {
+       "decir": "mina.3"
+      }
+     ],
+     "sino": [
+      {
+       "si": "tuneles_dibujados",
+       "entonces": [
+        {
+         "anim": "coger"
+        },
+        {
+         "sonido": "barrera"
+        },
+        {
+         "decir": "mina.4"
+        },
+        {
+         "set": "agujas_ok"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "mina.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "vagoneta",
+   "nombre": "mina.vagoneta.nombre",
+   "rect": [
+    176,
+    118,
+    56,
+    40
+   ],
+   "ir": [
+    166,
+    166
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "mina.6"
+    }
+   ],
+   "usar": [
+    {
+     "si": "agujas_ok",
+     "entonces": [
+      {
+       "sonido": "rueda"
+      },
+      {
+       "decir": "mina.7"
+      },
+      {
+       "ir": "cerrajeria"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mina.8"
+      },
+      {
+       "sonido": "rueda"
+      },
+      {
+       "muerte": "mina.muerte"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "railes",
+   "nombre": "mina.railes.nombre",
+   "rect": [
+    240,
+    130,
+    70,
+    30
+   ],
+   "ir": [
+    250,
+    170
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mina.9"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "fraguas",
+   "nombre": "mina.fraguas.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mina.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "fraguas"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

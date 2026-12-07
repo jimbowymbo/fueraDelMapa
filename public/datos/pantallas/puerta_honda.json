@@ -1,0 +1,197 @@
+{
+ "id": "puerta_honda",
+ "nombre": "puerta_honda.nombre",
+ "fondo": "fondo_puerta_honda",
+ "mascara": "mascara_puerta_honda",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "cruce3": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "gran_escalera": {
+   "x": 162,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "portero",
+   "nombre": "puerta_honda.portero.nombre",
+   "rect": [
+    197,
+    123,
+    17,
+    36
+   ],
+   "ir": [
+    186,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "puerta_honda.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "portero"
+    }
+   ],
+   "con": {
+    "fulgencio": [
+     {
+      "si": "paso_honda",
+      "entonces": [
+       {
+        "decir": "puerta_honda.2",
+        "quien": "portero"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "puerta_honda.3"
+       },
+       {
+        "decir": "puerta_honda.4",
+        "quien": "fulgencio"
+       },
+       {
+        "decir": "puerta_honda.5",
+        "quien": "portero"
+       },
+       {
+        "set": "paso_honda"
+       },
+       {
+        "sonido": "barrera"
+       }
+      ]
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "puerta_honda.6",
+      "quien": "portero"
+     }
+    ],
+    "contrato": [
+     {
+      "decir": "puerta_honda.7",
+      "quien": "portero"
+     }
+    ],
+    "fatuo": [
+     {
+      "decir": "puerta_honda.8",
+      "quien": "portero"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "puerta",
+   "nombre": "puerta_honda.puerta.nombre",
+   "rect": [
+    140,
+    56,
+    46,
+    90
+   ],
+   "ir": [
+    162,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puerta_honda.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "paso_honda",
+     "entonces": [
+      {
+       "ir": "gran_escalera"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puerta_honda.10",
+       "quien": "portero"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "inscripcion",
+   "nombre": "puerta_honda.inscripcion.nombre",
+   "rect": [
+    60,
+    70,
+    60,
+    40
+   ],
+   "ir": [
+    100,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puerta_honda.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "bajada",
+   "nombre": "puerta_honda.bajada.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puerta_honda.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cruce3"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "portero",
+   "arte": "pnj_portero",
+   "x": 206,
+   "y": 160,
+   "color": 254,
+   "escala": 0.8
+  }
+ ]
+}

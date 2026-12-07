@@ -1,0 +1,46 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "cerD.op.1",
+    "hacer": [
+     {
+      "decir": "cerD.1",
+      "quien": "cerrajero"
+     }
+    ],
+    "si": "!mecanismo_ok"
+   },
+   {
+    "texto": "cerD.op.2",
+    "hacer": [
+     {
+      "decir": "cerD.2",
+      "quien": "cerrajero"
+     },
+     {
+      "decir": "cerD.3",
+      "quien": "cerrajero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "cerD.op.3",
+    "hacer": [
+     {
+      "decir": "cerD.4",
+      "quien": "cerrajero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "cerD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

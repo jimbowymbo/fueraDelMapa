@@ -1,0 +1,49 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "verM.op.1",
+    "hacer": [
+     {
+      "decir": "verM.1",
+      "quien": "vera"
+     },
+     {
+      "decir": "verM.2"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "verM.op.2",
+    "hacer": [
+     {
+      "decir": "verM.3",
+      "quien": "vera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "verM.op.3",
+    "hacer": [
+     {
+      "decir": "verM.4",
+      "quien": "vera"
+     }
+    ]
+   },
+   {
+    "texto": "verM.op.4",
+    "hacer": [
+     {
+      "decir": "verM.5",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

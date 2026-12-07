@@ -1,0 +1,73 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "apuD.op.1",
+    "hacer": [
+     {
+      "decir": "apuD.1",
+      "quien": "vera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "apuD.op.2",
+    "hacer": [
+     {
+      "anim": "coger"
+     },
+     {
+      "decir": "apuD.2"
+     },
+     {
+      "decir": "apuD.3",
+      "quien": "vera"
+     },
+     {
+      "set": "v4"
+     },
+     {
+      "set": "v4_favor"
+     },
+     {
+      "decir": "apuD.4",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin",
+    "si": "tiene:cuerda"
+   },
+   {
+    "texto": "apuD.op.3",
+    "hacer": [
+     {
+      "decir": "apuD.5"
+     },
+     {
+      "decir": "apuD.6",
+      "quien": "vera"
+     },
+     {
+      "set": "v4"
+     },
+     {
+      "set": "v4_contra"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "apuD.op.4",
+    "hacer": [
+     {
+      "decir": "apuD.7",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

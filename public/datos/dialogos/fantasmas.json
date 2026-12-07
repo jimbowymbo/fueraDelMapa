@@ -1,0 +1,76 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "fanD.op.1",
+    "hacer": [
+     {
+      "decir": "fanD.1",
+      "quien": "fantasma"
+     },
+     {
+      "decir": "fanD.2",
+      "quien": "fantasma"
+     }
+    ],
+    "si": "!tiene:mascara"
+   },
+   {
+    "texto": "fanD.op.2",
+    "hacer": [
+     {
+      "decir": "fanD.3",
+      "quien": "fantasma"
+     }
+    ],
+    "si": "!tiene:mascara",
+    "unaVez": true
+   },
+   {
+    "texto": "fanD.op.3",
+    "hacer": [
+     {
+      "decir": "fanD.4",
+      "quien": "fantasma"
+     }
+    ],
+    "si": "verso_leido&!tiene:mascara"
+   },
+   {
+    "texto": "fanD.op.4",
+    "hacer": [
+     {
+      "decir": "fanD.5"
+     },
+     {
+      "sonido": "campana"
+     },
+     {
+      "decir": "fanD.6",
+      "quien": "fantasma"
+     },
+     {
+      "dar": "mascara"
+     },
+     {
+      "decir": "fanD.7",
+      "quien": "fantasma"
+     }
+    ],
+    "ir": "fin",
+    "si": "verso_leido&!tiene:mascara"
+   },
+   {
+    "texto": "fanD.op.5",
+    "hacer": [
+     {
+      "decir": "fanD.8",
+      "quien": "fantasma"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

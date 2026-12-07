@@ -1,0 +1,52 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ranD.op.1",
+    "hacer": [
+     {
+      "decir": "ranD.1",
+      "quien": "rana"
+     },
+     {
+      "decir": "ranD.2",
+      "quien": "rana"
+     }
+    ],
+    "si": "!ranas_paso"
+   },
+   {
+    "texto": "ranD.op.2",
+    "hacer": [
+     {
+      "decir": "ranD.3",
+      "quien": "rana"
+     }
+    ],
+    "si": "!ranas_paso",
+    "unaVez": true
+   },
+   {
+    "texto": "ranD.op.3",
+    "hacer": [
+     {
+      "decir": "ranD.4",
+      "quien": "rana"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ranD.op.4",
+    "hacer": [
+     {
+      "decir": "ranD.5",
+      "quien": "rana"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

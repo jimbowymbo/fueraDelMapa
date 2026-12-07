@@ -1,0 +1,170 @@
+{
+ "id": "choza",
+ "nombre": "choza.nombre",
+ "fondo": "fondo_cienaga",
+ "mascara": "mascara_cienaga",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 144,
+  "e0": 0.86,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "pasarelas": {
+   "x": 300,
+   "y": 172,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "bruja",
+   "nombre": "choza.bruja.nombre",
+   "rect": [
+    85,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    120,
+    164
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "choza.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "bruja"
+    }
+   ],
+   "con": {
+    "lagrima": [
+     {
+      "decir": "choza.2"
+     },
+     {
+      "decir": "choza.3",
+      "quien": "bruja"
+     },
+     {
+      "quitar": "lagrima"
+     },
+     {
+      "dar": "sales"
+     },
+     {
+      "set": "sales_dadas"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "choza.4",
+      "quien": "bruja"
+     }
+    ],
+    "dedal": [
+     {
+      "decir": "choza.5",
+      "quien": "bruja"
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "choza.6",
+      "quien": "bruja"
+     }
+    ],
+    "vinagre": [
+     {
+      "decir": "choza.7",
+      "quien": "bruja"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "choza",
+   "nombre": "choza.choza.nombre",
+   "rect": [
+    14,
+    56,
+    66,
+    56
+   ],
+   "ir": [
+    70,
+    150
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "choza.8"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "fatuos",
+   "nombre": "choza.fatuos.nombre",
+   "rect": [
+    130,
+    92,
+    170,
+    24
+   ],
+   "ir": [
+    200,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "choza.9"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "vuelta",
+   "nombre": "choza.vuelta.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    172
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "choza.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasarelas"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "actores": [
+  {
+   "id": "bruja",
+   "arte": "pnj_bruja",
+   "x": 96,
+   "y": 160,
+   "color": 252
+  }
+ ]
+}

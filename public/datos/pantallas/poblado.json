@@ -1,0 +1,234 @@
+{
+ "id": "poblado",
+ "nombre": "poblado.nombre",
+ "fondo": "fondo_poblado",
+ "mascara": "mascara_poblado",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "pasarelas": {
+   "x": 160,
+   "y": 150,
+   "dir": "abajo"
+  },
+  "antesala": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "consejo",
+   "nombre": "poblado.consejo.nombre",
+   "rect": [
+    140,
+    110,
+    50,
+    42
+   ],
+   "ir": [
+    130,
+    170
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "poblado.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "ranas"
+    }
+   ],
+   "con": {
+    "salvoconducto": [
+     {
+      "si": "ranas_paso",
+      "entonces": [
+       {
+        "decir": "poblado.2",
+        "quien": "rana"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "poblado.3"
+       },
+       {
+        "decir": "poblado.4",
+        "quien": "rana"
+       },
+       {
+        "set": "ranas_paso"
+       },
+       {
+        "sonido": "sello"
+       }
+      ]
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "poblado.5",
+      "quien": "rana"
+     }
+    ],
+    "insignia": [
+     {
+      "decir": "poblado.6",
+      "quien": "rana"
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "poblado.7",
+      "quien": "rana"
+     }
+    ],
+    "fatuo": [
+     {
+      "decir": "poblado.8",
+      "quien": "rana"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "coro",
+   "nombre": "poblado.coro.nombre",
+   "rect": [
+    40,
+    120,
+    60,
+    30
+   ],
+   "ir": [
+    76,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "poblado.9"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "campana"
+    },
+    {
+     "decir": "poblado.10",
+     "quien": "rana"
+    },
+    {
+     "decir": "poblado.11"
+    },
+    {
+     "set": "canto_oido"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "casas",
+   "nombre": "poblado.casas.nombre",
+   "rect": [
+    210,
+    96,
+    80,
+    50
+   ],
+   "ir": [
+    240,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "poblado.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "templo",
+   "nombre": "poblado.templo.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "poblado.13"
+    }
+   ],
+   "usar": [
+    {
+     "si": "ranas_paso",
+     "entonces": [
+      {
+       "ir": "antesala"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "poblado.14",
+       "quien": "rana"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "vuelta",
+   "nombre": "poblado.vuelta.nombre",
+   "rect": [
+    140,
+    96,
+    40,
+    10
+   ],
+   "ir": [
+    160,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "poblado.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasarelas"
+    }
+   ],
+   "dir": "arriba"
+  }
+ ],
+ "actores": [
+  {
+   "id": "rana",
+   "arte": "pnj_rana",
+   "x": 164,
+   "y": 150,
+   "color": 252
+  }
+ ]
+}

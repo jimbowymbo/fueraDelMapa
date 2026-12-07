@@ -1,0 +1,203 @@
+{
+ "id": "comedor",
+ "nombre": "comedor.nombre",
+ "fondo": "fondo_comedor",
+ "mascara": "mascara_comedor",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "gran_escalera": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "mesa",
+   "nombre": "comedor.mesa.nombre",
+   "rect": [
+    104,
+    116,
+    100,
+    36
+   ],
+   "ir": [
+    150,
+    166
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "moneda_cogida",
+     "entonces": [
+      {
+       "decir": "comedor.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "comedor.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "moneda_cogida",
+     "entonces": [
+      {
+       "decir": "comedor.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "comedor.4"
+      },
+      {
+       "decir": "comedor.5",
+       "quien": "enano"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "copias": [
+     {
+      "si": "moneda_cogida",
+      "entonces": [
+       {
+        "decir": "comedor.6"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "comedor.7"
+       },
+       {
+        "quitar": "copias"
+       },
+       {
+        "dar": "moneda"
+       },
+       {
+        "set": "moneda_cogida"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "decir": "comedor.8"
+       },
+       {
+        "decir": "comedor.9",
+        "quien": "enano"
+       }
+      ]
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "comedor.10"
+     }
+    ],
+    "dado": [
+     {
+      "decir": "comedor.11"
+     }
+    ],
+    "caja": [
+     {
+      "decir": "comedor.12"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "comensales",
+   "nombre": "comedor.comensales.nombre",
+   "rect": [
+    70,
+    84,
+    180,
+    34
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "comedor.13"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "comedor.14"
+    },
+    {
+     "decir": "comedor.15",
+     "quien": "enano"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "olla",
+   "nombre": "comedor.olla.nombre",
+   "rect": [
+    240,
+    110,
+    44,
+    40
+   ],
+   "ir": [
+    240,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "comedor.16"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salida",
+   "nombre": "comedor.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "comedor.17"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "gran_escalera"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

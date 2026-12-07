@@ -1,0 +1,193 @@
+{
+ "id": "fraguas",
+ "nombre": "fraguas.nombre",
+ "fondo": "fondo_fraguas",
+ "mascara": "mascara_fraguas",
+ "musica": "gremio",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "gran_escalera": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "mina": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "herrera",
+   "nombre": "fraguas.herrera.nombre",
+   "rect": [
+    161,
+    123,
+    17,
+    36
+   ],
+   "ir": [
+    148,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "fraguas.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "herrera"
+    }
+   ],
+   "con": {
+    "atizador": [
+     {
+      "decir": "fraguas.2"
+     },
+     {
+      "decir": "fraguas.3",
+      "quien": "herrera"
+     },
+     {
+      "sonido": "sello"
+     },
+     {
+      "quitar": "atizador"
+     },
+     {
+      "dar": "garfio"
+     },
+     {
+      "decir": "fraguas.4",
+      "quien": "herrera"
+     }
+    ],
+    "cincel": [
+     {
+      "decir": "fraguas.5",
+      "quien": "herrera"
+     }
+    ],
+    "dado": [
+     {
+      "decir": "fraguas.6",
+      "quien": "herrera"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "fragua",
+   "nombre": "fraguas.fragua.nombre",
+   "rect": [
+    60,
+    80,
+    70,
+    66
+   ],
+   "ir": [
+    100,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "fraguas.7"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "espadas",
+   "nombre": "fraguas.espadas.nombre",
+   "rect": [
+    220,
+    90,
+    60,
+    50
+   ],
+   "ir": [
+    240,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "fraguas.8"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "escalera",
+   "nombre": "fraguas.escalera.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "fraguas.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "gran_escalera"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "mina",
+   "nombre": "fraguas.mina.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "fraguas.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mina"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "actores": [
+  {
+   "id": "herrera",
+   "arte": "pnj_herrera",
+   "x": 170,
+   "y": 160,
+   "color": 253,
+   "escala": 0.8
+  }
+ ]
+}

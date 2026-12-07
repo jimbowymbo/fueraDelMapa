@@ -1,0 +1,166 @@
+{
+ "id": "torre_lirio",
+ "nombre": "torre_lirio.nombre",
+ "fondo": "fondo_torre_lirio",
+ "mascara": "mascara_torre_lirio",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "biblio_rota": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "puente_luz": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "lirio",
+   "nombre": "torre_lirio.lirio.nombre",
+   "rect": [
+    165,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    152,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "torre_lirio.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "lirio"
+    }
+   ],
+   "con": {
+    "catalejo_roto": [
+     {
+      "decir": "torre_lirio.2",
+      "quien": "lirio"
+     }
+    ],
+    "insignia": [
+     {
+      "decir": "torre_lirio.3",
+      "quien": "lirio"
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "torre_lirio.4",
+      "quien": "lirio"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "estantes",
+   "nombre": "torre_lirio.estantes.nombre",
+   "rect": [
+    30,
+    40,
+    90,
+    100
+   ],
+   "ir": [
+    90,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "torre_lirio.5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "puente",
+   "nombre": "torre_lirio.puente.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "torre_lirio.6"
+    }
+   ],
+   "usar": [
+    {
+     "si": "lente_dada",
+     "entonces": [
+      {
+       "ir": "puente_luz"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "torre_lirio.7",
+       "quien": "lirio"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "biblioteca",
+   "nombre": "torre_lirio.biblioteca.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "torre_lirio.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "biblio_rota"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "lirio",
+   "arte": "pnj_lirio",
+   "x": 176,
+   "y": 160,
+   "color": 251
+  }
+ ]
+}

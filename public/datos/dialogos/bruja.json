@@ -1,0 +1,65 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "bruD.op.1",
+    "hacer": [
+     {
+      "decir": "bruD.1",
+      "quien": "bruja"
+     },
+     {
+      "decir": "bruD.2",
+      "quien": "bruja"
+     },
+     {
+      "set": "bruja_pide"
+     }
+    ],
+    "si": "!sales_dadas"
+   },
+   {
+    "texto": "bruD.op.2",
+    "hacer": [
+     {
+      "decir": "bruD.3",
+      "quien": "bruja"
+     }
+    ],
+    "si": "bruja_pide&!sales_dadas",
+    "unaVez": true
+   },
+   {
+    "texto": "bruD.op.3",
+    "hacer": [
+     {
+      "decir": "bruD.4",
+      "quien": "bruja"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "bruD.op.4",
+    "hacer": [
+     {
+      "decir": "bruD.5",
+      "quien": "bruja"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "bruD.op.5",
+    "hacer": [
+     {
+      "decir": "bruD.6",
+      "quien": "bruja"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

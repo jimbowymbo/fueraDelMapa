@@ -20,6 +20,11 @@
    "x": 176,
    "y": 152,
    "dir": "abajo"
+  },
+  "cruce3": {
+   "x": 300,
+   "y": 170,
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -235,10 +240,7 @@
      "si": "cruce_trazado",
      "entonces": [
       {
-       "decir": "puerta_ciudad.17"
-      },
-      {
-       "fin": true
+       "ir": "cruce3"
       }
      ],
      "sino": [

@@ -1,0 +1,223 @@
+{
+ "id": "barca",
+ "nombre": "barca.nombre",
+ "fondo": "fondo_barca",
+ "mascara": "mascara_barca",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "arbol": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cofre",
+   "nombre": "barca.cofre.nombre",
+   "rect": [
+    136,
+    160,
+    44,
+    22
+   ],
+   "ir": [
+    150,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "cofre_abierto",
+     "entonces": [
+      {
+       "decir": "barca.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "barca.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "cofre_abierto",
+     "entonces": [
+      {
+       "decir": "barca.3"
+      }
+     ],
+     "sino": [
+      {
+       "si": "cofre_atado",
+       "entonces": [
+        {
+         "decir": "barca.4"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "barca.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuerda": [
+     {
+      "si": "cofre_atado",
+      "entonces": [
+       {
+        "decir": "barca.6"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "barca.7"
+       },
+       {
+        "set": "cofre_atado"
+       },
+       {
+        "sonido": "coger"
+       }
+      ]
+     }
+    ],
+    "atizador": [
+     {
+      "decir": "barca.8"
+     }
+    ]
+   },
+   "dir": "abajo"
+  },
+  {
+   "id": "cabrestante",
+   "nombre": "barca.cabrestante.nombre",
+   "rect": [
+    204,
+    104,
+    28,
+    42
+   ],
+   "ir": [
+    212,
+    156
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "barca.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "cofre_abierto",
+     "entonces": [
+      {
+       "decir": "barca.10"
+      }
+     ],
+     "sino": [
+      {
+       "si": "cofre_atado",
+       "entonces": [
+        {
+         "anim": "coger"
+        },
+        {
+         "sonido": "rueda"
+        },
+        {
+         "decir": "barca.11"
+        },
+        {
+         "set": "cofre_abierto"
+        },
+        {
+         "dar": "cincel"
+        },
+        {
+         "dar": "catalejo_roto"
+        },
+        {
+         "decir": "barca.12"
+        },
+        {
+         "decir": "barca.13"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "barca.14"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "casco",
+   "nombre": "barca.casco.nombre",
+   "rect": [
+    60,
+    96,
+    130,
+    50
+   ],
+   "ir": [
+    100,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "barca.15"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "arbol",
+   "nombre": "barca.arbol.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "barca.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "arbol"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

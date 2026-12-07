@@ -1,0 +1,46 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "broD.op.1",
+    "hacer": [
+     {
+      "decir": "broD.1",
+      "quien": "brocal"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "broD.op.2",
+    "hacer": [
+     {
+      "decir": "broD.2",
+      "quien": "brocal"
+     }
+    ]
+   },
+   {
+    "texto": "broD.op.3",
+    "hacer": [
+     {
+      "decir": "broD.3",
+      "quien": "brocal"
+     }
+    ],
+    "si": "!testimonio1"
+   },
+   {
+    "texto": "broD.op.4",
+    "hacer": [
+     {
+      "decir": "broD.4",
+      "quien": "brocal"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "id": "cerradura3",
+ "nombre": "cerradura3.nombre",
+ "fondo": "fondo_elficas",
+ "mascara": "mascara_elficas",
+ "musica": "torre",
+ "escala": {
+  "y0": 136,
+  "e0": 0.84,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "espejos": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cerradura",
+   "nombre": "cerradura3.cerradura.nombre",
+   "rect": [
+    134,
+    96,
+    54,
+    26
+   ],
+   "ir": [
+    160,
+    140
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "tiene:llave_olvidanza",
+     "entonces": [
+      {
+       "decir": "cerradura3.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerradura3.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:llave_olvidanza",
+     "entonces": [
+      {
+       "decir": "cerradura3.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerradura3.4",
+       "quien": "cerradura"
+      },
+      {
+       "dialogo": "sabiduria"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "estatua",
+   "nombre": "cerradura3.estatua.nombre",
+   "rect": [
+    26,
+    170,
+    60,
+    22
+   ],
+   "ir": [
+    90,
+    176
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerradura3.5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "arcos",
+   "nombre": "cerradura3.arcos.nombre",
+   "rect": [
+    40,
+    50,
+    220,
+    50
+   ],
+   "ir": [
+    160,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cerradura3.6"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "cerradura3.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cerradura3.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "espejos"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

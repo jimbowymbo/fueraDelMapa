@@ -1,10 +1,10 @@
 // Three.js usado como renderizador 2D estricto: cámara ortográfica, planos con texturas de índices (un canal),
-// shader de paleta 256x1, render target de 640x400 y un único cuadrilátero a pantalla con escalado entero.
+// shader de paleta 256x1, render target de 1280x800 y un único cuadrilátero a pantalla con escalado entero.
 // Sin antialias, sin mipmaps, sin tone mapping y sin conversiones de espacio de color.
 import * as THREE from 'three';
 import type { Imagen } from './png';
-/** ANCHO x ALTO son las unidades lógicas del juego; la imagen real mide K veces más (640x400). */
-export const ANCHO = 320, ALTO = 200, K = 2, PW = ANCHO * K, PH = ALTO * K;
+/** ANCHO x ALTO son las unidades lógicas del juego; la imagen real mide K veces más (1280x800). */
+export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform vec4 uRect; uniform float uFlip; out vec2 vUv;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vUv = uRect.xy + vec2(u, uv.y) * uRect.zw; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; in vec2 vUv; out vec4 color;
@@ -65,11 +65,15 @@ export class Render {
   ajusta() {
     const dpr = window.devicePixelRatio || 1, W = Math.floor(innerWidth * dpr), H = Math.floor(innerHeight * dpr);
     this.gl.setSize(W, H, false);
-    const s = Math.max(1, Math.floor(Math.min(W / PW, H / PH)));
+    // Escala entera si cabe; si la ventana es menor que 1280x800 se reduce con filtro lineal para que se vea entera.
+    const f = Math.min(W / PW, H / PH), s = f >= 1 ? Math.floor(f) : f;
+    this.rt.texture.magFilter = this.rt.texture.minFilter = f >= 1 ? THREE.NearestFilter : THREE.LinearFilter; this.rt.texture.needsUpdate = true;
     this.vista = { x: Math.floor((W - PW * s) / 2), y: Math.floor((H - PH * s) / 2), s };
   }
   /** Convierte coordenadas de ratón (CSS) a píxeles del juego. */
   aJuego(cx: number, cy: number) { const dpr = window.devicePixelRatio || 1; return { x: Math.floor((cx * dpr - this.vista.x) / this.vista.s) / K, y: Math.floor((cy * dpr - this.vista.y) / this.vista.s) / K }; }
+  /** Cada pantalla trae los colores de su fondo: ocupan los índices 1..n de la paleta. */
+  paletaFondo(pal?: number[][]) { if (pal) pal.forEach((c, i) => this.base.set([c[0], c[1], c[2], 255], (i + 1) * 4)); }
   /** Ciclos de color, fundidos y tintes: todo se hace modificando la textura de paleta. */
   actualizaPaleta(dt: number) {
     this.tCiclo += dt; if (this.tCiclo > 0.11) { this.tCiclo = 0; this.desfase = this.desfase.map((d, i) => (d + 1) % this.ciclos[i][1]); }
@@ -82,7 +86,7 @@ export class Render {
     this.gl.setRenderTarget(this.rt); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam);
     this.gl.setRenderTarget(null); const W = this.lienzo.width, H = this.lienzo.height;
     this.gl.setViewport(0, 0, W, H); this.gl.clear();
-    this.gl.setViewport(this.vista.x, this.vista.y, PW * this.vista.s, PH * this.vista.s); this.gl.render(this.escenaP, this.camP);
+    this.gl.setViewport(this.vista.x, this.vista.y, Math.round(PW * this.vista.s), Math.round(PH * this.vista.s)); this.gl.render(this.escenaP, this.camP);
   }
   /**
    * Prueba automática de color: dibuja un patrón con los 255 índices visibles, lee los píxeles del render target

@@ -1,0 +1,270 @@
+{
+ "id": "avenida",
+ "nombre": "avenida.nombre",
+ "fondo": "fondo_avenida",
+ "mascara": "mascara_avenida",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "linde": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "biblio_rota": {
+   "x": 70,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "jardin": {
+   "x": 250,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "teatro": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "estatuas",
+   "nombre": "avenida.estatuas.nombre",
+   "rect": [
+    120,
+    60,
+    80,
+    86
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "estatuas_ok",
+     "entonces": [
+      {
+       "decir": "avenida.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "avenida.3"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "estatuas_ok",
+     "entonces": [
+      {
+       "decir": "avenida.4"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "avenida.5"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "escudo": [
+     {
+      "si": "estatuas_ok",
+      "entonces": [
+       {
+        "decir": "avenida.6"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "avenida.7"
+       },
+       {
+        "set": "estatuas_ok"
+       },
+       {
+        "sonido": "barrera"
+       },
+       {
+        "decir": "avenida.8"
+       },
+       {
+        "decir": "avenida.9",
+        "quien": "fulgencio"
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "avenida.10"
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "avenida.11"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "biblioteca",
+   "nombre": "avenida.biblioteca.nombre",
+   "rect": [
+    54,
+    92,
+    34,
+    54
+   ],
+   "ir": [
+    70,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "avenida.12"
+    }
+   ],
+   "usar": [
+    {
+     "si": "estatuas_ok",
+     "entonces": [
+      {
+       "ir": "biblio_rota"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "avenida.1"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "jardin",
+   "nombre": "avenida.jardin.nombre",
+   "rect": [
+    234,
+    92,
+    34,
+    54
+   ],
+   "ir": [
+    250,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "avenida.13"
+    }
+   ],
+   "usar": [
+    {
+     "si": "estatuas_ok",
+     "entonces": [
+      {
+       "ir": "jardin"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "avenida.1"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "teatro",
+   "nombre": "avenida.teatro.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "avenida.14"
+    }
+   ],
+   "usar": [
+    {
+     "si": "estatuas_ok&fuente_ok",
+     "entonces": [
+      {
+       "ir": "teatro"
+      }
+     ],
+     "sino": [
+      {
+       "si": "estatuas_ok",
+       "entonces": [
+        {
+         "decir": "avenida.15"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "avenida.1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "linde",
+   "nombre": "avenida.linde.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "avenida.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "linde"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

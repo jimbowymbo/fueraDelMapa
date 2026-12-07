@@ -1,0 +1,211 @@
+{
+ "id": "mirador",
+ "nombre": "mirador.nombre",
+ "fondo": "fondo_mirador",
+ "mascara": "mascara_mirador",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "cruce3": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "vera",
+   "nombre": "mirador.vera.nombre",
+   "rect": [
+    99,
+    116,
+    22,
+    46
+   ],
+   "ir": [
+    132,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "mirador.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "vera_mirador"
+    }
+   ],
+   "dir": "izq",
+   "si": "!paso_pasarelas"
+  },
+  {
+   "id": "asta",
+   "nombre": "mirador.asta.nombre",
+   "rect": [
+    232,
+    36,
+    12,
+    112
+   ],
+   "ir": [
+    226,
+    154
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "si": "asta_cogida",
+     "entonces": [
+      {
+       "decir": "mirador.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mirador.3"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "asta_cogida",
+     "entonces": [
+      {
+       "decir": "mirador.4"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mirador.5"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "licencia": [
+     {
+      "si": "asta_cogida",
+      "entonces": [
+       {
+        "decir": "mirador.6"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "mirador.7"
+       },
+       {
+        "anim": "coger"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "dar": "asta"
+       },
+       {
+        "set": "asta_cogida"
+       },
+       {
+        "decir": "mirador.8",
+        "quien": "fulgencio"
+       }
+      ]
+     }
+    ],
+    "cuerda": [
+     {
+      "decir": "mirador.9"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "tienda",
+   "nombre": "mirador.tienda.nombre",
+   "rect": [
+    40,
+    96,
+    60,
+    54
+   ],
+   "ir": [
+    86,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mirador.10"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "vista",
+   "nombre": "mirador.vista.nombre",
+   "rect": [
+    110,
+    30,
+    110,
+    60
+   ],
+   "ir": [
+    160,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mirador.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "bajada",
+   "nombre": "mirador.bajada.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mirador.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cruce3"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 110,
+   "y": 162,
+   "color": 253,
+   "si": "!paso_pasarelas"
+  }
+ ]
+}

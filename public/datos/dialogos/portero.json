@@ -1,0 +1,43 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "porD.op.1",
+    "hacer": [
+     {
+      "decir": "porD.1",
+      "quien": "portero"
+     }
+    ],
+    "si": "!paso_honda"
+   },
+   {
+    "texto": "porD.op.2",
+    "hacer": [
+     {
+      "decir": "porD.2",
+      "quien": "portero"
+     }
+    ],
+    "si": "!paso_honda",
+    "unaVez": true
+   },
+   {
+    "texto": "porD.op.3",
+    "hacer": [
+     {
+      "decir": "porD.3",
+      "quien": "portero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "porD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

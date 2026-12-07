@@ -1,0 +1,140 @@
+{
+ "id": "borde",
+ "nombre": "borde.nombre",
+ "fondo": "fondo_borde",
+ "mascara": "mascara_borde",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "embarcadero": {
+   "x": 40,
+   "y": 166,
+   "dir": "der"
+  },
+  "pasarelas": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "barca",
+   "nombre": "borde.barca.nombre",
+   "rect": [
+    4,
+    130,
+    62,
+    34
+   ],
+   "ir": [
+    52,
+    168
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "borde.1"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "agua"
+    },
+    {
+     "ir": "embarcadero"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "aviso",
+   "nombre": "borde.aviso.nombre",
+   "rect": [
+    120,
+    90,
+    44,
+    40
+   ],
+   "ir": [
+    142,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "borde.2"
+    },
+    {
+     "decir": "borde.3"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "juncos",
+   "nombre": "borde.juncos.nombre",
+   "rect": [
+    200,
+    110,
+    70,
+    40
+   ],
+   "ir": [
+    230,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "borde.4"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "pasarelas",
+   "nombre": "borde.pasarelas.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "borde.5"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasarelas"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_borde",
+   "entonces": [
+    {
+     "set": "vista_borde"
+    },
+    {
+     "decir": "borde.6"
+    }
+   ]
+  }
+ ]
+}

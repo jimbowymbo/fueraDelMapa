@@ -1,0 +1,157 @@
+{
+ "id": "jardin",
+ "nombre": "jardin.nombre",
+ "fondo": "fondo_jardin",
+ "mascara": "mascara_jardin",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "avenida": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "fuente",
+   "nombre": "jardin.fuente.nombre",
+   "rect": [
+    124,
+    84,
+    72,
+    66
+   ],
+   "ir": [
+    150,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "fuente_ok",
+     "entonces": [
+      {
+       "decir": "jardin.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "jardin.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "fuente_ok",
+     "entonces": [
+      {
+       "decir": "jardin.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "jardin.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "muelle": [
+     {
+      "anim": "coger"
+     },
+     {
+      "decir": "jardin.5"
+     },
+     {
+      "quitar": "muelle"
+     },
+     {
+      "set": "fuente_ok"
+     },
+     {
+      "sonido": "agua"
+     },
+     {
+      "decir": "jardin.6"
+     }
+    ],
+    "vinagre": [
+     {
+      "decir": "jardin.7"
+     }
+    ],
+    "tiza": [
+     {
+      "decir": "jardin.8"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "pajaro",
+   "nombre": "jardin.pajaro.nombre",
+   "rect": [
+    230,
+    60,
+    24,
+    20
+   ],
+   "ir": [
+    236,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "fuente_ok",
+     "entonces": [
+      {
+       "decir": "jardin.9"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "jardin.10"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "jardin.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "jardin.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "avenida"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

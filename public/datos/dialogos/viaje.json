@@ -51,6 +51,16 @@
     "si": "aduana"
    },
    {
+    "texto": "viaje.op.cruce3",
+    "hacer": [
+     {
+      "ir": "cruce3"
+     }
+    ],
+    "ir": "fin",
+    "si": "vista_cruce3"
+   },
+   {
     "texto": "viaje.op.5",
     "hacer": [],
     "ir": "fin"

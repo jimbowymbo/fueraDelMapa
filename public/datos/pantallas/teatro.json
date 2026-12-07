@@ -1,0 +1,132 @@
+{
+ "id": "teatro",
+ "nombre": "teatro.nombre",
+ "fondo": "fondo_teatro",
+ "mascara": "mascara_teatro",
+ "musica": "torre",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "avenida": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "fantasmas",
+   "nombre": "teatro.fantasmas.nombre",
+   "rect": [
+    130,
+    80,
+    70,
+    70
+   ],
+   "ir": [
+    124,
+    168
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "tiene:mascara",
+     "entonces": [
+      {
+       "decir": "teatro.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "teatro.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "fantasmas"
+    }
+   ],
+   "con": {
+    "profecia": [
+     {
+      "decir": "teatro.3",
+      "quien": "fantasma"
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "teatro.4",
+      "quien": "fantasma"
+     },
+     {
+      "decir": "teatro.5",
+      "quien": "fulgencio"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "gradas",
+   "nombre": "teatro.gradas.nombre",
+   "rect": [
+    20,
+    40,
+    90,
+    80
+   ],
+   "ir": [
+    70,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "teatro.6"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salida",
+   "nombre": "teatro.salida.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "teatro.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "avenida"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "fantasma",
+   "arte": "pnj_fantasma",
+   "x": 164,
+   "y": 150,
+   "color": 251
+  }
+ ]
+}
