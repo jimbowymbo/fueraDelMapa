@@ -118,9 +118,24 @@ export class Juego {
       else if (e.t === 'anim') { this.elio.anim = 'coger'; await this.espera(320, false); this.elio.anim = 'quieto'; }
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null); }
+      else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
+      else if (e.t === 'fin' && e.final) { await this.final(e.final); return; }
       else if (e.t === 'fin' && !this.finVisto) { this.finVisto = true; await this.espera(300, false); this.cartel = [this.T('ui.fin1'), '', this.T('ui.fin2'), this.T('ui.fin3')]; await this.clic(); this.cartel = null; }
     }
     this.sincronizaVista();
+  }
+  /** Líneas `<clave>.1`, `<clave>.2`... que existan en los textos. */
+  private lineasCartel(clave: string) { const r: string[] = []; for (let i = 1; this.T(`${clave}.${i}`) !== `${clave}.${i}`; i++) r.push(...(i === 1 ? [this.T(`${clave}.${i}`)] : ['', ...this.capa.parte(this.T(`${clave}.${i}`), 240)])); return r; }
+  /** Final con nombre: música propia, páginas del final, créditos y vuelta al título. */
+  ultimoFinal: string | null = null;
+  private async final(id: string) {
+    this.ultimoFinal = id;
+    await this.funde(0); this.audio.musica('final_' + id); this.r.tinte = [0.25, 0.25, 0.3]; await this.funde(1);
+    this.cartel = [this.T(`final.${id}.titulo`)]; await this.clic();
+    for (let i = 1; this.T(`final.${id}.${i}`) !== `final.${id}.${i}`; i++) { this.cartel = [this.T(`final.${id}.titulo`), '', ...this.capa.parte(this.T(`final.${id}.${i}`), 240)]; await this.clic(); }
+    this.audio.musica('creditos');
+    for (let i = 1; this.T(`creditos.${i}`) !== `creditos.${i}`; i++) { this.cartel = [this.T('creditos.1'), '', ...(i > 1 ? this.capa.parte(this.T(`creditos.${i}`), 240) : [])]; await this.clic(); }
+    this.cartel = null; this.r.tinte = [1, 1, 1]; this.alTitulo();
   }
   private sincronizaVistaParcial() { /* al cambiar de pantalla la vista conserva lo ya mostrado */ }
 

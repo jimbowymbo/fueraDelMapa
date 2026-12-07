@@ -9,7 +9,8 @@
       "ir": "plaza"
      }
     ],
-    "ir": "fin"
+    "ir": "fin",
+    "si": "!acto4"
    },
    {
     "texto": "viaje.op.2",
@@ -18,7 +19,8 @@
       "ir": "encrucijada"
      }
     ],
-    "ir": "fin"
+    "ir": "fin",
+    "si": "!acto4"
    },
    {
     "texto": "viaje.op.3",
@@ -28,7 +30,7 @@
      }
     ],
     "ir": "fin",
-    "si": "trol_pagado"
+    "si": "trol_pagado&!acto4"
    },
    {
     "texto": "viaje.op.4",
@@ -38,7 +40,7 @@
      }
     ],
     "ir": "fin",
-    "si": "fulgencio_reducido"
+    "si": "fulgencio_reducido&!acto4"
    },
    {
     "texto": "viaje.op.ciudad",
@@ -48,7 +50,7 @@
      }
     ],
     "ir": "fin",
-    "si": "aduana"
+    "si": "aduana&!acto4"
    },
    {
     "texto": "viaje.op.cruce3",
@@ -58,7 +60,27 @@
      }
     ],
     "ir": "fin",
-    "si": "vista_cruce3"
+    "si": "vista_cruce3&!acto4"
+   },
+   {
+    "texto": "viaje.op.relojes",
+    "hacer": [
+     {
+      "ir": "plaza_relojes"
+     }
+    ],
+    "ir": "fin",
+    "si": "acto4&!acto5&vista_plaza_relojes"
+   },
+   {
+    "texto": "viaje.op.casilla",
+    "hacer": [
+     {
+      "ir": "casilla_salida"
+     }
+    ],
+    "ir": "fin",
+    "si": "acto5&vista_casilla_salida"
    },
    {
     "texto": "viaje.op.5",

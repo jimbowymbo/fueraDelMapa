@@ -8,7 +8,7 @@ from PIL import Image
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
 origen = sys.argv[1]; man = json.load(open(os.path.join(raiz, 'public', 'arte', 'manifiesto.json')))
 # alto lógico de cada criatura junto a un adulto de 48; el resto son personas
-BASE = {'trol': 66, 'golem': 74, 'gargola': 30, 'rana': 26, 'dragona': 40, 'fulgencio': 14, 'brocal': 38, 'herrera': 38, 'portero': 38, 'cerrajero': 38, 'fantasma': 48}
+BASE = {'trol': 66, 'golem': 74, 'gargola': 30, 'rana': 26, 'dragona': 40, 'fulgencio': 14, 'brocal': 38, 'herrera': 38, 'portero': 38, 'cerrajero': 38, 'fantasma': 48, 'perro': 30, 'peon': 36, 'liche': 52, 'albur': 50, 'tanteo': 44}
 ids = sys.argv[2:] or sorted(f[:-4] for f in os.listdir(origen) if f.endswith('.png') )
 def recorta(ruta):
     im = np.array(Image.open(ruta).convert('RGB')).astype(np.float32); r, g, b = im[..., 0], im[..., 1], im[..., 2]

@@ -1,0 +1,162 @@
+{
+ "id": "archivo_actas",
+ "nombre": "archivo_actas.nombre",
+ "fondo": "fondo_archivo_actas",
+ "mascara": "mascara_archivo_actas",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 150,
+  "e0": 0.854,
+  "y1": 198,
+  "e1": 1.239
+ },
+ "entradas": {
+  "notaria": {
+   "x": 290,
+   "y": 158,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "escalera",
+   "nombre": "archivo_actas.escalera.nombre",
+   "rect": [
+    200,
+    25,
+    45,
+    130
+   ],
+   "ir": [
+    222,
+    157
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "archivo_actas.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:acta_sellada",
+     "entonces": [
+      {
+       "decir": "archivo_actas.2"
+      }
+     ],
+     "sino": [
+      {
+       "si": "indice_leido",
+       "entonces": [
+        {
+         "sonido": "golpe"
+        },
+        {
+         "decir": "archivo_actas.3"
+        },
+        {
+         "anim": "coger"
+        },
+        {
+         "dar": "acta_sellada"
+        },
+        {
+         "decir": "archivo_actas.4"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "archivo_actas.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "indice",
+   "nombre": "archivo_actas.indice.nombre",
+   "rect": [
+    105,
+    20,
+    80,
+    110
+   ],
+   "ir": [
+    113,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "archivo_actas.6"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "set": "indice_leido"
+     },
+     {
+      "decir": "archivo_actas.7"
+     },
+     {
+      "decir": "archivo_actas.8",
+      "quien": "fulgencio"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "mesa",
+   "nombre": "archivo_actas.mesa.nombre",
+   "rect": [
+    110,
+    100,
+    80,
+    55
+   ],
+   "ir": [
+    143,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "archivo_actas.9"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salir",
+   "nombre": "archivo_actas.salir.nombre",
+   "rect": [
+    280,
+    90,
+    35,
+    65
+   ],
+   "ir": [
+    297,
+    157
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "archivo_actas.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "notaria"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

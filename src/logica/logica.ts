@@ -29,7 +29,8 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('muerte' in c) throw new Muerte(c.muerte);
     else if ('anim' in c) ev.push({ t: 'anim', id: c.anim });
     else if ('esperar' in c) ev.push({ t: 'esperar', ms: c.esperar });
-    else if ('fin' in c) { s.vars.fin_porcion = true; ev.push({ t: 'fin' }); }
+    else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
+    else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
   }
 }
 function alEntrar(d: Datos, s: Estado, ev: Evento[]) { const p = d.pantallas[s.pantalla]; if (p.alEntrar) ejecutar(d, s, p.alEntrar, ev); }

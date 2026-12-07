@@ -1,0 +1,265 @@
+{
+ "id": "mesa",
+ "nombre": "mesa.nombre",
+ "fondo": "fondo_mesa",
+ "mascara": "mascara_mesa",
+ "musica": "mesa",
+ "escala": {
+  "y0": 150,
+  "e0": 0.708,
+  "y1": 198,
+  "e1": 1.027
+ },
+ "entradas": {
+  "balcon_mundo": {
+   "x": 300,
+   "y": 172,
+   "dir": "der"
+  },
+  "bajo_mesa": {
+   "x": 85,
+   "y": 185,
+   "dir": "der"
+  },
+  "cubilete": {
+   "x": 250,
+   "y": 160,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "tapete",
+   "nombre": "mesa.tapete.nombre",
+   "rect": [
+    40,
+    80,
+    240,
+    40
+   ],
+   "ir": [
+    176,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mesa.1"
+    }
+   ],
+   "con": {
+    "acta_sellada": [
+     {
+      "si": "giro3&tiene:acta_brocal&tiene:acta_lirio&tiene:acta_sellada&tiene:confesion&tiene:contrasello&!orsolo_2",
+      "entonces": [
+       {
+        "dialogo": "final_rebelde"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "mesa.2"
+       },
+       {
+        "si": "orsolo_2",
+        "entonces": [
+         {
+          "decir": "mesa.3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "confesion": [
+     {
+      "si": "giro3&tiene:acta_brocal&tiene:acta_lirio&tiene:acta_sellada&tiene:confesion&tiene:contrasello&!orsolo_2",
+      "entonces": [
+       {
+        "dialogo": "final_rebelde"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "mesa.4"
+       }
+      ]
+     }
+    ],
+    "fulgencio": [
+     {
+      "si": "tiene:sales&tiene:sello_original&tiene:impreso_cesion&vera_1",
+      "entonces": [
+       {
+        "dialogo": "final_comico"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "mesa.5"
+       },
+       {
+        "si": "vera_1",
+        "entonces": [
+         {
+          "decir": "mesa.6"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "mesa.7"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "dados",
+   "nombre": "mesa.dados.nombre",
+   "rect": [
+    148,
+    75,
+    45,
+    25
+   ],
+   "ir": [
+    176,
+    156
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "mesa.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "mesa.9"
+    },
+    {
+     "sonido": "golpe"
+    },
+    {
+     "muerte": "mesa.muerte"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "sillas",
+   "nombre": "mesa.sillas.nombre",
+   "rect": [
+    80,
+    45,
+    155,
+    40
+   ],
+   "ir": [
+    176,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mesa.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "bajo",
+   "nombre": "mesa.bajo.nombre",
+   "rect": [
+    60,
+    120,
+    50,
+    70
+   ],
+   "ir": [
+    85,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mesa.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "bajo_mesa"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "cubilete",
+   "nombre": "mesa.cubilete.nombre",
+   "rect": [
+    235,
+    60,
+    40,
+    40
+   ],
+   "ir": [
+    288,
+    148
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mesa.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cubilete"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "balcon",
+   "nombre": "mesa.balcon.nombre",
+   "rect": [
+    290,
+    120,
+    30,
+    40
+   ],
+   "ir": [
+    305,
+    162
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mesa.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "balcon_mundo"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_mesa",
+   "entonces": [
+    {
+     "set": "vista_mesa"
+    },
+    {
+     "decir": "mesa.14"
+    }
+   ]
+  }
+ ]
+}

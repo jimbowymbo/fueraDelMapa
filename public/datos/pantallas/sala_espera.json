@@ -1,0 +1,167 @@
+{
+ "id": "sala_espera",
+ "nombre": "sala_espera.nombre",
+ "fondo": "fondo_sala_espera",
+ "mascara": "mascara_sala_espera",
+ "musica": "mesa",
+ "escala": {
+  "y0": 125,
+  "e0": 0.479,
+  "y1": 198,
+  "e1": 0.695
+ },
+ "entradas": {
+  "casilla_salida": {
+   "x": 25,
+   "y": 140,
+   "dir": "izq"
+  },
+  "almacen_tiradas": {
+   "x": 300,
+   "y": 145,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "atril",
+   "nombre": "sala_espera.atril.nombre",
+   "rect": [
+    145,
+    90,
+    25,
+    48
+   ],
+   "ir": [
+    157,
+    140
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "sala_espera.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:ficha",
+     "entonces": [
+      {
+       "decir": "sala_espera.2"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "ficha"
+      },
+      {
+       "decir": "sala_espera.3"
+      },
+      {
+       "decir": "sala_espera.4",
+       "quien": "fulgencio"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "casilleros",
+   "nombre": "sala_espera.casilleros.nombre",
+   "rect": [
+    100,
+    50,
+    110,
+    60
+   ],
+   "ir": [
+    143,
+    124
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "sala_espera.5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "planta",
+   "nombre": "sala_espera.planta.nombre",
+   "rect": [
+    240,
+    65,
+    35,
+    55
+   ],
+   "ir": [
+    256,
+    124
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "sala_espera.6"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "almacen",
+   "nombre": "sala_espera.almacen.nombre",
+   "rect": [
+    285,
+    45,
+    35,
+    85
+   ],
+   "ir": [
+    302,
+    132
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "sala_espera.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "almacen_tiradas"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "casilla",
+   "nombre": "sala_espera.casilla.nombre",
+   "rect": [
+    10,
+    40,
+    25,
+    85
+   ],
+   "ir": [
+    22,
+    127
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "sala_espera.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "casilla_salida"
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

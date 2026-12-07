@@ -1,0 +1,53 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "relD.op.1",
+    "hacer": [
+     {
+      "decir": "relD.1"
+     },
+     {
+      "decir": "relD.2",
+      "quien": "fulgencio"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "relD.op.2",
+    "hacer": [
+     {
+      "decir": "relD.1"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "relD.op.3",
+    "hacer": [
+     {
+      "sonido": "campana"
+     },
+     {
+      "set": "hora_oficina"
+     },
+     {
+      "decir": "relD.3"
+     },
+     {
+      "decir": "relD.4"
+     }
+    ],
+    "ir": "fin",
+    "si": "hora_vista&!hora_oficina"
+   },
+   {
+    "texto": "relD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

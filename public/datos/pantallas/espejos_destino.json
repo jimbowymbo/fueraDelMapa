@@ -1,0 +1,163 @@
+{
+ "id": "espejos_destino",
+ "nombre": "espejos_destino.nombre",
+ "fondo": "fondo_espejos_destino",
+ "mascara": "mascara_espejos_destino",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 160,
+  "e0": 0.792,
+  "y1": 198,
+  "e1": 1.148
+ },
+ "entradas": {
+  "ascensor": {
+   "x": 20,
+   "y": 175,
+   "dir": "arriba"
+  },
+  "antecamara": {
+   "x": 300,
+   "y": 175,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "espejos",
+   "nombre": "espejos_destino.espejos.nombre",
+   "rect": [
+    60,
+    78,
+    200,
+    75
+   ],
+   "ir": [
+    159,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "espejos_destino.1"
+    }
+   ],
+   "con": {
+    "catalejo_roto": [
+     {
+      "si": "espejo_puerta",
+      "entonces": [
+       {
+        "decir": "espejos_destino.2"
+       }
+      ],
+      "sino": [
+       {
+        "set": "espejo_puerta"
+       },
+       {
+        "decir": "espejos_destino.3"
+       },
+       {
+        "decir": "espejos_destino.4"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "vacio",
+   "nombre": "espejos_destino.vacio.nombre",
+   "rect": [
+    140,
+    78,
+    40,
+    70
+   ],
+   "ir": [
+    154,
+    156
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "espejos_destino.5"
+    },
+    {
+     "decir": "espejos_destino.6"
+    }
+   ],
+   "usar": [
+    {
+     "si": "espejo_puerta",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "decir": "espejos_destino.7"
+      },
+      {
+       "ir": "antecamara"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "espejos_destino.8"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "fulgencio_espejo",
+   "nombre": "espejos_destino.fulgencio_espejo.nombre",
+   "rect": [
+    192,
+    82,
+    32,
+    65
+   ],
+   "ir": [
+    201,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "espejos_destino.9"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "ascensor",
+   "nombre": "espejos_destino.ascensor.nombre",
+   "rect": [
+    0,
+    75,
+    35,
+    85
+   ],
+   "ir": [
+    17,
+    162
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "espejos_destino.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "ascensor"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

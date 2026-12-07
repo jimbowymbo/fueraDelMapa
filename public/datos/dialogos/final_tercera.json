@@ -1,0 +1,27 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "fTer.op.1",
+    "hacer": [
+     {
+      "decir": "fTer.1"
+     },
+     {
+      "decir": "fTer.2"
+     },
+     {
+      "fin": "tercera"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "fTer.op.2",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

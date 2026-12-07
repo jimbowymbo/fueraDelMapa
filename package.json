@@ -13,7 +13,9 @@
     "test:color": "tsx herramientas/prueba-color.ts",
     "test": "tsc --noEmit && npm run verifica",
     "verifica:acto3": "ETAPA=2 tsx herramientas/verifica.ts",
-    "verifica:completo": "npm run verifica && npm run verifica:acto3"
+    "verifica:completo": "npm run verifica && npm run verifica:acto3 && npm run verifica:acto4 && npm run verifica:acto5",
+    "verifica:acto4": "ETAPA=3 tsx herramientas/verifica.ts",
+    "verifica:acto5": "ETAPA=4 tsx herramientas/verifica.ts"
   },
   "dependencies": {
     "three": "0.187.0"

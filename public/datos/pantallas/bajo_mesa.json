@@ -1,0 +1,151 @@
+{
+ "id": "bajo_mesa",
+ "nombre": "bajo_mesa.nombre",
+ "fondo": "fondo_bajo_mesa",
+ "mascara": "mascara_bajo_mesa",
+ "musica": "mesa",
+ "escala": {
+  "y0": 130,
+  "e0": 0.521,
+  "y1": 198,
+  "e1": 0.755
+ },
+ "entradas": {
+  "mesa": {
+   "x": 20,
+   "y": 150,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "mecanismo",
+   "nombre": "bajo_mesa.mecanismo.nombre",
+   "rect": [
+    95,
+    70,
+    25,
+    65
+   ],
+   "ir": [
+    107,
+    137
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "bajo_mesa.1"
+    }
+   ],
+   "con": {
+    "tirada": [
+     {
+      "si": "tiene:llave_cienaga&tiene:llave_montana&tiene:llave_olvidanza&tiene:tirada&orsolo_1",
+      "entonces": [
+       {
+        "dialogo": "final_heroico"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "bajo_mesa.2"
+       },
+       {
+        "si": "!orsolo_1",
+        "entonces": [
+         {
+          "decir": "bajo_mesa.3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "llave_cienaga": [
+     {
+      "decir": "bajo_mesa.4"
+     }
+    ],
+    "llave_montana": [
+     {
+      "decir": "bajo_mesa.5"
+     }
+    ],
+    "llave_olvidanza": [
+     {
+      "decir": "bajo_mesa.6"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "chicles",
+   "nombre": "bajo_mesa.chicles.nombre",
+   "rect": [
+    80,
+    20,
+    175,
+    50
+   ],
+   "ir": [
+    188,
+    128
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "bajo_mesa.7"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "piezas",
+   "nombre": "bajo_mesa.piezas.nombre",
+   "rect": [
+    205,
+    135,
+    75,
+    45
+   ],
+   "ir": [
+    242,
+    182
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "bajo_mesa.8"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "subir",
+   "nombre": "bajo_mesa.subir.nombre",
+   "rect": [
+    0,
+    95,
+    30,
+    50
+   ],
+   "ir": [
+    15,
+    147
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "bajo_mesa.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mesa"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

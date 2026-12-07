@@ -1,0 +1,164 @@
+{
+ "id": "tronera",
+ "nombre": "tronera.nombre",
+ "fondo": "fondo_tronera",
+ "mascara": "mascara_tronera",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 155,
+  "e0": 0.771,
+  "y1": 198,
+  "e1": 1.118
+ },
+ "entradas": {
+  "camara_durmiente": {
+   "x": 15,
+   "y": 170,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "escalera",
+   "nombre": "tronera.escalera.nombre",
+   "rect": [
+    150,
+    35,
+    95,
+    130
+   ],
+   "ir": [
+    197,
+    167
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "tronera.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "escalera_tronera",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "decir": "tronera.2"
+      },
+      {
+       "ir": "umbral"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "tronera.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "escalera_tronera",
+      "entonces": [
+       {
+        "decir": "tronera.4"
+       }
+      ],
+      "sino": [
+       {
+        "si": "tiene:acta_sellada",
+        "entonces": [
+         {
+          "si": "tiene:tinta",
+          "entonces": [
+           {
+            "anim": "coger"
+           },
+           {
+            "sonido": "pluma"
+           },
+           {
+            "set": "escalera_tronera"
+           },
+           {
+            "decir": "tronera.5"
+           },
+           {
+            "decir": "tronera.6"
+           },
+           {
+            "decir": "tronera.7",
+            "quien": "fulgencio"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "tronera.8"
+           }
+          ]
+         }
+        ],
+        "sino": [
+         {
+          "decir": "tronera.9"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "motas",
+   "nombre": "tronera.motas.nombre",
+   "rect": [
+    120,
+    0,
+    90,
+    60
+   ],
+   "ir": [
+    116,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "tronera.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salir",
+   "nombre": "tronera.salir.nombre",
+   "rect": [
+    0,
+    105,
+    30,
+    55
+   ],
+   "ir": [
+    15,
+    162
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "tronera.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "camara_durmiente"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

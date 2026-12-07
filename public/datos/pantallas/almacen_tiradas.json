@@ -1,0 +1,139 @@
+{
+ "id": "almacen_tiradas",
+ "nombre": "almacen_tiradas.nombre",
+ "fondo": "fondo_almacen_tiradas",
+ "mascara": "mascara_almacen_tiradas",
+ "musica": "mesa",
+ "escala": {
+  "y0": 148,
+  "e0": 0.771,
+  "y1": 198,
+  "e1": 1.118
+ },
+ "entradas": {
+  "sala_espera": {
+   "x": 60,
+   "y": 155,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "mostrador",
+   "nombre": "almacen_tiradas.mostrador.nombre",
+   "rect": [
+    205,
+    85,
+    65,
+    90
+   ],
+   "ir": [
+    237,
+    177
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "almacen_tiradas.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:tirada",
+     "entonces": [
+      {
+       "decir": "almacen_tiradas.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "almacen_tiradas.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "ficha": [
+     {
+      "si": "tiene:tirada",
+      "entonces": [
+       {
+        "decir": "almacen_tiradas.4"
+       }
+      ],
+      "sino": [
+       {
+        "sonido": "campana"
+       },
+       {
+        "dar": "tirada"
+       },
+       {
+        "decir": "almacen_tiradas.5"
+       },
+       {
+        "decir": "almacen_tiradas.6"
+       },
+       {
+        "decir": "almacen_tiradas.7"
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "almacen_tiradas.8"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "tarros",
+   "nombre": "almacen_tiradas.tarros.nombre",
+   "rect": [
+    105,
+    0,
+    215,
+    110
+   ],
+   "ir": [
+    175,
+    149
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "almacen_tiradas.9"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salir",
+   "nombre": "almacen_tiradas.salir.nombre",
+   "rect": [
+    40,
+    0,
+    60,
+    150
+   ],
+   "ir": [
+    70,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "almacen_tiradas.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "sala_espera"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

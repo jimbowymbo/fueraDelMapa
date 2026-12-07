@@ -1,0 +1,139 @@
+{
+ "id": "puerta_ciudadela",
+ "nombre": "puerta_ciudadela.nombre",
+ "fondo": "fondo_puerta_ciudadela",
+ "mascara": "mascara_puerta_ciudadela",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 140,
+  "e0": 0.812,
+  "y1": 198,
+  "e1": 1.178
+ },
+ "entradas": {
+  "lago_negro": {
+   "x": 70,
+   "y": 178,
+   "dir": "der"
+  },
+  "plaza_relojes": {
+   "x": 165,
+   "y": 148,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "gargola",
+   "nombre": "puerta_ciudadela.gargola.nombre",
+   "rect": [
+    202,
+    40,
+    28,
+    40
+   ],
+   "ir": [
+    162,
+    136
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudadela.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "gargola_n"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "puerta",
+   "nombre": "puerta_ciudadela.puerta.nombre",
+   "rect": [
+    143,
+    55,
+    50,
+    85
+   ],
+   "ir": [
+    168,
+    142
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudadela.2"
+    }
+   ],
+   "usar": [
+    {
+     "si": "registrado",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "plaza_relojes"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puerta_ciudadela.3"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "sello",
+   "nombre": "puerta_ciudadela.sello.nombre",
+   "rect": [
+    150,
+    15,
+    35,
+    30
+   ],
+   "ir": [
+    128,
+    136
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudadela.4"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "muelle",
+   "nombre": "puerta_ciudadela.muelle.nombre",
+   "rect": [
+    10,
+    115,
+    110,
+    50
+   ],
+   "ir": [
+    65,
+    167
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puerta_ciudadela.5"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "lago_negro"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

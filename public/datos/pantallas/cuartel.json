@@ -1,0 +1,243 @@
+{
+ "id": "cuartel",
+ "nombre": "cuartel.nombre",
+ "fondo": "fondo_cuartel",
+ "mascara": "mascara_cuartel",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 140,
+  "e0": 0.792,
+  "y1": 198,
+  "e1": 1.148
+ },
+ "entradas": {
+  "plaza_relojes": {
+   "x": 15,
+   "y": 175,
+   "dir": "der"
+  },
+  "retratos": {
+   "x": 295,
+   "y": 165,
+   "dir": "izq"
+  },
+  "cuarto_mapas": {
+   "x": 45,
+   "y": 152,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "taquilla",
+   "nombre": "cuartel.taquilla.nombre",
+   "rect": [
+    110,
+    85,
+    30,
+    55
+   ],
+   "ir": [
+    125,
+    142
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "cuartel.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "taquilla_abierta",
+     "entonces": [
+      {
+       "decir": "cuartel.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cuartel.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "insignia": [
+     {
+      "si": "taquilla_abierta",
+      "entonces": [
+       {
+        "decir": "cuartel.4"
+       }
+      ],
+      "sino": [
+       {
+        "sonido": "puerta"
+       },
+       {
+        "set": "taquilla_abierta"
+       },
+       {
+        "dar": "carta_blanco"
+       },
+       {
+        "decir": "cuartel.5"
+       },
+       {
+        "decir": "cuartel.6"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "banderas",
+   "nombre": "cuartel.banderas.nombre",
+   "rect": [
+    180,
+    25,
+    40,
+    50
+   ],
+   "ir": [
+    164,
+    136
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cuartel.7"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "literas",
+   "nombre": "cuartel.literas.nombre",
+   "rect": [
+    165,
+    75,
+    130,
+    75
+   ],
+   "ir": [
+    230,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cuartel.8"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "mapas",
+   "nombre": "cuartel.mapas.nombre",
+   "rect": [
+    28,
+    65,
+    25,
+    80
+   ],
+   "ir": [
+    44,
+    148
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cuartel.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:confesion",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "cuarto_mapas"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cuartel.10"
+      }
+     ]
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "retratos",
+   "nombre": "cuartel.retratos.nombre",
+   "rect": [
+    300,
+    60,
+    20,
+    90
+   ],
+   "ir": [
+    303,
+    159
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cuartel.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "retratos"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "plaza",
+   "nombre": "cuartel.plaza.nombre",
+   "rect": [
+    0,
+    140,
+    20,
+    58
+   ],
+   "ir": [
+    10,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cuartel.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_relojes"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_cuartel",
+   "entonces": [
+    {
+     "set": "vista_cuartel"
+    },
+    {
+     "decir": "cuartel.13"
+    }
+   ]
+  }
+ ]
+}

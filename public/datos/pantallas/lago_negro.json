@@ -1,0 +1,254 @@
+{
+ "id": "lago_negro",
+ "nombre": "lago_negro.nombre",
+ "fondo": "fondo_lago_negro",
+ "mascara": "mascara_lago_negro",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 115,
+  "e0": 0.417,
+  "y1": 198,
+  "e1": 0.604
+ },
+ "entradas": {
+  "grieta": {
+   "x": 30,
+   "y": 180,
+   "dir": "der"
+  },
+  "puerta_ciudadela": {
+   "x": 290,
+   "y": 148,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "esqueleto",
+   "nombre": "lago_negro.esqueleto.nombre",
+   "rect": [
+    198,
+    116,
+    14,
+    22
+   ],
+   "ir": [
+    188,
+    138
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "lago_negro.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "esqueleto"
+    }
+   ],
+   "con": {
+    "etiqueta_lago_escrita": [
+     {
+      "si": "facturado",
+      "entonces": [
+       {
+        "decir": "lago_negro.2"
+       }
+      ],
+      "sino": [
+       {
+        "quitar": "etiqueta_lago_escrita"
+       },
+       {
+        "set": "facturado"
+       },
+       {
+        "decir": "lago_negro.3"
+       },
+       {
+        "decir": "lago_negro.4",
+        "quien": "esqueleto"
+       },
+       {
+        "decir": "lago_negro.5",
+        "quien": "fulgencio"
+       },
+       {
+        "decir": "lago_negro.6",
+        "quien": "esqueleto"
+       }
+      ]
+     }
+    ],
+    "etiqueta_lago": [
+     {
+      "decir": "lago_negro.7",
+      "quien": "esqueleto"
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "lago_negro.8",
+      "quien": "esqueleto"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "barca",
+   "nombre": "lago_negro.barca.nombre",
+   "rect": [
+    128,
+    112,
+    70,
+    45
+   ],
+   "ir": [
+    163,
+    159
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "lago_negro.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "facturado",
+     "entonces": [
+      {
+       "sonido": "agua"
+      },
+      {
+       "decir": "lago_negro.10"
+      },
+      {
+       "ir": "puerta_ciudadela"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "lago_negro.11",
+       "quien": "esqueleto"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "lago",
+   "nombre": "lago_negro.lago.nombre",
+   "rect": [
+    10,
+    80,
+    190,
+    40
+   ],
+   "ir": [
+    71,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "lago_negro.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "fortaleza",
+   "nombre": "lago_negro.fortaleza.nombre",
+   "rect": [
+    95,
+    15,
+    85,
+    60
+   ],
+   "ir": [
+    164,
+    112
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "lago_negro.13"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "farol",
+   "nombre": "lago_negro.farol.nombre",
+   "rect": [
+    200,
+    80,
+    20,
+    60
+   ],
+   "ir": [
+    210,
+    142
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "lago_negro.14"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "volver",
+   "nombre": "lago_negro.volver.nombre",
+   "rect": [
+    0,
+    40,
+    40,
+    45
+   ],
+   "ir": [
+    36,
+    156
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "lago_negro.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "grieta"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "esqueleto",
+   "arte": "pnj_esqueleto",
+   "x": 205,
+   "y": 138,
+   "color": 252
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_lago_negro",
+   "entonces": [
+    {
+     "set": "vista_lago_negro"
+    },
+    {
+     "decir": "lago_negro.16"
+    }
+   ]
+  }
+ ]
+}

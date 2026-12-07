@@ -1,0 +1,136 @@
+{
+ "id": "jardin_hongos",
+ "nombre": "jardin_hongos.nombre",
+ "fondo": "fondo_jardin_hongos",
+ "mascara": "mascara_jardin_hongos",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 92,
+  "e0": 0.4,
+  "y1": 198,
+  "e1": 0.58
+ },
+ "entradas": {
+  "acueducto": {
+   "x": 50,
+   "y": 125,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "hongo",
+   "nombre": "jardin_hongos.hongo.nombre",
+   "rect": [
+    130,
+    58,
+    65,
+    55
+   ],
+   "ir": [
+    162,
+    115
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "jardin_hongos.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "hongo_cogido",
+     "entonces": [
+      {
+       "decir": "jardin_hongos.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "jardin_hongos.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "mascara": [
+     {
+      "si": "hongo_cogido",
+      "entonces": [
+       {
+        "decir": "jardin_hongos.4"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "set": "hongo_cogido"
+       },
+       {
+        "dar": "hongo"
+       },
+       {
+        "decir": "jardin_hongos.5"
+       }
+      ]
+     }
+    ],
+    "cincel": [
+     {
+      "decir": "jardin_hongos.6"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "setas",
+   "nombre": "jardin_hongos.setas.nombre",
+   "rect": [
+    180,
+    25,
+    110,
+    80
+   ],
+   "ir": [
+    234,
+    108
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "jardin_hongos.7"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salir",
+   "nombre": "jardin_hongos.salir.nombre",
+   "rect": [
+    20,
+    35,
+    55,
+    85
+   ],
+   "ir": [
+    47,
+    122
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "jardin_hongos.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "acueducto"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

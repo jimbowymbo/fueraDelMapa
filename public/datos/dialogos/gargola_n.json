@@ -1,0 +1,69 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "garN.op.1",
+    "hacer": [
+     {
+      "decir": "garN.1",
+      "quien": "gargola_n"
+     },
+     {
+      "decir": "garN.2"
+     },
+     {
+      "decir": "garN.3",
+      "quien": "gargola_n"
+     },
+     {
+      "decir": "garN.4"
+     },
+     {
+      "decir": "garN.5",
+      "quien": "gargola_n"
+     },
+     {
+      "set": "registrado"
+     },
+     {
+      "sonido": "puerta"
+     }
+    ],
+    "si": "!registrado"
+   },
+   {
+    "texto": "garN.op.2",
+    "hacer": [
+     {
+      "decir": "garN.6",
+      "quien": "gargola_n"
+     },
+     {
+      "decir": "garN.7",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "garN.8",
+      "quien": "gargola_n"
+     }
+    ],
+    "si": "registrado"
+   },
+   {
+    "texto": "garN.op.3",
+    "hacer": [
+     {
+      "decir": "garN.9",
+      "quien": "gargola_n"
+     }
+    ]
+   },
+   {
+    "texto": "garN.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

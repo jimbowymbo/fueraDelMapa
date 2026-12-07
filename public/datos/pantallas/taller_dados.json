@@ -1,0 +1,127 @@
+{
+ "id": "taller_dados",
+ "nombre": "taller_dados.nombre",
+ "fondo": "fondo_taller_dados",
+ "mascara": "mascara_taller_dados",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 140,
+  "e0": 0.771,
+  "y1": 198,
+  "e1": 1.118
+ },
+ "entradas": {
+  "acueducto": {
+   "x": 60,
+   "y": 145,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "torno",
+   "nombre": "taller_dados.torno.nombre",
+   "rect": [
+    140,
+    85,
+    100,
+    70
+   ],
+   "ir": [
+    190,
+    157
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "taller_dados.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "viruta_cogida",
+     "entonces": [
+      {
+       "decir": "taller_dados.2"
+      }
+     ],
+     "sino": [
+      {
+       "si": "agua_desviada",
+       "entonces": [
+        {
+         "sonido": "golpe"
+        },
+        {
+         "anim": "coger"
+        },
+        {
+         "set": "viruta_cogida"
+        },
+        {
+         "dar": "viruta"
+        },
+        {
+         "decir": "taller_dados.3"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "taller_dados.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "dados",
+   "nombre": "taller_dados.dados.nombre",
+   "rect": [
+    120,
+    35,
+    45,
+    90
+   ],
+   "ir": [
+    133,
+    136
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "taller_dados.5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salir",
+   "nombre": "taller_dados.salir.nombre",
+   "rect": [
+    35,
+    35,
+    50,
+    95
+   ],
+   "ir": [
+    56,
+    136
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "taller_dados.6"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "acueducto"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

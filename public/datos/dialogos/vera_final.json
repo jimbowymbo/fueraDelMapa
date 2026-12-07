@@ -1,0 +1,51 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "verF.op.1",
+    "hacer": [
+     {
+      "si": "vera_3",
+      "entonces": [
+       {
+        "decir": "verF.1",
+        "quien": "vera"
+       },
+       {
+        "set": "vera_aliada"
+       }
+      ],
+      "sino": [
+       {
+        "si": "vera_1",
+        "entonces": [
+         {
+          "decir": "verF.2",
+          "quien": "vera"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "verF.3",
+          "quien": "vera"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "texto": "verF.op.2",
+    "hacer": [
+     {
+      "decir": "verF.4",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

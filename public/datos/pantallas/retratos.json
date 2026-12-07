@@ -1,0 +1,136 @@
+{
+ "id": "retratos",
+ "nombre": "retratos.nombre",
+ "fondo": "fondo_retratos",
+ "mascara": "mascara_retratos",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 142,
+  "e0": 0.812,
+  "y1": 198,
+  "e1": 1.178
+ },
+ "entradas": {
+  "cuartel": {
+   "x": 40,
+   "y": 155,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cuadro",
+   "nombre": "retratos.cuadro.nombre",
+   "rect": [
+    125,
+    25,
+    70,
+    95
+   ],
+   "ir": [
+    142,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "retratos.1"
+    },
+    {
+     "decir": "retratos.2"
+    }
+   ],
+   "con": {
+    "polvo": [
+     {
+      "decir": "retratos.3"
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "retratos.4"
+     },
+     {
+      "set": "hora_vista"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "reloj",
+   "nombre": "retratos.reloj.nombre",
+   "rect": [
+    148,
+    78,
+    22,
+    65
+   ],
+   "ir": [
+    159,
+    145
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "retratos.5"
+    },
+    {
+     "set": "hora_vista"
+    },
+    {
+     "decir": "retratos.6",
+     "quien": "fulgencio"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "alfombra",
+   "nombre": "retratos.alfombra.nombre",
+   "rect": [
+    110,
+    145,
+    110,
+    53
+   ],
+   "ir": [
+    165,
+    199
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "retratos.7"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "salir",
+   "nombre": "retratos.salir.nombre",
+   "rect": [
+    25,
+    70,
+    30,
+    80
+   ],
+   "ir": [
+    40,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "retratos.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cuartel"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

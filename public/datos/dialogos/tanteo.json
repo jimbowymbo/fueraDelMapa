@@ -1,0 +1,30 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "tanD.op.1",
+    "hacer": [
+     {
+      "decir": "tanD.1",
+      "quien": "tanteo"
+     }
+    ]
+   },
+   {
+    "texto": "tanD.op.2",
+    "hacer": [
+     {
+      "decir": "tanD.2",
+      "quien": "tanteo"
+     }
+    ]
+   },
+   {
+    "texto": "tanD.op.3",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

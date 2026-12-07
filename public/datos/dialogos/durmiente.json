@@ -1,0 +1,69 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "durD.op.1",
+    "hacer": [
+     {
+      "decir": "durD.1"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "durD.op.2",
+    "hacer": [
+     {
+      "decir": "durD.2"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "durD.op.3",
+    "hacer": [
+     {
+      "sonido": "campana"
+     },
+     {
+      "decir": "durD.3"
+     },
+     {
+      "decir": "durD.4",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.5",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.6",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.7"
+     },
+     {
+      "decir": "durD.8",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.9",
+      "quien": "fulgencio"
+     },
+     {
+      "set": "giro3"
+     }
+    ],
+    "ir": "fin",
+    "si": "nombre_amaro"
+   },
+   {
+    "texto": "durD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

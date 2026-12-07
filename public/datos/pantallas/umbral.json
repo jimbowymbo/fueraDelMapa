@@ -1,0 +1,754 @@
+{
+ "id": "umbral",
+ "nombre": "umbral.nombre",
+ "fondo": "fondo_umbral",
+ "mascara": "mascara_umbral",
+ "musica": "mesa",
+ "escala": {
+  "y0": 108,
+  "e0": 0.4,
+  "y1": 190,
+  "e1": 0.58
+ },
+ "entradas": {
+  "tronera": {
+   "x": 115,
+   "y": 165,
+   "dir": "der"
+  },
+  "casilla_salida": {
+   "x": 165,
+   "y": 112,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "peon",
+   "nombre": "umbral.peon.nombre",
+   "rect": [
+    60,
+    75,
+    40,
+    60
+   ],
+   "ir": [
+    92,
+    140
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "umbral.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "peon"
+    }
+   ],
+   "con": {
+    "turno_mesa_9": [
+     {
+      "quitar": "turno_mesa_9"
+     },
+     {
+      "set": "turno_atendido"
+     },
+     {
+      "sonido": "campana"
+     },
+     {
+      "decir": "umbral.2",
+      "quien": "peon"
+     },
+     {
+      "decir": "umbral.3",
+      "quien": "peon"
+     }
+    ],
+    "turno_mesa": [
+     {
+      "decir": "umbral.4",
+      "quien": "peon"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "dispensador",
+   "nombre": "umbral.dispensador.nombre",
+   "rect": [
+    80,
+    110,
+    18,
+    15
+   ],
+   "ir": [
+    96,
+    120
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "umbral.5"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:turno_mesa|tiene:turno_mesa_9|turno_atendido",
+     "entonces": [
+      {
+       "decir": "umbral.6"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "turno_mesa"
+      },
+      {
+       "decir": "umbral.7"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "cartas",
+   "nombre": "umbral.cartas.nombre",
+   "rect": [
+    115,
+    20,
+    105,
+    75
+   ],
+   "ir": [
+    156,
+    108
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "umbral.8"
+    }
+   ],
+   "usar": [
+    {
+     "si": "turno_atendido",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "casilla_salida"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "umbral.9"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "nubes",
+   "nombre": "umbral.nubes.nombre",
+   "rect": [
+    0,
+    160,
+    320,
+    38
+   ],
+   "ir": [
+    148,
+    187
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "umbral.10"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "bajar",
+   "nombre": "umbral.bajar.nombre",
+   "rect": [
+    0,
+    120,
+    25,
+    50
+   ],
+   "ir": [
+    92,
+    140
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "umbral.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "tronera"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!acto5",
+   "entonces": [
+    {
+     "set": "acto5"
+    },
+    {
+     "cartel": "acto5"
+    },
+    {
+     "decir": "umbral.12"
+    },
+    {
+     "decir": "umbral.13",
+     "quien": "fulgencio"
+    }
+   ]
+  },
+  {
+   "si": "v1_favor",
+   "entonces": [
+    {
+     "si": "v2_favor",
+     "entonces": [
+      {
+       "si": "v3_favor",
+       "entonces": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "sino": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "sino": [
+      {
+       "si": "v3_favor",
+       "entonces": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "sino": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sino": [
+    {
+     "si": "v2_favor",
+     "entonces": [
+      {
+       "si": "v3_favor",
+       "entonces": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "sino": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "sino": [
+      {
+       "si": "v3_favor",
+       "entonces": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": true
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "sino": [
+        {
+         "si": "v4_favor",
+         "entonces": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ],
+         "sino": [
+          {
+           "si": "v5_favor",
+           "entonces": [
+            {
+             "set": "vera_1",
+             "valor": true
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ],
+           "sino": [
+            {
+             "set": "vera_1",
+             "valor": false
+            },
+            {
+             "set": "vera_3",
+             "valor": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "si": "o1_favor",
+   "entonces": [
+    {
+     "si": "o2_favor",
+     "entonces": [
+      {
+       "set": "orsolo_1",
+       "valor": true
+      },
+      {
+       "set": "orsolo_2",
+       "valor": true
+      }
+     ],
+     "sino": [
+      {
+       "set": "orsolo_1",
+       "valor": true
+      },
+      {
+       "set": "orsolo_2",
+       "valor": false
+      }
+     ]
+    }
+   ],
+   "sino": [
+    {
+     "si": "o2_favor",
+     "entonces": [
+      {
+       "set": "orsolo_1",
+       "valor": true
+      },
+      {
+       "set": "orsolo_2",
+       "valor": false
+      }
+     ],
+     "sino": [
+      {
+       "set": "orsolo_1",
+       "valor": false
+      },
+      {
+       "set": "orsolo_2",
+       "valor": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "id": "cuarto_mapas",
+ "nombre": "cuarto_mapas.nombre",
+ "fondo": "fondo_cuarto_mapas",
+ "mascara": "mascara_cuarto_mapas",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 150,
+  "e0": 0.833,
+  "y1": 198,
+  "e1": 1.208
+ },
+ "entradas": {
+  "cuartel": {
+   "x": 60,
+   "y": 160,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "orsolo",
+   "nombre": "cuarto_mapas.orsolo.nombre",
+   "rect": [
+    103,
+    123,
+    23,
+    47
+   ],
+   "ir": [
+    136,
+    170
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "cuarto_mapas.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "orsolo4"
+    }
+   ],
+   "con": {
+    "confesion": [
+     {
+      "dialogo": "orsolo4"
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "cuarto_mapas.2",
+      "quien": "orsolo"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "mapas",
+   "nombre": "cuarto_mapas.mapas.nombre",
+   "rect": [
+    100,
+    40,
+    115,
+    60
+   ],
+   "ir": [
+    111,
+    148
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cuarto_mapas.3"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "sillon",
+   "nombre": "cuarto_mapas.sillon.nombre",
+   "rect": [
+    110,
+    108,
+    35,
+    58
+   ],
+   "ir": [
+    127,
+    168
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cuarto_mapas.4"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "cuarto_mapas.salir.nombre",
+   "rect": [
+    35,
+    55,
+    40,
+    105
+   ],
+   "ir": [
+    55,
+    162
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cuarto_mapas.5"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cuartel"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "orsolo",
+   "arte": "pnj_orsolo",
+   "x": 115,
+   "y": 170,
+   "color": 250
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_cuarto_mapas",
+   "entonces": [
+    {
+     "set": "vista_cuarto_mapas"
+    },
+    {
+     "decir": "cuarto_mapas.6"
+    },
+    {
+     "decir": "cuarto_mapas.7",
+     "quien": "orsolo"
+    }
+   ]
+  }
+ ]
+}

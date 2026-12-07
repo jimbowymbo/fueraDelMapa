@@ -1,0 +1,191 @@
+{
+ "id": "ascensor",
+ "nombre": "ascensor.nombre",
+ "fondo": "fondo_ascensor",
+ "mascara": "mascara_ascensor",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 148,
+  "e0": 0.854,
+  "y1": 198,
+  "e1": 1.239
+ },
+ "entradas": {
+  "mercado_muertos": {
+   "x": 45,
+   "y": 152,
+   "dir": "der"
+  },
+  "espejos_destino": {
+   "x": 195,
+   "y": 155,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "platillo",
+   "nombre": "ascensor.platillo.nombre",
+   "rect": [
+    255,
+    25,
+    30,
+    55
+   ],
+   "ir": [
+    296,
+    148
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "ascensor.1"
+    }
+   ],
+   "con": {
+    "fulgencio": [
+     {
+      "si": "ascensor_listo",
+      "entonces": [
+       {
+        "decir": "ascensor.2"
+       }
+      ],
+      "sino": [
+       {
+        "si": "agua_desviada",
+        "entonces": [
+         {
+          "decir": "ascensor.3"
+         },
+         {
+          "decir": "ascensor.4"
+         },
+         {
+          "decir": "ascensor.5",
+          "quien": "fulgencio"
+         },
+         {
+          "decir": "ascensor.6"
+         },
+         {
+          "sonido": "golpe"
+         },
+         {
+          "set": "ascensor_listo"
+         },
+         {
+          "decir": "ascensor.7"
+         },
+         {
+          "decir": "ascensor.8"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "ascensor.9"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plomo": [
+     {
+      "decir": "ascensor.10"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "jaula",
+   "nombre": "ascensor.jaula.nombre",
+   "rect": [
+    165,
+    25,
+    65,
+    130
+   ],
+   "ir": [
+    197,
+    157
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "ascensor.11"
+    }
+   ],
+   "usar": [
+    {
+     "si": "ascensor_listo",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "decir": "ascensor.12"
+      },
+      {
+       "ir": "espejos_destino"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "ascensor.13"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "esfera",
+   "nombre": "ascensor.esfera.nombre",
+   "rect": [
+    110,
+    82,
+    25,
+    30
+   ],
+   "ir": [
+    108,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "ascensor.14"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "ascensor.salir.nombre",
+   "rect": [
+    25,
+    30,
+    65,
+    120
+   ],
+   "ir": [
+    57,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "ascensor.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mercado_muertos"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

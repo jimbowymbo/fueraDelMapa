@@ -1,0 +1,61 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "esqD.op.1",
+    "hacer": [
+     {
+      "decir": "esqD.1",
+      "quien": "esqueleto"
+     },
+     {
+      "decir": "esqD.2"
+     }
+    ]
+   },
+   {
+    "texto": "esqD.op.2",
+    "hacer": [
+     {
+      "set": "etiqueta_pedida"
+     },
+     {
+      "decir": "esqD.3",
+      "quien": "esqueleto"
+     },
+     {
+      "dar": "etiqueta_lago"
+     },
+     {
+      "sonido": "coger"
+     }
+    ],
+    "si": "!etiqueta_pedida&!facturado"
+   },
+   {
+    "texto": "esqD.op.3",
+    "hacer": [
+     {
+      "decir": "esqD.4",
+      "quien": "esqueleto"
+     }
+    ]
+   },
+   {
+    "texto": "esqD.op.4",
+    "hacer": [
+     {
+      "decir": "esqD.5",
+      "quien": "esqueleto"
+     }
+    ]
+   },
+   {
+    "texto": "esqD.op.5",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

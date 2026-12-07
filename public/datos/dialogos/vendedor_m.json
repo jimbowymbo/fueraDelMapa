@@ -1,0 +1,47 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "venM.op.1",
+    "hacer": [
+     {
+      "decir": "venM.1",
+      "quien": "vendedor_m"
+     }
+    ]
+   },
+   {
+    "texto": "venM.op.2",
+    "hacer": [
+     {
+      "decir": "venM.2",
+      "quien": "vendedor_m"
+     },
+     {
+      "decir": "venM.3"
+     },
+     {
+      "decir": "venM.4",
+      "quien": "vendedor_m"
+     }
+    ],
+    "si": "!tiene:impreso_recurso&!notario_tramite"
+   },
+   {
+    "texto": "venM.op.3",
+    "hacer": [
+     {
+      "decir": "venM.5",
+      "quien": "vendedor_m"
+     }
+    ]
+   },
+   {
+    "texto": "venM.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "id": "calabozos",
+ "nombre": "calabozos.nombre",
+ "fondo": "fondo_calabozos",
+ "mascara": "mascara_calabozos",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 142,
+  "e0": 0.833,
+  "y1": 198,
+  "e1": 1.208
+ },
+ "entradas": {
+  "plaza_relojes": {
+   "x": 95,
+   "y": 165,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "vera",
+   "nombre": "calabozos.vera.nombre",
+   "rect": [
+    150,
+    107,
+    20,
+    41
+   ],
+   "ir": [
+    180,
+    148
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "vera_libre",
+     "entonces": [
+      {
+       "decir": "calabozos.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "calabozos.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "vera_libre",
+     "entonces": [
+      {
+       "decir": "calabozos.3"
+      }
+     ],
+     "sino": [
+      {
+       "dialogo": "vera_celda"
+      }
+     ]
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "sentencia",
+   "nombre": "calabozos.sentencia.nombre",
+   "rect": [
+    68,
+    88,
+    15,
+    22
+   ],
+   "ir": [
+    96,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "calabozos.4"
+    }
+   ],
+   "con": {
+    "sello_entintado": [
+     {
+      "si": "vera_libre",
+      "entonces": [
+       {
+        "decir": "calabozos.5"
+       }
+      ],
+      "sino": [
+       {
+        "quitar": "sello_entintado"
+       },
+       {
+        "dar": "sello"
+       },
+       {
+        "sonido": "sello"
+       },
+       {
+        "decir": "calabozos.6"
+       },
+       {
+        "sonido": "puerta"
+       },
+       {
+        "decir": "calabozos.7"
+       },
+       {
+        "decir": "calabozos.8",
+        "quien": "vera"
+       },
+       {
+        "set": "vera_libre"
+       },
+       {
+        "set": "v5_favor"
+       }
+      ]
+     }
+    ],
+    "sello": [
+     {
+      "decir": "calabozos.9"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "llaves",
+   "nombre": "calabozos.llaves.nombre",
+   "rect": [
+    200,
+    90,
+    15,
+    20
+   ],
+   "ir": [
+    179,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "calabozos.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "subir",
+   "nombre": "calabozos.subir.nombre",
+   "rect": [
+    10,
+    80,
+    80,
+    80
+   ],
+   "ir": [
+    68,
+    176
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "calabozos.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_relojes"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 160,
+   "y": 148,
+   "color": 253,
+   "si": "!vera_libre"
+  }
+ ]
+}

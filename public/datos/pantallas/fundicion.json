@@ -1,0 +1,176 @@
+{
+ "id": "fundicion",
+ "nombre": "fundicion.nombre",
+ "fondo": "fondo_fundicion",
+ "mascara": "mascara_fundicion",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 148,
+  "e0": 0.729,
+  "y1": 198,
+  "e1": 1.057
+ },
+ "entradas": {
+  "acueducto": {
+   "x": 290,
+   "y": 155,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "horno",
+   "nombre": "fundicion.horno.nombre",
+   "rect": [
+    140,
+    100,
+    60,
+    55
+   ],
+   "ir": [
+    170,
+    157
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "horno_vivo",
+     "entonces": [
+      {
+       "decir": "fundicion.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "fundicion.2"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "fatuo": [
+     {
+      "si": "horno_vivo",
+      "entonces": [
+       {
+        "decir": "fundicion.3"
+       }
+      ],
+      "sino": [
+       {
+        "quitar": "fatuo"
+       },
+       {
+        "sonido": "campana"
+       },
+       {
+        "set": "horno_vivo"
+       },
+       {
+        "decir": "fundicion.4"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "molde",
+   "nombre": "fundicion.molde.nombre",
+   "rect": [
+    30,
+    130,
+    95,
+    35
+   ],
+   "ir": [
+    68,
+    176
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "fundicion.5"
+    }
+   ],
+   "con": {
+    "plomo": [
+     {
+      "si": "horno_vivo",
+      "entonces": [
+       {
+        "quitar": "plomo"
+       },
+       {
+        "sonido": "golpe"
+       },
+       {
+        "dar": "contrasello"
+       },
+       {
+        "decir": "fundicion.6"
+       },
+       {
+        "decir": "fundicion.7"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "fundicion.8"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "prensa",
+   "nombre": "fundicion.prensa.nombre",
+   "rect": [
+    45,
+    35,
+    55,
+    110
+   ],
+   "ir": [
+    43,
+    176
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "fundicion.9"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salir",
+   "nombre": "fundicion.salir.nombre",
+   "rect": [
+    275,
+    95,
+    40,
+    60
+   ],
+   "ir": [
+    295,
+    157
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "fundicion.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "acueducto"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

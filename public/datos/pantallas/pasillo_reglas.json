@@ -1,0 +1,203 @@
+{
+ "id": "pasillo_reglas",
+ "nombre": "pasillo_reglas.nombre",
+ "fondo": "fondo_pasillo_reglas",
+ "mascara": "mascara_pasillo_reglas",
+ "musica": "mesa",
+ "escala": {
+  "y0": 95,
+  "e0": 0.4,
+  "y1": 198,
+  "e1": 0.58
+ },
+ "entradas": {
+  "casilla_salida": {
+   "x": 160,
+   "y": 190,
+   "dir": "der"
+  },
+  "sala_arbitros": {
+   "x": 70,
+   "y": 175,
+   "dir": "abajo"
+  },
+  "balcon_mundo": {
+   "x": 160,
+   "y": 100,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "norma",
+   "nombre": "pasillo_reglas.norma.nombre",
+   "rect": [
+    218,
+    143,
+    14,
+    25
+   ],
+   "ir": [
+    208,
+    168
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "pasillo_reglas.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "norma"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "regla",
+   "nombre": "pasillo_reglas.regla.nombre",
+   "rect": [
+    180,
+    105,
+    22,
+    28
+   ],
+   "ir": [
+    191,
+    135
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "pasillo_reglas.2"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "set": "regla_cero"
+     },
+     {
+      "decir": "pasillo_reglas.3"
+     },
+     {
+      "decir": "pasillo_reglas.4"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "libros",
+   "nombre": "pasillo_reglas.libros.nombre",
+   "rect": [
+    0,
+    0,
+    105,
+    95
+   ],
+   "ir": [
+    92,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "pasillo_reglas.5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "arbitros",
+   "nombre": "pasillo_reglas.arbitros.nombre",
+   "rect": [
+    25,
+    95,
+    30,
+    65
+   ],
+   "ir": [
+    56,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasillo_reglas.6"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "sala_arbitros"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "balcon",
+   "nombre": "pasillo_reglas.balcon.nombre",
+   "rect": [
+    150,
+    60,
+    25,
+    35
+   ],
+   "ir": [
+    162,
+    97
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasillo_reglas.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "balcon_mundo"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "casilla",
+   "nombre": "pasillo_reglas.casilla.nombre",
+   "rect": [
+    110,
+    175,
+    100,
+    23
+   ],
+   "ir": [
+    160,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pasillo_reglas.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "casilla_salida"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "norma",
+   "arte": "pnj_norma",
+   "x": 225,
+   "y": 168,
+   "color": 253
+  }
+ ]
+}

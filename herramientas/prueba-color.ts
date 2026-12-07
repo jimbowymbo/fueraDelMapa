@@ -53,7 +53,7 @@ try {
         console.log('guardado y carga (hueco 3): el estado cargado es idéntico al guardado (paso 16)');
       }
     }
-    const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion');
+    const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion || !!window.__fdm.ultimoFinal');
     console.log(`jugador automático en navegador: ${sol.length} pasos, ${fin ? 'llega al final' : 'NO llega al final'}; inventario máximo: ${maxInv} objetos; pantallas visitadas (${Object.keys(tomas).length}): ${Object.values(tomas).join(', ')}`);
     if (!fin) fallo('la partida automática no termina');
     // Muerte cómica: mirar de frente a una gárgola muestra el cartel y devuelve el control sin perder nada.

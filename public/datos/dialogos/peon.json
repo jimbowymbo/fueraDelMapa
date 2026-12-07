@@ -1,0 +1,39 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "peoD.op.1",
+    "hacer": [
+     {
+      "decir": "peoD.1",
+      "quien": "peon"
+     }
+    ]
+   },
+   {
+    "texto": "peoD.op.2",
+    "hacer": [
+     {
+      "decir": "peoD.2",
+      "quien": "peon"
+     }
+    ]
+   },
+   {
+    "texto": "peoD.op.3",
+    "hacer": [
+     {
+      "decir": "peoD.3",
+      "quien": "peon"
+     }
+    ]
+   },
+   {
+    "texto": "peoD.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

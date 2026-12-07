@@ -1,0 +1,215 @@
+{
+ "id": "sala_arbitros",
+ "nombre": "sala_arbitros.nombre",
+ "fondo": "fondo_sala_arbitros",
+ "mascara": "mascara_sala_arbitros",
+ "musica": "mesa",
+ "escala": {
+  "y0": 140,
+  "e0": 0.667,
+  "y1": 198,
+  "e1": 0.967
+ },
+ "entradas": {
+  "pasillo_reglas": {
+   "x": 55,
+   "y": 145,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "tanteo",
+   "nombre": "sala_arbitros.tanteo.nombre",
+   "rect": [
+    250,
+    131,
+    19,
+    39
+   ],
+   "ir": [
+    241,
+    170
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "arbitros_fuera",
+     "entonces": [
+      {
+       "decir": "sala_arbitros.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "sala_arbitros.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "arbitros_fuera",
+     "entonces": [
+      {
+       "decir": "sala_arbitros.3"
+      }
+     ],
+     "sino": [
+      {
+       "dialogo": "tanteo"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "ficha": [
+     {
+      "si": "arbitros_fuera",
+      "entonces": [
+       {
+        "decir": "sala_arbitros.4"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "sala_arbitros.5"
+       },
+       {
+        "decir": "sala_arbitros.6",
+        "quien": "tanteo"
+       },
+       {
+        "decir": "sala_arbitros.7",
+        "quien": "albur"
+       },
+       {
+        "decir": "sala_arbitros.8",
+        "quien": "tanteo"
+       },
+       {
+        "decir": "sala_arbitros.9"
+       },
+       {
+        "set": "arbitros_fuera"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "albur",
+   "nombre": "sala_arbitros.albur.nombre",
+   "rect": [
+    170,
+    131,
+    19,
+    39
+   ],
+   "ir": [
+    161,
+    170
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "arbitros_fuera",
+     "entonces": [
+      {
+       "decir": "sala_arbitros.10"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "sala_arbitros.11"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "arbitros_fuera",
+     "entonces": [
+      {
+       "decir": "sala_arbitros.12"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "sala_arbitros.13",
+       "quien": "albur"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "tablon",
+   "nombre": "sala_arbitros.tablon.nombre",
+   "rect": [
+    185,
+    10,
+    80,
+    70
+   ],
+   "ir": [
+    260,
+    148
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "sala_arbitros.14"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "sala_arbitros.salir.nombre",
+   "rect": [
+    30,
+    20,
+    55,
+    110
+   ],
+   "ir": [
+    53,
+    136
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "sala_arbitros.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasillo_reglas"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "albur",
+   "arte": "pnj_albur",
+   "x": 180,
+   "y": 170,
+   "color": 252,
+   "si": "!arbitros_fuera"
+  },
+  {
+   "id": "tanteo",
+   "arte": "pnj_tanteo",
+   "x": 260,
+   "y": 170,
+   "color": 251,
+   "si": "!arbitros_fuera"
+  }
+ ]
+}

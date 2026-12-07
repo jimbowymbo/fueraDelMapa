@@ -1,0 +1,90 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "licD.op.1",
+    "hacer": [
+     {
+      "decir": "licD.1",
+      "quien": "liche"
+     },
+     {
+      "decir": "licD.2"
+     },
+     {
+      "decir": "licD.3",
+      "quien": "liche"
+     }
+    ]
+   },
+   {
+    "texto": "licD.op.2",
+    "hacer": [
+     {
+      "decir": "licD.4"
+     },
+     {
+      "sonido": "pluma"
+     },
+     {
+      "muerte": "notaria.muerte"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "licD.op.3",
+    "hacer": [
+     {
+      "quitar": "recurso_firmado"
+     },
+     {
+      "sonido": "sello"
+     },
+     {
+      "decir": "licD.5"
+     },
+     {
+      "decir": "licD.6",
+      "quien": "liche"
+     },
+     {
+      "decir": "licD.7"
+     },
+     {
+      "dar": "llave_archivo"
+     },
+     {
+      "set": "notario_tramite"
+     },
+     {
+      "decir": "licD.8",
+      "quien": "fulgencio"
+     }
+    ],
+    "ir": "fin",
+    "si": "tiene:recurso_firmado"
+   },
+   {
+    "texto": "licD.op.4",
+    "hacer": [
+     {
+      "decir": "licD.9",
+      "quien": "liche"
+     }
+    ]
+   },
+   {
+    "texto": "licD.op.5",
+    "hacer": [
+     {
+      "decir": "licD.10",
+      "quien": "liche"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "id": "grieta",
+ "nombre": "grieta.nombre",
+ "fondo": "fondo_grieta",
+ "mascara": "mascara_grieta",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 145,
+  "e0": 0.604,
+  "y1": 198,
+  "e1": 0.876
+ },
+ "entradas": {
+  "cruce3": {
+   "x": 150,
+   "y": 160,
+   "dir": "abajo"
+  },
+  "lago_negro": {
+   "x": 295,
+   "y": 182,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "saliente",
+   "nombre": "grieta.saliente.nombre",
+   "rect": [
+    200,
+    140,
+    45,
+    22
+   ],
+   "ir": [
+    222,
+    164
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "cuerda_atada",
+     "entonces": [
+      {
+       "decir": "grieta.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "grieta.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "cuerda_atada",
+     "entonces": [
+      {
+       "decir": "grieta.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "grieta.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "garfio": [
+     {
+      "si": "garfio_clavado",
+      "entonces": [
+       {
+        "decir": "grieta.5"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "sonido": "golpe"
+       },
+       {
+        "quitar": "garfio"
+       },
+       {
+        "set": "garfio_clavado"
+       },
+       {
+        "decir": "grieta.6"
+       }
+      ]
+     }
+    ],
+    "cuerda": [
+     {
+      "si": "cuerda_atada",
+      "entonces": [
+       {
+        "decir": "grieta.7"
+       }
+      ],
+      "sino": [
+       {
+        "si": "garfio_clavado",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "set": "cuerda_atada"
+         },
+         {
+          "decir": "grieta.8"
+         },
+         {
+          "decir": "grieta.9",
+          "quien": "fulgencio"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "grieta.10"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "asta": [
+     {
+      "decir": "grieta.11"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "vetas",
+   "nombre": "grieta.vetas.nombre",
+   "rect": [
+    60,
+    20,
+    60,
+    90
+   ],
+   "ir": [
+    120,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "grieta.12"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "luz",
+   "nombre": "grieta.luz.nombre",
+   "rect": [
+    130,
+    0,
+    65,
+    22
+   ],
+   "ir": [
+    120,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "grieta.13"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "subida",
+   "nombre": "grieta.subida.nombre",
+   "rect": [
+    125,
+    25,
+    70,
+    100
+   ],
+   "ir": [
+    143,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "grieta.14"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "descenso",
+   "nombre": "grieta.descenso.nombre",
+   "rect": [
+    285,
+    130,
+    35,
+    70
+   ],
+   "ir": [
+    302,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "grieta.15"
+    }
+   ],
+   "usar": [
+    {
+     "si": "cuerda_atada",
+     "entonces": [
+      {
+       "ir": "lago_negro"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "grieta.16"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!acto4",
+   "entonces": [
+    {
+     "set": "acto4"
+    },
+    {
+     "cartel": "acto4"
+    },
+    {
+     "decir": "grieta.17"
+    },
+    {
+     "decir": "grieta.18",
+     "quien": "fulgencio"
+    }
+   ]
+  }
+ ]
+}

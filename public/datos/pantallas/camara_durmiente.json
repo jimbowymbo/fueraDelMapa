@@ -1,0 +1,205 @@
+{
+ "id": "camara_durmiente",
+ "nombre": "camara_durmiente.nombre",
+ "fondo": "fondo_camara_durmiente",
+ "mascara": "mascara_camara_durmiente",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 118,
+  "e0": 0.4,
+  "y1": 198,
+  "e1": 0.58
+ },
+ "entradas": {
+  "antecamara": {
+   "x": 20,
+   "y": 150,
+   "dir": "der"
+  },
+  "tronera": {
+   "x": 105,
+   "y": 123,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "durmiente",
+   "nombre": "camara_durmiente.durmiente.nombre",
+   "rect": [
+    150,
+    60,
+    135,
+    60
+   ],
+   "ir": [
+    187,
+    152
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "giro3",
+     "entonces": [
+      {
+       "decir": "camara_durmiente.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "camara_durmiente.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "giro3",
+     "entonces": [
+      {
+       "decir": "camara_durmiente.3",
+       "quien": "durmiente"
+      }
+     ],
+     "sino": [
+      {
+       "si": "sello_aflojado",
+       "entonces": [
+        {
+         "dialogo": "durmiente"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "camara_durmiente.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "con": {
+    "contrasello": [
+     {
+      "si": "sello_aflojado",
+      "entonces": [
+       {
+        "decir": "camara_durmiente.5"
+       }
+      ],
+      "sino": [
+       {
+        "sonido": "sello"
+       },
+       {
+        "set": "sello_aflojado"
+       },
+       {
+        "decir": "camara_durmiente.6"
+       },
+       {
+        "decir": "camara_durmiente.7"
+       }
+      ]
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "camara_durmiente.8"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "velas",
+   "nombre": "camara_durmiente.velas.nombre",
+   "rect": [
+    125,
+    120,
+    180,
+    35
+   ],
+   "ir": [
+    215,
+    157
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "camara_durmiente.9"
+    }
+   ],
+   "con": {
+    "vela": [
+     {
+      "decir": "camara_durmiente.10"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "escalera",
+   "nombre": "camara_durmiente.escalera.nombre",
+   "rect": [
+    85,
+    55,
+    60,
+    65
+   ],
+   "ir": [
+    115,
+    122
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "camara_durmiente.11"
+    }
+   ],
+   "usar": [
+    {
+     "si": "giro3",
+     "entonces": [
+      {
+       "ir": "tronera"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "camara_durmiente.12"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "camara_durmiente.salir.nombre",
+   "rect": [
+    0,
+    60,
+    40,
+    80
+   ],
+   "ir": [
+    20,
+    142
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "camara_durmiente.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "antecamara"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

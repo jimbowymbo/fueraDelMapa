@@ -13,7 +13,8 @@ export type Cmd =
   | { muerte: string }
   | { anim: string }
   | { esperar: number }
-  | { fin: true };
+  | { cartel: string }
+  | { fin: true | string };
 export interface Punto {
   id: string; nombre: string; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
   cursor: 'mirar' | 'coger' | 'hablar' | 'usar' | 'salir';
@@ -46,7 +47,7 @@ export type Evento =
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
   | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'esperar'; ms: number }
-  | { t: 'dialogo' } | { t: 'fin' };
+  | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
   | { t: 'con'; obj: string; punto: string }

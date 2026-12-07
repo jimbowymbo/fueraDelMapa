@@ -1,0 +1,199 @@
+{
+ "id": "antecamara",
+ "nombre": "antecamara.nombre",
+ "fondo": "fondo_antecamara",
+ "mascara": "mascara_antecamara",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 145,
+  "e0": 0.854,
+  "y1": 198,
+  "e1": 1.239
+ },
+ "entradas": {
+  "espejos_destino": {
+   "x": 40,
+   "y": 160,
+   "dir": "der"
+  },
+  "camara_durmiente": {
+   "x": 130,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "perro",
+   "nombre": "antecamara.perro.nombre",
+   "rect": [
+    218,
+    118,
+    23,
+    47
+   ],
+   "ir": [
+    209,
+    165
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "perro_dormido",
+     "entonces": [
+      {
+       "decir": "antecamara.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "antecamara.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "perro_dormido",
+     "entonces": [
+      {
+       "decir": "antecamara.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "antecamara.4"
+      },
+      {
+       "decir": "antecamara.5",
+       "quien": "perro"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "pan": [
+     {
+      "decir": "antecamara.6"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "cuenco",
+   "nombre": "antecamara.cuenco.nombre",
+   "rect": [
+    190,
+    130,
+    90,
+    15
+   ],
+   "ir": [
+    234,
+    148
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "antecamara.7"
+    }
+   ],
+   "con": {
+    "hongo": [
+     {
+      "quitar": "hongo"
+     },
+     {
+      "set": "perro_dormido"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "antecamara.8"
+     },
+     {
+      "decir": "antecamara.9",
+      "quien": "fulgencio"
+     }
+    ]
+   },
+   "dir": "abajo"
+  },
+  {
+   "id": "puerta",
+   "nombre": "antecamara.puerta.nombre",
+   "rect": [
+    100,
+    20,
+    60,
+    125
+   ],
+   "ir": [
+    130,
+    147
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "antecamara.10"
+    }
+   ],
+   "usar": [
+    {
+     "si": "perro_dormido",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "camara_durmiente"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "antecamara.11"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "antecamara.salir.nombre",
+   "rect": [
+    15,
+    60,
+    50,
+    90
+   ],
+   "ir": [
+    40,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "antecamara.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "espejos_destino"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "perro",
+   "arte": "pnj_perro",
+   "x": 230,
+   "y": 165,
+   "color": 252
+  }
+ ]
+}

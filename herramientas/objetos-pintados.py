@@ -14,7 +14,8 @@ def recorta(ruta):
     return Image.fromarray(np.dstack([im, alfa * 255]).astype(np.uint8)[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
 def encaja(im, w, h):
     k = min(w / im.width, h / im.height); return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-objetos = list(json.load(open(os.path.join(raiz, 'public', 'datos', 'objetos.json'))))
+_objs = json.load(open(os.path.join(raiz, 'public', 'datos', 'objetos.json')))
+objetos = list(dict.fromkeys([o for o in _objs] + [v['icono'] for v in _objs.values()]))  # ids y nombres de icono (varios objetos pueden compartir dibujo)
 origenes = sys.argv[1:]  # varias carpetas: la primera que tenga el archivo manda
 def busca(o): return next((os.path.join(c, o + '.png') for c in origenes if os.path.exists(os.path.join(c, o + '.png'))), None)
 ALIAS = {'mapas': 'mapas_rollo'}  # objeto de escena -> archivo pintado con otro nombre
@@ -23,7 +24,8 @@ for e, f in ALIAS.items():
     if busca(f): hay[e] = recorta(busca(f))
 for f in ('tampon',):
     if busca(f): hay[f] = recorta(busca(f))
-faltan = [o for o in objetos if o not in hay]
+faltan = [o for o in dict.fromkeys(v['icono'] for v in _objs.values()) if o not in hay]
+objetos = [o for o in objetos if o in hay]
 if not faltan:  # la hoja de iconos solo se sustituye entera
     C = 16 * K; hoja = Image.new('RGBA', (C * len(objetos), C), (0, 0, 0, 0))
     for n, o in enumerate(objetos): i = encaja(hay[o], C - 6, C - 6); hoja.paste(i, (n * C + (C - i.width) // 2, (C - i.height) // 2))

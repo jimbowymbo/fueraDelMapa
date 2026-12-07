@@ -1,0 +1,271 @@
+{
+ "id": "acueducto",
+ "nombre": "acueducto.nombre",
+ "fondo": "fondo_acueducto",
+ "mascara": "mascara_acueducto",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 128,
+  "e0": 0.458,
+  "y1": 172,
+  "e1": 0.665
+ },
+ "entradas": {
+  "plaza_relojes": {
+   "x": 40,
+   "y": 165,
+   "dir": "der"
+  },
+  "fundicion": {
+   "x": 50,
+   "y": 152,
+   "dir": "izq"
+  },
+  "jardin_hongos": {
+   "x": 265,
+   "y": 154,
+   "dir": "abajo"
+  },
+  "taller_dados": {
+   "x": 160,
+   "y": 135,
+   "dir": "arriba"
+  }
+ },
+ "puntos": [
+  {
+   "id": "valvula",
+   "nombre": "acueducto.valvula.nombre",
+   "rect": [
+    115,
+    25,
+    40,
+    40
+   ],
+   "ir": [
+    144,
+    124
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "acueducto.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "agua_desviada",
+     "entonces": [
+      {
+       "decir": "acueducto.2"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "sonido": "agua"
+      },
+      {
+       "set": "agua_desviada"
+      },
+      {
+       "decir": "acueducto.3"
+      },
+      {
+       "decir": "acueducto.4"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "tuberia",
+   "nombre": "acueducto.tuberia.nombre",
+   "rect": [
+    85,
+    25,
+    30,
+    140
+   ],
+   "ir": [
+    100,
+    167
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "agua_desviada",
+     "entonces": [
+      {
+       "decir": "acueducto.5"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "acueducto.6"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cincel": [
+     {
+      "si": "tiene:plomo",
+      "entonces": [
+       {
+        "decir": "acueducto.7"
+       }
+      ],
+      "sino": [
+       {
+        "si": "agua_desviada",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "sonido": "golpe"
+         },
+         {
+          "dar": "plomo"
+         },
+         {
+          "decir": "acueducto.8"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "acueducto.9"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tarro": [
+     {
+      "decir": "acueducto.10"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "plaza",
+   "nombre": "acueducto.plaza.nombre",
+   "rect": [
+    0,
+    150,
+    30,
+    48
+   ],
+   "ir": [
+    39,
+    175
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "acueducto.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_relojes"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "fundicion",
+   "nombre": "acueducto.fundicion.nombre",
+   "rect": [
+    32,
+    85,
+    30,
+    65
+   ],
+   "ir": [
+    47,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "acueducto.12"
+    }
+   ],
+   "usar": [
+    {
+     "si": "notario_tramite",
+     "entonces": [
+      {
+       "ir": "fundicion"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "acueducto.13"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "jardin",
+   "nombre": "acueducto.jardin.nombre",
+   "rect": [
+    245,
+    88,
+    40,
+    62
+   ],
+   "ir": [
+    265,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "acueducto.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "jardin_hongos"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "taller",
+   "nombre": "acueducto.taller.nombre",
+   "rect": [
+    150,
+    100,
+    25,
+    40
+   ],
+   "ir": [
+    162,
+    142
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "acueducto.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "taller_dados"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

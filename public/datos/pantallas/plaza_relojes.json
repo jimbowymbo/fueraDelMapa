@@ -1,0 +1,279 @@
+{
+ "id": "plaza_relojes",
+ "nombre": "plaza_relojes.nombre",
+ "fondo": "fondo_plaza_relojes",
+ "mascara": "mascara_plaza_relojes",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 155,
+  "e0": 0.771,
+  "y1": 198,
+  "e1": 1.118
+ },
+ "entradas": {
+  "puerta_ciudadela": {
+   "x": 305,
+   "y": 180,
+   "dir": "arriba"
+  },
+  "notaria": {
+   "x": 45,
+   "y": 158,
+   "dir": "der"
+  },
+  "cuartel": {
+   "x": 100,
+   "y": 158,
+   "dir": "abajo"
+  },
+  "calabozos": {
+   "x": 280,
+   "y": 160,
+   "dir": "abajo"
+  },
+  "acueducto": {
+   "x": 10,
+   "y": 180,
+   "dir": "izq"
+  },
+  "mercado_muertos": {
+   "x": 210,
+   "y": 158,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "reloj",
+   "nombre": "plaza_relojes.reloj.nombre",
+   "rect": [
+    140,
+    20,
+    40,
+    140
+   ],
+   "ir": [
+    160,
+    162
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "reloj"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "relojes",
+   "nombre": "plaza_relojes.relojes.nombre",
+   "rect": [
+    60,
+    20,
+    60,
+    90
+   ],
+   "ir": [
+    50,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.2"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "notaria",
+   "nombre": "plaza_relojes.notaria.nombre",
+   "rect": [
+    25,
+    95,
+    40,
+    55
+   ],
+   "ir": [
+    45,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.3"
+    }
+   ],
+   "usar": [
+    {
+     "si": "hora_oficina",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "notaria"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "plaza_relojes.4"
+      }
+     ]
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "cuartel",
+   "nombre": "plaza_relojes.cuartel.nombre",
+   "rect": [
+    85,
+    105,
+    35,
+    40
+   ],
+   "ir": [
+    97,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.5"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "cuartel"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "calabozos",
+   "nombre": "plaza_relojes.calabozos.nombre",
+   "rect": [
+    260,
+    105,
+    45,
+    50
+   ],
+   "ir": [
+    282,
+    157
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.6"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "calabozos"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "acueducto",
+   "nombre": "plaza_relojes.acueducto.nombre",
+   "rect": [
+    0,
+    140,
+    20,
+    58
+   ],
+   "ir": [
+    10,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "acueducto"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "mercado",
+   "nombre": "plaza_relojes.mercado.nombre",
+   "rect": [
+    195,
+    110,
+    30,
+    40
+   ],
+   "ir": [
+    210,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mercado_muertos"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "puerta",
+   "nombre": "plaza_relojes.puerta.nombre",
+   "rect": [
+    300,
+    140,
+    20,
+    58
+   ],
+   "ir": [
+    310,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_relojes.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "puerta_ciudadela"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_plaza_relojes",
+   "entonces": [
+    {
+     "set": "vista_plaza_relojes"
+    },
+    {
+     "decir": "plaza_relojes.10"
+    }
+   ]
+  }
+ ]
+}

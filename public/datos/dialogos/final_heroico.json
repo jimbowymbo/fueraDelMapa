@@ -1,0 +1,24 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "fHer.op.1",
+    "hacer": [
+     {
+      "decir": "fHer.1"
+     },
+     {
+      "fin": "heroico"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "fHer.op.2",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

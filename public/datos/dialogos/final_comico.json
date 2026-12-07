@@ -1,0 +1,24 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "fCom.op.1",
+    "hacer": [
+     {
+      "decir": "fCom.1"
+     },
+     {
+      "fin": "comico"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "fCom.op.2",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "id": "mercado_muertos",
+ "nombre": "mercado_muertos.nombre",
+ "fondo": "fondo_mercado_muertos",
+ "mascara": "mascara_mercado_muertos",
+ "musica": "ciudadela",
+ "escala": {
+  "y0": 155,
+  "e0": 0.854,
+  "y1": 198,
+  "e1": 1.239
+ },
+ "entradas": {
+  "plaza_relojes": {
+   "x": 12,
+   "y": 178,
+   "dir": "der"
+  },
+  "ascensor": {
+   "x": 255,
+   "y": 160,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "vendedor",
+   "nombre": "mercado_muertos.vendedor.nombre",
+   "rect": [
+    59,
+    118,
+    22,
+    44
+   ],
+   "ir": [
+    91,
+    162
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "mercado_muertos.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "vendedor_m"
+    }
+   ],
+   "con": {
+    "fulgencio": [
+     {
+      "si": "tiene:impreso_recurso",
+      "entonces": [
+       {
+        "decir": "mercado_muertos.2"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "mercado_muertos.3"
+       },
+       {
+        "decir": "mercado_muertos.4",
+        "quien": "fulgencio"
+       },
+       {
+        "decir": "mercado_muertos.5",
+        "quien": "fulgencio"
+       },
+       {
+        "decir": "mercado_muertos.6",
+        "quien": "vendedor_m"
+       },
+       {
+        "dar": "impreso_recurso"
+       },
+       {
+        "sonido": "coger"
+       }
+      ]
+     }
+    ],
+    "carta_orsolo": [
+     {
+      "decir": "mercado_muertos.7",
+      "quien": "vendedor_m"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "tarros",
+   "nombre": "mercado_muertos.tarros.nombre",
+   "rect": [
+    100,
+    70,
+    105,
+    40
+   ],
+   "ir": [
+    180,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mercado_muertos.8"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "cola",
+   "nombre": "mercado_muertos.cola.nombre",
+   "rect": [
+    55,
+    128,
+    140,
+    30
+   ],
+   "ir": [
+    125,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mercado_muertos.9"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "ascensor",
+   "nombre": "mercado_muertos.ascensor.nombre",
+   "rect": [
+    238,
+    70,
+    45,
+    85
+   ],
+   "ir": [
+    260,
+    157
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mercado_muertos.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "ascensor"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "plaza",
+   "nombre": "mercado_muertos.plaza.nombre",
+   "rect": [
+    0,
+    150,
+    20,
+    48
+   ],
+   "ir": [
+    10,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mercado_muertos.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_relojes"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "vendedor_m",
+   "arte": "pnj_vendedor_muerto",
+   "x": 70,
+   "y": 162,
+   "color": 251
+  }
+ ]
+}

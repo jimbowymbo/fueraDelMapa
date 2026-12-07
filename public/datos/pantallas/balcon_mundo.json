@@ -1,0 +1,181 @@
+{
+ "id": "balcon_mundo",
+ "nombre": "balcon_mundo.nombre",
+ "fondo": "fondo_balcon_mundo",
+ "mascara": "mascara_balcon_mundo",
+ "musica": "mesa",
+ "escala": {
+  "y0": 148,
+  "e0": 0.833,
+  "y1": 198,
+  "e1": 1.208
+ },
+ "entradas": {
+  "pasillo_reglas": {
+   "x": 22,
+   "y": 165,
+   "dir": "der"
+  },
+  "mesa": {
+   "x": 260,
+   "y": 160,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "orsolo",
+   "nombre": "balcon_mundo.orsolo.nombre",
+   "rect": [
+    119,
+    116,
+    22,
+    44
+   ],
+   "ir": [
+    151,
+    160
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "balcon_mundo.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "orsolo5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "vera",
+   "nombre": "balcon_mundo.vera.nombre",
+   "rect": [
+    189,
+    115,
+    21,
+    43
+   ],
+   "ir": [
+    180,
+    158
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "balcon_mundo.2"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "vera_final"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "catalejo",
+   "nombre": "balcon_mundo.catalejo.nombre",
+   "rect": [
+    70,
+    92,
+    55,
+    60
+   ],
+   "ir": [
+    97,
+    154
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "balcon_mundo.3"
+    },
+    {
+     "decir": "balcon_mundo.4"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "subir",
+   "nombre": "balcon_mundo.subir.nombre",
+   "rect": [
+    245,
+    20,
+    75,
+    135
+   ],
+   "ir": [
+    279,
+    160
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "balcon_mundo.5"
+    }
+   ],
+   "usar": [
+    {
+     "si": "arbitros_fuera",
+     "entonces": [
+      {
+       "ir": "mesa"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "balcon_mundo.6"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "balcon_mundo.salir.nombre",
+   "rect": [
+    0,
+    55,
+    40,
+    105
+   ],
+   "ir": [
+    20,
+    162
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "balcon_mundo.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasillo_reglas"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "orsolo",
+   "arte": "pnj_orsolo",
+   "x": 130,
+   "y": 160,
+   "color": 250
+  },
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 200,
+   "y": 158,
+   "color": 253
+  }
+ ]
+}

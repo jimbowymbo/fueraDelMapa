@@ -1,0 +1,54 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "norD.op.1",
+    "hacer": [
+     {
+      "decir": "norD.1",
+      "quien": "norma"
+     }
+    ]
+   },
+   {
+    "texto": "norD.op.2",
+    "hacer": [
+     {
+      "decir": "norD.2",
+      "quien": "norma"
+     }
+    ]
+   },
+   {
+    "texto": "norD.op.3",
+    "hacer": [
+     {
+      "decir": "norD.3",
+      "quien": "norma"
+     },
+     {
+      "decir": "norD.4"
+     },
+     {
+      "decir": "norD.5",
+      "quien": "norma"
+     },
+     {
+      "dar": "impreso_cesion"
+     }
+    ],
+    "si": "regla_cero&!tiene:impreso_cesion"
+   },
+   {
+    "texto": "norD.op.4",
+    "hacer": [
+     {
+      "decir": "norD.6"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

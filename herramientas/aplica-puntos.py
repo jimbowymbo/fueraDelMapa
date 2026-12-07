@@ -7,6 +7,7 @@ import sys, os, json
 from PIL import Image, ImageDraw, ImageFilter
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
 ESC = json.load(open(os.path.join(raiz, 'herramientas', 'escalas.json')))
+RECORTES = json.load(open(os.path.join(raiz, 'herramientas', 'recortes.json')))  # {pantalla: [[x,y,w,h], ...]}: zonas no pisables
 origen = sys.argv[1]; ids = sys.argv[2:] or sorted(f[:-5] for f in os.listdir(origen) if f.endswith('.json'))
 for i in ids:
     ruta = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')
@@ -15,6 +16,7 @@ for i in ids:
     m = Image.new('L', (320 * K, 200 * K), 0); d = ImageDraw.Draw(m)
     for pol in r.get('pisable', []): d.polygon([(x * K, y * K) for x, y in pol], fill=255)
     m = m.filter(ImageFilter.MaxFilter(4 * K + 1))  # ensancha 2 px lógicos: une polígonos que solo se tocan por un borde
+    for x, y, w, h in RECORTES.get(i, []): d = ImageDraw.Draw(m); d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=0)  # muebles pintados dentro del suelo
     C = 4  # la rejilla de caminos del motor mira el centro de cada celda de 4x4
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
     def cerca(x, y):  # el punto pisable más próximo
@@ -50,6 +52,13 @@ for i in ids:
         fk = ESC['factor'].get(i, 1.0); e0 = max(0.4, e['alto0'] / 48) * fk; e1 = e['alto1'] / 48 * fk
         if i not in ESC['profundas']: e1 = min(e1, e0 * 1.45)
         p['escala'] = {'y0': e['y0'], 'e0': round(min(1.9, e0), 3), 'y1': e['y1'], 'e1': round(min(1.9, max(e0, e1)), 3)}
+    # el punto de un PNJ (mismo id, o el id del actor empieza por el del punto) cubre su figura y Elio se pone a su lado
+    es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
+    for a in p.get('actores', []):
+        for q in p['puntos']:
+            if q['cursor'] == 'hablar' and (q['id'] == a['id'] or a['id'].startswith(q['id'])):
+                h = int(48 * (a.get('escala') or esc(a['y']))); w = max(14, h // 2); q['rect'] = [int(a['x'] - w / 2), a['y'] - h, w, h]
+                lado = -1 if a['x'] > 160 else 1; q['ir'] = [int(v) for v in cerca(a['x'] + lado * (w // 2 + 10), a['y'])]; q['dir'] = 'der' if lado < 0 else 'izq'
     if r.get('pisable'): m.save(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'))
     json.dump(p, open(ruta, 'w'), ensure_ascii=False, indent=1)
     print(i, '; '.join(avisos) if avisos else 'bien')

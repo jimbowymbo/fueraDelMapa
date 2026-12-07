@@ -1,0 +1,180 @@
+{
+ "id": "casilla_salida",
+ "nombre": "casilla_salida.nombre",
+ "fondo": "fondo_casilla_salida",
+ "mascara": "mascara_casilla_salida",
+ "musica": "mesa",
+ "escala": {
+  "y0": 112,
+  "e0": 0.4,
+  "y1": 198,
+  "e1": 0.58
+ },
+ "entradas": {
+  "umbral": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "sala_espera": {
+   "x": 20,
+   "y": 150,
+   "dir": "der"
+  },
+  "pasillo_reglas": {
+   "x": 300,
+   "y": 150,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "tablero",
+   "nombre": "casilla_salida.tablero.nombre",
+   "rect": [
+    60,
+    10,
+    220,
+    85
+   ],
+   "ir": [
+    159,
+    108
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "casilla_salida.1"
+    },
+    {
+     "decir": "casilla_salida.2"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "decir": "casilla_salida.3"
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "casilla_salida.4"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "flecha",
+   "nombre": "casilla_salida.flecha.nombre",
+   "rect": [
+    130,
+    105,
+    70,
+    55
+   ],
+   "ir": [
+    165,
+    162
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "casilla_salida.5"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "espera",
+   "nombre": "casilla_salida.espera.nombre",
+   "rect": [
+    0,
+    120,
+    40,
+    50
+   ],
+   "ir": [
+    20,
+    172
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "casilla_salida.6"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "sala_espera"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "reglas",
+   "nombre": "casilla_salida.reglas.nombre",
+   "rect": [
+    280,
+    115,
+    40,
+    55
+   ],
+   "ir": [
+    300,
+    172
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "casilla_salida.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "pasillo_reglas"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "umbral",
+   "nombre": "casilla_salida.umbral.nombre",
+   "rect": [
+    110,
+    175,
+    110,
+    23
+   ],
+   "ir": [
+    165,
+    199
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "casilla_salida.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "umbral"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_casilla_salida",
+   "entonces": [
+    {
+     "set": "vista_casilla_salida"
+    },
+    {
+     "decir": "casilla_salida.9"
+    }
+   ]
+  }
+ ]
+}

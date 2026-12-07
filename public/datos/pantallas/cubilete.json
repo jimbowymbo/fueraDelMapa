@@ -1,0 +1,120 @@
+{
+ "id": "cubilete",
+ "nombre": "cubilete.nombre",
+ "fondo": "fondo_cubilete",
+ "mascara": "mascara_cubilete",
+ "musica": "mesa",
+ "escala": {
+  "y0": 150,
+  "e0": 0.75,
+  "y1": 198,
+  "e1": 1.087
+ },
+ "entradas": {
+  "mesa": {
+   "x": 40,
+   "y": 155,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "dados",
+   "nombre": "cubilete.dados.nombre",
+   "rect": [
+    85,
+    105,
+    150,
+    50
+   ],
+   "ir": [
+    160,
+    157
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cubilete.1"
+    }
+   ],
+   "con": {
+    "dado_preparado": [
+     {
+      "si": "secreto_orsolo&vera_3&tiene:dado_preparado",
+      "entonces": [
+       {
+        "dialogo": "final_tercera"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "cubilete.2"
+       },
+       {
+        "si": "!secreto_orsolo",
+        "entonces": [
+         {
+          "decir": "cubilete.3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "dado": [
+     {
+      "decir": "cubilete.4"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "cuero",
+   "nombre": "cubilete.cuero.nombre",
+   "rect": [
+    0,
+    0,
+    320,
+    100
+   ],
+   "ir": [
+    106,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cubilete.5"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "salir",
+   "nombre": "cubilete.salir.nombre",
+   "rect": [
+    20,
+    100,
+    40,
+    45
+   ],
+   "ir": [
+    39,
+    148
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cubilete.6"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mesa"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ors4.op.1",
+    "hacer": [
+     {
+      "decir": "ors4.1",
+      "quien": "orsolo"
+     }
+    ]
+   },
+   {
+    "texto": "ors4.op.2",
+    "hacer": [
+     {
+      "decir": "ors4.2",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "ors4.3"
+     },
+     {
+      "decir": "ors4.4",
+      "quien": "orsolo"
+     },
+     {
+      "set": "nombre_amaro"
+     },
+     {
+      "decir": "ors4.5",
+      "quien": "orsolo"
+     }
+    ],
+    "ir": "decide",
+    "si": "tiene:confesion&!nombre_amaro"
+   },
+   {
+    "texto": "ors4.op.3",
+    "hacer": [
+     {
+      "decir": "ors4.6",
+      "quien": "orsolo"
+     }
+    ],
+    "si": "nombre_amaro"
+   },
+   {
+    "texto": "ors4.op.4",
+    "hacer": [
+     {
+      "decir": "ors4.7",
+      "quien": "orsolo"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "decide": [
+   {
+    "texto": "ors4.op.5",
+    "hacer": [
+     {
+      "set": "o2_favor"
+     },
+     {
+      "decir": "ors4.8"
+     },
+     {
+      "decir": "ors4.9",
+      "quien": "orsolo"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "ors4.op.6",
+    "hacer": [
+     {
+      "set": "o2_contra"
+     },
+     {
+      "decir": "ors4.10"
+     },
+     {
+      "decir": "ors4.11",
+      "quien": "orsolo"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ors5.op.1",
+    "hacer": [
+     {
+      "decir": "ors5.1",
+      "quien": "orsolo"
+     }
+    ]
+   },
+   {
+    "texto": "ors5.op.2",
+    "hacer": [
+     {
+      "decir": "ors5.2",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "ors5.3",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "ors5.4"
+     },
+     {
+      "decir": "ors5.5",
+      "quien": "orsolo"
+     },
+     {
+      "set": "secreto_orsolo"
+     }
+    ],
+    "si": "regla_cero&!secreto_orsolo"
+   },
+   {
+    "texto": "ors5.op.3",
+    "hacer": [
+     {
+      "decir": "ors5.6",
+      "quien": "orsolo"
+     }
+    ],
+    "si": "secreto_orsolo"
+   },
+   {
+    "texto": "ors5.op.4",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

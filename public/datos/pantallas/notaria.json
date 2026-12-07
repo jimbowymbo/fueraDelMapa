@@ -1,0 +1,229 @@
+{
+ "id": "notaria",
+ "nombre": "notaria.nombre",
+ "fondo": "fondo_notaria",
+ "mascara": "mascara_notaria",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 128,
+  "e0": 0.854,
+  "y1": 198,
+  "e1": 1.239
+ },
+ "entradas": {
+  "plaza_relojes": {
+   "x": 42,
+   "y": 145,
+   "dir": "der"
+  },
+  "archivo_actas": {
+   "x": 262,
+   "y": 135,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "liche",
+   "nombre": "notaria.liche.nombre",
+   "rect": [
+    164,
+    95,
+    21,
+    43
+   ],
+   "ir": [
+    155,
+    138
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "notario_tramite",
+     "entonces": [
+      {
+       "decir": "notaria.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "notaria.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "notario_tramite",
+     "entonces": [
+      {
+       "decir": "notaria.3"
+      }
+     ],
+     "sino": [
+      {
+       "dialogo": "liche"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "recurso_firmado": [
+     {
+      "dialogo": "liche"
+     }
+    ],
+    "impreso_recurso": [
+     {
+      "decir": "notaria.4",
+      "quien": "liche"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "sellos",
+   "nombre": "notaria.sellos.nombre",
+   "rect": [
+    150,
+    88,
+    40,
+    15
+   ],
+   "ir": [
+    147,
+    128
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "notaria.5"
+    }
+   ],
+   "usar": [
+    {
+     "si": "notario_tramite",
+     "entonces": [
+      {
+       "si": "tiene:sello_original",
+       "entonces": [
+        {
+         "decir": "notaria.6"
+        }
+       ],
+       "sino": [
+        {
+         "anim": "coger"
+        },
+        {
+         "dar": "sello_original"
+        },
+        {
+         "decir": "notaria.7"
+        }
+       ]
+      }
+     ],
+     "sino": [
+      {
+       "decir": "notaria.8"
+      }
+     ]
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "archivo",
+   "nombre": "notaria.archivo.nombre",
+   "rect": [
+    248,
+    40,
+    35,
+    90
+   ],
+   "ir": [
+    265,
+    132
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "notaria.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:llave_archivo",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "archivo_actas"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "notaria.10"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salir",
+   "nombre": "notaria.salir.nombre",
+   "rect": [
+    25,
+    40,
+    35,
+    95
+   ],
+   "ir": [
+    42,
+    137
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "notaria.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_relojes"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "liche",
+   "arte": "pnj_liche",
+   "x": 175,
+   "y": 138,
+   "color": 254
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_notaria",
+   "entonces": [
+    {
+     "set": "vista_notaria"
+    },
+    {
+     "decir": "notaria.12"
+    },
+    {
+     "decir": "notaria.13",
+     "quien": "liche"
+    }
+   ]
+  }
+ ]
+}
