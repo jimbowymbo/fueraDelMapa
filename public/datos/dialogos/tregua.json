@@ -1,0 +1,33 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "treD.op.1",
+    "hacer": [
+     {
+      "set": "v1_favor"
+     },
+     {
+      "decir": "treD.1",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "treD.op.2",
+    "hacer": [
+     {
+      "set": "v1_contra"
+     },
+     {
+      "decir": "treD.2",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

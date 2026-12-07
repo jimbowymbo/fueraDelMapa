@@ -1,0 +1,378 @@
+{
+ "id": "plaza_gremio",
+ "nombre": "plaza_gremio.nombre",
+ "fondo": "fondo_plaza_gremio",
+ "mascara": "mascara_plaza_gremio",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "puerta_ciudad": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "muelle": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "mercado": {
+   "x": 60,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "callejon": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  },
+  "septima": {
+   "x": 256,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "vestibulo": {
+   "x": 160,
+   "y": 150,
+   "dir": "abajo"
+  },
+  "porteria": {
+   "x": 108,
+   "y": 150,
+   "dir": "abajo"
+  },
+  "atrio": {
+   "x": 212,
+   "y": 150,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "estatua",
+   "nombre": "plaza_gremio.estatua.nombre",
+   "rect": [
+    140,
+    96,
+    40,
+    60
+   ],
+   "ir": [
+    160,
+    170
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.1"
+    },
+    {
+     "si": "fulgencio_habla",
+     "entonces": [
+      {
+       "decir": "plaza_gremio.2",
+       "quien": "fulgencio"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "fulgencio": [
+     {
+      "decir": "plaza_gremio.3"
+     },
+     {
+      "decir": "plaza_gremio.4",
+      "quien": "fulgencio"
+     }
+    ],
+    "sello": [
+     {
+      "decir": "plaza_gremio.5"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "vera",
+   "nombre": "plaza_gremio.vera.nombre",
+   "rect": [
+    195,
+    126,
+    22,
+    46
+   ],
+   "ir": [
+    190,
+    176
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.6"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "vera_plaza"
+    }
+   ],
+   "dir": "der",
+   "si": "!impugnado"
+  },
+  {
+   "id": "gremio",
+   "nombre": "plaza_gremio.gremio.nombre",
+   "rect": [
+    142,
+    44,
+    36,
+    50
+   ],
+   "ir": [
+    160,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.7"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "vestibulo"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "torre",
+   "nombre": "plaza_gremio.torre.nombre",
+   "rect": [
+    92,
+    20,
+    30,
+    76
+   ],
+   "ir": [
+    108,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "porteria"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "templo",
+   "nombre": "plaza_gremio.templo.nombre",
+   "rect": [
+    196,
+    36,
+    34,
+    60
+   ],
+   "ir": [
+    212,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "atrio"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "mercado",
+   "nombre": "plaza_gremio.mercado.nombre",
+   "rect": [
+    44,
+    84,
+    30,
+    60
+   ],
+   "ir": [
+    60,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mercado"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "taberna",
+   "nombre": "plaza_gremio.taberna.nombre",
+   "rect": [
+    242,
+    88,
+    30,
+    56
+   ],
+   "ir": [
+    256,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.11"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "septima"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "muelle",
+   "nombre": "plaza_gremio.muelle.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "muelle"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "callejon",
+   "nombre": "plaza_gremio.callejon.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "callejon"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salida",
+   "nombre": "plaza_gremio.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza_gremio.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "puerta_ciudad"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 206,
+   "y": 172,
+   "color": 253,
+   "si": "!impugnado"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_plaza_gremio",
+   "entonces": [
+    {
+     "set": "vista_plaza_gremio"
+    },
+    {
+     "decir": "plaza_gremio.15"
+    },
+    {
+     "decir": "plaza_gremio.16",
+     "quien": "heraldo"
+    },
+    {
+     "decir": "plaza_gremio.17",
+     "quien": "vera"
+    },
+    {
+     "decir": "plaza_gremio.18"
+    }
+   ]
+  }
+ ]
+}

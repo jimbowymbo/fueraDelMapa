@@ -43,7 +43,7 @@ function generico(lista: string[], s: Estado, ev: Evento[]) { ev.push({ t: 'deci
 
 /** Aplica una acción. Devuelve el estado nuevo y los eventos que el motor debe representar. Una muerte deja el estado intacto. */
 export function aplicar(d: Datos, s0: Estado, a: Accion): { estado: Estado; eventos: Evento[] } {
-  const s: Estado = structuredClone(s0); const ev: Evento[] = [];
+  const s: Estado = { pantalla: s0.pantalla, inv: [...s0.inv], vars: { ...s0.vars }, dlg: s0.dlg ? { ...s0.dlg } : null, usadas: { ...s0.usadas }, n: s0.n }; const ev: Evento[] = [];
   try {
     if (a.t === 'opcion') {
       if (!s.dlg) return { estado: s0, eventos: [] };

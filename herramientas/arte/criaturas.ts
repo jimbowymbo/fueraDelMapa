@@ -77,5 +77,23 @@ function gargola(l: Lienzo, boca: boolean) {
   l.motas(0, 0, 44, 46, 0.06, 77, 1);
   l.contorno(c('sombra', 0));
 }
-export const CRIATURAS: Record<string, Criatura> = { trol: { fw: 44, fh: 64, dibuja: trol }, gargola: { fw: 44, fh: 46, dibuja: gargola } };
+function golem(l: Lienzo, boca: boolean) {
+  const cx = 24, pie = 72, P = 'piedra';
+  const bloque = (x0: number, y0: number, x1: number, y1: number, t: number) => l.zona(x0, y0, x1, y1, P, (x, y) => t - 0.26 * ((x - x0) / (x1 - x0)) - 0.1 * ((y - y0) / (y1 - y0)) - (x - x0 < 0.6 || y - y0 < 0.6 ? -0.14 : 0) - (Math.floor(y / 7) !== Math.floor((y - 0.6) / 7) ? 0.14 : 0));
+  // piernas de sillar y pies de losa
+  bloque(cx - 12, 50, cx - 3, pie - 4, 0.56); bloque(cx + 3, 50, cx + 12, pie - 4, 0.46); bloque(cx - 15, pie - 5, cx - 1, pie - 0.5, 0.6); bloque(cx + 1, pie - 5, cx + 15, pie - 0.5, 0.5);
+  // brazos: dos columnas que cuelgan, puños como mazas
+  bloque(cx - 22, 16, cx - 14, 44, 0.6); bloque(cx + 14, 16, cx + 22, 44, 0.42); l.bola(cx - 18, 49, 5.6, 5.6, P, 0.6, 0.34); l.bola(cx + 18, 49, 5.6, 5.6, P, 0.44, 0.34);
+  // torso: un bloque más ancho arriba, con la placa del Gremio
+  l.poli([[cx - 16, 12], [cx + 16, 12], [cx + 12, 52], [cx - 12, 52]], P, (x, y) => 0.6 - 0.28 * ((x - cx) / 16) - 0.004 * (y - 12) - (Math.floor(y / 8) !== Math.floor((y - 0.6) / 8) ? 0.14 : 0) - (Math.floor((x + (Math.floor(y / 8) % 2) * 6) / 12) !== Math.floor((x - 0.6 + (Math.floor(y / 8) % 2) * 6) / 12) ? 0.12 : 0));
+  l.zona(cx - 6, 24, cx + 6, 34, 'oro', (x, y) => 0.7 - 0.03 * (x - cx) - 0.02 * (y - 24)); l.fina(cx - 4, 27, cx + 4, 27, c('sombra', 2)); l.fina(cx - 4, 30, cx + 2, 30, c('sombra', 3));
+  for (const [x, y] of [[cx - 10, 40], [cx + 8, 18], [cx - 13, 20]]) l.bola(x, y, 1.6, 1.2, 'musgo', 0.5, 0.3); // musgo
+  // cabeza pequeña, cuadrada, con dos rendijas encendidas
+  bloque(cx - 7, 1, cx + 7, 13, 0.66); l.zona(cx - 5, 5, cx + 5, 7, 'sombra', (x) => (Math.abs(x - cx) > 1 ? 0.06 : null));
+  const X = cx * K, Y = 6 * K; for (const ex of [-7, 4]) { l.px(X + ex, Y - 1, c('fuego', 6)); l.px(X + ex + 1, Y - 1, c('oro', 7)); l.px(X + ex + 2, Y - 1, c('fuego', 6)); }
+  if (boca) l.zona(cx - 4, 9, cx + 4, 12, 'sombra', (x, y) => (y < 11.6 ? 0.05 : null)); else l.fina(cx - 4, 10.4, cx + 4, 10.4, c('sombra', 1));
+  l.motas(0, 0, 48, 74, 0.07, 91, 1);
+  l.contorno(c('sombra', 0));
+}
+export const CRIATURAS: Record<string, Criatura> = { trol: { fw: 44, fh: 64, dibuja: trol }, gargola: { fw: 44, fh: 46, dibuja: gargola }, golem: { fw: 48, fh: 74, dibuja: golem } };
 export function hojaCriatura(id: string) { const k = CRIATURAS[id], h = new Lienzo(k.fw * 2, k.fh); for (const b of [0, 1]) { const l = new Lienzo(k.fw, k.fh); k.dibuja(l, !!b); h.pegar(l, b * k.fw, 0); } return h; }

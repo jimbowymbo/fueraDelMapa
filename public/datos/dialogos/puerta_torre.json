@@ -1,0 +1,53 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ptoD.op.1",
+    "hacer": [
+     {
+      "decir": "ptoD.1",
+      "quien": "puerta_torre"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ptoD.op.2",
+    "hacer": [
+     {
+      "decir": "ptoD.2",
+      "quien": "puerta_torre"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ptoD.op.3",
+    "hacer": [
+     {
+      "decir": "ptoD.3",
+      "quien": "puerta_torre"
+     }
+    ]
+   },
+   {
+    "texto": "ptoD.op.4",
+    "hacer": [
+     {
+      "decir": "ptoD.4",
+      "quien": "puerta_torre"
+     },
+     {
+      "decir": "ptoD.5"
+     },
+     {
+      "decir": "ptoD.6",
+      "quien": "puerta_torre"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

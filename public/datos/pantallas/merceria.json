@@ -1,0 +1,180 @@
+{
+ "id": "merceria",
+ "nombre": "merceria.nombre",
+ "fondo": "fondo_merceria",
+ "mascara": "mascara_merceria",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "mercado": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  },
+  "alcantarillas": {
+   "x": 266,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "mercera",
+   "nombre": "merceria.mercera.nombre",
+   "rect": [
+    139,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    132,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "merceria.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "mercera"
+    }
+   ],
+   "con": {
+    "cuerda": [
+     {
+      "decir": "merceria.2",
+      "quien": "mercera"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "botones",
+   "nombre": "merceria.botones.nombre",
+   "rect": [
+    40,
+    70,
+    80,
+    60
+   ],
+   "ir": [
+    80,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "merceria.3"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "merceria.4"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "maniqui",
+   "nombre": "merceria.maniqui.nombre",
+   "rect": [
+    200,
+    90,
+    26,
+    60
+   ],
+   "ir": [
+    212,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "merceria.5"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "trastienda",
+   "nombre": "merceria.trastienda.nombre",
+   "rect": [
+    252,
+    90,
+    30,
+    58
+   ],
+   "ir": [
+    266,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "merceria.6"
+    }
+   ],
+   "usar": [
+    {
+     "si": "trastienda",
+     "entonces": [
+      {
+       "ir": "alcantarillas"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "merceria.7",
+       "quien": "mercera"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "merceria.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "merceria.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mercado"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "mercera",
+   "arte": "pnj_mercera",
+   "x": 150,
+   "y": 158,
+   "color": 253
+  }
+ ]
+}

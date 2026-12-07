@@ -1,0 +1,63 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "veraP.op.1",
+    "hacer": [
+     {
+      "decir": "veraP.1",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraP.2"
+     },
+     {
+      "decir": "veraP.3",
+      "quien": "vera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "veraP.op.2",
+    "hacer": [
+     {
+      "decir": "veraP.4",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraP.5"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "veraP.op.3",
+    "hacer": [
+     {
+      "decir": "veraP.6",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraP.7"
+     },
+     {
+      "decir": "veraP.8",
+      "quien": "vera"
+     }
+    ]
+   },
+   {
+    "texto": "veraP.op.4",
+    "hacer": [
+     {
+      "decir": "veraP.9",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -139,6 +139,11 @@
    "instr": "bajo",
    "bpm": 200,
    "notas": "E3:1 Eb3:2"
+  },
+  "campana": {
+   "instr": "campana",
+   "bpm": 90,
+   "notas": "C3:4 G2:4 C3:6"
   }
  },
  "temas": {

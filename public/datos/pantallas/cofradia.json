@@ -1,0 +1,261 @@
+{
+ "id": "cofradia",
+ "nombre": "cofradia.nombre",
+ "fondo": "fondo_cofradia",
+ "mascara": "mascara_cofradia",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "alcantarillas": {
+   "x": 20,
+   "y": 170,
+   "dir": "der"
+  },
+  "camara": {
+   "x": 110,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "tejados": {
+   "x": 270,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "sisa",
+   "nombre": "cofradia.sisa.nombre",
+   "rect": [
+    179,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    172,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "cofradia.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "sisa"
+    }
+   ],
+   "con": {
+    "copias": [
+     {
+      "si": "aval_cofradia_dado",
+      "entonces": [
+       {
+        "decir": "cofradia.2",
+        "quien": "sisa"
+       }
+      ],
+      "sino": [
+       {
+        "si": "encargo",
+        "entonces": [
+         {
+          "decir": "cofradia.3",
+          "quien": "sisa"
+         },
+         {
+          "decir": "cofradia.4",
+          "quien": "sisa"
+         },
+         {
+          "dar": "aval_cofradia"
+         },
+         {
+          "set": "aval_cofradia_dado"
+         },
+         {
+          "sonido": "sello"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "cofradia.5",
+          "quien": "sisa"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "dado": [
+     {
+      "decir": "cofradia.6",
+      "quien": "sisa"
+     }
+    ],
+    "guardapelo": [
+     {
+      "decir": "cofradia.7",
+      "quien": "sisa"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "p_camara",
+   "nombre": "cofradia.p_camara.nombre",
+   "rect": [
+    96,
+    92,
+    28,
+    56
+   ],
+   "ir": [
+    110,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cofradia.8"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "camara"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_tejados",
+   "nombre": "cofradia.p_tejados.nombre",
+   "rect": [
+    256,
+    60,
+    28,
+    88
+   ],
+   "ir": [
+    270,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cofradia.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "encargo",
+     "entonces": [
+      {
+       "ir": "tejados"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cofradia.10",
+       "quien": "sisa"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "botin",
+   "nombre": "cofradia.botin.nombre",
+   "rect": [
+    30,
+    100,
+    50,
+    46
+   ],
+   "ir": [
+    60,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cofradia.11"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "cofradia.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "cofradia.salida.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cofradia.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "alcantarillas"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "sisa",
+   "arte": "pnj_sisa",
+   "x": 190,
+   "y": 158,
+   "color": 250
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_cofradia",
+   "entonces": [
+    {
+     "set": "vista_cofradia"
+    },
+    {
+     "decir": "cofradia.14",
+     "quien": "sisa"
+    },
+    {
+     "decir": "cofradia.15"
+    },
+    {
+     "decir": "cofradia.16",
+     "quien": "sisa"
+    }
+   ]
+  }
+ ]
+}

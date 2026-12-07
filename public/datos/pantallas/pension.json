@@ -1,0 +1,171 @@
+{
+ "id": "pension",
+ "nombre": "pension.nombre",
+ "fondo": "fondo_pension",
+ "mascara": "mascara_pension",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "callejon": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "casera",
+   "nombre": "pension.casera.nombre",
+   "rect": [
+    81,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    110,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "pension.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "casera"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "cuarto",
+   "nombre": "pension.cuarto.nombre",
+   "rect": [
+    220,
+    84,
+    34,
+    62
+   ],
+   "ir": [
+    236,
+    154
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "pension.2"
+    }
+   ],
+   "usar": [
+    {
+     "si": "v3_favor",
+     "entonces": [
+      {
+       "decir": "pension.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "pension.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "guardapelo": [
+     {
+      "decir": "pension.5"
+     },
+     {
+      "dialogo": "guardapelo"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "tablero",
+   "nombre": "pension.tablero.nombre",
+   "rect": [
+    130,
+    96,
+    40,
+    34
+   ],
+   "ir": [
+    150,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "pension.6"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "libro",
+   "nombre": "pension.libro.nombre",
+   "rect": [
+    176,
+    128,
+    22,
+    14
+   ],
+   "ir": [
+    186,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "pension.7"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "pension.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "pension.8"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "callejon"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "casera",
+   "arte": "pnj_casera",
+   "x": 92,
+   "y": 160,
+   "color": 254
+  }
+ ]
+}

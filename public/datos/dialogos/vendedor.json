@@ -1,0 +1,54 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "venD.op.1",
+    "hacer": [
+     {
+      "decir": "venD.1",
+      "quien": "vendedor"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "venD.op.2",
+    "hacer": [
+     {
+      "decir": "venD.2",
+      "quien": "vendedor"
+     }
+    ],
+    "si": "!sapo_cogido"
+   },
+   {
+    "texto": "venD.op.3",
+    "hacer": [
+     {
+      "decir": "venD.3",
+      "quien": "vendedor"
+     },
+     {
+      "decir": "venD.4"
+     },
+     {
+      "decir": "venD.5",
+      "quien": "vendedor"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "venD.op.4",
+    "hacer": [
+     {
+      "decir": "venD.6",
+      "quien": "vendedor"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

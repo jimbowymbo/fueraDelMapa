@@ -1,0 +1,265 @@
+{
+ "id": "alcantarillas",
+ "nombre": "alcantarillas.nombre",
+ "fondo": "fondo_alcantarillas",
+ "mascara": "mascara_alcantarillas",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "merceria": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  },
+  "cofradia": {
+   "x": 290,
+   "y": 168,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "tuneles",
+   "nombre": "alcantarillas.tuneles.nombre",
+   "rect": [
+    110,
+    60,
+    110,
+    84
+   ],
+   "ir": [
+    160,
+    164
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "alc_mapa",
+     "entonces": [
+      {
+       "decir": "alcantarillas.1"
+      }
+     ],
+     "sino": [
+      {
+       "si": "alc_luz",
+       "entonces": [
+        {
+         "decir": "alcantarillas.2"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "alcantarillas.3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "alc_mapa",
+     "entonces": [
+      {
+       "decir": "alcantarillas.4"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "alcantarillas.5"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "vela": [
+     {
+      "si": "alc_luz",
+      "entonces": [
+       {
+        "decir": "alcantarillas.6"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "alcantarillas.7"
+       },
+       {
+        "set": "alc_luz"
+       }
+      ]
+     }
+    ],
+    "cuaderno": [
+     {
+      "si": "alc_mapa",
+      "entonces": [
+       {
+        "decir": "alcantarillas.8"
+       }
+      ],
+      "sino": [
+       {
+        "si": "alc_luz",
+        "entonces": [
+         {
+          "sonido": "pluma"
+         },
+         {
+          "decir": "alcantarillas.9"
+         },
+         {
+          "decir": "alcantarillas.10"
+         },
+         {
+          "set": "alc_mapa"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "alcantarillas.11"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tiza": [
+     {
+      "decir": "alcantarillas.12"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "guardapelo",
+   "nombre": "alcantarillas.guardapelo.nombre",
+   "rect": [
+    70,
+    150,
+    12,
+    10
+   ],
+   "ir": [
+    80,
+    170
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "alcantarillas.13"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "guardapelo"
+    },
+    {
+     "set": "guardapelo_cogido"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "alcantarillas.14"
+    }
+   ],
+   "dir": "izq",
+   "si": "alc_luz&!guardapelo_cogido"
+  },
+  {
+   "id": "rata",
+   "nombre": "alcantarillas.rata.nombre",
+   "rect": [
+    230,
+    146,
+    16,
+    10
+   ],
+   "ir": [
+    236,
+    170
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "alcantarillas.15"
+    }
+   ],
+   "dir": "der",
+   "si": "alc_luz"
+  },
+  {
+   "id": "p_cofradia",
+   "nombre": "alcantarillas.p_cofradia.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    306,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "alcantarillas.16"
+    }
+   ],
+   "usar": [
+    {
+     "si": "alc_mapa",
+     "entonces": [
+      {
+       "ir": "cofradia"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "alcantarillas.17"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salida",
+   "nombre": "alcantarillas.salida.nombre",
+   "rect": [
+    0,
+    90,
+    30,
+    70
+   ],
+   "ir": [
+    30,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "alcantarillas.18"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "merceria"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

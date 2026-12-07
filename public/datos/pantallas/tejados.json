@@ -1,0 +1,176 @@
+{
+ "id": "tejados",
+ "nombre": "tejados.nombre",
+ "fondo": "fondo_tejados",
+ "mascara": "mascara_tejados",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "cofradia": {
+   "x": 40,
+   "y": 170,
+   "dir": "der"
+  },
+  "sotano": {
+   "x": 250,
+   "y": 168,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "carbonera",
+   "nombre": "tejados.carbonera.nombre",
+   "rect": [
+    236,
+    110,
+    36,
+    36
+   ],
+   "ir": [
+    250,
+    164
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "tejados.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "carbonera_cuerda",
+     "entonces": [
+      {
+       "decir": "tejados.2"
+      },
+      {
+       "ir": "sotano"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "tejados.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuerda": [
+     {
+      "si": "carbonera_cuerda",
+      "entonces": [
+       {
+        "decir": "tejados.4"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "tejados.5"
+       },
+       {
+        "set": "carbonera_cuerda"
+       },
+       {
+        "decir": "tejados.6"
+       },
+       {
+        "ir": "sotano"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "ciudad",
+   "nombre": "tejados.ciudad.nombre",
+   "rect": [
+    20,
+    30,
+    180,
+    70
+   ],
+   "ir": [
+    110,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "tejados.7"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "gato",
+   "nombre": "tejados.gato.nombre",
+   "rect": [
+    150,
+    120,
+    20,
+    16
+   ],
+   "ir": [
+    160,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "tejados.8"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "tejados.salida.nombre",
+   "rect": [
+    0,
+    120,
+    30,
+    70
+   ],
+   "ir": [
+    30,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "tejados.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cofradia"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_tejados",
+   "entonces": [
+    {
+     "set": "vista_tejados"
+    },
+    {
+     "decir": "tejados.10"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "id": "vestibulo",
+ "nombre": "vestibulo.nombre",
+ "fondo": "fondo_vestibulo",
+ "mascara": "mascara_vestibulo",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "registro": {
+   "x": 40,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "examenes": {
+   "x": 96,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "despacho": {
+   "x": 232,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "practicas": {
+   "x": 288,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "maquina",
+   "nombre": "vestibulo.maquina.nombre",
+   "rect": [
+    196,
+    120,
+    16,
+    30
+   ],
+   "ir": [
+    204,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "vestibulo.10"
+    }
+   ],
+   "usar": [
+    {
+     "si": "turno_cogido",
+     "entonces": [
+      {
+       "decir": "vestibulo.11"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "turno"
+      },
+      {
+       "set": "turno_cogido"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "vestibulo.12"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "ventanilla",
+   "nombre": "vestibulo.ventanilla.nombre",
+   "rect": [
+    144,
+    92,
+    34,
+    46
+   ],
+   "ir": [
+    160,
+    156
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "vestibulo.13"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "funcionario"
+    }
+   ],
+   "con": {
+    "turno": [
+     {
+      "decir": "vestibulo.14",
+      "quien": "funcionario"
+     }
+    ],
+    "turno_9": [
+     {
+      "decir": "vestibulo.15",
+      "quien": "funcionario"
+     },
+     {
+      "quitar": "turno_9"
+     },
+     {
+      "dar": "formulario"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "vestibulo.16"
+     },
+     {
+      "decir": "vestibulo.17",
+      "quien": "funcionario"
+     }
+    ],
+    "formulario": [
+     {
+      "si": "tiene:copias",
+      "entonces": [
+       {
+        "si": "examen_aprobado",
+        "entonces": [
+         {
+          "si": "golem_vencido",
+          "entonces": [
+           {
+            "si": "tiene:poliza",
+            "entonces": [
+             {
+              "si": "tiene:aval_torre",
+              "entonces": [
+               {
+                "si": "tiene:aval_templo",
+                "entonces": [
+                 {
+                  "si": "tiene:aval_cofradia",
+                  "entonces": [
+                   {
+                    "decir": "vestibulo.8",
+                    "quien": "funcionario"
+                   },
+                   {
+                    "quitar": "formulario"
+                   },
+                   {
+                    "quitar": "poliza"
+                   },
+                   {
+                    "quitar": "aval_torre"
+                   },
+                   {
+                    "quitar": "aval_templo"
+                   },
+                   {
+                    "quitar": "aval_cofradia"
+                   },
+                   {
+                    "sonido": "sello"
+                   },
+                   {
+                    "set": "expediente"
+                   },
+                   {
+                    "decir": "vestibulo.9",
+                    "quien": "funcionario"
+                   }
+                  ],
+                  "sino": [
+                   {
+                    "decir": "vestibulo.7",
+                    "quien": "funcionario"
+                   }
+                  ]
+                 }
+                ],
+                "sino": [
+                 {
+                  "decir": "vestibulo.6",
+                  "quien": "funcionario"
+                 }
+                ]
+               }
+              ],
+              "sino": [
+               {
+                "decir": "vestibulo.5",
+                "quien": "funcionario"
+               }
+              ]
+             }
+            ],
+            "sino": [
+             {
+              "decir": "vestibulo.4",
+              "quien": "funcionario"
+             }
+            ]
+           }
+          ],
+          "sino": [
+           {
+            "decir": "vestibulo.3",
+            "quien": "funcionario"
+           }
+          ]
+         }
+        ],
+        "sino": [
+         {
+          "decir": "vestibulo.2",
+          "quien": "funcionario"
+         }
+        ]
+       }
+      ],
+      "sino": [
+       {
+        "decir": "vestibulo.1",
+        "quien": "funcionario"
+       }
+      ]
+     }
+    ],
+    "sello": [
+     {
+      "decir": "vestibulo.18",
+      "quien": "funcionario"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "cola",
+   "nombre": "vestibulo.cola.nombre",
+   "rect": [
+    230,
+    104,
+    60,
+    44
+   ],
+   "ir": [
+    250,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "vestibulo.19"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "vestibulo.20"
+    },
+    {
+     "decir": "vestibulo.21",
+     "quien": "funcionario"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_registro",
+   "nombre": "vestibulo.p_registro.nombre",
+   "rect": [
+    26,
+    90,
+    28,
+    56
+   ],
+   "ir": [
+    40,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "vestibulo.22"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "registro"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_examenes",
+   "nombre": "vestibulo.p_examenes.nombre",
+   "rect": [
+    82,
+    90,
+    28,
+    56
+   ],
+   "ir": [
+    96,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "vestibulo.23"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "examenes"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_despacho",
+   "nombre": "vestibulo.p_despacho.nombre",
+   "rect": [
+    218,
+    90,
+    28,
+    56
+   ],
+   "ir": [
+    232,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "vestibulo.24"
+    }
+   ],
+   "usar": [
+    {
+     "si": "expediente",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "despacho"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "vestibulo.25",
+       "quien": "funcionario"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_practicas",
+   "nombre": "vestibulo.p_practicas.nombre",
+   "rect": [
+    274,
+    90,
+    28,
+    56
+   ],
+   "ir": [
+    288,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "vestibulo.26"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "practicas"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "vestibulo.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "vestibulo.27"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "funcionario",
+   "arte": "pnj_funcionario",
+   "x": 160,
+   "y": 134,
+   "color": 251,
+   "base": 120
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_vestibulo",
+   "entonces": [
+    {
+     "set": "vista_vestibulo"
+    },
+    {
+     "decir": "vestibulo.28"
+    }
+   ]
+  }
+ ]
+}

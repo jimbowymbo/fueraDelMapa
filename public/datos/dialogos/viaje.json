@@ -41,6 +41,16 @@
     "si": "fulgencio_reducido"
    },
    {
+    "texto": "viaje.op.ciudad",
+    "hacer": [
+     {
+      "ir": "plaza_gremio"
+     }
+    ],
+    "ir": "fin",
+    "si": "aduana"
+   },
+   {
     "texto": "viaje.op.5",
     "hacer": [],
     "ir": "fin"

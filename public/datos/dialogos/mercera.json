@@ -1,0 +1,74 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "merD.op.1",
+    "hacer": [
+     {
+      "decir": "merD.1",
+      "quien": "mercera"
+     },
+     {
+      "decir": "merD.2"
+     },
+     {
+      "decir": "merD.3",
+      "quien": "mercera"
+     }
+    ],
+    "si": "!trastienda"
+   },
+   {
+    "texto": "merD.op.2",
+    "hacer": [
+     {
+      "decir": "merD.4",
+      "quien": "mercera"
+     },
+     {
+      "decir": "merD.5",
+      "quien": "mercera"
+     },
+     {
+      "decir": "merD.6"
+     },
+     {
+      "decir": "merD.7",
+      "quien": "mercera"
+     },
+     {
+      "dar": "dedal"
+     },
+     {
+      "set": "trastienda"
+     },
+     {
+      "sonido": "coger"
+     }
+    ],
+    "si": "frase_cofradia&!trastienda"
+   },
+   {
+    "texto": "merD.op.3",
+    "hacer": [
+     {
+      "decir": "merD.8",
+      "quien": "mercera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "merD.op.4",
+    "hacer": [
+     {
+      "decir": "merD.9",
+      "quien": "mercera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

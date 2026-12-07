@@ -1,0 +1,212 @@
+{
+ "id": "cripta",
+ "nombre": "cripta.nombre",
+ "fondo": "fondo_cripta",
+ "mascara": "mascara_cripta",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "nave": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "tope",
+   "nombre": "cripta.tope.nombre",
+   "rect": [
+    66,
+    138,
+    18,
+    14
+   ],
+   "ir": [
+    80,
+    164
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "si": "cripta_luz",
+     "entonces": [
+      {
+       "decir": "cripta.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cripta.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "cripta_luz",
+     "entonces": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "badajo"
+      },
+      {
+       "set": "badajo_cogido"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "cripta.3"
+      },
+      {
+       "quitar": "pan"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cripta.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "vela": [
+     {
+      "si": "cripta_luz",
+      "entonces": [
+       {
+        "decir": "cripta.5"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "cripta.6"
+       },
+       {
+        "set": "cripta_luz"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "izq",
+   "si": "!badajo_cogido"
+  },
+  {
+   "id": "oscuridad",
+   "nombre": "cripta.oscuridad.nombre",
+   "rect": [
+    120,
+    60,
+    120,
+    80
+   ],
+   "ir": [
+    170,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "cripta_luz",
+     "entonces": [
+      {
+       "decir": "cripta.7"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cripta.8"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "vela": [
+     {
+      "si": "cripta_luz",
+      "entonces": [
+       {
+        "decir": "cripta.9"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "cripta.10"
+       },
+       {
+        "set": "cripta_luz"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "lapida",
+   "nombre": "cripta.lapida.nombre",
+   "rect": [
+    250,
+    96,
+    44,
+    50
+   ],
+   "ir": [
+    262,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "cripta_luz",
+     "entonces": [
+      {
+       "decir": "cripta.11"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cripta.12"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "cripta.salida.nombre",
+   "rect": [
+    0,
+    90,
+    30,
+    70
+   ],
+   "ir": [
+    30,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "cripta.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "nave"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

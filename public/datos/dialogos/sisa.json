@@ -1,0 +1,61 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "sisD.op.1",
+    "hacer": [
+     {
+      "decir": "sisD.1",
+      "quien": "sisa"
+     },
+     {
+      "decir": "sisD.2"
+     }
+    ],
+    "si": "!prueba_superada"
+   },
+   {
+    "texto": "sisD.op.2",
+    "hacer": [
+     {
+      "decir": "sisD.3",
+      "quien": "sisa"
+     },
+     {
+      "decir": "sisD.4",
+      "quien": "sisa"
+     },
+     {
+      "decir": "sisD.5",
+      "quien": "sisa"
+     },
+     {
+      "set": "encargo"
+     }
+    ],
+    "si": "prueba_superada&!encargo"
+   },
+   {
+    "texto": "sisD.op.3",
+    "hacer": [
+     {
+      "decir": "sisD.6",
+      "quien": "sisa"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "sisD.op.4",
+    "hacer": [
+     {
+      "decir": "sisD.7",
+      "quien": "sisa"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

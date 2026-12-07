@@ -1,0 +1,196 @@
+{
+ "id": "sotano",
+ "nombre": "sotano.nombre",
+ "fondo": "fondo_sotano",
+ "mascara": "mascara_sotano",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "practicas": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  },
+  "tejados": {
+   "x": 270,
+   "y": 168,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "copias",
+   "nombre": "sotano.copias.nombre",
+   "rect": [
+    100,
+    70,
+    110,
+    80
+   ],
+   "ir": [
+    156,
+    164
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "sotano.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:copias",
+     "entonces": [
+      {
+       "decir": "sotano.2"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "copias"
+      },
+      {
+       "set": "copias_cogidas"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "sotano.3"
+      },
+      {
+       "si": "tiene:formulario",
+       "entonces": [
+        {
+         "decir": "sotano.4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "perdidos",
+   "nombre": "sotano.perdidos.nombre",
+   "rect": [
+    220,
+    84,
+    60,
+    60
+   ],
+   "ir": [
+    250,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "sotano.5"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "sotano.6"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "carbonera",
+   "nombre": "sotano.carbonera.nombre",
+   "rect": [
+    258,
+    30,
+    40,
+    40
+   ],
+   "ir": [
+    270,
+    164
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "sotano.7"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "sotano.8"
+    },
+    {
+     "ir": "tejados"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta",
+   "nombre": "sotano.puerta.nombre",
+   "rect": [
+    26,
+    96,
+    28,
+    52
+   ],
+   "ir": [
+    40,
+    160
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "sotano.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "sotano_abierto",
+     "entonces": [
+      {
+       "ir": "practicas"
+      }
+     ],
+     "sino": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "decir": "sotano.10"
+      },
+      {
+       "set": "sotano_abierto"
+      },
+      {
+       "ir": "practicas"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_sotano",
+   "entonces": [
+    {
+     "set": "vista_sotano"
+    },
+    {
+     "decir": "sotano.11"
+    }
+   ]
+  }
+ ]
+}

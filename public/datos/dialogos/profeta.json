@@ -1,0 +1,50 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "proD.op.1",
+    "hacer": [
+     {
+      "decir": "proD.1",
+      "quien": "profeta"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "proD.op.2",
+    "hacer": [
+     {
+      "decir": "proD.2",
+      "quien": "profeta"
+     },
+     {
+      "decir": "proD.3"
+     }
+    ],
+    "si": "!profecia_dada"
+   },
+   {
+    "texto": "proD.op.3",
+    "hacer": [
+     {
+      "decir": "proD.4",
+      "quien": "profeta"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "proD.op.4",
+    "hacer": [
+     {
+      "decir": "proD.5",
+      "quien": "profeta"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

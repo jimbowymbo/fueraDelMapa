@@ -419,49 +419,71 @@
   "icono": "fulgencio",
   "mirar": [
    {
-    "si": "fulgencio_habla",
+    "si": "llegada",
     "entonces": [
      {
-      "si": "etiquetado",
+      "decir": "objF.1",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "objF.2",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "objF.3",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "objF.4"
+     }
+    ],
+    "sino": [
+     {
+      "si": "fulgencio_habla",
       "entonces": [
        {
-        "decir": "objB.12",
-        "quien": "fulgencio"
-       }
-      ],
-      "sino": [
-       {
-        "si": "tiene:etiqueta_escrita",
+        "si": "etiquetado",
         "entonces": [
          {
-          "decir": "objB.13",
+          "decir": "objB.12",
           "quien": "fulgencio"
          }
         ],
         "sino": [
          {
-          "si": "tiene:etiqueta",
+          "si": "tiene:etiqueta_escrita",
           "entonces": [
            {
-            "decir": "objB.14",
+            "decir": "objB.13",
             "quien": "fulgencio"
            }
           ],
           "sino": [
            {
-            "decir": "objB.15",
-            "quien": "fulgencio"
+            "si": "tiene:etiqueta",
+            "entonces": [
+             {
+              "decir": "objB.14",
+              "quien": "fulgencio"
+             }
+            ],
+            "sino": [
+             {
+              "decir": "objB.15",
+              "quien": "fulgencio"
+             }
+            ]
            }
           ]
          }
         ]
        }
+      ],
+      "sino": [
+       {
+        "decir": "objB.16"
+       }
       ]
-     }
-    ],
-    "sino": [
-     {
-      "decir": "objB.16"
      }
     ]
    }
@@ -512,6 +534,420 @@
   "mirar": [
    {
     "decir": "objB.19"
+   }
+  ]
+ },
+ "tarro": {
+  "nombre": "obj.tarro.nombre",
+  "icono": "tarro",
+  "mirar": [
+   {
+    "decir": "objC.1"
+   }
+  ]
+ },
+ "sapo": {
+  "nombre": "obj.sapo.nombre",
+  "icono": "sapo",
+  "mirar": [
+   {
+    "decir": "objC.2"
+   }
+  ]
+ },
+ "sal": {
+  "nombre": "obj.sal.nombre",
+  "icono": "sal",
+  "mirar": [
+   {
+    "decir": "objC.3"
+   }
+  ]
+ },
+ "poliza": {
+  "nombre": "obj.poliza.nombre",
+  "icono": "poliza",
+  "mirar": [
+   {
+    "decir": "objC.4"
+   }
+  ],
+  "con": {
+   "lupa": [
+    {
+     "decir": "objC.5"
+    }
+   ]
+  }
+ },
+ "compas": {
+  "nombre": "obj.compas.nombre",
+  "icono": "compas",
+  "mirar": [
+   {
+    "decir": "objC.6"
+   }
+  ],
+  "con": {
+   "cuaderno": [
+    {
+     "si": "giro1",
+     "entonces": [
+      {
+       "si": "cruce_trazado",
+       "entonces": [
+        {
+         "decir": "objC.7"
+        }
+       ],
+       "sino": [
+        {
+         "sonido": "pluma"
+        },
+        {
+         "decir": "objC.8"
+        },
+        {
+         "decir": "objC.9"
+        },
+        {
+         "decir": "objC.10"
+        },
+        {
+         "set": "cruce_trazado"
+        }
+       ]
+      }
+     ],
+     "sino": [
+      {
+       "decir": "objC.11"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "guardapelo": {
+  "nombre": "obj.guardapelo.nombre",
+  "icono": "guardapelo",
+  "mirar": [
+   {
+    "decir": "objC.12"
+   }
+  ]
+ },
+ "turno": {
+  "nombre": "obj.turno.nombre",
+  "icono": "turno",
+  "mirar": [
+   {
+    "decir": "objG.2"
+   }
+  ],
+  "con": {
+   "sello_entintado": [
+    {
+     "quitar": "turno"
+    },
+    {
+     "quitar": "sello_entintado"
+    },
+    {
+     "dar": "sello"
+    },
+    {
+     "dar": "turno_9"
+    },
+    {
+     "sonido": "sello"
+    },
+    {
+     "decir": "objG.1"
+    }
+   ],
+   "sello": [
+    {
+     "decir": "objG.3"
+    }
+   ]
+  }
+ },
+ "turno_9": {
+  "nombre": "obj.turno_9.nombre",
+  "icono": "turno_9",
+  "mirar": [
+   {
+    "decir": "objG.4"
+   }
+  ]
+ },
+ "formulario": {
+  "nombre": "obj.formulario.nombre",
+  "icono": "formulario",
+  "mirar": [
+   {
+    "decir": "objG.5"
+   }
+  ]
+ },
+ "tiza": {
+  "nombre": "obj.tiza.nombre",
+  "icono": "tiza",
+  "mirar": [
+   {
+    "decir": "objG.6"
+   }
+  ]
+ },
+ "papeleta": {
+  "nombre": "obj.papeleta.nombre",
+  "icono": "papeleta",
+  "mirar": [
+   {
+    "decir": "objG.8"
+   }
+  ],
+  "con": {
+   "pluma": [
+    {
+     "quitar": "papeleta"
+    },
+    {
+     "dar": "papeleta_rindete"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objG.7"
+    }
+   ],
+   "tinta": [
+    {
+     "quitar": "papeleta"
+    },
+    {
+     "dar": "papeleta_rindete"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objG.7"
+    }
+   ]
+  }
+ },
+ "papeleta_rindete": {
+  "nombre": "obj.papeleta_rindete.nombre",
+  "icono": "papeleta_rindete",
+  "mirar": [
+   {
+    "decir": "objG.9"
+   }
+  ]
+ },
+ "copias": {
+  "nombre": "obj.copias.nombre",
+  "icono": "copias",
+  "mirar": [
+   {
+    "decir": "objG.10"
+   }
+  ]
+ },
+ "frasco": {
+  "nombre": "obj.frasco.nombre",
+  "icono": "frasco",
+  "mirar": [
+   {
+    "decir": "objG.11"
+   }
+  ]
+ },
+ "agua_bendita": {
+  "nombre": "obj.agua_bendita.nombre",
+  "icono": "agua_bendita",
+  "mirar": [
+   {
+    "decir": "objG.14"
+   }
+  ],
+  "con": {
+   "sal": [
+    {
+     "si": "receta_leida",
+     "entonces": [
+      {
+       "quitar": "agua_bendita"
+      },
+      {
+       "quitar": "sal"
+      },
+      {
+       "dar": "polvo"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "objG.12"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "objG.13"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "polvo": {
+  "nombre": "obj.polvo.nombre",
+  "icono": "polvo",
+  "mirar": [
+   {
+    "decir": "objG.15"
+   }
+  ],
+  "con": {
+   "contrato": [
+    {
+     "si": "contrato_revelado",
+     "entonces": [
+      {
+       "decir": "objG.16"
+      }
+     ],
+     "sino": [
+      {
+       "sonido": "pluma"
+      },
+      {
+       "decir": "objG.17"
+      },
+      {
+       "decir": "objG.18"
+      },
+      {
+       "set": "contrato_revelado"
+      },
+      {
+       "decir": "objG.19"
+      }
+     ]
+    }
+   ],
+   "mapa_sellado": [
+    {
+     "decir": "objG.20"
+    }
+   ],
+   "cuaderno": [
+    {
+     "decir": "objG.21"
+    }
+   ]
+  }
+ },
+ "aval_torre": {
+  "nombre": "obj.aval_torre.nombre",
+  "icono": "aval_torre",
+  "mirar": [
+   {
+    "decir": "objG.22"
+   }
+  ]
+ },
+ "licencia": {
+  "nombre": "obj.licencia.nombre",
+  "icono": "licencia",
+  "mirar": [
+   {
+    "decir": "objG.23"
+   }
+  ]
+ },
+ "carta_orsolo": {
+  "nombre": "obj.carta_orsolo.nombre",
+  "icono": "carta_orsolo",
+  "mirar": [
+   {
+    "decir": "objG.24"
+   }
+  ]
+ },
+ "tinta_registro": {
+  "nombre": "obj.tinta_registro.nombre",
+  "icono": "tinta_registro",
+  "mirar": [
+   {
+    "decir": "objG.25"
+   }
+  ]
+ },
+ "profecia": {
+  "nombre": "obj.profecia.nombre",
+  "icono": "profecia",
+  "mirar": [
+   {
+    "decir": "objT.1"
+   }
+  ]
+ },
+ "vela": {
+  "nombre": "obj.vela.nombre",
+  "icono": "vela",
+  "mirar": [
+   {
+    "decir": "objT.2"
+   }
+  ]
+ },
+ "llave_cripta": {
+  "nombre": "obj.llave_cripta.nombre",
+  "icono": "llave_cripta",
+  "mirar": [
+   {
+    "decir": "objT.3"
+   }
+  ]
+ },
+ "badajo": {
+  "nombre": "obj.badajo.nombre",
+  "icono": "badajo",
+  "mirar": [
+   {
+    "decir": "objT.4"
+   }
+  ]
+ },
+ "aval_templo": {
+  "nombre": "obj.aval_templo.nombre",
+  "icono": "aval_templo",
+  "mirar": [
+   {
+    "decir": "objT.5"
+   }
+  ]
+ },
+ "dedal": {
+  "nombre": "obj.dedal.nombre",
+  "icono": "dedal",
+  "mirar": [
+   {
+    "decir": "objT.6"
+   }
+  ]
+ },
+ "aval_cofradia": {
+  "nombre": "obj.aval_cofradia.nombre",
+  "icono": "aval_cofradia",
+  "mirar": [
+   {
+    "decir": "objT.7"
    }
   ]
  }

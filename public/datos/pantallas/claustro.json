@@ -1,0 +1,218 @@
+{
+ "id": "claustro",
+ "nombre": "claustro.nombre",
+ "fondo": "fondo_claustro",
+ "mascara": "mascara_claustro",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "nave": {
+   "x": 300,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "sacristan",
+   "nombre": "claustro.sacristan.nombre",
+   "rect": [
+    109,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    140,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "claustro.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "llave_dada",
+     "entonces": [
+      {
+       "decir": "claustro.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "claustro.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "pan": [
+     {
+      "decir": "claustro.4"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "lechugas",
+   "nombre": "claustro.lechugas.nombre",
+   "rect": [
+    170,
+    140,
+    70,
+    24
+   ],
+   "ir": [
+    204,
+    172
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "llave_dada",
+     "entonces": [
+      {
+       "decir": "claustro.5"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "claustro.6"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "decir": "claustro.7"
+    }
+   ],
+   "con": {
+    "sal": [
+     {
+      "si": "llave_dada",
+      "entonces": [
+       {
+        "decir": "claustro.8"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "claustro.9"
+       },
+       {
+        "decir": "claustro.10"
+       },
+       {
+        "dar": "llave_cripta"
+       },
+       {
+        "set": "llave_dada"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "decir": "claustro.11"
+       }
+      ]
+     }
+    ],
+    "vinagre": [
+     {
+      "decir": "claustro.12"
+     }
+    ]
+   },
+   "dir": "abajo"
+  },
+  {
+   "id": "pozo",
+   "nombre": "claustro.pozo.nombre",
+   "rect": [
+    40,
+    116,
+    36,
+    36
+   ],
+   "ir": [
+    70,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "claustro.13"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "arcos",
+   "nombre": "claustro.arcos.nombre",
+   "rect": [
+    60,
+    40,
+    200,
+    50
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "claustro.14"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "claustro.salida.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "claustro.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "nave"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "actores": [
+  {
+   "id": "sacristan",
+   "arte": "pnj_sacristan",
+   "x": 120,
+   "y": 160,
+   "color": 251
+  }
+ ]
+}

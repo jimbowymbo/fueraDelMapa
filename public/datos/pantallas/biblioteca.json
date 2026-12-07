@@ -1,0 +1,179 @@
+{
+ "id": "biblioteca",
+ "nombre": "biblioteca.nombre",
+ "fondo": "fondo_biblioteca",
+ "mascara": "mascara_biblioteca",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "escalera": {
+   "x": 280,
+   "y": 168,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "libro",
+   "nombre": "biblioteca.libro.nombre",
+   "rect": [
+    140,
+    112,
+    32,
+    26
+   ],
+   "ir": [
+    156,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "receta_leida",
+     "entonces": [
+      {
+       "decir": "biblioteca.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "biblioteca.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "receta_leida",
+     "entonces": [
+      {
+       "decir": "biblioteca.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "biblioteca.4"
+      },
+      {
+       "decir": "biblioteca.5",
+       "quien": "libro"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "atizador": [
+     {
+      "si": "receta_leida",
+      "entonces": [
+       {
+        "decir": "biblioteca.6"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "biblioteca.7"
+       },
+       {
+        "decir": "biblioteca.8"
+       },
+       {
+        "set": "receta_leida"
+       },
+       {
+        "decir": "biblioteca.9"
+       }
+      ]
+     }
+    ],
+    "pan": [
+     {
+      "decir": "biblioteca.10"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "estantes",
+   "nombre": "biblioteca.estantes.nombre",
+   "rect": [
+    20,
+    30,
+    100,
+    110
+   ],
+   "ir": [
+    70,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "biblioteca.11"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "biblioteca.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "fichero",
+   "nombre": "biblioteca.fichero.nombre",
+   "rect": [
+    200,
+    104,
+    40,
+    40
+   ],
+   "ir": [
+    220,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "biblioteca.13"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "biblioteca.salida.nombre",
+   "rect": [
+    306,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    308,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "biblioteca.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "escalera"
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

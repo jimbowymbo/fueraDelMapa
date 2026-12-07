@@ -1,0 +1,171 @@
+{
+ "id": "examenes",
+ "nombre": "examenes.nombre",
+ "fondo": "fondo_examenes",
+ "mascara": "mascara_examenes",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "vestibulo": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "examinador",
+   "nombre": "examenes.examinador.nombre",
+   "rect": [
+    203,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    196,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "examenes.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "examen"
+    }
+   ],
+   "con": {
+    "formulario": [
+     {
+      "dialogo": "examen"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "tiza",
+   "nombre": "examenes.tiza.nombre",
+   "rect": [
+    108,
+    106,
+    10,
+    8
+   ],
+   "ir": [
+    112,
+    160
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "examenes.2"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "tiza"
+    },
+    {
+     "set": "tiza_cogida"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "examenes.3"
+    }
+   ],
+   "dir": "arriba",
+   "si": "!tiza_cogida"
+  },
+  {
+   "id": "pizarra",
+   "nombre": "examenes.pizarra.nombre",
+   "rect": [
+    60,
+    56,
+    100,
+    50
+   ],
+   "ir": [
+    110,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "examenes.4"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "pupitres",
+   "nombre": "examenes.pupitres.nombre",
+   "rect": [
+    40,
+    150,
+    120,
+    30
+   ],
+   "ir": [
+    100,
+    176
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "examenes.5"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "salida",
+   "nombre": "examenes.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "examenes.6"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "vestibulo"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "examinador",
+   "arte": "pnj_examinador",
+   "x": 214,
+   "y": 158,
+   "color": 252
+  }
+ ]
+}

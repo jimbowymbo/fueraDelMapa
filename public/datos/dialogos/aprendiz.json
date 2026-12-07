@@ -1,0 +1,56 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "aprD.op.1",
+    "hacer": [
+     {
+      "decir": "aprD.1",
+      "quien": "aprendiz"
+     },
+     {
+      "decir": "aprD.2",
+      "quien": "aprendiz"
+     }
+    ],
+    "si": "!sapo_devuelto"
+   },
+   {
+    "texto": "aprD.op.2",
+    "hacer": [
+     {
+      "decir": "aprD.3",
+      "quien": "aprendiz"
+     },
+     {
+      "decir": "aprD.4",
+      "quien": "aprendiz"
+     }
+    ],
+    "si": "!sapo_devuelto"
+   },
+   {
+    "texto": "aprD.op.3",
+    "hacer": [
+     {
+      "decir": "aprD.5",
+      "quien": "aprendiz"
+     }
+    ],
+    "si": "sapo_devuelto",
+    "unaVez": true
+   },
+   {
+    "texto": "aprD.op.4",
+    "hacer": [
+     {
+      "decir": "aprD.6",
+      "quien": "aprendiz"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

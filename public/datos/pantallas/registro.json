@@ -1,0 +1,269 @@
+{
+ "id": "registro",
+ "nombre": "registro.nombre",
+ "fondo": "fondo_registro",
+ "mascara": "mascara_registro",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "vestibulo": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "registrador",
+   "nombre": "registro.registrador.nombre",
+   "rect": [
+    159,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    152,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "registro.10"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "registrador"
+    }
+   ],
+   "con": {
+    "mapa_sellado": [
+     {
+      "si": "giro1",
+      "entonces": [
+       {
+        "decir": "registro.11",
+        "quien": "registrador"
+       }
+      ],
+      "sino": [
+       {
+        "si": "tiene:licencia",
+        "entonces": [
+         {
+          "decir": "registro.1",
+          "quien": "registrador"
+         },
+         {
+          "sonido": "sello"
+         },
+         {
+          "decir": "registro.2",
+          "quien": "registrador"
+         },
+         {
+          "decir": "registro.3"
+         },
+         {
+          "decir": "registro.4",
+          "quien": "registrador"
+         },
+         {
+          "decir": "registro.5",
+          "quien": "registrador"
+         },
+         {
+          "decir": "registro.6"
+         },
+         {
+          "decir": "registro.7",
+          "quien": "registrador"
+         },
+         {
+          "dar": "carta_orsolo"
+         },
+         {
+          "set": "giro1"
+         },
+         {
+          "sonido": "coger"
+         },
+         {
+          "decir": "registro.8"
+         },
+         {
+          "decir": "registro.9",
+          "quien": "vera"
+         },
+         {
+          "dialogo": "giro"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "registro.12",
+          "quien": "registrador"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "licencia": [
+     {
+      "decir": "registro.13",
+      "quien": "registrador"
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "registro.14",
+      "quien": "registrador"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "armarios",
+   "nombre": "registro.armarios.nombre",
+   "rect": [
+    30,
+    50,
+    90,
+    90
+   ],
+   "ir": [
+    80,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "registro.15"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "tinta_oficial",
+   "nombre": "registro.tinta_oficial.nombre",
+   "rect": [
+    214,
+    124,
+    12,
+    14
+   ],
+   "ir": [
+    220,
+    162
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "registro.16"
+    }
+   ],
+   "usar": [
+    {
+     "si": "giro1",
+     "entonces": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "tinta_registro"
+      },
+      {
+       "set": "tinta_registro_cogida"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "registro.17"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "registro.18",
+       "quien": "registrador"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba",
+   "si": "!tinta_registro_cogida"
+  },
+  {
+   "id": "libro",
+   "nombre": "registro.libro.nombre",
+   "rect": [
+    236,
+    96,
+    46,
+    40
+   ],
+   "ir": [
+    256,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "registro.19"
+    },
+    {
+     "si": "marca",
+     "entonces": [
+      {
+       "decir": "registro.20"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "registro.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "registro.21"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "vestibulo"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "registrador",
+   "arte": "pnj_registrador",
+   "x": 170,
+   "y": 158,
+   "color": 254
+  }
+ ]
+}

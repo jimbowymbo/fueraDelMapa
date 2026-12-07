@@ -1,0 +1,208 @@
+{
+ "id": "atrio",
+ "nombre": "atrio.nombre",
+ "fondo": "fondo_atrio",
+ "mascara": "mascara_atrio",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "nave": {
+   "x": 160,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "profeta",
+   "nombre": "atrio.profeta.nombre",
+   "rect": [
+    85,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    114,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "atrio.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "profeta"
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "profecia_dada",
+      "entonces": [
+       {
+        "decir": "atrio.2",
+        "quien": "profeta"
+       }
+      ],
+      "sino": [
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "atrio.3"
+       },
+       {
+        "decir": "atrio.4",
+        "quien": "profeta"
+       },
+       {
+        "dar": "profecia"
+       },
+       {
+        "set": "profecia_dada"
+       },
+       {
+        "sonido": "coger"
+       }
+      ]
+     }
+    ],
+    "dado": [
+     {
+      "decir": "atrio.5",
+      "quien": "profeta"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "profetas",
+   "nombre": "atrio.profetas.nombre",
+   "rect": [
+    200,
+    104,
+    70,
+    46
+   ],
+   "ir": [
+    230,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "atrio.6"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "atrio.7"
+    },
+    {
+     "decir": "atrio.8",
+     "quien": "profeta"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "cepillo",
+   "nombre": "atrio.cepillo.nombre",
+   "rect": [
+    232,
+    120,
+    18,
+    26
+   ],
+   "ir": [
+    240,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "atrio.9"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_nave",
+   "nombre": "atrio.p_nave.nombre",
+   "rect": [
+    142,
+    64,
+    36,
+    82
+   ],
+   "ir": [
+    160,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "atrio.10"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "nave"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "atrio.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "atrio.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "profeta",
+   "arte": "pnj_profeta",
+   "x": 96,
+   "y": 160,
+   "color": 252
+  }
+ ]
+}

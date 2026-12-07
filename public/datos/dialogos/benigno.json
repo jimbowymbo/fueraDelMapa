@@ -1,0 +1,64 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "benD.op.1",
+    "hacer": [
+     {
+      "decir": "benD.1",
+      "quien": "benigno"
+     },
+     {
+      "decir": "benD.2"
+     },
+     {
+      "decir": "benD.3",
+      "quien": "benigno"
+     }
+    ],
+    "si": "!aval_templo_dado"
+   },
+   {
+    "texto": "benD.op.2",
+    "hacer": [
+     {
+      "decir": "benD.4",
+      "quien": "benigno"
+     }
+    ],
+    "si": "!campana_suena"
+   },
+   {
+    "texto": "benD.op.3",
+    "hacer": [
+     {
+      "decir": "benD.5",
+      "quien": "benigno"
+     }
+    ],
+    "si": "!cripta_abierta"
+   },
+   {
+    "texto": "benD.op.4",
+    "hacer": [
+     {
+      "decir": "benD.6",
+      "quien": "benigno"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "benD.op.5",
+    "hacer": [
+     {
+      "decir": "benD.7",
+      "quien": "benigno"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

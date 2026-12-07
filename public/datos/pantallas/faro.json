@@ -1,0 +1,178 @@
+{
+ "id": "faro",
+ "nombre": "faro.nombre",
+ "fondo": "fondo_faro",
+ "mascara": "mascara_faro",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "muelle": {
+   "x": 300,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "farero",
+   "nombre": "faro.farero.nombre",
+   "rect": [
+    99,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    128,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "faro.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "farero"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "lente",
+   "nombre": "faro.lente.nombre",
+   "rect": [
+    170,
+    40,
+    44,
+    50
+   ],
+   "ir": [
+    190,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "lente_limpia",
+     "entonces": [
+      {
+       "decir": "faro.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "faro.3"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "decir": "faro.4"
+    }
+   ],
+   "con": {
+    "vinagre": [
+     {
+      "si": "lente_limpia",
+      "entonces": [
+       {
+        "decir": "faro.5"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "faro.6"
+       },
+       {
+        "set": "lente_limpia"
+       },
+       {
+        "decir": "faro.7",
+        "quien": "farero"
+       },
+       {
+        "dar": "compas"
+       },
+       {
+        "sonido": "coger"
+       }
+      ]
+     }
+    ],
+    "agua_bendita": [
+     {
+      "decir": "faro.8"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "cartas",
+   "nombre": "faro.cartas.nombre",
+   "rect": [
+    236,
+    100,
+    50,
+    40
+   ],
+   "ir": [
+    256,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "faro.9"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "faro.salida.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "faro.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "muelle"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "actores": [
+  {
+   "id": "farero",
+   "arte": "pnj_farero",
+   "x": 110,
+   "y": 160,
+   "color": 251
+  }
+ ]
+}

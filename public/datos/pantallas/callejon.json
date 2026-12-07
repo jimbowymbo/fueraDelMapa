@@ -1,0 +1,177 @@
+{
+ "id": "callejon",
+ "nombre": "callejon.nombre",
+ "fondo": "fondo_callejon",
+ "mascara": "mascara_callejon",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  },
+  "pension": {
+   "x": 250,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "agente",
+   "nombre": "callejon.agente.nombre",
+   "rect": [
+    119,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    112,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "callejon.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "agente"
+    }
+   ],
+   "con": {
+    "formulario": [
+     {
+      "dialogo": "agente"
+     }
+    ],
+    "escudo": [
+     {
+      "decir": "callejon.2",
+      "quien": "agente"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "rotulos",
+   "nombre": "callejon.rotulos.nombre",
+   "rect": [
+    40,
+    40,
+    120,
+    50
+   ],
+   "ir": [
+    100,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "callejon.3"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "buzon",
+   "nombre": "callejon.buzon.nombre",
+   "rect": [
+    180,
+    112,
+    20,
+    34
+   ],
+   "ir": [
+    190,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "callejon.4"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "callejon.5"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "pension",
+   "nombre": "callejon.pension.nombre",
+   "rect": [
+    236,
+    90,
+    30,
+    56
+   ],
+   "ir": [
+    250,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "callejon.6"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "pension"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "plaza",
+   "nombre": "callejon.plaza.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "callejon.7"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "agente",
+   "arte": "pnj_agente",
+   "x": 130,
+   "y": 160,
+   "color": 251
+  }
+ ]
+}

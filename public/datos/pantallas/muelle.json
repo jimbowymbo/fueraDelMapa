@@ -1,0 +1,241 @@
+{
+ "id": "muelle",
+ "nombre": "muelle.nombre",
+ "fondo": "fondo_puerto",
+ "mascara": "mascara_puerto",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 138,
+  "e0": 0.88,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 304,
+   "y": 186,
+   "dir": "izq"
+  },
+  "lonja": {
+   "x": 74,
+   "y": 146,
+   "dir": "abajo"
+  },
+  "faro": {
+   "x": 16,
+   "y": 170,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "picaro",
+   "nombre": "muelle.picaro.nombre",
+   "rect": [
+    139,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    130,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "muelle.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "picaro"
+    }
+   ],
+   "con": {
+    "dado": [
+     {
+      "decir": "muelle.2",
+      "quien": "picaro"
+     }
+    ],
+    "pan": [
+     {
+      "decir": "muelle.3",
+      "quien": "picaro"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "sal",
+   "nombre": "muelle.sal.nombre",
+   "rect": [
+    224,
+    128,
+    54,
+    34
+   ],
+   "ir": [
+    212,
+    162
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "muelle.4"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:sal",
+     "entonces": [
+      {
+       "decir": "muelle.5"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "sal"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "muelle.6"
+      }
+     ]
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "barco",
+   "nombre": "muelle.barco.nombre",
+   "rect": [
+    176,
+    10,
+    124,
+    112
+   ],
+   "ir": [
+    190,
+    150
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "muelle.7"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "lonja",
+   "nombre": "muelle.lonja.nombre",
+   "rect": [
+    50,
+    62,
+    52,
+    70
+   ],
+   "ir": [
+    74,
+    144
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "muelle.8"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "lonja"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "faro",
+   "nombre": "muelle.faro.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "muelle.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "faro"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "plaza",
+   "nombre": "muelle.plaza.nombre",
+   "rect": [
+    308,
+    174,
+    12,
+    24
+   ],
+   "ir": [
+    310,
+    186
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "muelle.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "actores": [
+  {
+   "id": "picaro",
+   "arte": "pnj_picaro",
+   "x": 150,
+   "y": 160,
+   "color": 252
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_muelle",
+   "entonces": [
+    {
+     "set": "vista_muelle"
+    },
+    {
+     "decir": "muelle.11"
+    }
+   ]
+  }
+ ]
+}

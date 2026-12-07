@@ -1,0 +1,65 @@
+{
+ "inicio": "v2",
+ "nodos": {
+  "v2": [
+   {
+    "texto": "giroD.op.1",
+    "hacer": [
+     {
+      "set": "v2_favor"
+     },
+     {
+      "decir": "giroD.1",
+      "quien": "vera"
+     }
+    ],
+    "ir": "o1"
+   },
+   {
+    "texto": "giroD.op.2",
+    "hacer": [
+     {
+      "set": "v2_contra"
+     },
+     {
+      "decir": "giroD.2",
+      "quien": "vera"
+     }
+    ],
+    "ir": "o1"
+   }
+  ],
+  "o1": [
+   {
+    "texto": "giroD.op.3",
+    "hacer": [
+     {
+      "set": "o1_favor"
+     },
+     {
+      "decir": "giroD.3"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "giroD.op.4",
+    "hacer": [
+     {
+      "set": "o1_contra"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "giroD.4"
+     },
+     {
+      "decir": "giroD.5"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

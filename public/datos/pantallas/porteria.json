@@ -1,0 +1,186 @@
+{
+ "id": "porteria",
+ "nombre": "porteria.nombre",
+ "fondo": "fondo_porteria",
+ "mascara": "mascara_porteria",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "escalera": {
+   "x": 160,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "puerta",
+   "nombre": "porteria.puerta.nombre",
+   "rect": [
+    140,
+    60,
+    40,
+    86
+   ],
+   "ir": [
+    160,
+    152
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "porteria.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "contrasena",
+     "entonces": [
+      {
+       "decir": "porteria.2",
+       "quien": "puerta_torre"
+      },
+      {
+       "decir": "porteria.3"
+      },
+      {
+       "decir": "porteria.4",
+       "quien": "puerta_torre"
+      },
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "escalera"
+      }
+     ],
+     "sino": [
+      {
+       "dialogo": "puerta_torre"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "atizador": [
+     {
+      "decir": "porteria.5",
+      "quien": "puerta_torre"
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "porteria.6",
+      "quien": "puerta_torre"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "aldaba",
+   "nombre": "porteria.aldaba.nombre",
+   "rect": [
+    152,
+    96,
+    16,
+    14
+   ],
+   "ir": [
+    160,
+    152
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "porteria.7"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "porteria.8",
+     "quien": "puerta_torre"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "buzon",
+   "nombre": "porteria.buzon.nombre",
+   "rect": [
+    214,
+    112,
+    22,
+    34
+   ],
+   "ir": [
+    224,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "porteria.9"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "ventanas",
+   "nombre": "porteria.ventanas.nombre",
+   "rect": [
+    60,
+    20,
+    60,
+    60
+   ],
+   "ir": [
+    90,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "porteria.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "porteria.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "porteria.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

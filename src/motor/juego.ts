@@ -169,8 +169,8 @@ export class Juego {
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
     return mejor;
   }
-  private altoBolsa() { return this.vista.inv.length > POR_FILA ? 40 : 22; }
-  private objBajoRaton(): string | null { if (!this.bolsa || this.raton.y >= this.altoBolsa() - 1 || this.raton.x < 22) return null; const col = Math.floor((this.raton.x - 22) / 18), i = col + (this.raton.y >= 21 ? POR_FILA : 0); return col < POR_FILA && i < this.vista.inv.length ? this.vista.inv[i] : null; }
+  private altoBolsa() { return 4 + 18 * Math.max(1, Math.ceil(this.vista.inv.length / POR_FILA)); }
+  private objBajoRaton(): string | null { if (!this.bolsa || this.raton.y >= this.altoBolsa() - 1 || this.raton.x < 22) return null; const col = Math.floor((this.raton.x - 22) / 18), i = col + Math.max(0, Math.floor((this.raton.y - 3) / 18)) * POR_FILA; return col < POR_FILA && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
   private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
 

@@ -1,0 +1,162 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "exaD.op.1",
+    "hacer": [
+     {
+      "decir": "exaD.1",
+      "quien": "examinador"
+     }
+    ],
+    "si": "!tiene:formulario&!examen_aprobado"
+   },
+   {
+    "texto": "exaD.op.2",
+    "hacer": [
+     {
+      "decir": "exaD.2",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "p1",
+    "si": "tiene:formulario&!examen_aprobado"
+   },
+   {
+    "texto": "exaD.op.3",
+    "hacer": [
+     {
+      "decir": "exaD.3",
+      "quien": "examinador"
+     }
+    ]
+   },
+   {
+    "texto": "exaD.op.4",
+    "hacer": [
+     {
+      "decir": "exaD.4",
+      "quien": "examinador"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "exaD.op.5",
+    "hacer": [
+     {
+      "decir": "exaD.5",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "p1": [
+   {
+    "texto": "exaD.op.6",
+    "hacer": [
+     {
+      "decir": "exaD.6",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "exaD.op.7",
+    "hacer": [
+     {
+      "decir": "exaD.7",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "p2"
+   },
+   {
+    "texto": "exaD.op.8",
+    "hacer": [
+     {
+      "decir": "exaD.8",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "n0"
+   }
+  ],
+  "p2": [
+   {
+    "texto": "exaD.op.9",
+    "hacer": [
+     {
+      "decir": "exaD.9",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "p3"
+   },
+   {
+    "texto": "exaD.op.10",
+    "hacer": [
+     {
+      "decir": "exaD.10",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "exaD.op.11",
+    "hacer": [
+     {
+      "decir": "exaD.11",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "n0"
+   }
+  ],
+  "p3": [
+   {
+    "texto": "exaD.op.12",
+    "hacer": [
+     {
+      "decir": "exaD.12",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "exaD.op.13",
+    "hacer": [
+     {
+      "decir": "exaD.13",
+      "quien": "examinador"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "exaD.op.14",
+    "hacer": [
+     {
+      "decir": "exaD.14",
+      "quien": "examinador"
+     },
+     {
+      "sonido": "sello"
+     },
+     {
+      "set": "examen_aprobado"
+     },
+     {
+      "decir": "exaD.15"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

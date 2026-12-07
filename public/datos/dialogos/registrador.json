@@ -1,0 +1,65 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "regD.op.1",
+    "hacer": [
+     {
+      "decir": "regD.1",
+      "quien": "registrador"
+     },
+     {
+      "decir": "regD.2",
+      "quien": "registrador"
+     }
+    ],
+    "si": "!giro1"
+   },
+   {
+    "texto": "regD.op.2",
+    "hacer": [
+     {
+      "decir": "regD.3",
+      "quien": "registrador"
+     },
+     {
+      "decir": "regD.4"
+     },
+     {
+      "decir": "regD.5",
+      "quien": "registrador"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "regD.op.3",
+    "hacer": [
+     {
+      "decir": "regD.6",
+      "quien": "registrador"
+     },
+     {
+      "decir": "regD.7"
+     },
+     {
+      "decir": "regD.8",
+      "quien": "registrador"
+     }
+    ],
+    "si": "giro1"
+   },
+   {
+    "texto": "regD.op.4",
+    "hacer": [
+     {
+      "decir": "regD.9",
+      "quien": "registrador"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

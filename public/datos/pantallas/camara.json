@@ -1,0 +1,184 @@
+{
+ "id": "camara",
+ "nombre": "camara.nombre",
+ "fondo": "fondo_camara",
+ "mascara": "mascara_camara",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "cofradia": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "cerradura",
+   "nombre": "camara.cerradura.nombre",
+   "rect": [
+    140,
+    70,
+    44,
+    60
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "prueba_superada",
+     "entonces": [
+      {
+       "decir": "camara.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "camara.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "prueba_superada",
+     "entonces": [
+      {
+       "decir": "camara.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "camara.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "dado": [
+     {
+      "si": "prueba_superada",
+      "entonces": [
+       {
+        "decir": "camara.5"
+       }
+      ],
+      "sino": [
+       {
+        "sonido": "dado"
+       },
+       {
+        "decir": "camara.6"
+       },
+       {
+        "sonido": "dado"
+       },
+       {
+        "decir": "camara.7"
+       },
+       {
+        "sonido": "dado"
+       },
+       {
+        "decir": "camara.8"
+       },
+       {
+        "set": "prueba_superada"
+       },
+       {
+        "sonido": "puerta"
+       }
+      ]
+     }
+    ],
+    "atizador": [
+     {
+      "decir": "camara.9"
+     }
+    ],
+    "dedal": [
+     {
+      "decir": "camara.10"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "trampas",
+   "nombre": "camara.trampas.nombre",
+   "rect": [
+    40,
+    80,
+    70,
+    60
+   ],
+   "ir": [
+    80,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "camara.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "diplomas",
+   "nombre": "camara.diplomas.nombre",
+   "rect": [
+    220,
+    70,
+    60,
+    40
+   ],
+   "ir": [
+    250,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "camara.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "camara.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "camara.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "cofradia"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

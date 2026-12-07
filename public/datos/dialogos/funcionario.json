@@ -1,0 +1,59 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "funD.op.1",
+    "hacer": [
+     {
+      "decir": "funD.1",
+      "quien": "funcionario"
+     },
+     {
+      "decir": "funD.2"
+     },
+     {
+      "decir": "funD.3",
+      "quien": "funcionario"
+     }
+    ]
+   },
+   {
+    "texto": "funD.op.2",
+    "hacer": [
+     {
+      "decir": "funD.4",
+      "quien": "funcionario"
+     },
+     {
+      "decir": "funD.5"
+     },
+     {
+      "decir": "funD.6",
+      "quien": "funcionario"
+     }
+    ]
+   },
+   {
+    "texto": "funD.op.3",
+    "hacer": [
+     {
+      "decir": "funD.7",
+      "quien": "funcionario"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "funD.op.4",
+    "hacer": [
+     {
+      "decir": "funD.8",
+      "quien": "funcionario"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

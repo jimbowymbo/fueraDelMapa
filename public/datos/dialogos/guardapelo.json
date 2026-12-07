@@ -1,0 +1,34 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "guaD.op.1",
+    "hacer": [
+     {
+      "quitar": "guardapelo"
+     },
+     {
+      "set": "v3_favor"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "guaD.1"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "guaD.op.2",
+    "hacer": [
+     {
+      "decir": "guaD.2"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "id": "nave",
+ "nombre": "nave.nombre",
+ "fondo": "fondo_nave",
+ "mascara": "mascara_nave",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "atrio": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "claustro": {
+   "x": 20,
+   "y": 170,
+   "dir": "der"
+  },
+  "cripta": {
+   "x": 84,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "campanario": {
+   "x": 300,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "benigno",
+   "nombre": "nave.benigno.nombre",
+   "rect": [
+    179,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    172,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "nave.4"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "benigno"
+    }
+   ],
+   "con": {
+    "profecia": [
+     {
+      "si": "campana_suena",
+      "entonces": [
+       {
+        "decir": "nave.1",
+        "quien": "benigno"
+       },
+       {
+        "decir": "nave.2"
+       },
+       {
+        "decir": "nave.3",
+        "quien": "benigno"
+       },
+       {
+        "quitar": "profecia"
+       },
+       {
+        "dar": "aval_templo"
+       },
+       {
+        "set": "aval_templo_dado"
+       },
+       {
+        "sonido": "sello"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "nave.5",
+        "quien": "benigno"
+       }
+      ]
+     }
+    ],
+    "dado": [
+     {
+      "decir": "nave.6",
+      "quien": "benigno"
+     }
+    ],
+    "aval_templo": [
+     {
+      "decir": "nave.7",
+      "quien": "benigno"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "pila",
+   "nombre": "nave.pila.nombre",
+   "rect": [
+    110,
+    118,
+    24,
+    30
+   ],
+   "ir": [
+    122,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "nave.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "nave.9"
+    }
+   ],
+   "con": {
+    "frasco": [
+     {
+      "anim": "coger"
+     },
+     {
+      "quitar": "frasco"
+     },
+     {
+      "dar": "agua_bendita"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "nave.10"
+     }
+    ],
+    "tarro": [
+     {
+      "decir": "nave.11"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "vela",
+   "nombre": "nave.vela.nombre",
+   "rect": [
+    226,
+    112,
+    30,
+    30
+   ],
+   "ir": [
+    240,
+    160
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "nave.12"
+    }
+   ],
+   "usar": [
+    {
+     "si": "vela_cogida",
+     "entonces": [
+      {
+       "decir": "nave.13"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "vela"
+      },
+      {
+       "set": "vela_cogida"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "nave.14"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "dados",
+   "nombre": "nave.dados.nombre",
+   "rect": [
+    140,
+    40,
+    60,
+    50
+   ],
+   "ir": [
+    170,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "nave.15"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "nave.16"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_cripta",
+   "nombre": "nave.p_cripta.nombre",
+   "rect": [
+    70,
+    92,
+    28,
+    56
+   ],
+   "ir": [
+    84,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "nave.17"
+    }
+   ],
+   "usar": [
+    {
+     "si": "cripta_abierta",
+     "entonces": [
+      {
+       "ir": "cripta"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "nave.18"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "llave_cripta": [
+     {
+      "sonido": "puerta"
+     },
+     {
+      "quitar": "llave_cripta"
+     },
+     {
+      "set": "cripta_abierta"
+     },
+     {
+      "decir": "nave.19"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "claustro",
+   "nombre": "nave.claustro.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "nave.20"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "claustro"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "campanario",
+   "nombre": "nave.campanario.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    310,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "nave.21"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "campanario"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "salida",
+   "nombre": "nave.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "nave.22"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "atrio"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "benigno",
+   "arte": "pnj_benigno",
+   "x": 190,
+   "y": 158,
+   "color": 254
+  }
+ ]
+}

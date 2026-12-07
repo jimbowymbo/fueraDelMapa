@@ -1,0 +1,273 @@
+{
+ "id": "despacho",
+ "nombre": "despacho.nombre",
+ "fondo": "fondo_despacho",
+ "mascara": "mascara_despacho",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "vestibulo": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "colegiado",
+   "nombre": "despacho.colegiado.nombre",
+   "rect": [
+    189,
+    104,
+    22,
+    46
+   ],
+   "ir": [
+    176,
+    164
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "despacho.1"
+    }
+   ],
+   "usar": [
+    {
+     "si": "licenciado",
+     "entonces": [
+      {
+       "decir": "despacho.2",
+       "quien": "colegiado"
+      }
+     ],
+     "sino": [
+      {
+       "si": "impugnado",
+       "entonces": [
+        {
+         "decir": "despacho.3",
+         "quien": "colegiado"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "despacho.4",
+         "quien": "colegiado"
+        },
+        {
+         "decir": "despacho.5",
+         "quien": "vera"
+        },
+        {
+         "decir": "despacho.6"
+        },
+        {
+         "decir": "despacho.7",
+         "quien": "vera"
+        },
+        {
+         "decir": "despacho.8",
+         "quien": "colegiado"
+        },
+        {
+         "set": "impugnado"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "con": {
+    "contrato": [
+     {
+      "si": "licenciado",
+      "entonces": [
+       {
+        "decir": "despacho.9",
+        "quien": "colegiado"
+       }
+      ],
+      "sino": [
+       {
+        "si": "impugnado",
+        "entonces": [
+         {
+          "si": "contrato_revelado",
+          "entonces": [
+           {
+            "decir": "despacho.10",
+            "quien": "colegiado"
+           },
+           {
+            "decir": "despacho.11",
+            "quien": "vera"
+           },
+           {
+            "decir": "despacho.12",
+            "quien": "colegiado"
+           },
+           {
+            "sonido": "sello"
+           },
+           {
+            "dar": "licencia"
+           },
+           {
+            "set": "licenciado"
+           },
+           {
+            "decir": "despacho.13",
+            "quien": "vera"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "despacho.14",
+            "quien": "colegiado"
+           },
+           {
+            "decir": "despacho.15"
+           }
+          ]
+         }
+        ],
+        "sino": [
+         {
+          "decir": "despacho.16",
+          "quien": "colegiado"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "despacho.17",
+      "quien": "colegiado"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "vera",
+   "nombre": "despacho.vera.nombre",
+   "rect": [
+    99,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    128,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "despacho.18"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "despacho.19",
+     "quien": "vera"
+    }
+   ],
+   "dir": "izq",
+   "si": "impugnado&!licenciado"
+  },
+  {
+   "id": "retratos",
+   "nombre": "despacho.retratos.nombre",
+   "rect": [
+    40,
+    40,
+    100,
+    50
+   ],
+   "ir": [
+    90,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "despacho.20"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "escritorio",
+   "nombre": "despacho.escritorio.nombre",
+   "rect": [
+    160,
+    128,
+    80,
+    24
+   ],
+   "ir": [
+    176,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "despacho.21"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "despacho.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "despacho.22"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "vestibulo"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "colegiado",
+   "arte": "pnj_colegiado",
+   "x": 200,
+   "y": 150,
+   "color": 250
+  },
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 110,
+   "y": 160,
+   "color": 253,
+   "si": "impugnado&!licenciado"
+  }
+ ]
+}

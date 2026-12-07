@@ -1,0 +1,234 @@
+{
+ "id": "campanario",
+ "nombre": "campanario.nombre",
+ "fondo": "fondo_campanario",
+ "mascara": "mascara_campanario",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "nave": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "campana",
+   "nombre": "campanario.campana.nombre",
+   "rect": [
+    130,
+    40,
+    60,
+    70
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "badajo_colgado",
+     "entonces": [
+      {
+       "decir": "campanario.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "campanario.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "campana_suena",
+     "entonces": [
+      {
+       "decir": "campanario.3"
+      }
+     ],
+     "sino": [
+      {
+       "si": "badajo_colgado",
+       "entonces": [
+        {
+         "decir": "campanario.4"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "campanario.5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "con": {
+    "badajo": [
+     {
+      "anim": "coger"
+     },
+     {
+      "quitar": "badajo"
+     },
+     {
+      "set": "badajo_colgado"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "campanario.6"
+     }
+    ],
+    "cuerda": [
+     {
+      "si": "badajo_colgado",
+      "entonces": [
+       {
+        "decir": "campanario.7"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "campanario.8"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "veleta",
+   "nombre": "campanario.veleta.nombre",
+   "rect": [
+    232,
+    20,
+    36,
+    40
+   ],
+   "ir": [
+    250,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "campanario.9"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "campanario.10"
+    }
+   ],
+   "con": {
+    "cuerda": [
+     {
+      "si": "campana_suena",
+      "entonces": [
+       {
+        "decir": "campanario.11"
+       }
+      ],
+      "sino": [
+       {
+        "si": "badajo_colgado",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "decir": "campanario.12"
+         },
+         {
+          "sonido": "campana"
+         },
+         {
+          "decir": "campanario.13"
+         },
+         {
+          "set": "campana_suena"
+         },
+         {
+          "decir": "campanario.14"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "campanario.15"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "vistas",
+   "nombre": "campanario.vistas.nombre",
+   "rect": [
+    20,
+    60,
+    90,
+    60
+   ],
+   "ir": [
+    70,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "campanario.16"
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "decir": "campanario.17"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "campanario.salida.nombre",
+   "rect": [
+    0,
+    100,
+    24,
+    90
+   ],
+   "ir": [
+    24,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "campanario.18"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "nave"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

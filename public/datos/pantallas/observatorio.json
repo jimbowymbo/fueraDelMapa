@@ -1,0 +1,222 @@
+{
+ "id": "observatorio",
+ "nombre": "observatorio.nombre",
+ "fondo": "fondo_observatorio",
+ "mascara": "mascara_observatorio",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "laboratorio": {
+   "x": 40,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "custodia",
+   "nombre": "observatorio.custodia.nombre",
+   "rect": [
+    99,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    130,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "observatorio.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "custodia"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "telescopio",
+   "nombre": "observatorio.telescopio.nombre",
+   "rect": [
+    176,
+    70,
+    60,
+    70
+   ],
+   "ir": [
+    200,
+    162
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "observatorio.2"
+    }
+   ],
+   "usar": [
+    {
+     "si": "aval_torre_dado",
+     "entonces": [
+      {
+       "decir": "observatorio.3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "observatorio.4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "aval_torre_dado",
+      "entonces": [
+       {
+        "decir": "observatorio.5"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "observatorio.6"
+       },
+       {
+        "decir": "observatorio.7",
+        "quien": "custodia"
+       },
+       {
+        "decir": "observatorio.8",
+        "quien": "custodia"
+       },
+       {
+        "dar": "aval_torre"
+       },
+       {
+        "set": "aval_torre_dado"
+       },
+       {
+        "sonido": "coger"
+       }
+      ]
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "observatorio.9"
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "observatorio.10"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "cupula",
+   "nombre": "observatorio.cupula.nombre",
+   "rect": [
+    90,
+    10,
+    140,
+    50
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "observatorio.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "cartas",
+   "nombre": "observatorio.cartas.nombre",
+   "rect": [
+    250,
+    96,
+    44,
+    44
+   ],
+   "ir": [
+    270,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "observatorio.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "observatorio.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "observatorio.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "laboratorio"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "custodia",
+   "arte": "pnj_custodia",
+   "x": 110,
+   "y": 160,
+   "color": 253
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_observatorio",
+   "entonces": [
+    {
+     "set": "vista_observatorio"
+    },
+    {
+     "decir": "observatorio.14",
+     "quien": "custodia"
+    }
+   ]
+  }
+ ]
+}

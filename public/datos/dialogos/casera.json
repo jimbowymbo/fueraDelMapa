@@ -1,0 +1,43 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "casD.op.1",
+    "hacer": [
+     {
+      "decir": "casD.1",
+      "quien": "casera"
+     },
+     {
+      "decir": "casD.2"
+     },
+     {
+      "decir": "casD.3",
+      "quien": "casera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "casD.op.2",
+    "hacer": [
+     {
+      "decir": "casD.4",
+      "quien": "casera"
+     }
+    ]
+   },
+   {
+    "texto": "casD.op.3",
+    "hacer": [
+     {
+      "decir": "casD.5",
+      "quien": "casera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

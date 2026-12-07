@@ -1,0 +1,48 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "farD.op.1",
+    "hacer": [
+     {
+      "decir": "farD.1",
+      "quien": "farero"
+     }
+    ],
+    "si": "!lente_limpia"
+   },
+   {
+    "texto": "farD.op.2",
+    "hacer": [
+     {
+      "decir": "farD.2",
+      "quien": "farero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "farD.op.3",
+    "hacer": [
+     {
+      "decir": "farD.3",
+      "quien": "farero"
+     }
+    ],
+    "si": "lente_limpia",
+    "unaVez": true
+   },
+   {
+    "texto": "farD.op.4",
+    "hacer": [
+     {
+      "decir": "farD.4",
+      "quien": "farero"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,7 +1,8 @@
 # Fuera del mapa
 
 Aventura gráfica point and click original. Three.js 0.187.0 (solo como renderizador 2D), TypeScript y Vite.
-Estado: **Fase 1, porción jugable** (8 pantallas del Acto I, arte provisional generado por código).
+Estado: **Fase 4, Actos I y II jugables de principio a fin** (45 pantallas de juego más 6 de galería; todo el arte generado por código).
+El verificador (`npm test`) hace una búsqueda exhaustiva sobre un espacio de estados reducido (ignora variables cosméticas, funde pantallas mutuamente alcanzables y aplica de inmediato las acciones que no cierran opciones) y la contrasta con paseos al azar sin reducir.
 
 ## Uso
 

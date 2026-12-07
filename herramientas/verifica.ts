@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
-import { acciones, aplicar, clave, entrarInicial, estadoInicial } from '../src/logica/logica';
+import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial } from '../src/logica/logica';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 
 const { datos, juego, textos, solucion } = cargaDatos();
@@ -60,28 +60,166 @@ for (const v of vars.leidas) if (!vars.escritas.has(v)) err.push(`variable ${v} 
 for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) { if (glifos) for (const ch of v) if (!glifos.has(ch)) err.push(`texto ${id}/${k}: la fuente no tiene el carácter «${ch}»`); if (!(k in textos[id === 'es' ? 'en' : 'es'])) err.push(`clave ${k} solo existe en ${id}`); if (!claves.has(k) && !k.startsWith('ui.')) err.push(`texto ${id}/${k} sin usar`); }
 
 // 2. espacio de estados
-// Reducción exacta: se ignoran las variables que nadie lee y las opciones «una vez» que solo dicen frases,
-// porque no cambian qué acciones están disponibles ni a dónde llevan.
-const soloHabla = (l: Cmd[]): boolean => l.every((c) => 'decir' in c || 'sonido' in c || 'esperar' in c || 'anim' in c);
+// El recorrido es exhaustivo sobre un espacio reducido con tres reducciones:
+//  a) se ignoran las variables que nadie lee y las opciones «una vez» que solo dicen frases;
+//  b) las pantallas entre las que se puede ir y volver sin cambiar nada cuentan como un solo estado;
+//  c) las acciones «ávidas» (solo añaden cosas, nadie depende de que falten y no se pueden perder) se aplican en cuanto existen.
+// La reducción c) exige que ninguna zona quede sin vuelta; se comprueba. Al final, paseos al azar por el juego sin reducir
+// comprueban que cada estado real cae en un estado explorado desde el que se llega al final.
+// Variables «de adorno»: solo deciden si se dice una frase (por ejemplo, la primera vez que se entra en una pantalla).
+// Se calculan por punto fijo: una variable importa si alguna condición que la lee protege algo que cambia el juego.
+const importan = new Set<string>();
+const inerteC = (c: Cmd): boolean => 'decir' in c || 'sonido' in c || 'esperar' in c || 'anim' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
+const inerte = (l: Cmd[]): boolean => l.every(inerteC);
+{ const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
+  const marca = (c: string | undefined, importa: boolean) => { let n = 0; if (importa) for (const v of varsDe(c)) if (!importan.has(v)) { importan.add(v); n++; } return n; };
+  const pasa = (l: Cmd[]): number => l.reduce((n, c) => n + ('si' in c ? marca(c.si, !inerte(c.entonces) || !inerte(c.sino ?? [])) + pasa(c.entonces) + pasa(c.sino ?? []) : 0), 0);
+  for (let cambios = 1; cambios;) {
+    cambios = 0;
+    for (const p of Object.values(datos.pantallas)) { cambios += pasa(p.alEntrar ?? []); for (const q of p.puntos) { const ls = [q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})]; cambios += marca(q.si, !ls.every(inerte)); for (const l of ls) cambios += pasa(l); } }
+    for (const o of Object.values(datos.objetos)) for (const l of [o.mirar, ...Object.values(o.con ?? {})]) cambios += pasa(l);
+    for (const d of Object.values(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) for (const o of n) { cambios += marca(o.si, !inerte(o.hacer) || (o.ir ?? nid) !== nid); cambios += pasa(o.hacer); }
+  } }
+// Un diálogo entero es inerte si ninguna opción cambia nada y todo nodo tiene una salida incondicional: abrirlo no altera el juego.
+const dlgInerte = new Set<string>();
+for (const [did, d] of Object.entries(datos.dialogos)) if (Object.values(d.nodos).every((n) => n.every((o) => inerte(o.hacer)) && n.some((o) => !o.si && !o.unaVez && o.ir === 'fin'))) dlgInerte.add(did);
+const quieta = (l: Cmd[]): boolean => l.every((c) => inerteC(c) || ('dialogo' in c && dlgInerte.has(c.dialogo)) || ('si' in c && quieta(c.entonces) && quieta(c.sino ?? [])));
 const inertes = new Set<string>();
-for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) n.forEach((o, i) => { if (soloHabla(o.hacer) && (o.ir ?? nid) === nid) inertes.add(`${did}/${nid}/${i}`); });
-const reducida = (s: Estado): string => JSON.stringify([s.pantalla, [...s.inv].sort(), Object.keys(s.vars).filter((v) => vars.leidas.has(v) || v === 'fin_porcion').sort(), s.dlg, Object.keys(s.usadas).filter((u) => !inertes.has(u)).sort()]);
-const s0 = estadoInicial(datos); entrarInicial(datos, s0);
-const ids = new Map<string, number>(); const est: string[] = []; const fin: number[] = []; const predL: number[][] = [];
-const alta = (s: Estado) => { const k = reducida(s); let i = ids.get(k); if (i === undefined) { i = est.length; ids.set(k, i); est.push(JSON.stringify(s)); predL.push([]); if (s.vars.fin_porcion) fin.push(i); } return i; };
-alta(s0); const LIMITE = 8_000_000;
-for (let i = 0; i < est.length; i++) {
-  const s = JSON.parse(est[i]) as Estado;
-  for (const a of acciones(datos, s)) { if (a.t === 'opcion' && inertes.has(`${s.dlg!.id}/${s.dlg!.nodo}/${a.i}`)) continue; const j = alta(aplicar(datos, s, a).estado); if (j !== i) predL[j].push(i); }
-  if (est.length > LIMITE) { err.push('espacio de estados demasiado grande'); break; }
+for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) n.forEach((o, i) => { if (inerte(o.hacer) && (o.ir ?? nid) === nid) inertes.add(`${did}/${nid}/${i}`); });
+const hecho = (t: string) => (t.startsWith('tiene:') ? 'o:' + t.slice(6) : 'v:' + t);
+const terminos = (c?: string) => (c ? c.split('&').map((t) => t.trim()).map((t) => ({ neg: t.startsWith('!'), f: hecho(t.replace(/^!/, '')) })) : []);
+const negados = new Map<string, Set<string>>(), ponen = new Map<string, Set<string>>(), removibles = new Set<string>();
+const quitan = new Map<string, Set<string>>(), mencionan = new Map<string, Set<string>>();
+const apunta = (m: Map<string, Set<string>>, k: string, v: string) => { if (!m.has(k)) m.set(k, new Set()); m.get(k)!.add(v); };
+function estatico(l: Cmd[], dueno: string) {
+  for (const c of l) {
+    if ('dar' in c) apunta(ponen, 'o:' + c.dar, dueno); else if ('quitar' in c) { removibles.add(c.quitar); apunta(quitan, c.quitar, dueno); }
+    else if ('set' in c) { if (c.valor === false) err.push(`«set» con valor falso no admitido por el verificador (${dueno})`); apunta(ponen, 'v:' + c.set, dueno); }
+    else if ('si' in c) { const A = c.entonces, B = c.sino ?? []; for (const t of terminos(c.si)) { apunta(mencionan, t.f, dueno); if (t.neg ? !inerte(A) : !inerte(B)) apunta(negados, t.f, dueno); } estatico(A, dueno); estatico(B, dueno); }
+  }
 }
+for (const [pid, p] of Object.entries(datos.pantallas)) { estatico(p.alEntrar ?? [], 'e:' + pid); for (const q of p.puntos) { const d = `p:${pid}/${q.id}`, listas = [q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})]; listas.forEach((l) => estatico(l, d)); for (const t of terminos(q.si)) { apunta(mencionan, t.f, d); if (t.neg && !listas.every(inerte)) apunta(negados, t.f, d); } } }
+for (const [oid, o] of Object.entries(datos.objetos)) { estatico(o.mirar, 'o:' + oid); for (const l of Object.values(o.con ?? {})) estatico(l, 'o:' + oid); }
+for (const [did, d] of Object.entries(datos.dialogos)) for (const n of Object.values(d.nodos)) for (const o of n) { estatico(o.hacer, 'd:' + did); for (const t of terminos(o.si)) { apunta(mencionan, t.f, 'd:' + did); if (t.neg && !inerte(o.hacer)) apunta(negados, t.f, 'd:' + did); } }
+const soloDe = (m: Map<string, Set<string>>, f: string, dueno: string) => { const s = m.get(f); return !s || [...s].every((x) => x === dueno); };
+const contiene = (l: Cmd[], k: string): boolean => l.some((c) => k in c || ('si' in c && (contiene(c.entonces, k) || contiene(c.sino ?? [], k))));
+const condiciones = (l: Cmd[]): string[] => l.flatMap((c) => ('si' in c ? [c.si, ...condiciones(c.entonces), ...condiciones(c.sino ?? [])] : []));
+
+const hechosK = (s: Estado): string => JSON.stringify([[...s.inv].sort(), Object.keys(s.vars).filter((v) => importan.has(v) || v === 'fin_porcion').sort(), Object.keys(s.usadas).filter((u) => !inertes.has(u)).sort()]);
+const reducida = (s: Estado): string => s.pantalla + '|' + (s.dlg ? s.dlg.id + '/' + s.dlg.nodo : '') + '|' + hechosK(s);
+const en = (s: Estado, pantalla: string): Estado => (s.pantalla === pantalla ? s : { ...s, pantalla });
+// Tabla de acciones que pueden cambiar algo, por pantalla y por objeto (las que solo hablan no se prueban).
+interface Cand { a: Accion; l: Cmd[]; dueno: string; pide: string[]; guarda?: string; apta: boolean; mueve: boolean }
+const cand = (a: Accion, l: Cmd[] | undefined, dueno: string, pide: string[], guarda?: string): Cand[] => (l && !quieta(l) ? [{ a, l, dueno, pide, guarda, apta: false, mueve: contiene(l, 'ir') }] : []);
+const candPant = new Map<string, Cand[]>(), candObj: Cand[] = [];
+for (const [pid, p] of Object.entries(datos.pantallas)) candPant.set(pid, p.puntos.flatMap((q) => { const d = `p:${pid}/${q.id}`; return [...cand({ t: 'punto', id: q.id, modo: 'usar' }, q.usar, d, [], q.si), ...cand({ t: 'punto', id: q.id, modo: 'mirar' }, q.mirar, d, [], q.si), ...Object.entries(q.con ?? {}).flatMap(([o, l]) => cand({ t: 'con', obj: o, punto: q.id }, l, d, [o], q.si))]; }));
+for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t: 'mirarObj', obj: oid }, o.mirar, 'o:' + oid, [oid])); for (const [b, l] of Object.entries(o.con ?? {})) candObj.push(...cand({ t: 'combinar', a: oid < b ? oid : b, b: oid < b ? b : oid }, l, 'o:' + oid, [oid, b])); }
+// Una acción es ávida si solo añade cosas, o si lo que gasta no sirve para nada más, y nadie puede estropearla ni depende de que no se haga.
+{ const todas = [...candPant.values()].flat().concat(candObj), txt = new Map<Cmd[], string>(); const js = (l: Cmd[]) => { let t = txt.get(l); if (!t) { t = JSON.stringify(l); txt.set(l, t); } return t; };
+  const quita = (l: Cmd[]): string[] => l.flatMap((c) => ('quitar' in c ? [c.quitar] : 'si' in c ? [...quita(c.entonces), ...quita(c.sino ?? [])] : []));
+  const sis = (l: Cmd[]): Extract<Cmd, { si: string }>[] => l.flatMap((c) => ('si' in c ? [c, ...sis(c.entonces), ...sis(c.sino ?? [])] : []));
+  for (const c of todas) {
+    const firme = (o: string) => soloDe(quitan, o, c.dueno); // nadie más puede quitarlo
+    c.apta = !['ir', 'dialogo', 'muerte', 'fin'].some((k) => contiene(c.l, k)) && c.pide.every(firme)
+      && quita(c.l).every((o) => soloDe(mencionan, 'o:' + o, c.dueno) && !todas.some((d) => d !== c && d.pide.includes(o) && js(d.l) !== js(c.l)))
+      && terminos(c.guarda).every((t) => (t.neg ? soloDe(ponen, t.f, c.dueno) : !t.f.startsWith('o:') || firme(t.f.slice(2))))
+      && sis(c.l).every((x) => { const ts = terminos(x.si); return ts.every((t) => soloDe(ponen, t.f, c.dueno)) || (quieta(x.sino ?? []) && ts.every((t) => !t.neg && (!t.f.startsWith('o:') || firme(t.f.slice(2))))); });
+  } }
+const posible = (u: Estado, c: Cand) => c.pide.every((o) => u.inv.includes(o)) && cumple(u, c.guarda);
+// b) pantallas alcanzables sin cambiar nada
+const cacheCierre = new Map<string, string[]>();
+function cierre(s: Estado, hk = hechosK(s)): string[] {
+  const ck = s.pantalla + '|' + hk; const ya = cacheCierre.get(ck); if (ya) return ya;
+  const vistas = new Set([s.pantalla]), cola = [s.pantalla];
+  while (cola.length) {
+    const u = en(s, cola.pop()!);
+    for (const c of candPant.get(u.pantalla)!) { if (!c.mueve || !posible(u, c)) continue; const t = aplicar(datos, u, c.a).estado; if (!t.dlg && t.pantalla !== u.pantalla && !vistas.has(t.pantalla) && hechosK(t) === hk) { vistas.add(t.pantalla); cola.push(t.pantalla); } }
+  }
+  const r = [...vistas].sort(); cacheCierre.set(ck, r); return r;
+}
+function canon(s: Estado): Estado { if (s.dlg) return s; const hk = hechosK(s); for (const p of cierre(s, hk)) { if (p === s.pantalla) return s; if (cierre(en(s, p), hk).includes(s.pantalla)) return en(s, p); } return s; }
+// c) acciones ávidas
+function avida(u: Estado, x: Cand, hk: string): Estado | null {
+  if (!x.apta || !posible(u, x)) return null;
+  const t = aplicar(datos, u, x.a).estado; if (t.dlg || t.pantalla !== u.pantalla || t.vars.fin_porcion || hechosK(t) === hk) return null;
+  const nuevos = [...t.inv.filter((o) => !u.inv.includes(o)).map((o) => 'o:' + o), ...Object.keys(t.vars).filter((v) => !u.vars[v] && importan.has(v)).map((v) => 'v:' + v)];
+  return nuevos.every((f) => soloDe(negados, f, x.dueno)) ? t : null;
+}
+let nAvidas = 0;
+function satura(s: Estado): Estado {
+  if (s.dlg || s.vars.fin_porcion) return s;
+  for (let cambia = true, vueltas = 0; cambia;) {
+    if (++vueltas > 500) throw new Error('acciones ávidas en bucle: ' + reducida(s));
+    cambia = false; const hk = hechosK(s), C = cierre(s, hk);
+    let k = hk; for (const p of C) for (const c of p === C[0] ? [...candPant.get(p)!, ...candObj] : candPant.get(p)!) { const r = avida(en(s, p), c, k); if (r) { s = en(r, s.pantalla); k = hechosK(s); cambia = true; nAvidas++; } }
+  }
+  return s;
+}
+const cacheNormal = new Map<string, Estado>();
+const normal = (s: Estado) => { const k = reducida(s); let r = cacheNormal.get(k); if (!r) { r = canon(satura(s)); cacheNormal.set(k, r); } return r; };
+const s0 = estadoInicial(datos); entrarInicial(datos, s0);
+const ids = new Map<string, number>(); const est: Estado[] = []; const fin: number[] = []; const predL: number[][] = [];
+const alta = (s: Estado) => { const k = reducida(s); let i = ids.get(k); if (i === undefined) { i = est.length; ids.set(k, i); est.push(s); predL.push([]); if (s.vars.fin_porcion) fin.push(i); } return i; };
+alta(normal(s0)); const LIMITE = 3_000_000; const sinVuelta = new Set<string>(); const pendientes: number[][] = []; let atascos = 0, nDlg = 0;
+/** Recorre un diálogo abierto sin registrar sus estados: devuelve los estados del mundo a los que se puede salir. */
+function salidasDialogo(raiz: Estado): Estado[] {
+  const loc = new Map<string, number>(), nodos: Estado[] = [], suc: (number | Estado)[][] = [];
+  const nodo = (t: Estado) => { const k = reducida(t); let i = loc.get(k); if (i === undefined) { i = nodos.length; loc.set(k, i); nodos.push(t); suc.push([]); } return i; };
+  nodo(raiz);
+  for (let i = 0; i < nodos.length; i++) { const u = nodos[i]; nDlg++; for (const a of acciones(datos, u)) { if (a.t === 'opcion' && inertes.has(`${u.dlg!.id}/${u.dlg!.nodo}/${a.i}`)) continue; const r = aplicar(datos, u, a).estado; if (r.dlg) { const j = nodo(r); if (j !== i) suc[i].push(j); } else suc[i].push(normal(r)); } }
+  const sal: Set<number>[] = nodos.map(() => new Set<number>());
+  for (let cambia = true; cambia;) { cambia = false; for (let i = 0; i < nodos.length; i++) for (const x of suc[i]) { const antes = sal[i].size; if (typeof x === 'number') for (const e of sal[x]) sal[i].add(e); else sal[i].add(alta(x)); if (sal[i].size !== antes) cambia = true; } }
+  for (let i = 0; i < nodos.length; i++) { if (sal[i].size === 0) atascos++; else if (sal[i].size < sal[0].size) pendientes.push([...sal[i]]); }
+  return [...sal[0]].map((i) => est[i]);
+}
+function expande(desde: number) { for (let i = desde; i < est.length; i++) {
+  const s = est[i]; if (s.vars.fin_porcion) continue;
+  const hk = hechosK(s), C = cierre(s, hk);
+  for (const p of C) {
+    const u = en(s, p), ku = reducida(u);
+    for (const c of p === C[0] ? [...candPant.get(p)!, ...candObj] : candPant.get(p)!) {
+      if (!posible(u, c)) continue;
+      const r = aplicar(datos, u, c.a).estado; if (reducida(r) === ku) continue;
+      for (const t of r.dlg ? salidasDialogo(r) : [normal(r)]) {
+        const j = alta(t); if (j !== i) predL[j].push(i);
+        if (!t.vars.fin_porcion) { const D = cierre(t); for (const q of C) if (!D.includes(q)) sinVuelta.add(`${q} deja de ser accesible tras ${JSON.stringify(c.a)} en ${p}`); }
+      }
+    }
+  }
+  if (process.env.TRAZA && i % 500 === 0) console.error(i, est.length, nAvidas, nDlg, Math.round(performance.now() / 1000) + 's');
+  if (process.env.VOLCADO && est.length > Number(process.env.VOLCADO)) { const cu = new Map<string, number>(); for (const e of est) for (const k of [...e.inv.map((o) => 'o:' + o), ...Object.keys(e.vars).filter((v) => importan.has(v)).map((v) => 'v:' + v), ...Object.keys(e.usadas).filter((u) => !inertes.has(u)).map((u) => 'u:' + u), 'p:' + e.pantalla]) cu.set(k, (cu.get(k) ?? 0) + 1); console.error([...cu].filter(([, n]) => n > est.length * 0.02 && n < est.length * 0.98).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + Math.round((100 * n) / est.length)).join(';')); process.exit(1); }
+  if (process.env.CORTE && i >= Number(process.env.CORTE)) break;
+  if (est.length > LIMITE) { err.push('espacio de estados demasiado grande'); break; }
+} }
+expande(0); const nReducido = est.length;
+// Contraste con el juego sin reducir: paseos al azar que arrancan tras tramos distintos de la solución. Cada muestra real se
+// normaliza; si no cae en un estado ya explorado, se añade y se explora también, así que la comprobación final las cubre todas.
+let paseos = 0, fuera = 0; const muestras: number[] = [];
+{ let sem = 12345; const rnd = () => { sem = (sem + 0x6d2b79f5) >>> 0; let t = sem; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const N = Number(process.env.PASEOS ?? 400), L = Number(process.env.PASOS ?? 100);
+  for (; paseos < N; paseos++) {
+    let s = estadoInicial(datos); entrarInicial(datos, s);
+    for (const a of (solucion as Accion[]).slice(0, Math.floor((paseos * solucion.length) / N))) s = aplicar(datos, s, a).estado;
+    for (let i = 1; i <= L && !s.vars.fin_porcion; i++) {
+      const ac = acciones(datos, s); if (!ac.length) break;
+      let r = s; for (let k = 0; k < 8; k++) { r = aplicar(datos, s, ac[Math.floor(rnd() * ac.length)]).estado; if (reducida(r) !== reducida(s)) break; }
+      s = r;
+      if (i % 20 === 0 && !s.dlg && !s.vars.fin_porcion) { const n = normal(s); if (!ids.has(reducida(n))) fuera++; muestras.push(alta(n)); }
+    }
+  }
+  expande(nReducido); }
+if (atascos) err.push(`${atascos} estados de diálogo sin ninguna salida`);
+for (const m of [...sinVuelta].slice(0, 5)) err.push('zona sin vuelta (invalida la reducción): ' + m);
 const llega = new Uint8Array(est.length); const cola: number[] = [...fin]; fin.forEach((i) => (llega[i] = 1));
 const finales = fin.length;
 while (cola.length) { const i = cola.pop()!; for (const j of predL[i]) if (!llega[j]) { llega[j] = 1; cola.push(j); } }
-let nMuertos = 0, ejemplo = ''; for (let i = 0; i < est.length; i++) if (!llega[i]) { nMuertos++; if (!ejemplo) ejemplo = est[i]; }
+let nMuertos = 0, ejemplo = ''; for (let i = 0; i < est.length; i++) if (!llega[i]) { nMuertos++; if (!ejemplo) ejemplo = reducida(est[i]); }
+for (const p of pendientes) if (!p.some((i) => llega[i])) nMuertos++;
 const muertos = { length: nMuertos };
 if (finales === 0) err.push('ningún estado alcanza el final');
 if (nMuertos) err.push(`${nMuertos} estados sin salida, por ejemplo: ${ejemplo}`);
+const sinSalida = muestras.filter((i) => !llega[i]).length;
+if (sinSalida) err.push(`contraste: ${sinSalida} muestras reales caen en estados sin salida`);
 
 // 3. jugador automático
 let s = estadoInicial(datos); entrarInicial(datos, s); let pasos = 0;
@@ -89,7 +227,8 @@ for (const a of solucion as Accion[]) { const r = aplicar(datos, s, a); if (clav
 if (!s.vars.fin_porcion) err.push('el jugador automático no llega al final con la solución escrita');
 
 console.log(`pantallas: ${Object.keys(datos.pantallas).length} · objetos: ${Object.keys(datos.objetos).length} · textos: ${Object.keys(textos.es).length} por idioma`);
-console.log(`estados alcanzables: ${est.length} · estados finales: ${finales} · estados sin salida: ${muertos.length}`);
+console.log(`estados (espacio reducido): ${nReducido} · acciones ávidas aplicadas: ${nAvidas} · estados finales: ${finales} · estados sin salida: ${muertos.length}`);
+console.log(`contraste al azar sin reducir: ${paseos} paseos, ${muestras.length} muestras; ${fuera} no estaban en el espacio reducido y se exploraron aparte (${est.length - nReducido} estados más); ${sinSalida} sin salida`);
 console.log(`jugador automático: ${pasos} pasos, ${s.vars.fin_porcion ? 'llega al final' : 'NO llega al final'}`);
 if (err.length) { console.error('ERRORES:\n - ' + [...new Set(err)].join('\n - ')); process.exit(1); }
 console.log('verificación correcta');

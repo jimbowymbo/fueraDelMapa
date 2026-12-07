@@ -1,0 +1,251 @@
+{
+ "id": "escalera",
+ "nombre": "escalera.nombre",
+ "fondo": "fondo_escalera",
+ "mascara": "mascara_escalera",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "porteria": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "biblioteca": {
+   "x": 60,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "laboratorio": {
+   "x": 260,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "peldanos",
+   "nombre": "escalera.peldanos.nombre",
+   "rect": [
+    110,
+    110,
+    100,
+    40
+   ],
+   "ir": [
+    160,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "peldanos",
+     "entonces": [
+      {
+       "decir": "escalera.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "escalera.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "decir": "escalera.3"
+    }
+   ],
+   "con": {
+    "tiza": [
+     {
+      "si": "peldanos",
+      "entonces": [
+       {
+        "decir": "escalera.4"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "escalera.5"
+       },
+       {
+        "set": "peldanos"
+       },
+       {
+        "decir": "escalera.6"
+       }
+      ]
+     }
+    ],
+    "cuaderno": [
+     {
+      "si": "escalera_dibujada",
+      "entonces": [
+       {
+        "decir": "escalera.7"
+       }
+      ],
+      "sino": [
+       {
+        "si": "peldanos",
+        "entonces": [
+         {
+          "sonido": "pluma"
+         },
+         {
+          "decir": "escalera.8"
+         },
+         {
+          "decir": "escalera.9"
+         },
+         {
+          "set": "escalera_dibujada"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "escalera.10"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "p_biblioteca",
+   "nombre": "escalera.p_biblioteca.nombre",
+   "rect": [
+    46,
+    92,
+    28,
+    56
+   ],
+   "ir": [
+    60,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "escalera.11"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "biblioteca"
+    }
+   ],
+   "dir": "arriba",
+   "si": "escalera_dibujada"
+  },
+  {
+   "id": "p_laboratorio",
+   "nombre": "escalera.p_laboratorio.nombre",
+   "rect": [
+    246,
+    92,
+    28,
+    56
+   ],
+   "ir": [
+    260,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "escalera.12"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "laboratorio"
+    }
+   ],
+   "dir": "arriba",
+   "si": "escalera_dibujada"
+  },
+  {
+   "id": "retrato",
+   "nombre": "escalera.retrato.nombre",
+   "rect": [
+    20,
+    50,
+    24,
+    34
+   ],
+   "ir": [
+    40,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "escalera.13"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "escalera.salida.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "escalera.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "porteria"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_escalera",
+   "entonces": [
+    {
+     "set": "vista_escalera"
+    },
+    {
+     "decir": "escalera.15"
+    }
+   ]
+  }
+ ]
+}

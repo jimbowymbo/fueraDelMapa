@@ -1,0 +1,114 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ageD.op.1",
+    "hacer": [
+     {
+      "decir": "ageD.1",
+      "quien": "agente"
+     }
+    ],
+    "si": "!tiene:formulario&!poliza_firmada"
+   },
+   {
+    "texto": "ageD.op.2",
+    "hacer": [
+     {
+      "decir": "ageD.2",
+      "quien": "agente"
+     }
+    ],
+    "ir": "clase",
+    "si": "tiene:formulario&!poliza_firmada"
+   },
+   {
+    "texto": "ageD.op.3",
+    "hacer": [
+     {
+      "decir": "ageD.3",
+      "quien": "agente"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ageD.op.4",
+    "hacer": [
+     {
+      "decir": "ageD.4",
+      "quien": "agente"
+     }
+    ],
+    "si": "poliza_firmada",
+    "unaVez": true
+   },
+   {
+    "texto": "ageD.op.5",
+    "hacer": [
+     {
+      "decir": "ageD.5",
+      "quien": "agente"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "clase": [
+   {
+    "texto": "ageD.op.6",
+    "hacer": [
+     {
+      "decir": "ageD.6",
+      "quien": "agente"
+     },
+     {
+      "decir": "ageD.7"
+     }
+    ]
+   },
+   {
+    "texto": "ageD.op.7",
+    "hacer": [
+     {
+      "decir": "ageD.8",
+      "quien": "agente"
+     },
+     {
+      "decir": "ageD.9"
+     }
+    ]
+   },
+   {
+    "texto": "ageD.op.8",
+    "hacer": [
+     {
+      "decir": "ageD.10",
+      "quien": "agente"
+     },
+     {
+      "decir": "ageD.11"
+     },
+     {
+      "decir": "ageD.12",
+      "quien": "agente"
+     },
+     {
+      "sonido": "pluma"
+     },
+     {
+      "dar": "poliza"
+     },
+     {
+      "set": "poliza_firmada"
+     },
+     {
+      "decir": "ageD.13"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "id": "laboratorio",
+ "nombre": "laboratorio.nombre",
+ "fondo": "fondo_laboratorio",
+ "mascara": "mascara_laboratorio",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "escalera": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  },
+  "observatorio": {
+   "x": 262,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "frasco",
+   "nombre": "laboratorio.frasco.nombre",
+   "rect": [
+    104,
+    112,
+    12,
+    18
+   ],
+   "ir": [
+    110,
+    160
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "laboratorio.1"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "frasco"
+    },
+    {
+     "set": "frasco_cogido"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "laboratorio.2"
+    }
+   ],
+   "dir": "arriba",
+   "si": "!frasco_cogido"
+  },
+  {
+   "id": "alambiques",
+   "nombre": "laboratorio.alambiques.nombre",
+   "rect": [
+    60,
+    70,
+    90,
+    50
+   ],
+   "ir": [
+    100,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "laboratorio.3"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "laboratorio.4"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "caldero",
+   "nombre": "laboratorio.caldero.nombre",
+   "rect": [
+    176,
+    116,
+    40,
+    34
+   ],
+   "ir": [
+    196,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "laboratorio.5"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "pared",
+   "nombre": "laboratorio.pared.nombre",
+   "rect": [
+    244,
+    70,
+    40,
+    76
+   ],
+   "ir": [
+    262,
+    152
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "laboratorio.6"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "laboratorio.7"
+    }
+   ],
+   "con": {
+    "polvo": [
+     {
+      "anim": "coger"
+     },
+     {
+      "decir": "laboratorio.8"
+     },
+     {
+      "set": "puerta_revelada"
+     }
+    ]
+   },
+   "dir": "arriba",
+   "si": "!puerta_revelada"
+  },
+  {
+   "id": "p_observatorio",
+   "nombre": "laboratorio.p_observatorio.nombre",
+   "rect": [
+    248,
+    84,
+    30,
+    62
+   ],
+   "ir": [
+    262,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "laboratorio.9"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "observatorio"
+    }
+   ],
+   "dir": "arriba",
+   "si": "puerta_revelada"
+  },
+  {
+   "id": "salida",
+   "nombre": "laboratorio.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "laboratorio.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "escalera"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

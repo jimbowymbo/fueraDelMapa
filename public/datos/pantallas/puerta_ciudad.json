@@ -1,0 +1,289 @@
+{
+ "id": "puerta_ciudad",
+ "nombre": "puerta_ciudad.nombre",
+ "fondo": "fondo_puerta_ciudad",
+ "mascara": "mascara_puerta_ciudad",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "patio": {
+   "x": 40,
+   "y": 172,
+   "dir": "der"
+  },
+  "plaza_gremio": {
+   "x": 176,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "aduanero",
+   "nombre": "puerta_ciudad.aduanero.nombre",
+   "rect": [
+    203,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    196,
+    164
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudad.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "aduanero"
+    }
+   ],
+   "con": {
+    "contrato": [
+     {
+      "si": "aduana",
+      "entonces": [
+       {
+        "decir": "puerta_ciudad.2",
+        "quien": "aduanero"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "puerta_ciudad.3",
+        "quien": "aduanero"
+       },
+       {
+        "decir": "puerta_ciudad.4"
+       },
+       {
+        "decir": "puerta_ciudad.5",
+        "quien": "aduanero"
+       },
+       {
+        "set": "aduana"
+       },
+       {
+        "sonido": "barrera"
+       }
+      ]
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "puerta_ciudad.6",
+      "quien": "aduanero"
+     }
+    ],
+    "fulgencio": [
+     {
+      "decir": "puerta_ciudad.7",
+      "quien": "aduanero"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "puerta",
+   "nombre": "puerta_ciudad.puerta.nombre",
+   "rect": [
+    156,
+    70,
+    44,
+    74
+   ],
+   "ir": [
+    176,
+    150
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puerta_ciudad.8"
+    }
+   ],
+   "usar": [
+    {
+     "si": "aduana",
+     "entonces": [
+      {
+       "ir": "plaza_gremio"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puerta_ciudad.9",
+       "quien": "aduanero"
+      },
+      {
+       "decir": "puerta_ciudad.10"
+      },
+      {
+       "decir": "puerta_ciudad.11",
+       "quien": "aduanero"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "diligencia",
+   "nombre": "puerta_ciudad.diligencia.nombre",
+   "rect": [
+    14,
+    112,
+    58,
+    48
+   ],
+   "ir": [
+    52,
+    172
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudad.12"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "puerta_ciudad.13"
+    },
+    {
+     "sonido": "rueda"
+    },
+    {
+     "ir": "patio"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "tablon",
+   "nombre": "puerta_ciudad.tablon.nombre",
+   "rect": [
+    84,
+    96,
+    34,
+    34
+   ],
+   "ir": [
+    100,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudad.14"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "muralla",
+   "nombre": "puerta_ciudad.muralla.nombre",
+   "rect": [
+    230,
+    40,
+    80,
+    60
+   ],
+   "ir": [
+    250,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puerta_ciudad.15"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "camino_cruce",
+   "nombre": "puerta_ciudad.camino_cruce.nombre",
+   "rect": [
+    308,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    306,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puerta_ciudad.16"
+    }
+   ],
+   "usar": [
+    {
+     "si": "cruce_trazado",
+     "entonces": [
+      {
+       "decir": "puerta_ciudad.17"
+      },
+      {
+       "fin": true
+      }
+     ],
+     "sino": [
+      {
+       "si": "giro1",
+       "entonces": [
+        {
+         "decir": "puerta_ciudad.18"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "puerta_ciudad.19"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  }
+ ],
+ "actores": [
+  {
+   "id": "aduanero",
+   "arte": "pnj_aduanero",
+   "x": 214,
+   "y": 158,
+   "color": 251
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_puerta_ciudad",
+   "entonces": [
+    {
+     "set": "vista_puerta_ciudad"
+    },
+    {
+     "decir": "puerta_ciudad.20"
+    },
+    {
+     "decir": "puerta_ciudad.21"
+    }
+   ]
+  }
+ ]
+}

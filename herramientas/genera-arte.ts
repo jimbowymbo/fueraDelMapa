@@ -11,7 +11,9 @@ import { ESCENAS } from './arte/fondos';
 import { generaFuente } from './arte/fuente';
 import { persona, hojaElio, hojaPnj, ANIMS_ELIO, ASPECTOS, FW, FH } from './arte/personajes';
 import { CRIATURAS, hojaCriatura } from './arte/criaturas';
-import { ICONOS, CURSORES, ESCENA, primerPlanoMapa } from './arte/objetos';
+import { ICONOS as ICONOS1, CURSORES, ESCENA, primerPlanoMapa } from './arte/objetos';
+import { ICONOS2 } from './arte/iconos2';
+const ICONOS = { ...ICONOS1, ...ICONOS2 };
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(raiz, 'public', 'arte'), manual = join(raiz, 'arte-manual');

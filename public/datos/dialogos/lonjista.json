@@ -1,0 +1,47 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "lonD.op.1",
+    "hacer": [
+     {
+      "decir": "lonD.1",
+      "quien": "lonjista"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "lonD.op.2",
+    "hacer": [
+     {
+      "decir": "lonD.2",
+      "quien": "lonjista"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "lonD.op.3",
+    "hacer": [
+     {
+      "decir": "lonD.3",
+      "quien": "lonjista"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "lonD.op.4",
+    "hacer": [
+     {
+      "decir": "lonD.4",
+      "quien": "lonjista"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

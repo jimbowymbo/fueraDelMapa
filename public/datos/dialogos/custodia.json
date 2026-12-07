@@ -1,0 +1,54 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "cusD.op.1",
+    "hacer": [
+     {
+      "decir": "cusD.1",
+      "quien": "custodia"
+     },
+     {
+      "decir": "cusD.2"
+     },
+     {
+      "decir": "cusD.3",
+      "quien": "custodia"
+     }
+    ],
+    "si": "!aval_torre_dado"
+   },
+   {
+    "texto": "cusD.op.2",
+    "hacer": [
+     {
+      "decir": "cusD.4",
+      "quien": "custodia"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "cusD.op.3",
+    "hacer": [
+     {
+      "decir": "cusD.5",
+      "quien": "custodia"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "cusD.op.4",
+    "hacer": [
+     {
+      "decir": "cusD.6",
+      "quien": "custodia"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

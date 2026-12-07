@@ -38,10 +38,11 @@ try {
     // Partida completa con el jugador automático (modo rápido), con guardado y carga a mitad.
     const sol = JSON.parse(readFileSync('public/datos/solucion.json', 'utf8')) as unknown[];
     await pag.evaluate('window.__fdm.rapido = true; window.__fdm.nueva()'); await pag.waitForFunction('!window.__fdm.ocupado');
-    const tomas: Record<number, string> = {};
+    const tomas: Record<number, string> = {}; let maxInv = 0;
     for (let i = 0; i < sol.length; i++) {
       await pag.evaluate((a) => (window as any).__fdm.accionAuto(a), sol[i]);
       const pant = await pag.evaluate('window.__fdm.estado.pantalla') as string;
+      maxInv = Math.max(maxInv, await pag.evaluate('window.__fdm.estado.inv.length') as number);
       if (!Object.values(tomas).includes(pant)) { tomas[i] = pant; await pag.waitForTimeout(120); await pag.screenshot({ path: `docs/capturas/p-${pant}.png` }); }
       if (i === 15) {
         const antes = await pag.evaluate('JSON.stringify(window.__fdm.estado)');
@@ -53,7 +54,7 @@ try {
       }
     }
     const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion');
-    console.log(`jugador automático en navegador: ${sol.length} pasos, ${fin ? 'llega al final' : 'NO llega al final'}; pantallas visitadas: ${Object.values(tomas).join(', ')}`);
+    console.log(`jugador automático en navegador: ${sol.length} pasos, ${fin ? 'llega al final' : 'NO llega al final'}; inventario máximo: ${maxInv} objetos; pantallas visitadas (${Object.keys(tomas).length}): ${Object.values(tomas).join(', ')}`);
     if (!fin) fallo('la partida automática no termina');
     // Muerte cómica: mirar de frente a una gárgola muestra el cartel y devuelve el control sin perder nada.
     await pag.evaluate('window.__fdm.rapido = false; window.__fdm.nueva("desfiladero")'); await pag.waitForTimeout(400);

@@ -1,0 +1,53 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "aduD.op.1",
+    "hacer": [
+     {
+      "decir": "aduD.1",
+      "quien": "aduanero"
+     },
+     {
+      "decir": "aduD.2"
+     },
+     {
+      "decir": "aduD.3",
+      "quien": "aduanero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "aduD.op.2",
+    "hacer": [
+     {
+      "decir": "aduD.4",
+      "quien": "aduanero"
+     }
+    ]
+   },
+   {
+    "texto": "aduD.op.3",
+    "hacer": [
+     {
+      "decir": "aduD.5",
+      "quien": "aduanero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "aduD.op.4",
+    "hacer": [
+     {
+      "decir": "aduD.6",
+      "quien": "aduanero"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

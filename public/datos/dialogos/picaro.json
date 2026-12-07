@@ -1,0 +1,57 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "picD.op.1",
+    "hacer": [
+     {
+      "decir": "picD.1",
+      "quien": "picaro"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "picD.op.2",
+    "hacer": [
+     {
+      "decir": "picD.2",
+      "quien": "picaro"
+     },
+     {
+      "decir": "picD.3"
+     },
+     {
+      "decir": "picD.4",
+      "quien": "picaro"
+     },
+     {
+      "set": "frase_cofradia"
+     }
+    ]
+   },
+   {
+    "texto": "picD.op.3",
+    "hacer": [
+     {
+      "decir": "picD.5",
+      "quien": "picaro"
+     }
+    ],
+    "si": "frase_cofradia",
+    "unaVez": true
+   },
+   {
+    "texto": "picD.op.4",
+    "hacer": [
+     {
+      "decir": "picD.6",
+      "quien": "picaro"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

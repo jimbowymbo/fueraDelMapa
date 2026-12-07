@@ -1,0 +1,259 @@
+{
+ "id": "septima",
+ "nombre": "septima.nombre",
+ "fondo": "fondo_septima",
+ "mascara": "mascara_septima",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "aprendiz",
+   "nombre": "septima.aprendiz.nombre",
+   "rect": [
+    203,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    196,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "septima.5"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "aprendiz"
+    }
+   ],
+   "con": {
+    "sapo": [
+     {
+      "decir": "septima.1",
+      "quien": "aprendiz"
+     },
+     {
+      "quitar": "sapo"
+     },
+     {
+      "set": "sapo_devuelto"
+     },
+     {
+      "decir": "septima.2",
+      "quien": "aprendiz"
+     },
+     {
+      "set": "contrasena"
+     },
+     {
+      "decir": "septima.3",
+      "quien": "vera"
+     },
+     {
+      "decir": "septima.4",
+      "quien": "vera"
+     },
+     {
+      "dialogo": "tregua"
+     }
+    ],
+    "tarro": [
+     {
+      "decir": "septima.6",
+      "quien": "aprendiz"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "vera",
+   "nombre": "septima.vera.nombre",
+   "rect": [
+    87,
+    114,
+    22,
+    46
+   ],
+   "ir": [
+    116,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "septima.7"
+    }
+   ],
+   "usar": [
+    {
+     "si": "sapo_devuelto",
+     "entonces": [
+      {
+       "decir": "septima.8",
+       "quien": "vera"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "septima.9",
+       "quien": "vera"
+      }
+     ]
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "tarro",
+   "nombre": "septima.tarro.nombre",
+   "rect": [
+    150,
+    112,
+    12,
+    16
+   ],
+   "ir": [
+    156,
+    160
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "septima.10"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "tarro"
+    },
+    {
+     "set": "tarro_cogido"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "septima.11"
+    }
+   ],
+   "dir": "arriba",
+   "si": "!tarro_cogido"
+  },
+  {
+   "id": "gato",
+   "nombre": "septima.gato.nombre",
+   "rect": [
+    258,
+    96,
+    26,
+    22
+   ],
+   "ir": [
+    262,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "septima.12"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "septima.13"
+    }
+   ],
+   "con": {
+    "pan": [
+     {
+      "decir": "septima.14"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "barra",
+   "nombre": "septima.barra.nombre",
+   "rect": [
+    120,
+    98,
+    100,
+    40
+   ],
+   "ir": [
+    170,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "septima.15"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "septima.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "septima.16"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "aprendiz",
+   "arte": "pnj_aprendiz",
+   "x": 214,
+   "y": 158,
+   "color": 252
+  },
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 98,
+   "y": 160,
+   "color": 253
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "id": "practicas",
+ "nombre": "practicas.nombre",
+ "fondo": "fondo_practicas",
+ "mascara": "mascara_practicas",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "vestibulo": {
+   "x": 30,
+   "y": 170,
+   "dir": "der"
+  },
+  "sotano": {
+   "x": 276,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "golem",
+   "nombre": "practicas.golem.nombre",
+   "rect": [
+    150,
+    84,
+    46,
+    72
+   ],
+   "ir": [
+    132,
+    170
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "golem_vencido",
+     "entonces": [
+      {
+       "decir": "practicas.1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "practicas.2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "golem_vencido",
+     "entonces": [
+      {
+       "decir": "practicas.3",
+       "quien": "golem"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "practicas.4"
+      },
+      {
+       "muerte": "practicas.muerte"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "atizador": [
+     {
+      "si": "golem_vencido",
+      "entonces": [
+       {
+        "decir": "practicas.5"
+       }
+      ],
+      "sino": [
+       {
+        "si": "tiene:papeleta_rindete",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "decir": "practicas.6"
+         },
+         {
+          "quitar": "papeleta_rindete"
+         },
+         {
+          "set": "golem_vencido"
+         },
+         {
+          "sonido": "sello"
+         },
+         {
+          "decir": "practicas.7",
+          "quien": "golem"
+         },
+         {
+          "decir": "practicas.8"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "practicas.9"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "papeleta_rindete": [
+     {
+      "decir": "practicas.10"
+     }
+    ],
+    "pan": [
+     {
+      "decir": "practicas.11"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "tablon",
+   "nombre": "practicas.tablon.nombre",
+   "rect": [
+    60,
+    96,
+    40,
+    40
+   ],
+   "ir": [
+    80,
+    160
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "practicas.12"
+    }
+   ],
+   "usar": [
+    {
+     "si": "papeleta_cogida",
+     "entonces": [
+      {
+       "decir": "practicas.13"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "papeleta"
+      },
+      {
+       "set": "papeleta_cogida"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "practicas.14"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "munecos",
+   "nombre": "practicas.munecos.nombre",
+   "rect": [
+    230,
+    110,
+    36,
+    40
+   ],
+   "ir": [
+    236,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "practicas.15"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "p_sotano",
+   "nombre": "practicas.p_sotano.nombre",
+   "rect": [
+    262,
+    96,
+    28,
+    50
+   ],
+   "ir": [
+    276,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "practicas.16"
+    }
+   ],
+   "usar": [
+    {
+     "si": "sotano_abierto",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "sotano"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "practicas.17"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "practicas.salida.nombre",
+   "rect": [
+    0,
+    120,
+    12,
+    76
+   ],
+   "ir": [
+    10,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "practicas.18"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "vestibulo"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "golem",
+   "arte": "pnj_golem",
+   "x": 172,
+   "y": 158,
+   "color": 255
+  }
+ ]
+}

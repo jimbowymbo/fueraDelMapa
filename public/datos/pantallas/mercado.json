@@ -1,0 +1,252 @@
+{
+ "id": "mercado",
+ "nombre": "mercado.nombre",
+ "fondo": "fondo_mercado",
+ "mascara": "mascara_mercado",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "plaza_gremio": {
+   "x": 160,
+   "y": 188,
+   "dir": "arriba"
+  },
+  "merceria": {
+   "x": 264,
+   "y": 152,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "vendedor",
+   "nombre": "mercado.vendedor.nombre",
+   "rect": [
+    101,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    96,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "mercado.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "vendedor"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "yelmo",
+   "nombre": "mercado.yelmo.nombre",
+   "rect": [
+    150,
+    128,
+    22,
+    20
+   ],
+   "ir": [
+    162,
+    160
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "sapo_cogido",
+     "entonces": [
+      {
+       "decir": "mercado.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mercado.3"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "sapo_cogido",
+     "entonces": [
+      {
+       "decir": "mercado.4"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mercado.5"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "tarro": [
+     {
+      "anim": "coger"
+     },
+     {
+      "decir": "mercado.6"
+     },
+     {
+      "quitar": "tarro"
+     },
+     {
+      "dar": "sapo"
+     },
+     {
+      "set": "sapo_cogido"
+     },
+     {
+      "sonido": "coger"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "espadas",
+   "nombre": "mercado.espadas.nombre",
+   "rect": [
+    40,
+    104,
+    50,
+    40
+   ],
+   "ir": [
+    70,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mercado.7"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "mercado.8"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "capas",
+   "nombre": "mercado.capas.nombre",
+   "rect": [
+    190,
+    96,
+    44,
+    50
+   ],
+   "ir": [
+    212,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mercado.9"
+    }
+   ],
+   "con": {
+    "bota": [
+     {
+      "decir": "mercado.10"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "merceria",
+   "nombre": "mercado.merceria.nombre",
+   "rect": [
+    250,
+    92,
+    30,
+    54
+   ],
+   "ir": [
+    264,
+    152
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mercado.11"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "merceria"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "plaza",
+   "nombre": "mercado.plaza.nombre",
+   "rect": [
+    120,
+    190,
+    80,
+    10
+   ],
+   "ir": [
+    160,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mercado.12"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza_gremio"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "actores": [
+  {
+   "id": "vendedor",
+   "arte": "pnj_vendedor",
+   "x": 112,
+   "y": 158,
+   "color": 254
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_mercado",
+   "entonces": [
+    {
+     "set": "vista_mercado"
+    },
+    {
+     "decir": "mercado.13"
+    }
+   ]
+  }
+ ]
+}

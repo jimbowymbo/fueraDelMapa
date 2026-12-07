@@ -20,6 +20,11 @@
    "x": 176,
    "y": 144,
    "dir": "abajo"
+  },
+  "puerta_ciudad": {
+   "x": 232,
+   "y": 182,
+   "dir": "izq"
   }
  },
  "alEntrar": [
@@ -92,8 +97,24 @@
    ],
    "usar": [
     {
-     "decir": "patio.9",
-     "quien": "cochero"
+     "si": "llegada",
+     "entonces": [
+      {
+       "decir": "patio.vuelta"
+      },
+      {
+       "sonido": "rueda"
+      },
+      {
+       "ir": "puerta_ciudad"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "patio.9",
+       "quien": "cochero"
+      }
+     ]
     }
    ],
    "con": {
@@ -156,7 +177,10 @@
         "sonido": "rueda"
        },
        {
-        "fin": true
+        "set": "llegada"
+       },
+       {
+        "ir": "puerta_ciudad"
        }
       ],
       "sino": [

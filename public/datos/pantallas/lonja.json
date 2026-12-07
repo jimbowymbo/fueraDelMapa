@@ -1,0 +1,170 @@
+{
+ "id": "lonja",
+ "nombre": "lonja.nombre",
+ "fondo": "fondo_lonja",
+ "mascara": "mascara_lonja",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 146,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "muelle": {
+   "x": 30,
+   "y": 168,
+   "dir": "der"
+  }
+ },
+ "puntos": [
+  {
+   "id": "lonjista",
+   "nombre": "lonja.lonjista.nombre",
+   "rect": [
+    169,
+    112,
+    22,
+    46
+   ],
+   "ir": [
+    162,
+    166
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "lonja.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "lonjista"
+    }
+   ],
+   "con": {
+    "mapa_sellado": [
+     {
+      "decir": "lonja.2",
+      "quien": "lonjista"
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "lonja.3",
+      "quien": "lonjista"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "mapas",
+   "nombre": "lonja.mapas.nombre",
+   "rect": [
+    40,
+    60,
+    110,
+    60
+   ],
+   "ir": [
+    96,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "lonja.4"
+    },
+    {
+     "decir": "lonja.5"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "decir": "lonja.6"
+     },
+     {
+      "decir": "lonja.7"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "globo",
+   "nombre": "lonja.globo.nombre",
+   "rect": [
+    236,
+    104,
+    30,
+    40
+   ],
+   "ir": [
+    250,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "lonja.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "lonja.9"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "lonja.salida.nombre",
+   "rect": [
+    0,
+    100,
+    14,
+    96
+   ],
+   "ir": [
+    12,
+    168
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "lonja.10"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "muelle"
+    }
+   ],
+   "dir": "izq"
+  }
+ ],
+ "actores": [
+  {
+   "id": "lonjista",
+   "arte": "pnj_lonjista",
+   "x": 180,
+   "y": 158,
+   "color": 254
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!vista_lonja",
+   "entonces": [
+    {
+     "set": "vista_lonja"
+    },
+    {
+     "decir": "lonja.11"
+    }
+   ]
+  }
+ ]
+}
