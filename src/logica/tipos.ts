@@ -1,0 +1,55 @@
+// Tipos de los datos del juego. Todo el contenido vive en public/datos; aquí no hay cadenas de texto.
+export type Dir = 'abajo' | 'arriba' | 'izq' | 'der';
+export type Cmd =
+  | { decir: string; quien?: string }
+  | { dar: string }
+  | { quitar: string }
+  | { set: string; valor?: boolean }
+  | { ir: string }
+  | { si: string; entonces: Cmd[]; sino?: Cmd[] }
+  | { dialogo: string }
+  | { sonido: string }
+  | { primerplano: string }
+  | { muerte: string }
+  | { anim: string }
+  | { esperar: number }
+  | { fin: true };
+export interface Punto {
+  id: string; nombre: string; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
+  cursor: 'mirar' | 'coger' | 'hablar' | 'usar' | 'salir';
+  si?: string; sprite?: { arte: string; x: number; y: number; base?: number };
+  mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
+}
+export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number }
+export interface Pantalla {
+  id: string; nombre: string; fondo: string; mascara: string; musica?: string;
+  capas?: string[]; escala: { y0: number; e0: number; y1: number; e1: number };
+  entradas: Record<string, { x: number; y: number; dir: Dir }>;
+  puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
+  decorado?: { arte: string; x: number; y: number; si?: string; base?: number }[];
+}
+export interface Objeto { nombre: string; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]> }
+export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
+export interface Dialogo { inicio: string; nodos: Record<string, Opcion[]> }
+export interface Datos {
+  inicio: { pantalla: string; inventario: string[] };
+  pantallas: Record<string, Pantalla>; objetos: Record<string, Objeto>; dialogos: Record<string, Dialogo>;
+  genericos: { noFunciona: string[]; nadaQueHacer: string[] };
+}
+export interface Estado {
+  pantalla: string; inv: string[]; vars: Record<string, boolean>;
+  dlg: { id: string; nodo: string } | null; usadas: Record<string, boolean>; n: number;
+}
+export type Evento =
+  | { t: 'decir'; quien: string; clave: string }
+  | { t: 'inv' } | { t: 'refrescar' }
+  | { t: 'ir'; pantalla: string; desde: string }
+  | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
+  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'esperar'; ms: number }
+  | { t: 'dialogo' } | { t: 'fin' };
+export type Accion =
+  | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
+  | { t: 'con'; obj: string; punto: string }
+  | { t: 'combinar'; a: string; b: string }
+  | { t: 'mirarObj'; obj: string }
+  | { t: 'opcion'; i: number };

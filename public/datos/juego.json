@@ -1,0 +1,46 @@
+{
+ "inicio": {
+  "pantalla": "taller",
+  "inventario": [
+   "cuaderno",
+   "pluma"
+  ]
+ },
+ "pantallas": [
+  "taller",
+  "plaza",
+  "taberna",
+  "molino",
+  "alcalde",
+  "desvan",
+  "mojon",
+  "encrucijada"
+ ],
+ "dialogos": [
+  "orsolo",
+  "ramona",
+  "parroquiano",
+  "molinero",
+  "alcalde",
+  "guardia"
+ ],
+ "genericos": {
+  "noFunciona": [
+   "gen.1",
+   "gen.2",
+   "gen.3"
+  ],
+  "nadaQueHacer": [
+   "gen.4"
+  ]
+ },
+ "hablantes": {
+  "elio": 249,
+  "orsolo": 250,
+  "ramona": 253,
+  "parroquiano": 252,
+  "molinero": 251,
+  "alcalde": 254,
+  "guardia": 251
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "alcaldeD.op.1",
+    "hacer": [
+     {
+      "si": "alcalde_convencido",
+      "entonces": [
+       {
+        "si": "tampon_ok",
+        "entonces": [
+         {
+          "sonido": "sello"
+         },
+         {
+          "decir": "alcalde.1",
+          "quien": "alcalde"
+         },
+         {
+          "dar": "salvoconducto"
+         },
+         {
+          "set": "salvo_dado"
+         },
+         {
+          "decir": "alcalde.2"
+         },
+         {
+          "decir": "alcalde.3",
+          "quien": "alcalde"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "alcaldeD.1",
+          "quien": "alcalde"
+         }
+        ]
+       }
+      ],
+      "sino": [
+       {
+        "decir": "alcaldeD.2",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "alcaldeD.3",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "alcaldeD.4"
+       },
+       {
+        "decir": "alcaldeD.5",
+        "quien": "alcalde"
+       }
+      ]
+     }
+    ],
+    "si": "encargo&!salvo_dado"
+   },
+   {
+    "texto": "alcaldeD.op.2",
+    "hacer": [
+     {
+      "decir": "alcaldeD.6",
+      "quien": "alcalde"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "alcaldeD.op.3",
+    "hacer": [
+     {
+      "decir": "alcaldeD.7",
+      "quien": "alcalde"
+     }
+    ],
+    "si": "salvo_dado",
+    "unaVez": true
+   },
+   {
+    "texto": "alcaldeD.op.4",
+    "hacer": [
+     {
+      "decir": "alcaldeD.8",
+      "quien": "alcalde"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

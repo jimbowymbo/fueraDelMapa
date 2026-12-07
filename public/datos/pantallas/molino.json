@@ -1,0 +1,247 @@
+{
+ "id": "molino",
+ "nombre": "molino.nombre",
+ "fondo": "fondo_molino",
+ "mascara": "mascara_molino",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 118,
+  "e0": 0.72,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "plaza": {
+   "x": 306,
+   "y": 162,
+   "dir": "izq"
+  }
+ },
+ "actores": [
+  {
+   "id": "molinero",
+   "arte": "pnj_molinero",
+   "x": 120,
+   "y": 154,
+   "color": 251
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "e_bota",
+   "x": 178,
+   "y": 112,
+   "si": "!bota_sacada"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "molinero",
+   "nombre": "molino.molinero.nombre",
+   "rect": [
+    110,
+    109,
+    20,
+    45
+   ],
+   "ir": [
+    146,
+    160
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "molino.5"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "molinero"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "rueda",
+   "nombre": "molino.rueda.nombre",
+   "rect": [
+    158,
+    72,
+    56,
+    56
+   ],
+   "ir": [
+    186,
+    134
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "bota_sacada",
+     "entonces": [
+      {
+       "decir": "molino.6"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "molino.7"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "bota_sacada",
+     "entonces": [
+      {
+       "decir": "molino.8"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "molino.9"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "atizador": [
+     {
+      "si": "bota_sacada",
+      "entonces": [
+       {
+        "decir": "molino.1"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "sonido": "rueda"
+       },
+       {
+        "set": "bota_sacada"
+       },
+       {
+        "dar": "bota"
+       },
+       {
+        "decir": "molino.2"
+       },
+       {
+        "decir": "molino.3",
+        "quien": "molinero"
+       },
+       {
+        "dar": "cuerda"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "decir": "molino.4"
+       }
+      ]
+     }
+    ],
+    "pan": [
+     {
+      "decir": "molino.10"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "rio",
+   "nombre": "molino.rio.nombre",
+   "rect": [
+    0,
+    98,
+    150,
+    24
+   ],
+   "ir": [
+    80,
+    134
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "molino.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "sacos",
+   "nombre": "molino.sacos.nombre",
+   "rect": [
+    244,
+    128,
+    44,
+    24
+   ],
+   "ir": [
+    236,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "molino.12"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "puerta_molino",
+   "nombre": "molino.puerta_molino.nombre",
+   "rect": [
+    232,
+    86,
+    22,
+    40
+   ],
+   "ir": [
+    218,
+    134
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "molino.13"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "camino",
+   "nombre": "molino.camino.nombre",
+   "rect": [
+    306,
+    132,
+    14,
+    60
+   ],
+   "ir": [
+    312,
+    162
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "molino.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza"
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

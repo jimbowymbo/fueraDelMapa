@@ -1,0 +1,293 @@
+{
+ "id": "plaza",
+ "nombre": "plaza.nombre",
+ "fondo": "fondo_plaza",
+ "mascara": "mascara_plaza",
+ "musica": "nadaquever",
+ "capas": [
+  "capa_plaza_pozo"
+ ],
+ "escala": {
+  "y0": 118,
+  "e0": 0.72,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "taller": {
+   "x": 44,
+   "y": 128,
+   "dir": "abajo"
+  },
+  "taberna": {
+   "x": 226,
+   "y": 122,
+   "dir": "abajo"
+  },
+  "alcalde": {
+   "x": 292,
+   "y": 124,
+   "dir": "abajo"
+  },
+  "molino": {
+   "x": 12,
+   "y": 176,
+   "dir": "der"
+  },
+  "mojon": {
+   "x": 306,
+   "y": 160,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "puerta_taller",
+   "nombre": "plaza.puerta_taller.nombre",
+   "rect": [
+    30,
+    80,
+    22,
+    38
+   ],
+   "ir": [
+    44,
+    128
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza.1"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "taller"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "tablon",
+   "nombre": "plaza.tablon.nombre",
+   "rect": [
+    96,
+    80,
+    34,
+    26
+   ],
+   "ir": [
+    114,
+    130
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "mapa_dibujado",
+     "entonces": [
+      {
+       "decir": "plaza.2"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "plaza.3"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "mapa_dibujado",
+      "entonces": [
+       {
+        "decir": "plaza.4"
+       }
+      ],
+      "sino": [
+       {
+        "si": "tiene:tinta",
+        "entonces": [
+         {
+          "anim": "coger"
+         },
+         {
+          "set": "mapa_dibujado"
+         },
+         {
+          "sonido": "pluma"
+         },
+         {
+          "decir": "plaza.5"
+         },
+         {
+          "primerplano": "pp_mapa_nadaquever"
+         },
+         {
+          "decir": "plaza.6"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "plaza.7"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tinta": [
+     {
+      "decir": "plaza.8"
+     }
+    ],
+    "pluma": [
+     {
+      "decir": "plaza.9"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "pozo",
+   "nombre": "plaza.pozo.nombre",
+   "rect": [
+    146,
+    82,
+    42,
+    52
+   ],
+   "ir": [
+    166,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "plaza.10"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "plaza.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta_taberna",
+   "nombre": "plaza.puerta_taberna.nombre",
+   "rect": [
+    216,
+    76,
+    20,
+    34
+   ],
+   "ir": [
+    226,
+    122
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza.12"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "taberna"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta_alcalde",
+   "nombre": "plaza.puerta_alcalde.nombre",
+   "rect": [
+    284,
+    80,
+    18,
+    32
+   ],
+   "ir": [
+    292,
+    124
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza.13"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "alcalde"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "camino_molino",
+   "nombre": "plaza.camino_molino.nombre",
+   "rect": [
+    0,
+    150,
+    14,
+    50
+   ],
+   "ir": [
+    6,
+    176
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza.14"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "molino"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "camino_mojon",
+   "nombre": "plaza.camino_mojon.nombre",
+   "rect": [
+    306,
+    128,
+    14,
+    62
+   ],
+   "ir": [
+    312,
+    160
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "plaza.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mojon"
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

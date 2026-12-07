@@ -1,0 +1,208 @@
+{
+ "id": "encrucijada",
+ "nombre": "encrucijada.nombre",
+ "fondo": "fondo_encrucijada",
+ "mascara": "mascara_encrucijada",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 118,
+  "e0": 0.72,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "mojon": {
+   "x": 12,
+   "y": 160,
+   "dir": "der"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_encrucijada",
+   "entonces": [
+    {
+     "set": "vista_encrucijada"
+    },
+    {
+     "decir": "encrucijada.1"
+    },
+    {
+     "decir": "encrucijada.2"
+    }
+   ]
+  }
+ ],
+ "puntos": [
+  {
+   "id": "poste",
+   "nombre": "encrucijada.poste.nombre",
+   "rect": [
+    124,
+    58,
+    74,
+    80
+   ],
+   "ir": [
+    168,
+    146
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "encrucijada.3"
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "ruta_copiada",
+      "entonces": [
+       {
+        "decir": "encrucijada.4"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "set": "ruta_copiada"
+       },
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "encrucijada.5"
+       },
+       {
+        "decir": "encrucijada.6"
+       },
+       {
+        "fin": true
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "encrucijada.7"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "cuervo",
+   "nombre": "encrucijada.cuervo.nombre",
+   "rect": [
+    152,
+    44,
+    20,
+    14
+   ],
+   "ir": [
+    176,
+    146
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "encrucijada.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "encrucijada.9"
+    },
+    {
+     "decir": "encrucijada.10"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "piedra",
+   "nombre": "encrucijada.piedra.nombre",
+   "rect": [
+    58,
+    132,
+    34,
+    20
+   ],
+   "ir": [
+    100,
+    150
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "encrucijada.11"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "camino_norte",
+   "nombre": "encrucijada.camino_norte.nombre",
+   "rect": [
+    222,
+    84,
+    46,
+    36
+   ],
+   "ir": [
+    240,
+    122
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "encrucijada.12"
+    }
+   ],
+   "usar": [
+    {
+     "si": "ruta_copiada",
+     "entonces": [
+      {
+       "decir": "encrucijada.13"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "encrucijada.14"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "camino_oeste",
+   "nombre": "encrucijada.camino_oeste.nombre",
+   "rect": [
+    0,
+    130,
+    14,
+    64
+   ],
+   "ir": [
+    8,
+    160
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "encrucijada.15"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "mojon"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

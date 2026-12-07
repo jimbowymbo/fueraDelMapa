@@ -1,0 +1,286 @@
+{
+ "cuaderno": {
+  "nombre": "obj.cuaderno.nombre",
+  "icono": "cuaderno",
+  "mirar": [
+   {
+    "si": "mapa_dibujado",
+    "entonces": [
+     {
+      "primerplano": "pp_mapa_nadaquever"
+     },
+     {
+      "decir": "obj.2"
+     }
+    ],
+    "sino": [
+     {
+      "primerplano": "pp_mapa_vacio"
+     },
+     {
+      "decir": "obj.3"
+     }
+    ]
+   }
+  ],
+  "con": {
+   "tinta": [
+    {
+     "decir": "obj.4"
+    }
+   ],
+   "pluma": [
+    {
+     "decir": "obj.5"
+    }
+   ]
+  }
+ },
+ "pluma": {
+  "nombre": "obj.pluma.nombre",
+  "icono": "pluma",
+  "mirar": [
+   {
+    "decir": "obj.6"
+   }
+  ],
+  "con": {
+   "tinta": [
+    {
+     "decir": "obj.7"
+    }
+   ]
+  }
+ },
+ "mapa_sellado": {
+  "nombre": "obj.mapa_sellado.nombre",
+  "icono": "mapa_sellado",
+  "mirar": [
+   {
+    "decir": "obj.8"
+   }
+  ]
+ },
+ "tintero": {
+  "nombre": "obj.tintero.nombre",
+  "icono": "tintero",
+  "mirar": [
+   {
+    "decir": "obj.9"
+   }
+  ],
+  "con": {
+   "hollin": [
+    {
+     "quitar": "tintero"
+    },
+    {
+     "quitar": "hollin"
+    },
+    {
+     "dar": "tintero_hollin"
+    },
+    {
+     "decir": "obj.10"
+    }
+   ],
+   "vinagre": [
+    {
+     "quitar": "tintero"
+    },
+    {
+     "dar": "tintero_vinagre"
+    },
+    {
+     "decir": "obj.11"
+    }
+   ]
+  }
+ },
+ "tintero_hollin": {
+  "nombre": "obj.tintero_hollin.nombre",
+  "icono": "tintero_hollin",
+  "mirar": [
+   {
+    "decir": "obj.12"
+   }
+  ],
+  "con": {
+   "vinagre": [
+    {
+     "quitar": "tintero_hollin"
+    },
+    {
+     "dar": "tinta"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "obj.1"
+    }
+   ]
+  }
+ },
+ "tintero_vinagre": {
+  "nombre": "obj.tintero_vinagre.nombre",
+  "icono": "tintero_vinagre",
+  "mirar": [
+   {
+    "decir": "obj.13"
+   }
+  ],
+  "con": {
+   "hollin": [
+    {
+     "quitar": "tintero_vinagre"
+    },
+    {
+     "quitar": "hollin"
+    },
+    {
+     "dar": "tinta"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "obj.1"
+    }
+   ]
+  }
+ },
+ "tinta": {
+  "nombre": "obj.tinta.nombre",
+  "icono": "tinta",
+  "mirar": [
+   {
+    "decir": "obj.14"
+   }
+  ]
+ },
+ "atizador": {
+  "nombre": "obj.atizador.nombre",
+  "icono": "atizador",
+  "mirar": [
+   {
+    "decir": "obj.15"
+   }
+  ]
+ },
+ "hollin": {
+  "nombre": "obj.hollin.nombre",
+  "icono": "hollin",
+  "mirar": [
+   {
+    "decir": "obj.16"
+   }
+  ]
+ },
+ "vinagre": {
+  "nombre": "obj.vinagre.nombre",
+  "icono": "vinagre",
+  "mirar": [
+   {
+    "decir": "obj.17"
+   }
+  ]
+ },
+ "pan": {
+  "nombre": "obj.pan.nombre",
+  "icono": "pan",
+  "mirar": [
+   {
+    "decir": "obj.18"
+   }
+  ]
+ },
+ "caja": {
+  "nombre": "obj.caja.nombre",
+  "icono": "caja",
+  "mirar": [
+   {
+    "si": "caja_abierta",
+    "entonces": [
+     {
+      "decir": "obj.19"
+     }
+    ],
+    "sino": [
+     {
+      "set": "caja_abierta"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "obj.20"
+     },
+     {
+      "dar": "lupa"
+     },
+     {
+      "dar": "insignia"
+     },
+     {
+      "decir": "obj.21"
+     }
+    ]
+   }
+  ]
+ },
+ "lupa": {
+  "nombre": "obj.lupa.nombre",
+  "icono": "lupa",
+  "mirar": [
+   {
+    "decir": "obj.22"
+   }
+  ]
+ },
+ "insignia": {
+  "nombre": "obj.insignia.nombre",
+  "icono": "insignia",
+  "mirar": [
+   {
+    "decir": "obj.23"
+   }
+  ]
+ },
+ "salvoconducto": {
+  "nombre": "obj.salvoconducto.nombre",
+  "icono": "salvoconducto",
+  "mirar": [
+   {
+    "decir": "obj.24"
+   }
+  ]
+ },
+ "dado": {
+  "nombre": "obj.dado.nombre",
+  "icono": "dado",
+  "mirar": [
+   {
+    "decir": "obj.25"
+   }
+  ]
+ },
+ "bota": {
+  "nombre": "obj.bota.nombre",
+  "icono": "bota",
+  "mirar": [
+   {
+    "decir": "obj.26"
+   }
+  ]
+ },
+ "cuerda": {
+  "nombre": "obj.cuerda.nombre",
+  "icono": "cuerda",
+  "mirar": [
+   {
+    "decir": "obj.27"
+   }
+  ]
+ }
+}

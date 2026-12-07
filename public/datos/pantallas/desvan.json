@@ -1,0 +1,185 @@
+{
+ "id": "desvan",
+ "nombre": "desvan.nombre",
+ "fondo": "fondo_desvan",
+ "mascara": "mascara_desvan",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 148,
+  "e0": 0.95,
+  "y1": 198,
+  "e1": 1.12
+ },
+ "entradas": {
+  "taller": {
+   "x": 140,
+   "y": 182,
+   "dir": "abajo"
+  }
+ },
+ "puntos": [
+  {
+   "id": "ventana",
+   "nombre": "desvan.ventana.nombre",
+   "rect": [
+    134,
+    34,
+    32,
+    32
+   ],
+   "ir": [
+    150,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desvan.1"
+    },
+    {
+     "decir": "desvan.2"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "baul",
+   "nombre": "desvan.baul.nombre",
+   "rect": [
+    40,
+    112,
+    51,
+    34
+   ],
+   "ir": [
+    70,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desvan.3"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "caja",
+   "nombre": "desvan.caja.nombre",
+   "rect": [
+    206,
+    125,
+    22,
+    15
+   ],
+   "ir": [
+    200,
+    154
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "desvan.4"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "caja"
+    },
+    {
+     "set": "cogida_caja"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "desvan.5"
+    }
+   ],
+   "si": "!cogida_caja",
+   "sprite": {
+    "arte": "e_caja",
+    "x": 209,
+    "y": 127
+   },
+   "dir": "der"
+  },
+  {
+   "id": "mapas",
+   "nombre": "desvan.mapas.nombre",
+   "rect": [
+    240,
+    96,
+    58,
+    48
+   ],
+   "ir": [
+    236,
+    154
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "set": "sospecha"
+    },
+    {
+     "decir": "desvan.6"
+    },
+    {
+     "decir": "desvan.7"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "telarana",
+   "nombre": "desvan.telarana.nombre",
+   "rect": [
+    20,
+    30,
+    44,
+    40
+   ],
+   "ir": [
+    52,
+    152
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desvan.8"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "trampilla",
+   "nombre": "desvan.trampilla.nombre",
+   "rect": [
+    112,
+    152,
+    56,
+    22
+   ],
+   "ir": [
+    140,
+    182
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "desvan.9"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "taller"
+    }
+   ],
+   "dir": "arriba"
+  }
+ ]
+}

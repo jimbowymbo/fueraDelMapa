@@ -1,0 +1,48 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "molinero.op.1",
+    "hacer": [
+     {
+      "decir": "molinero.1",
+      "quien": "molinero"
+     }
+    ],
+    "si": "!bota_sacada"
+   },
+   {
+    "texto": "molinero.op.2",
+    "hacer": [
+     {
+      "decir": "molinero.2",
+      "quien": "molinero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "molinero.op.3",
+    "hacer": [
+     {
+      "decir": "molinero.3",
+      "quien": "molinero"
+     }
+    ],
+    "si": "bota_sacada",
+    "unaVez": true
+   },
+   {
+    "texto": "molinero.op.4",
+    "hacer": [
+     {
+      "decir": "molinero.4",
+      "quien": "molinero"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

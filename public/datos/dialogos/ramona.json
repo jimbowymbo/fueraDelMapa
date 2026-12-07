@@ -1,0 +1,134 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "ramona.op.1",
+    "hacer": [
+     {
+      "decir": "ramona.1",
+      "quien": "ramona"
+     },
+     {
+      "decir": "ramona.2"
+     },
+     {
+      "decir": "ramona.3",
+      "quien": "ramona"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "ramona.op.2",
+    "hacer": [
+     {
+      "decir": "ramona.4",
+      "quien": "ramona"
+     }
+    ],
+    "ir": "juego",
+    "si": "!dado_ganado"
+   },
+   {
+    "texto": "ramona.op.3",
+    "hacer": [
+     {
+      "decir": "ramona.5",
+      "quien": "ramona"
+     },
+     {
+      "decir": "ramona.6"
+     },
+     {
+      "decir": "ramona.7",
+      "quien": "ramona"
+     }
+    ],
+    "si": "encargo",
+    "unaVez": true
+   },
+   {
+    "texto": "ramona.op.4",
+    "hacer": [
+     {
+      "decir": "ramona.8",
+      "quien": "ramona"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "juego": [
+   {
+    "texto": "ramona.op.5",
+    "hacer": [
+     {
+      "sonido": "dado"
+     },
+     {
+      "decir": "ramona.9"
+     },
+     {
+      "decir": "ramona.10",
+      "quien": "ramona"
+     },
+     {
+      "set": "sabe_dado"
+     },
+     {
+      "decir": "ramona.11"
+     }
+    ],
+    "ir": "n0"
+   },
+   {
+    "texto": "ramona.op.6",
+    "hacer": [
+     {
+      "decir": "ramona.12",
+      "quien": "ramona"
+     },
+     {
+      "decir": "ramona.13",
+      "quien": "ramona"
+     },
+     {
+      "sonido": "dado"
+     },
+     {
+      "decir": "ramona.14"
+     },
+     {
+      "decir": "ramona.15",
+      "quien": "ramona"
+     },
+     {
+      "dar": "dado"
+     },
+     {
+      "set": "dado_ganado"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "ramona.16"
+     }
+    ],
+    "ir": "fin",
+    "si": "dado_mirado&sabe_dado"
+   },
+   {
+    "texto": "ramona.op.7",
+    "hacer": [
+     {
+      "decir": "ramona.17",
+      "quien": "ramona"
+     }
+    ],
+    "ir": "n0"
+   }
+  ]
+ }
+}

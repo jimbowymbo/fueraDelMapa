@@ -1,0 +1,61 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "parroquiano.op.1",
+    "hacer": [
+     {
+      "decir": "parroquiano.1",
+      "quien": "parroquiano"
+     },
+     {
+      "decir": "parroquiano.2"
+     },
+     {
+      "decir": "parroquiano.3",
+      "quien": "parroquiano"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "parroquiano.op.2",
+    "hacer": [
+     {
+      "decir": "parroquiano.4",
+      "quien": "parroquiano"
+     },
+     {
+      "decir": "parroquiano.5",
+      "quien": "parroquiano"
+     },
+     {
+      "set": "sabe_dado"
+     }
+    ]
+   },
+   {
+    "texto": "parroquiano.op.3",
+    "hacer": [
+     {
+      "decir": "parroquiano.6",
+      "quien": "parroquiano"
+     }
+    ],
+    "si": "encargo",
+    "unaVez": true
+   },
+   {
+    "texto": "parroquiano.op.4",
+    "hacer": [
+     {
+      "decir": "parroquiano.7",
+      "quien": "parroquiano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

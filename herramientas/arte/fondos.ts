@@ -50,7 +50,7 @@ function puerta(l: Lienzo, x: number, y: number, w: number, h: number, rampa = '
 }
 function ventana(l: Lienzo, x: number, y: number, w: number, h: number, interior = false) {
   l.rect(x - 2, y - 2, w + 4, h + 4, c('cuero', 2));
-  if (interior) { l.deg(x, y, w, h, 'cielo', 0.6, 0.95); l.bola(x + w * 0.3, y + h * 0.9, w * 0.5, h * 0.3, 'hierba', 0.6, 0.2); } else l.deg(x, y, w, h, 'noche', 0.5, 0.9);
+  if (interior) { l.deg(x, y, w, h, 'cielo', 0.6, 0.95); l.zona(x, y + h * 0.6, x + w - 1, y + h - 1, 'hierba', (xx, yy) => (yy > y + h * 0.75 - 4 * Math.sin(((xx - x) / w) * 3) ? 0.6 : null)); } else l.deg(x, y, w, h, 'noche', 0.5, 0.9);
   l.rect(x + w / 2 - 1, y, 2, h, c('cuero', 2)); l.rect(x, y + h / 2 - 1, w, 2, c('cuero', 2));
 }
 function interior(l: Lienzo, ySuelo: number, pared: string, semilla: number, t0 = 0.55, t1 = 0.35) {

@@ -1,0 +1,65 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "guardiaD.op.1",
+    "hacer": [
+     {
+      "decir": "guardiaD.1",
+      "quien": "guardia"
+     },
+     {
+      "decir": "guardiaD.2"
+     },
+     {
+      "decir": "guardiaD.3",
+      "quien": "guardia"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "guardiaD.op.2",
+    "hacer": [
+     {
+      "decir": "guardiaD.4",
+      "quien": "guardia"
+     },
+     {
+      "decir": "guardiaD.5"
+     },
+     {
+      "decir": "guardiaD.6",
+      "quien": "guardia"
+     }
+    ],
+    "si": "!paso_libre"
+   },
+   {
+    "texto": "guardiaD.op.3",
+    "hacer": [
+     {
+      "decir": "guardiaD.7",
+      "quien": "guardia"
+     },
+     {
+      "decir": "guardiaD.8",
+      "quien": "guardia"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "guardiaD.op.4",
+    "hacer": [
+     {
+      "decir": "guardiaD.9",
+      "quien": "guardia"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

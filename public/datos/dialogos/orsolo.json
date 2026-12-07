@@ -1,0 +1,118 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "orsolo.op.1",
+    "hacer": [
+     {
+      "decir": "orsolo.1",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.2",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.3",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.4"
+     },
+     {
+      "decir": "orsolo.5",
+      "quien": "orsolo"
+     },
+     {
+      "dar": "mapa_sellado"
+     },
+     {
+      "set": "encargo"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "orsolo.6",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.7",
+      "quien": "orsolo"
+     }
+    ],
+    "si": "!encargo"
+   },
+   {
+    "texto": "orsolo.op.2",
+    "hacer": [
+     {
+      "decir": "orsolo.8",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.9"
+     },
+     {
+      "decir": "orsolo.10",
+      "quien": "orsolo"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "orsolo.op.3",
+    "hacer": [
+     {
+      "decir": "orsolo.11",
+      "quien": "orsolo"
+     }
+    ],
+    "si": "encargo"
+   },
+   {
+    "texto": "orsolo.op.4",
+    "hacer": [
+     {
+      "decir": "orsolo.12",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.13",
+      "quien": "orsolo"
+     }
+    ],
+    "si": "encargo&!tiene:tinta"
+   },
+   {
+    "texto": "orsolo.op.5",
+    "hacer": [
+     {
+      "decir": "orsolo.14",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "orsolo.15"
+     },
+     {
+      "decir": "orsolo.16",
+      "quien": "orsolo"
+     }
+    ],
+    "si": "encargo",
+    "unaVez": true
+   },
+   {
+    "texto": "orsolo.op.6",
+    "hacer": [
+     {
+      "decir": "orsolo.17",
+      "quien": "orsolo"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

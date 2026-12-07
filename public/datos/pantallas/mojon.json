@@ -1,0 +1,229 @@
+{
+ "id": "mojon",
+ "nombre": "mojon.nombre",
+ "fondo": "fondo_mojon",
+ "mascara": "mascara_mojon",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 118,
+  "e0": 0.72,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "plaza": {
+   "x": 12,
+   "y": 160,
+   "dir": "der"
+  },
+  "encrucijada": {
+   "x": 306,
+   "y": 156,
+   "dir": "izq"
+  }
+ },
+ "actores": [
+  {
+   "id": "guardia",
+   "arte": "pnj_guardia",
+   "x": 216,
+   "y": 154,
+   "color": 251
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "e_barrera_cerrada",
+   "x": 236,
+   "y": 106,
+   "si": "!paso_libre",
+   "base": 137
+  },
+  {
+   "arte": "e_barrera_abierta",
+   "x": 231,
+   "y": 48,
+   "si": "paso_libre",
+   "base": 137
+  }
+ ],
+ "puntos": [
+  {
+   "id": "guardia",
+   "nombre": "mojon.guardia.nombre",
+   "rect": [
+    206,
+    109,
+    20,
+    45
+   ],
+   "ir": [
+    190,
+    158
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "mojon.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "guardia"
+    }
+   ],
+   "con": {
+    "salvoconducto": [
+     {
+      "si": "paso_libre",
+      "entonces": [
+       {
+        "decir": "mojon.2",
+        "quien": "guardia"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "mojon.3",
+        "quien": "guardia"
+       },
+       {
+        "sonido": "barrera"
+       },
+       {
+        "set": "paso_libre"
+       },
+       {
+        "decir": "mojon.4",
+        "quien": "guardia"
+       },
+       {
+        "decir": "mojon.5",
+        "quien": "guardia"
+       }
+      ]
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "mojon.6",
+      "quien": "guardia"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "mojon",
+   "nombre": "mojon.mojon.nombre",
+   "rect": [
+    148,
+    98,
+    20,
+    36
+   ],
+   "ir": [
+    158,
+    142
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mojon.7"
+    },
+    {
+     "decir": "mojon.8"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "barrera",
+   "nombre": "mojon.barrera.nombre",
+   "rect": [
+    240,
+    96,
+    72,
+    44
+   ],
+   "ir": [
+    300,
+    156
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mojon.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "paso_libre",
+     "entonces": [
+      {
+       "ir": "encrucijada"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "mojon.10",
+       "quien": "guardia"
+      },
+      {
+       "decir": "mojon.11",
+       "quien": "guardia"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "espantapajaros",
+   "nombre": "mojon.espantapajaros.nombre",
+   "rect": [
+    56,
+    60,
+    32,
+    54
+   ],
+   "ir": [
+    72,
+    134
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "mojon.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "camino_plaza",
+   "nombre": "mojon.camino_plaza.nombre",
+   "rect": [
+    0,
+    130,
+    14,
+    62
+   ],
+   "ir": [
+    8,
+    160
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "mojon.13"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "plaza"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

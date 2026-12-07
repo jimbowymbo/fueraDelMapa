@@ -1,0 +1,362 @@
+{
+ "id": "taberna",
+ "nombre": "taberna.nombre",
+ "fondo": "fondo_taberna",
+ "mascara": "mascara_taberna",
+ "musica": "nadaquever",
+ "capas": [
+  "capa_taberna_mesa",
+  "capa_taberna_barra"
+ ],
+ "escala": {
+  "y0": 135,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.12
+ },
+ "entradas": {
+  "plaza": {
+   "x": 294,
+   "y": 148,
+   "dir": "izq"
+  }
+ },
+ "actores": [
+  {
+   "id": "ramona",
+   "arte": "pnj_ramona",
+   "x": 244,
+   "y": 132,
+   "color": 253,
+   "base": 100
+  },
+  {
+   "id": "parroquiano",
+   "arte": "pnj_parroquiano",
+   "x": 138,
+   "y": 130,
+   "color": 252,
+   "base": 100
+  }
+ ],
+ "puntos": [
+  {
+   "id": "ramona",
+   "nombre": "taberna.ramona.nombre",
+   "rect": [
+    234,
+    62,
+    20,
+    36
+   ],
+   "ir": [
+    244,
+    146
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "taberna.1"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "ramona"
+    }
+   ],
+   "con": {
+    "pan": [
+     {
+      "decir": "taberna.2",
+      "quien": "ramona"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "parroquiano",
+   "nombre": "taberna.parroquiano.nombre",
+   "rect": [
+    128,
+    86,
+    20,
+    26
+   ],
+   "ir": [
+    176,
+    146
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "taberna.3"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "parroquiano"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "chimenea",
+   "nombre": "taberna.chimenea.nombre",
+   "rect": [
+    28,
+    84,
+    38,
+    48
+   ],
+   "ir": [
+    60,
+    142
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "taberna.4"
+    }
+   ],
+   "usar": [
+    {
+     "si": "tiene:hollin",
+     "entonces": [
+      {
+       "decir": "taberna.5"
+      }
+     ],
+     "sino": [
+      {
+       "si": "tiene:tinta",
+       "entonces": [
+        {
+         "decir": "taberna.6"
+        }
+       ],
+       "sino": [
+        {
+         "anim": "coger"
+        },
+        {
+         "dar": "hollin"
+        },
+        {
+         "sonido": "coger"
+        },
+        {
+         "decir": "taberna.7"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "atizador",
+   "nombre": "taberna.atizador.nombre",
+   "rect": [
+    80,
+    98,
+    10,
+    34
+   ],
+   "ir": [
+    94,
+    142
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "taberna.8"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "atizador"
+    },
+    {
+     "set": "cogido_atizador"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "taberna.9",
+     "quien": "ramona"
+    },
+    {
+     "decir": "taberna.10"
+    }
+   ],
+   "si": "!cogido_atizador",
+   "sprite": {
+    "arte": "e_atizador",
+    "x": 82,
+    "y": 102
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "vinagre",
+   "nombre": "taberna.vinagre.nombre",
+   "rect": [
+    266,
+    54,
+    10,
+    18
+   ],
+   "ir": [
+    272,
+    146
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "taberna.11"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "vinagre"
+    },
+    {
+     "set": "cogido_vinagre"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "taberna.12",
+     "quien": "ramona"
+    }
+   ],
+   "si": "!cogido_vinagre",
+   "sprite": {
+    "arte": "e_vinagre",
+    "x": 268,
+    "y": 56
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "pan",
+   "nombre": "taberna.pan.nombre",
+   "rect": [
+    200,
+    88,
+    14,
+    9
+   ],
+   "ir": [
+    208,
+    146
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "taberna.13"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "pan"
+    },
+    {
+     "set": "cogido_pan"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "taberna.14"
+    }
+   ],
+   "si": "!cogido_pan",
+   "sprite": {
+    "arte": "e_pan",
+    "x": 201,
+    "y": 90,
+    "base": 150
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "dado",
+   "nombre": "taberna.dado.nombre",
+   "rect": [
+    222,
+    89,
+    9,
+    9
+   ],
+   "ir": [
+    226,
+    146
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "set": "dado_mirado"
+    },
+    {
+     "decir": "taberna.15"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "taberna.16"
+    }
+   ],
+   "si": "!dado_ganado",
+   "sprite": {
+    "arte": "e_dado",
+    "x": 223,
+    "y": 90,
+    "base": 150
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta",
+   "nombre": "taberna.puerta.nombre",
+   "rect": [
+    296,
+    60,
+    20,
+    74
+   ],
+   "ir": [
+    298,
+    146
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "taberna.17"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "plaza"
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

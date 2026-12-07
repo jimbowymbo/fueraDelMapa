@@ -1,0 +1,344 @@
+{
+ "id": "taller",
+ "nombre": "taller.nombre",
+ "fondo": "fondo_taller",
+ "mascara": "mascara_taller",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 135,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.12
+ },
+ "entradas": {
+  "inicio": {
+   "x": 150,
+   "y": 152,
+   "dir": "abajo"
+  },
+  "desvan": {
+   "x": 82,
+   "y": 142,
+   "dir": "abajo"
+  },
+  "plaza": {
+   "x": 288,
+   "y": 144,
+   "dir": "izq"
+  }
+ },
+ "actores": [
+  {
+   "id": "orsolo",
+   "arte": "pnj_orsolo",
+   "x": 238,
+   "y": 135,
+   "color": 250
+  }
+ ],
+ "alEntrar": [
+  {
+   "si": "!intro",
+   "entonces": [
+    {
+     "set": "intro"
+    },
+    {
+     "decir": "taller.1",
+     "quien": "orsolo"
+    },
+    {
+     "decir": "taller.2"
+    }
+   ]
+  }
+ ],
+ "puntos": [
+  {
+   "id": "orsolo",
+   "nombre": "taller.orsolo.nombre",
+   "rect": [
+    228,
+    90,
+    20,
+    45
+   ],
+   "ir": [
+    212,
+    150
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "taller.3"
+    },
+    {
+     "decir": "taller.4"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "orsolo"
+    }
+   ],
+   "con": {
+    "mapa_sellado": [
+     {
+      "decir": "taller.5",
+      "quien": "orsolo"
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "taller.6",
+      "quien": "orsolo"
+     }
+    ],
+    "insignia": [
+     {
+      "decir": "taller.7",
+      "quien": "orsolo"
+     },
+     {
+      "decir": "taller.8"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "tintero",
+   "nombre": "taller.tintero.nombre",
+   "rect": [
+    146,
+    88,
+    12,
+    12
+   ],
+   "ir": [
+    150,
+    138
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "taller.9"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "tintero"
+    },
+    {
+     "set": "cogido_tintero"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "taller.10"
+    }
+   ],
+   "si": "!cogido_tintero",
+   "sprite": {
+    "arte": "e_tintero",
+    "x": 148,
+    "y": 90
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "mesa",
+   "nombre": "taller.mesa.nombre",
+   "rect": [
+    96,
+    96,
+    80,
+    32
+   ],
+   "ir": [
+    130,
+    138
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "taller.11"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "estanteria",
+   "nombre": "taller.estanteria.nombre",
+   "rect": [
+    8,
+    28,
+    60,
+    100
+   ],
+   "ir": [
+    40,
+    138
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "taller.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "mapas",
+   "nombre": "taller.mapas.nombre",
+   "rect": [
+    68,
+    114,
+    26,
+    20
+   ],
+   "ir": [
+    98,
+    142
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "taller.13"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "set": "rail_libre"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "taller.14"
+    }
+   ],
+   "si": "!rail_libre",
+   "sprite": {
+    "arte": "e_mapas",
+    "x": 68,
+    "y": 116,
+    "base": 136
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "escalera",
+   "nombre": "taller.escalera.nombre",
+   "rect": [
+    72,
+    22,
+    14,
+    90
+   ],
+   "ir": [
+    82,
+    138
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "taller.15"
+    }
+   ],
+   "usar": [
+    {
+     "si": "rail_libre",
+     "entonces": [
+      {
+       "si": "encargo",
+       "entonces": [
+        {
+         "ir": "desvan"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "taller.16"
+        }
+       ]
+      }
+     ],
+     "sino": [
+      {
+       "decir": "taller.17"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "ventana",
+   "nombre": "taller.ventana.nombre",
+   "rect": [
+    135,
+    34,
+    44,
+    40
+   ],
+   "ir": [
+    190,
+    138
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "taller.18"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta",
+   "nombre": "taller.puerta.nombre",
+   "rect": [
+    286,
+    56,
+    28,
+    78
+   ],
+   "ir": [
+    292,
+    142
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "taller.19"
+    }
+   ],
+   "usar": [
+    {
+     "si": "encargo",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "plaza"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "taller.20"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  }
+ ]
+}

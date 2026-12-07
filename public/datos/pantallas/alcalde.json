@@ -1,0 +1,330 @@
+{
+ "id": "alcalde",
+ "nombre": "alcalde.nombre",
+ "fondo": "fondo_alcalde",
+ "mascara": "mascara_alcalde",
+ "musica": "nadaquever",
+ "capas": [
+  "capa_alcalde_escritorio"
+ ],
+ "escala": {
+  "y0": 135,
+  "e0": 0.9,
+  "y1": 198,
+  "e1": 1.12
+ },
+ "entradas": {
+  "plaza": {
+   "x": 26,
+   "y": 148,
+   "dir": "der"
+  }
+ },
+ "actores": [
+  {
+   "id": "alcalde",
+   "arte": "pnj_alcalde",
+   "x": 160,
+   "y": 134,
+   "color": 254,
+   "base": 100
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "e_tampon",
+   "x": 126,
+   "y": 97,
+   "base": 150
+  }
+ ],
+ "puntos": [
+  {
+   "id": "alcalde",
+   "nombre": "alcalde.alcalde.nombre",
+   "rect": [
+    150,
+    64,
+    20,
+    38
+   ],
+   "ir": [
+    160,
+    148
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "alcalde.4"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "alcalde"
+    }
+   ],
+   "con": {
+    "cuaderno": [
+     {
+      "si": "mapa_dibujado",
+      "entonces": [
+       {
+        "si": "alcalde_convencido",
+        "entonces": [
+         {
+          "decir": "alcalde.5",
+          "quien": "alcalde"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "alcalde.6",
+          "quien": "alcalde"
+         },
+         {
+          "decir": "alcalde.7",
+          "quien": "alcalde"
+         },
+         {
+          "set": "alcalde_convencido"
+         },
+         {
+          "si": "tampon_ok",
+          "entonces": [
+           {
+            "sonido": "sello"
+           },
+           {
+            "decir": "alcalde.1",
+            "quien": "alcalde"
+           },
+           {
+            "dar": "salvoconducto"
+           },
+           {
+            "set": "salvo_dado"
+           },
+           {
+            "decir": "alcalde.2"
+           },
+           {
+            "decir": "alcalde.3",
+            "quien": "alcalde"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "alcalde.8",
+            "quien": "alcalde"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "sino": [
+       {
+        "decir": "alcalde.9",
+        "quien": "alcalde"
+       }
+      ]
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "alcalde.10",
+      "quien": "alcalde"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "tampon",
+   "nombre": "alcalde.tampon.nombre",
+   "rect": [
+    124,
+    95,
+    13,
+    10
+   ],
+   "ir": [
+    132,
+    148
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "si": "tampon_ok",
+     "entonces": [
+      {
+       "decir": "alcalde.11"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "alcalde.12"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "decir": "alcalde.13"
+    }
+   ],
+   "con": {
+    "tinta": [
+     {
+      "si": "tampon_ok",
+      "entonces": [
+       {
+        "decir": "alcalde.14"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "set": "tampon_ok"
+       },
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "alcalde.15"
+       },
+       {
+        "si": "alcalde_convencido",
+        "entonces": [
+         {
+          "sonido": "sello"
+         },
+         {
+          "decir": "alcalde.1",
+          "quien": "alcalde"
+         },
+         {
+          "dar": "salvoconducto"
+         },
+         {
+          "set": "salvo_dado"
+         },
+         {
+          "decir": "alcalde.2"
+         },
+         {
+          "decir": "alcalde.3",
+          "quien": "alcalde"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "vinagre": [
+     {
+      "decir": "alcalde.16"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "mapa_pared",
+   "nombre": "alcalde.mapa_pared.nombre",
+   "rect": [
+    38,
+    28,
+    74,
+    54
+   ],
+   "ir": [
+    74,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "alcalde.17"
+    },
+    {
+     "decir": "alcalde.18"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "retrato",
+   "nombre": "alcalde.retrato.nombre",
+   "rect": [
+    228,
+    28,
+    34,
+    44
+   ],
+   "ir": [
+    244,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "alcalde.19"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "archivador",
+   "nombre": "alcalde.archivador.nombre",
+   "rect": [
+    264,
+    62,
+    40,
+    72
+   ],
+   "ir": [
+    272,
+    144
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "alcalde.20"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta",
+   "nombre": "alcalde.puerta.nombre",
+   "rect": [
+    6,
+    58,
+    24,
+    76
+   ],
+   "ir": [
+    22,
+    146
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "alcalde.21"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "plaza"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}
