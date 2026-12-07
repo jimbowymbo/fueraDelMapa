@@ -24,11 +24,12 @@ def ruido(h, w, escalas=((2, .25), (8, .35), (32, .25), (96, .15))):
     r = np.zeros((h, w))
     for s, p in escalas: r += np.array(Image.fromarray(rng.random((h // s + 2, w // s + 2)).astype(np.float32)).resize((w + s, h + s), Image.BICUBIC))[:h, :w] * p
     return r
-def pergamino(w, h):
+def pergamino(w, h, plano=False):
     n = ruido(h, w); yy, xx = np.mgrid[0:h, 0:w]; borde = np.minimum.reduce([xx, w - 1 - xx, yy, h - 1 - yy]).astype(float)
     borde = borde + (ruido(h, w, ((6, .6), (24, .4))) - .5) * 22  # borde rasgado
     dentro = borde > 6; filo = (borde > 6) & (borde < 13)
     tono = np.clip(1 - np.exp(-borde / 34) * .55 + (n - .5) * .22, .35, 1.1)
+    if plano: tono = np.clip(1 - np.exp(-borde / 14) * .25 + (n - .5) * .08, .8, 1.02)  # pocos tonos: el menú de pausa comparte la paleta de los personajes
     col = np.dstack([np.full((h, w), c, float) for c in PERG]) * tono[..., None]
     col[filo] = TINTA; img = np.dstack([np.clip(col, 0, 255), dentro * 255.0]).astype(np.uint8)
     return Image.fromarray(img, 'RGBA')
@@ -86,3 +87,23 @@ cerca = lambda c: 1 + NB + int(np.argmin(((np.array(pm).reshape(-1, 3) - c) ** 2
 meta = {'indice': {k: [pos[k][0] // K, pos[k][1] // K, (im.width + 3) // 4, (im.height + 3) // 4] for k, im in piezas.items()}, 'tinta': cerca(TINTA), 'oro': cerca((200, 90, 10)), 'w': W, 'h': H}
 json.dump(meta, open(os.path.join(man, 'titulo_ui.json'), 'w'))
 print('titulo: hoja', W, 'x', H, ';', len(piezas), 'piezas')
+
+# 6) menú de pausa (Esc): mismo pergamino y letra, pero como sprite pintado (va al bloque fijo de la paleta, vale en cualquier pantalla)
+pz = {f'panel:{h}': pergamino(PW_, h * K, True) for h in (96, 106)}
+for l in ('es', 'en'):
+    for k in ('ui.volver', 'ui.guardar', 'ui.cargar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.atras'):
+        tx = textos[l][k].upper(); pz[f'{l}:{k}'] = rotulo(tx, f_menu, ((92, 50, 22),), False, False); pz[f'{l}:{k}:s'] = rotulo(tx, f_menu, ((255, 226, 80), (240, 140, 20)), True, False)
+for nombre, col in (('tinta', (92, 50, 22)), ('oro', (240, 160, 30))): pz[nombre] = Image.new('RGBA', (4, 4), col + (255,))
+x = y = fila = 0; ps = {}
+for k, im in pz.items():
+    if x + im.width > W: x = 0; y += fila; fila = 0
+    ps[k] = (x, y); x += (im.width + 3) // 4 * 4; fila = max(fila, (im.height + 3) // 4 * 4)
+hm = Image.new('RGBA', (W, y + fila))
+for k, im in pz.items():
+    if k.endswith(':s') or k.startswith('panel') or k in ('tinta', 'oro'): hm.alpha_composite(im, ps[k])
+    else: q_ = Image.new('RGBA', im.size, PERG + (0,)); q_.alpha_composite(im); hm.alpha_composite(q_, ps[k])
+am = np.array(hm); s_ = (am[..., 3] > 0) & (am[..., 3] < 255); f_ = am[..., 3:4] / 255.0
+am[..., :3] = np.where(s_[..., None], am[..., :3] * f_ + np.array(PERG) * (1 - f_), am[..., :3]).astype(np.uint8); am[..., 3] = np.where(am[..., 3] > 110, 255, 0)
+src_ = os.path.join(man, 'rgba-src'); Image.fromarray(am).save(os.path.join(src_, 'menu_ui.png'))
+json.dump({'indice': {k: [ps[k][0] // K, ps[k][1] // K, (im.width + 3) // 4, (im.height + 3) // 4] for k, im in pz.items()}}, open(os.path.join(src_, 'menu_ui.json'), 'w'))
+print('menú de pausa:', len(pz), 'piezas')
