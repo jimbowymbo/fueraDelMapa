@@ -5,10 +5,10 @@
  "mascara": "mascara_fraguas",
  "musica": "gremio",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 148,
+  "e0": 0.825,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.196
  },
  "entradas": {
   "gran_escalera": {
@@ -186,8 +186,7 @@
    "arte": "pnj_herrera",
    "x": 215,
    "y": 162,
-   "color": 253,
-   "escala": 0.8
+   "color": 253
   }
  ]
 }

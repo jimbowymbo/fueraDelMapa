@@ -5,35 +5,35 @@
  "mascara": "mascara_vestibulo",
  "musica": "gremio",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 145,
+  "e0": 1.3,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.885
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 45,
-   "y": 152,
+   "x": 10,
+   "y": 165,
    "dir": "arriba"
   },
   "registro": {
-   "x": 104,
-   "y": 146,
+   "x": 55,
+   "y": 148,
    "dir": "abajo"
   },
   "examenes": {
-   "x": 218,
-   "y": 146,
+   "x": 118,
+   "y": 148,
    "dir": "abajo"
   },
   "despacho": {
-   "x": 250,
-   "y": 150,
+   "x": 198,
+   "y": 148,
    "dir": "abajo"
   },
   "practicas": {
-   "x": 305,
-   "y": 160,
+   "x": 260,
+   "y": 148,
    "dir": "abajo"
   }
  },
@@ -42,14 +42,14 @@
    "id": "maquina",
    "nombre": "vestibulo.maquina.nombre",
    "rect": [
-    18,
-    98,
     20,
-    58
+    103,
+    24,
+    42
    ],
    "ir": [
-    28,
-    158
+    32,
+    147
    ],
    "cursor": "usar",
    "mirar": [
@@ -90,14 +90,14 @@
    "id": "ventanilla",
    "nombre": "vestibulo.ventanilla.nombre",
    "rect": [
-    138,
-    70,
-    48,
-    45
+    144,
+    80,
+    30,
+    38
    ],
    "ir": [
-    139,
-    140
+    135,
+    144
    ],
    "cursor": "hablar",
    "mirar": [
@@ -260,14 +260,14 @@
    "id": "cola",
    "nombre": "vestibulo.cola.nombre",
    "rect": [
-    125,
-    140,
-    75,
-    45
+    130,
+    145,
+    60,
+    35
    ],
    "ir": [
-    162,
-    187
+    160,
+    182
    ],
    "cursor": "mirar",
    "mirar": [
@@ -290,13 +290,13 @@
    "id": "p_registro",
    "nombre": "vestibulo.p_registro.nombre",
    "rect": [
-    88,
-    78,
-    32,
-    62
+    42,
+    80,
+    27,
+    60
    ],
    "ir": [
-    102,
+    53,
     144
    ],
    "cursor": "salir",
@@ -319,14 +319,14 @@
    "id": "p_examenes",
    "nombre": "vestibulo.p_examenes.nombre",
    "rect": [
-    200,
-    76,
-    35,
-    65
+    105,
+    80,
+    26,
+    60
    ],
    "ir": [
-    217,
-    143
+    116,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -348,14 +348,14 @@
    "id": "p_despacho",
    "nombre": "vestibulo.p_despacho.nombre",
    "rect": [
-    262,
-    62,
-    40,
-    50
+    185,
+    80,
+    27,
+    60
    ],
    "ir": [
-    256,
-    140
+    196,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -388,14 +388,14 @@
    "id": "p_practicas",
    "nombre": "vestibulo.p_practicas.nombre",
    "rect": [
-    300,
-    100,
-    20,
-    50
+    248,
+    80,
+    26,
+    60
    ],
    "ir": [
-    307,
-    155
+    259,
+    144
    ],
    "cursor": "salir",
    "mirar": [
@@ -417,14 +417,14 @@
    "id": "salida",
    "nombre": "vestibulo.salida.nombre",
    "rect": [
-    30,
-    65,
-    22,
-    78
+    0,
+    100,
+    14,
+    70
    ],
    "ir": [
-    41,
-    145
+    7,
+    172
    ],
    "cursor": "salir",
    "mirar": [
@@ -444,8 +444,8 @@
   {
    "id": "funcionario",
    "arte": "pnj_funcionario",
-   "x": 163,
-   "y": 146,
+   "x": 159,
+   "y": 148,
    "color": 251,
    "base": 120
   }

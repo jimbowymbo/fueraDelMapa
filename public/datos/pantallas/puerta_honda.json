@@ -5,10 +5,10 @@
  "mascara": "mascara_puerta_honda",
  "musica": "gremio",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 152,
+  "e0": 0.792,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.148
  },
  "entradas": {
   "cruce3": {
@@ -190,8 +190,7 @@
    "arte": "pnj_portero",
    "x": 218,
    "y": 162,
-   "color": 254,
-   "escala": 0.8
+   "color": 254
   }
  ]
 }

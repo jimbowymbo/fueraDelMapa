@@ -5,10 +5,10 @@
  "mascara": "mascara_elficas",
  "musica": "torre",
  "escala": {
-  "y0": 136,
-  "e0": 0.84,
+  "y0": 150,
+  "e0": 0.839,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.216
  },
  "entradas": {
   "espejos": {

@@ -5,10 +5,10 @@
  "mascara": "mascara_islote",
  "musica": "durmiente",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
-  "y1": 198,
-  "e1": 1.15
+  "y0": 100,
+  "e0": 0.6,
+  "y1": 150,
+  "e1": 1.094
  },
  "entradas": {
   "pasarelas": {

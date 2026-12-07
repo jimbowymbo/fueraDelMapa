@@ -81,13 +81,7 @@
   "torre_lirio",
   "puente_luz",
   "espejos",
-  "cerradura3",
-  "g_posada",
-  "g_puerto",
-  "g_cienaga",
-  "g_enana",
-  "g_elficas",
-  "g_ciudadela"
+  "cerradura3"
  ],
  "dialogos": [
   "orsolo",
@@ -201,6 +195,5 @@
   "fantasma": 251,
   "lirio": 251,
   "cerradura": 253
- },
- "galeria": "g_posada"
+ }
 }

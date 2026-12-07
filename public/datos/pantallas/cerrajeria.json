@@ -5,10 +5,10 @@
  "mascara": "mascara_cerrajeria",
  "musica": "gremio",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 148,
+  "e0": 0.807,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.171
  },
  "entradas": {
   "mina": {
@@ -177,8 +177,7 @@
    "arte": "pnj_cerrajero",
    "x": 150,
    "y": 170,
-   "color": 252,
-   "escala": 0.8
+   "color": 252
   }
  ]
 }

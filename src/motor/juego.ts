@@ -9,7 +9,7 @@ import { aplicar, cumple, entrarInicial, estadoInicial, opcionesVisibles } from 
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
 
 type Anim = { fila: number; col?: number; n: number };
-interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number }
+interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
@@ -25,7 +25,7 @@ export class Juego {
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
-  private resaltar = false; galeriaIni = ''; private sub: 'guardar' | 'cargar' | null = null; private ahora = 0; private finVisto = false;
+  private resaltar = false; private sub: 'guardar' | 'cargar' | null = null; private ahora = 0; private finVisto = false;
 
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
@@ -37,7 +37,7 @@ export class Juego {
     const trae = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
     const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u)));
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
-    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.galeriaIni = juego.galeria; this.ui = pal.ui;
+    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui;
     this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
     await Promise.all([
       ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
@@ -72,7 +72,7 @@ export class Juego {
   }
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); this.escena.push(sp);
-    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala };
+    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado };
     this.actores.set(a.id, ac); return ac;
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
@@ -163,7 +163,7 @@ export class Juego {
     }
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), { k: 'ui.galeria', f: () => this.nueva(this.galeriaIni) }, idioma, sonido];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido];
   }
   private yMenu(i: number) { return (this.modo === 'titulo' ? 92 : 62) + i * 16; }
@@ -237,11 +237,11 @@ export class Juego {
       if (el.anim !== 'coger') el.anim = this.ruta.length ? 'andar' : 'quieto';
     } else if (el.anim === 'andar') el.anim = 'quieto';
     for (const a of this.actores.values()) {
-      a.t += dt; const e = a.escala ?? this.escalaEn(a.y); let nombre: string, espejo = false;
+      a.t += dt; const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y)); let nombre: string, espejo = false;
       if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
       else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }
       const an = a.anims[nombre] ?? Object.values(a.anims)[0], cuadro = Math.floor(a.t * (a.hablando ? 6 : 8)) % an.n;
-      a.sp.cuadro((an.col ?? 0) + cuadro, an.fila); a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo); if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
+      a.sp.cuadro((an.col ?? 0) + cuadro, an.fila); if (a.pintado) a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a.base ?? a.y, e, espejo); else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo); if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
     }
     this.dibujaInterfaz();
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();

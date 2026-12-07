@@ -5,10 +5,10 @@
  "mascara": "mascara_antesala",
  "musica": "durmiente",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
-  "y1": 198,
-  "e1": 1.15
+  "y0": 138,
+  "e0": 1.414,
+  "y1": 172,
+  "e1": 1.9
  },
  "entradas": {
   "poblado": {

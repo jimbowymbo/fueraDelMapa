@@ -5,10 +5,10 @@
  "mascara": "mascara_mojon",
  "musica": "nadaquever",
  "escala": {
-  "y0": 118,
-  "e0": 0.72,
+  "y0": 140,
+  "e0": 0.871,
   "y1": 198,
-  "e1": 1.1
+  "e1": 1.788
  },
  "entradas": {
   "plaza": {

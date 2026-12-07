@@ -5,10 +5,10 @@
  "mascara": "mascara_escalera",
  "musica": "torre",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 172,
+  "e0": 0.975,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.275
  },
  "entradas": {
   "porteria": {

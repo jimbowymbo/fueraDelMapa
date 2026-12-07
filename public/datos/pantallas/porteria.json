@@ -5,10 +5,10 @@
  "mascara": "mascara_porteria",
  "musica": "torre",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 140,
+  "e0": 1.167,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.667
  },
  "entradas": {
   "plaza_gremio": {

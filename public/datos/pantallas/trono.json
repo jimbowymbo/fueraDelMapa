@@ -5,10 +5,10 @@
  "mascara": "mascara_trono",
  "musica": "gremio",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 150,
+  "e0": 0.921,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.335
  },
  "entradas": {
   "gran_escalera": {
@@ -193,8 +193,7 @@
    "arte": "pnj_brocal",
    "x": 150,
    "y": 166,
-   "color": 251,
-   "escala": 0.8
+   "color": 251
   }
  ]
 }

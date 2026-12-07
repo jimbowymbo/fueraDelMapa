@@ -5,10 +5,10 @@
  "mascara": "mascara_cruce3",
  "musica": "nadaquever",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 162,
+  "e0": 0.875,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.271
  },
  "entradas": {
   "puerta_ciudad": {

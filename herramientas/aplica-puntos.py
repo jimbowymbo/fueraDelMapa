@@ -6,6 +6,7 @@ Uso: python3 herramientas/aplica-puntos.py <carpeta> [id ...]"""
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFilter
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
+ESC = json.load(open(os.path.join(raiz, 'herramientas', 'escalas.json')))
 origen = sys.argv[1]; ids = sys.argv[2:] or sorted(f[:-5] for f in os.listdir(origen) if f.endswith('.json'))
 for i in ids:
     ruta = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')
@@ -44,6 +45,11 @@ for i in ids:
         for s_ in sitios[1:]:
             t = m.copy(); ImageDraw.floodfill(t, px(sitios[0]), 128)
             if t.getpixel(px(s_)) != 128: ImageDraw.Draw(m).line([px(sitios[0]), px(s_)], fill=255, width=8 * K); avisos.append('pasillo añadido hasta (%d,%d)' % s_)
+    e = r.get('escala')  # alto en píxeles lógicos de un adulto al fondo (y0) y en primer plano (y1); la figura base mide 48
+    if e and e['y1'] > e['y0']:
+        fk = ESC['factor'].get(i, 1.0); e0 = max(0.4, e['alto0'] / 48) * fk; e1 = e['alto1'] / 48 * fk
+        if i not in ESC['profundas']: e1 = min(e1, e0 * 1.45)
+        p['escala'] = {'y0': e['y0'], 'e0': round(min(1.9, e0), 3), 'y1': e['y1'], 'e1': round(min(1.9, max(e0, e1)), 3)}
     if r.get('pisable'): m.save(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'))
     json.dump(p, open(ruta, 'w'), ensure_ascii=False, indent=1)
     print(i, '; '.join(avisos) if avisos else 'bien')

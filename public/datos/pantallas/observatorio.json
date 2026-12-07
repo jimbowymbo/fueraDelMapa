@@ -5,10 +5,10 @@
  "mascara": "mascara_observatorio",
  "musica": "torre",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 148,
+  "e0": 0.85,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.232
  },
  "entradas": {
   "laboratorio": {

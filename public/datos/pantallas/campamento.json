@@ -5,10 +5,10 @@
  "mascara": "mascara_campamento",
  "musica": "puertoluengo",
  "escala": {
-  "y0": 142,
-  "e0": 0.8,
+  "y0": 112,
+  "e0": 0.48,
   "y1": 198,
-  "e1": 1.1
+  "e1": 1.65
  },
  "entradas": {
   "puente": {

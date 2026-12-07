@@ -7,7 +7,7 @@ import sys, os, json, math
 import numpy as np
 from PIL import Image
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
-src, pid = sys.argv[1], sys.argv[2]; ALTO = int(sys.argv[3]) if len(sys.argv) > 3 else 48
+src, pid = sys.argv[1], sys.argv[2]; ALTO = int(sys.argv[3]) if len(sys.argv) > 3 else 72
 im = np.array(Image.open(src).convert('RGB')).astype(np.float32)
 # recorte del magenta: es fondo lo que tiene mucho rojo y azul y poco verde
 r, g, b = im[..., 0], im[..., 1], im[..., 2]
@@ -25,7 +25,7 @@ def figura(t):
     rgba = np.dstack([im[y0:y1, t[0]:t[1]], a[y0:y1] * 255]).astype(np.uint8); h = ALTO * K; w = max(1, round(rgba.shape[1] * h / rgba.shape[0]))
     return np.array(Image.fromarray(rgba).resize((w, h), Image.LANCZOS)).astype(np.float32)
 frente, perfil_i, perfil_d, espalda = [figura(t) for t in tramos[:4]]
-FWp = int(math.ceil((max(f.shape[1] for f in (frente, perfil_d, espalda)) + 40) / (2 * K)) * 2 * K); FHp = (ALTO + 4) * K
+FWp = int(math.ceil((max(f.shape[1] for f in (frente, perfil_d, espalda)) + 40) / (2 * K)) * 2 * K); FHp = (ALTO + 2) * K
 def lienzo(): return np.zeros((FHp, FWp, 4), np.float32)
 def pega(dst, src_, x, y):
     h, w = src_.shape[:2]; x0, y0 = max(0, x), max(0, y); x1, y1 = min(FWp, x + w), min(FHp, y + h)
@@ -70,9 +70,8 @@ for j, fila in enumerate(filas):
     for i, c in enumerate(fila): hoja[j * FHp:(j + 1) * FHp, i * FWp:(i + 1) * FWp] = c
 hoja[..., 3] = np.where(hoja[..., 3] > 127, 255, 0); out = Image.fromarray(hoja.astype(np.uint8))
 # pocos colores por personaje: el juego los reparte después en su bloque fijo de la paleta
-q = out.convert('RGB').quantize(28, method=Image.MEDIANCUT, dither=Image.NONE).convert('RGB'); out = Image.merge('RGBA', (*q.split(), out.split()[3]))
-dest = os.path.join(raiz, 'arte-manual', 'rgba'); os.makedirs(dest, exist_ok=True); out.save(os.path.join(dest, pid + '.png'))
+dest = os.path.join(raiz, 'arte-manual', 'rgba-src'); os.makedirs(dest, exist_ok=True); out.save(os.path.join(dest, pid + '.png'))
 anims = {'andar_abajo': {'fila': 0, 'n': 4}, 'andar_arriba': {'fila': 1, 'n': 4}, 'andar_der': {'fila': 2, 'n': 6}, 'quieto_abajo': {'fila': 3, 'col': 0, 'n': 1}, 'quieto_arriba': {'fila': 3, 'col': 1, 'n': 1}, 'quieto_der': {'fila': 3, 'col': 2, 'n': 1},
          'hablar_abajo': {'fila': 4, 'col': 0, 'n': 2}, 'hablar_der': {'fila': 4, 'col': 2, 'n': 2}, 'hablar_arriba': {'fila': 3, 'col': 1, 'n': 1}, 'coger_der': {'fila': 5, 'col': 0, 'n': 1}, 'coger_abajo': {'fila': 5, 'col': 1, 'n': 1}, 'coger_arriba': {'fila': 3, 'col': 1, 'n': 1}}
-json.dump({'fw': FWp // K, 'fh': FHp // K, 'anims': anims}, open(os.path.join(dest, pid + '.json'), 'w'))
+json.dump({'fw': FWp // K, 'fh': FHp // K, 'zoom': round(48 / ALTO, 4), 'anims': anims}, open(os.path.join(dest, pid + '.json'), 'w'))
 print(pid, 'fotograma', FWp // K, 'x', FHp // K, 'lógicos')

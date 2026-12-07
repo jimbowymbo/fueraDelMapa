@@ -5,10 +5,10 @@
  "mascara": "mascara_callejon",
  "musica": "puertoluengo",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 128,
+  "e0": 0.71,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.833
  },
  "entradas": {
   "plaza_gremio": {

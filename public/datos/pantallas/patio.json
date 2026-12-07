@@ -5,10 +5,10 @@
  "mascara": "mascara_patio",
  "musica": "nadaquever",
  "escala": {
-  "y0": 134,
-  "e0": 0.7,
+  "y0": 150,
+  "e0": 0.848,
   "y1": 198,
-  "e1": 1.1
+  "e1": 1.229
  },
  "entradas": {
   "claro": {

@@ -5,10 +5,10 @@
  "mascara": "mascara_pension",
  "musica": "nadaquever",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
+  "y0": 140,
+  "e0": 0.812,
   "y1": 198,
-  "e1": 1.15
+  "e1": 1.178
  },
  "entradas": {
   "callejon": {

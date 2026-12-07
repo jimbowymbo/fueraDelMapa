@@ -5,10 +5,10 @@
  "mascara": "mascara_encrucijada",
  "musica": "nadaquever",
  "escala": {
-  "y0": 118,
-  "e0": 0.72,
+  "y0": 80,
+  "e0": 0.56,
   "y1": 198,
-  "e1": 1.1
+  "e1": 1.779
  },
  "entradas": {
   "mojon": {

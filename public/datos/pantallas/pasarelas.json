@@ -5,10 +5,10 @@
  "mascara": "mascara_pasarelas",
  "musica": "durmiente",
  "escala": {
-  "y0": 146,
-  "e0": 0.9,
-  "y1": 198,
-  "e1": 1.15
+  "y0": 85,
+  "e0": 0.4,
+  "y1": 192,
+  "e1": 1.667
  },
  "entradas": {
   "borde": {
