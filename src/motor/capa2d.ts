@@ -16,6 +16,16 @@ export class Capa2D {
     const SX = Math.round(sx * K), SY = Math.round(sy * K), DX = Math.round(dx * K), DY = Math.round(dy * K);
     for (let j = 0; j < h * K; j++) for (let i = 0; i < w * K; i++) { const c = o.d[(SY + j) * o.w + SX + i]; if (c) this.px(DX + i, DY + j, c); }
   }
+  /** Texto con letra de imprenta (la del logo, cargada como FontFace «Titulo»): se rasteriza en un lienzo y se copia en un color de paleta. */
+  private lienzo: OffscreenCanvas | null = null;
+  ttf(t: string, cx: number, y: number, c: number, px: number, borde = 0) {
+    const cv = (this.lienzo ??= new OffscreenCanvas(8, 8)); let g = cv.getContext('2d', { willReadFrequently: true })!;
+    g.font = `${px}px Titulo`; const W = Math.min(PW, Math.ceil(g.measureText(t).width) + 12), H = Math.ceil(px * 1.3) + 8; cv.width = W; cv.height = H;
+    g = cv.getContext('2d', { willReadFrequently: true })!; g.font = `${px}px Titulo`; g.textBaseline = 'top'; g.lineJoin = 'round';
+    if (borde) { g.strokeStyle = '#f00'; g.lineWidth = 7; g.strokeText(t, 6, 4); } g.fillStyle = '#0f0'; g.fillText(t, 6, 4);
+    const d = g.getImageData(0, 0, W, H).data, X0 = Math.round(cx * K - W / 2), Y0 = Math.round(y * K);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = (j * W + i) * 4; if (d[k + 3] < 110) continue; this.px(X0 + i, Y0 + j, d[k + 1] > d[k] ? c : borde); }
+  }
   ancho(t: string, esc = 1) { let a = 0; for (const ch of t) a += ((this.fuente.glifos[ch] ?? this.fuente.glifos['?']).w + 1) * esc; return a - esc; }
   private glifos(t: string, x: number, y: number, c: number, esc: number) {
     const f = this.fuente;
@@ -31,7 +41,7 @@ export class Capa2D {
     if (contorno) for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]) this.glifos(t, x + (a * esc) / K, y + (b * esc) / K, this.negro, esc);
     this.glifos(t, x, y, c, esc);
   }
-  centrado(t: string, cx: number, y: number, c: number, esc = 1) { this.texto(t, Math.round(cx - this.ancho(t, esc) / 2), y, c, esc); }
+  centrado(t: string, cx: number, y: number, c: number, esc = 1, contorno = true) { this.texto(t, Math.round(cx - this.ancho(t, esc) / 2), y, c, esc, contorno); }
   parte(t: string, max: number): string[] {
     const r: string[] = []; let l = '';
     for (const p of t.split(' ')) { const n = l ? l + ' ' + p : p; if (this.ancho(n) > max && l) { r.push(l); l = p; } else l = n; }

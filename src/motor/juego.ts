@@ -48,6 +48,7 @@ export class Juego {
     this.capa = new Capa2D({ img: this.img('fuente'), celda: man.fuente.celda, glifos: man.fuente.glifos }, this.ui.negro);
     this.spCapa = this.r.sprite(this.capa.img); this.spCapa.pon(0, 0, 100000);
     this.audio = new Audio(audio as DatosAudio); this.audio.trae = trae;
+    try { const ff = new FontFace('Titulo', await trae('fuentes/luckiest-guy.woff2')); await ff.load(); document.fonts.add(ff); } catch { /* sin letra de imprenta: se usa la de píxel */ }
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; } catch { /* sin preferencias */ }
     this.estado = estadoInicial(this.datos); this.montaPantalla('mojon', null); this.elio.sp.visible = false; this.modo = 'titulo'; this.fondoTitulo(); this.audio.musica('menu');
     this.eventos(); let previo = performance.now();
@@ -172,9 +173,13 @@ export class Juego {
     if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido];
   }
-  private xMenu() { return this.modo === 'titulo' && this.man.fondo_inicio ? 222 : 160; }
-  private yMenu(i: number) { return (this.modo === 'titulo' ? (this.man.fondo_inicio ? 100 : 92) : 62) + i * 16; }
-  private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - this.xMenu()) < 90); }
+  /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
+  private tituloPintado() { return this.modo === 'titulo' && !!this.man.titulo_ui; }
+  private filaMenu() { return this.tituloPintado() && !this.sub ? 18 : 16; }
+  private topeMenu() { return 172 - (this.menu().length * this.filaMenu() + 16); }
+  private xMenu() { return this.tituloPintado() ? 236 : 160; }
+  private yMenu(i: number) { return (this.tituloPintado() ? this.topeMenu() + 9 : this.modo === 'titulo' ? 92 : 62) + i * this.filaMenu(); }
+  private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - this.xMenu()) < (this.tituloPintado() ? 70 : 90)); }
   private bajoRaton(): Punto | null {
     let mejor: Punto | null = null, area = Infinity;
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
@@ -258,7 +263,15 @@ export class Juego {
     const cursor = (n: string) => c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x, this.raton.y);
     if (this.modo === 'carga') return;
     if (this.modo === 'titulo' || this.modo === 'menu') {
-      if (this.modo === 'titulo') { if (!this.man.fondo_inicio) { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); } c.rect(0, 173, ANCHO, 27, u.negro); c.centrado(this.T('ui.ayuda1'), 160, 176, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 187, u.blanco); }
+      if (this.modo === 'titulo' && !this.tituloPintado()) { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 176, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 187, u.blanco); }
+      if (this.tituloPintado()) {
+        const tu = this.man.titulo_ui, im = this.img('titulo_ui'), ix = tu.indice as Record<string, number[]>, m = this.menu(), sel = this.enMenu(), top = this.topeMenu(), H = m.length * this.filaMenu() + 16, P = ix[`panel:${H}`] ?? ix['panel:112'], px = 236 - P[2] / 2;
+        if (P[3] === H) c.copia(im, P[0], P[1], P[2], H, px, top); else { c.copia(im, P[0], P[1], P[2], H - 12, px, top); c.copia(im, P[0], P[1] + P[3] - 12, P[2], 12, px, top + H - 12); }
+        m.forEach((o, i) => { const r = ix[`${this.idioma}:${o.k}${i === sel ? ':s' : ''}`]; if (r) c.copia(im, r[0], r[1], r[2], r[3], Math.round(236 - r[2] / 2), this.yMenu(i) - 3); else if (document.fonts.check('32px Titulo')) c.ttf(this.T(o.k, ...(o.a ?? [])).toUpperCase(), 236, this.yMenu(i) - 1, i === sel ? tu.oro : tu.tinta, 34, i === sel ? tu.tinta : 0); else c.centrado(this.T(o.k, ...(o.a ?? [])), 236, this.yMenu(i), i === sel ? tu.oro : tu.tinta, 1, false); });
+        const ay = ix[`${this.idioma}:ayuda`]; if (ay) c.copia(im, ay[0], ay[1], ay[2], ay[3], Math.round(160 - ay[2] / 2), 189);
+        if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);
+        cursor('andar'); return;
+      }
       const m = this.menu(), sel = this.enMenu(), mx = this.xMenu(); c.rect(mx - 90, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.negro); c.marco(mx - 90, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.gris);
       m.forEach((o, i) => c.centrado(this.T(o.k, ...(o.a ?? [])), mx, this.yMenu(i), i === sel ? u.amarillo : u.blanco));
       if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);

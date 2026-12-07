@@ -40,15 +40,27 @@ def cizalla(img, cad, k, sube=0.0):
         if ys >= h: continue
         dx = int(round(k * t)); out[y, 40 + dx:40 + dx + w] = img[int(ys)]
     return out
+def pierna(img, cad, k1, k2, sube=0.0):
+    """Pierna en dos tramos: el muslo gira k1 desde la cadera y la espinilla k2 más desde la rodilla (la rodilla se dobla al levantar el pie)."""
+    h, w = img.shape[:2]; out = np.zeros((h, w + 80, 4), np.float32); rod = cad + (h - cad) * 0.48
+    for y in range(h):
+        if y < cad: out[y, 40:40 + w] = img[y]; continue
+        ys = cad + (y - cad) / (1 - sube) if sube else y
+        if ys >= h: continue
+        t1 = min(ys, rod) - cad; t2 = max(0.0, ys - rod); dx = int(round((k1 * t1 + (k1 + k2) * t2) / max(1, h - cad)))
+        if 0 <= 40 + dx and 40 + dx + w <= w + 80: out[y, 40 + dx:40 + dx + w] = img[int(ys)]
+    return out
 def quieto(f, dy=0): l = lienzo(); pega(l, f, (FWp - f.shape[1]) // 2, FHp - f.shape[0] - dy); return l
 def anda_perfil(f, fase):
-    h, w = f.shape[:2]; cad = int(h * 0.56); s = math.sin(fase); amp = h * 0.16; bote = int(round(abs(math.cos(fase)) * 1.5 * K / 2))
-    piernas = f.copy(); piernas[:cad - 6] = 0; tronco = f.copy(); tronco[cad + 6:] = 0
-    for y in range(cad - 6, cad + 6): t = (y - (cad - 6)) / 12; tronco[y, :, 3] *= 1; piernas[y, :, 3] *= t
-    atras = cizalla(piernas, cad, -s * amp, sube=max(0, math.cos(fase)) * 0.10); atras[..., :3] *= 0.72
-    delante = cizalla(piernas, cad, s * amp, sube=max(0, -math.cos(fase)) * 0.10)
+    h, w = f.shape[:2]; cad = int(h * 0.56); amp = h * 0.20; bote = int(round(abs(math.cos(fase)) * 1.5 * K / 2))
+    piernas = f.copy(); piernas[:cad - 6] = 0; tronco = f.copy(); tronco[cad + int(h * 0.09):] = 0  # el tronco baja un poco más para tapar la mano y el zurrón
+    for y in range(cad - 6, cad + 6): piernas[y, :, 3] *= (y - (cad - 6)) / 12
+    def una(fi):  # avanza en el aire con la rodilla doblada (cos > 0) y vuelve apoyada y recta
+        s, c = math.sin(fi), math.cos(fi); vuelo = max(0.0, c)
+        return pierna(piernas, cad, s * amp, -vuelo * amp * 1.1, sube=vuelo * 0.09)
+    atras = una(fase + math.pi); atras[..., :3] *= 0.72; delante = una(fase)
     l = lienzo(); x = (FWp - w) // 2; y = FHp - h
-    pega(l, atras, x - 40, y); pega(l, delante, x - 40, y); pega(l, tronco, x, y + bote - 2); return l
+    pega(l, atras, x - 40, y); pega(l, delante, x - 40, y); pega(l, tronco, x + int(round(math.sin(2 * fase) * 0.6)), y + bote - 2); return l
 def anda_frontal(f, fase):
     h, w = f.shape[:2]; cad = int(h * 0.58); s = math.sin(fase); bote = int(round(abs(s) * 1.5 * K / 2)); l = lienzo(); x = (FWp - w) // 2; y = FHp - h
     for lado in (0, 1):

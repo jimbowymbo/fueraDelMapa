@@ -12,7 +12,7 @@ def cierra():
     global n, buf
     if buf:
         W = 4096; h = -(-len(buf) // W); Image.frombytes('L', (W, h), bytes(buf) + bytes(W * h - len(buf))).save(os.path.join(dest, 'paq-%d.png' % n), compress_level=1); n += 1; buf = bytearray()
-for carpeta in ('arte', 'datos'):
+for carpeta in ('arte', 'datos', 'fuentes'):
     for r, _, fs in sorted(os.walk(os.path.join(dist, carpeta))):
         for f in sorted(fs):
             d = open(os.path.join(r, f), 'rb').read()
