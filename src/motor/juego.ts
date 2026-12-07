@@ -1,7 +1,7 @@
 // Bucle de juego e interfaz: cursor contextual de dos botones, bolsa de inventario con arrastre,
 // diálogos por árbol, guardado y carga. Todo el contenido llega de public/datos y public/arte.
 import { decodificaPNG, type Imagen } from './png';
-import { Render, Sprite, ANCHO, ALTO } from './render';
+import { Render, Sprite, ANCHO, ALTO, K } from './render';
 import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Audio, type DatosAudio } from './audio';
@@ -59,8 +59,8 @@ export class Juego {
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.pon(x, y, orden); this.escena.push(s); return s; };
     pon(p.fondo, 0, 0, -1);
     for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
-    for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h), si: d.si });
-    for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h), si: q.si });
+    for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
+    for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) this.creaActor(a);
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
     this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
@@ -258,7 +258,7 @@ export class Juego {
       c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2);
     }
     if (this.resaltar && !this.ocupado) for (const p of this.puntos()) { const x = p.rect[0] + p.rect[2] / 2, y = p.rect[1] + p.rect[3] / 2; c.rect(Math.round(x) - 2, Math.round(y) - 2, 5, 5, u.negro); c.rect(Math.round(x) - 1, Math.round(y) - 1, 3, 3, u.amarillo); }
-    if (this.primerPlano) { const i = this.primerPlano; c.rect(0, 0, ANCHO, ALTO, u.negro); c.copia(i, 0, 0, i.w, i.h, Math.round((ANCHO - i.w) / 2), Math.round((ALTO - i.h) / 2)); }
+    if (this.primerPlano) { const i = this.primerPlano; c.rect(0, 0, ANCHO, ALTO, u.negro); c.copia(i, 0, 0, i.w / K, i.h / K, Math.round((ANCHO - i.w / K) / 2), Math.round((ALTO - i.h / K) / 2)); }
     if (this.bocadillo) this.bocadillo.lineas.forEach((l, i) => c.centrado(l, this.bocadillo!.x, Math.round(this.bocadillo!.y) + i * 11, this.bocadillo!.color));
     if (this.cartel) { const h = this.cartel.length * 13 + 16; c.rect(30, 100 - h / 2, 260, h, u.negro); c.marco(30, 100 - h / 2, 260, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, 100 - h / 2 + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); }
     if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 40, u.verde);

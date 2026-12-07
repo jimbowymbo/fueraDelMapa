@@ -1,10 +1,11 @@
 // Búsqueda de caminos sobre la máscara de zonas transitables (archivo de arte, valor > 0 = pisable).
 import type { Imagen } from './png';
+import { K } from './render';
 const C = 4; // tamaño de celda de la rejilla de búsqueda
 export class Caminos {
   private cw: number; private ch: number;
-  constructor(private m: Imagen) { this.cw = Math.floor(m.w / C); this.ch = Math.floor(m.h / C); }
-  pisable(x: number, y: number) { x = Math.round(x); y = Math.round(y); return x >= 0 && y >= 0 && x < this.m.w && y < this.m.h && this.m.d[y * this.m.w + x] > 0; }
+  constructor(private m: Imagen) { this.cw = Math.floor(m.w / K / C); this.ch = Math.floor(m.h / K / C); }
+  pisable(x: number, y: number) { x = Math.round(x * K); y = Math.round(y * K); return x >= 0 && y >= 0 && x < this.m.w && y < this.m.h && this.m.d[y * this.m.w + x] > 0; }
   cercano(x: number, y: number): [number, number] {
     if (this.pisable(x, y)) return [x, y];
     for (let r = 1; r < 200; r++) for (let a = 0; a < 32; a++) { const px = x + Math.cos((a * Math.PI) / 16) * r, py = y + Math.sin((a * Math.PI) / 16) * r; if (this.pisable(px, py)) return [Math.round(px), Math.round(py)]; }

@@ -1,9 +1,10 @@
 // Three.js usado como renderizador 2D estricto: cámara ortográfica, planos con texturas de índices (un canal),
-// shader de paleta 256x1, render target de 320x200 y un único cuadrilátero a pantalla con escalado entero.
+// shader de paleta 256x1, render target de 640x400 y un único cuadrilátero a pantalla con escalado entero.
 // Sin antialias, sin mipmaps, sin tone mapping y sin conversiones de espacio de color.
 import * as THREE from 'three';
 import type { Imagen } from './png';
-export const ANCHO = 320, ALTO = 200;
+/** ANCHO x ALTO son las unidades lógicas del juego; la imagen real mide K veces más (640x400). */
+export const ANCHO = 320, ALTO = 200, K = 2, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform vec4 uRect; uniform float uFlip; out vec2 vUv;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vUv = uRect.xy + vec2(u, uv.y) * uRect.zw; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; in vec2 vUv; out vec4 color;
@@ -21,16 +22,16 @@ function cuad() {
 export class Sprite {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial; fw: number; fh: number;
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number) {
-    this.fw = fw ?? img.w; this.fh = fh ?? img.h;
+    this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, this.fw / img.w, this.fh / img.h) }, uFlip: { value: 0 } } });
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 } } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
   }
-  cuadro(col: number, fila: number) { (this.mat.uniforms.uRect.value as THREE.Vector4).set((col * this.fw) / this.img.w, (fila * this.fh) / this.img.h, this.fw / this.img.w, this.fh / this.img.h); }
+  cuadro(col: number, fila: number) { (this.mat.uniforms.uRect.value as THREE.Vector4).set((col * this.fw * K) / this.img.w, (fila * this.fh * K) / this.img.h, (this.fw * K) / this.img.w, (this.fh * K) / this.img.h); }
   pon(x: number, y: number, orden: number, escala = 1, espejo = false) {
-    this.malla.scale.set(Math.max(1, Math.round(this.fw * escala)), Math.max(1, Math.round(this.fh * escala)), 1);
-    this.malla.position.set(Math.round(x), Math.round(y), 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0;
+    this.malla.scale.set(Math.max(1, Math.round(this.fw * escala * K)) / K, Math.max(1, Math.round(this.fh * escala * K)) / K, 1);
+    this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0;
   }
   set visible(v: boolean) { this.malla.visible = v; }
   quita() { this.r.escena.remove(this.malla); this.mat.dispose(); }
@@ -49,7 +50,7 @@ export class Render {
     this.base = new Uint8Array(256 * 4); colores.forEach((c, i) => { this.base.set([c[0], c[1], c[2], 255], i * 4); });
     this.pal.set(this.base);
     this.texPaleta = this.textura(this.pal, 256, 1, THREE.RGBAFormat);
-    this.rt = new THREE.WebGLRenderTarget(ANCHO, ALTO, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false, colorSpace: THREE.NoColorSpace });
+    this.rt = new THREE.WebGLRenderTarget(PW, PH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false, colorSpace: THREE.NoColorSpace });
     this.matP = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT_P, fragmentShader: FRAG_P, depthTest: false, depthWrite: false, uniforms: { tPant: { value: this.rt.texture } } });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.matP); m.frustumCulled = false; this.escenaP.add(m);
     this.ajusta(); addEventListener('resize', () => this.ajusta());
@@ -64,11 +65,11 @@ export class Render {
   ajusta() {
     const dpr = window.devicePixelRatio || 1, W = Math.floor(innerWidth * dpr), H = Math.floor(innerHeight * dpr);
     this.gl.setSize(W, H, false);
-    const s = Math.max(1, Math.floor(Math.min(W / ANCHO, H / ALTO)));
-    this.vista = { x: Math.floor((W - ANCHO * s) / 2), y: Math.floor((H - ALTO * s) / 2), s };
+    const s = Math.max(1, Math.floor(Math.min(W / PW, H / PH)));
+    this.vista = { x: Math.floor((W - PW * s) / 2), y: Math.floor((H - PH * s) / 2), s };
   }
   /** Convierte coordenadas de ratón (CSS) a píxeles del juego. */
-  aJuego(cx: number, cy: number) { const dpr = window.devicePixelRatio || 1; return { x: Math.floor((cx * dpr - this.vista.x) / this.vista.s), y: Math.floor((cy * dpr - this.vista.y) / this.vista.s) }; }
+  aJuego(cx: number, cy: number) { const dpr = window.devicePixelRatio || 1; return { x: Math.floor((cx * dpr - this.vista.x) / this.vista.s) / K, y: Math.floor((cy * dpr - this.vista.y) / this.vista.s) / K }; }
   /** Ciclos de color, fundidos y tintes: todo se hace modificando la textura de paleta. */
   actualizaPaleta(dt: number) {
     this.tCiclo += dt; if (this.tCiclo > 0.11) { this.tCiclo = 0; this.desfase = this.desfase.map((d, i) => (d + 1) % this.ciclos[i][1]); }
@@ -81,28 +82,28 @@ export class Render {
     this.gl.setRenderTarget(this.rt); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam);
     this.gl.setRenderTarget(null); const W = this.lienzo.width, H = this.lienzo.height;
     this.gl.setViewport(0, 0, W, H); this.gl.clear();
-    this.gl.setViewport(this.vista.x, this.vista.y, ANCHO * this.vista.s, ALTO * this.vista.s); this.gl.render(this.escenaP, this.camP);
+    this.gl.setViewport(this.vista.x, this.vista.y, PW * this.vista.s, PH * this.vista.s); this.gl.render(this.escenaP, this.camP);
   }
   /**
    * Prueba automática de color: dibuja un patrón con los 255 índices visibles, lee los píxeles del render target
    * y de la pantalla escalada, y comprueba que cada uno es exactamente el color de la paleta maestra.
    */
   pruebaColor() {
-    const d = new Uint8Array(ANCHO * ALTO); for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) d[y * ANCHO + x] = ((x + y * 7) % 255) + 1;
-    const img = { w: ANCHO, h: ALTO, d }, esc = new THREE.Scene(), tex = this.textura(d, ANCHO, ALTO, THREE.RedFormat);
+    const d = new Uint8Array(PW * PH); for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) d[y * PW + x] = ((x + y * 7) % 255) + 1;
+    const img = { w: PW, h: PH, d }, esc = new THREE.Scene(), tex = this.textura(d, PW, PH, THREE.RedFormat);
     const sp = new Sprite(this, img, tex); this.escena.remove(sp.malla); esc.add(sp.malla); sp.pon(0, 0, 0);
     const b = this.brillo, t = this.tinte; this.brillo = 1; this.tinte = [1, 1, 1]; this.actualizaPaleta(0); this.pal.set(this.base); this.texPaleta.needsUpdate = true;
     this.pinta(esc);
-    const px = new Uint8Array(ANCHO * ALTO * 4); this.gl.readRenderTargetPixels(this.rt, 0, 0, ANCHO, ALTO, px);
+    const px = new Uint8Array(PW * PH * 4); this.gl.readRenderTargetPixels(this.rt, 0, 0, PW, PH, px);
     let fallosRT = 0, fallosPantalla = 0;
-    const s = this.vista.s, pp = new Uint8Array(ANCHO * s * ALTO * s * 4), g = this.gl.getContext();
-    g.readPixels(this.vista.x, this.vista.y, ANCHO * s, ALTO * s, g.RGBA, g.UNSIGNED_BYTE, pp);
-    for (let y = 0; y < ALTO; y++) for (let x = 0; x < ANCHO; x++) {
-      const i = d[y * ANCHO + x] * 4, o = ((ALTO - 1 - y) * ANCHO + x) * 4;
+    const s = this.vista.s, pp = new Uint8Array(PW * s * PH * s * 4), g = this.gl.getContext();
+    g.readPixels(this.vista.x, this.vista.y, PW * s, PH * s, g.RGBA, g.UNSIGNED_BYTE, pp);
+    for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+      const i = d[y * PW + x] * 4, o = ((PH - 1 - y) * PW + x) * 4;
       if (px[o] !== this.base[i] || px[o + 1] !== this.base[i + 1] || px[o + 2] !== this.base[i + 2]) fallosRT++;
-      for (const [ax, ay] of [[0, 0], [s - 1, s - 1]]) { const q = (((ALTO - 1 - y) * s + ay) * ANCHO * s + x * s + ax) * 4; if (pp[q] !== this.base[i] || pp[q + 1] !== this.base[i + 1] || pp[q + 2] !== this.base[i + 2]) fallosPantalla++; }
+      for (const [ax, ay] of [[0, 0], [s - 1, s - 1]]) { const q = (((PH - 1 - y) * s + ay) * PW * s + x * s + ax) * 4; if (pp[q] !== this.base[i] || pp[q + 1] !== this.base[i + 1] || pp[q + 2] !== this.base[i + 2]) fallosPantalla++; }
     }
     this.brillo = b; this.tinte = t; sp.mat.dispose(); tex.dispose();
-    return { pixeles: ANCHO * ALTO, escala: s, fallosRT, fallosPantalla };
+    return { pixeles: PW * PH, escala: s, fallosRT, fallosPantalla };
   }
 }

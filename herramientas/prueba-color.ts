@@ -11,17 +11,17 @@ const nav = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/
 const errores: string[] = [];
 try {
   mkdirSync('docs/capturas', { recursive: true });
-  for (const [ancho, alto] of [[1280, 800], [1000, 700]]) {
+  for (const [ancho, alto] of [[1280, 800], [1920, 1200]]) {
     const pag = await nav.newPage({ viewport: { width: ancho, height: alto } });
     pag.on('pageerror', (e) => errores.push(String(e))); pag.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
     await pag.goto('http://localhost:4179/'); await pag.waitForFunction('window.__fdm', null, { timeout: 20000 });
     const c = await pag.evaluate('window.__fdm.r.pruebaColor()') as { pixeles: number; escala: number; fallosRT: number; fallosPantalla: number };
-    console.log(`color ${ancho}x${alto}: escala ${c.escala}, ${c.pixeles} píxeles, fallos en 320x200: ${c.fallosRT}, fallos en pantalla: ${c.fallosPantalla}`);
+    console.log(`color ${ancho}x${alto}: escala ${c.escala}, ${c.pixeles} píxeles, fallos en 640x400: ${c.fallosRT}, fallos en pantalla: ${c.fallosPantalla}`);
     if (c.fallosRT || c.fallosPantalla) fallo('colores inexactos');
     if (ancho !== 1280) { await pag.close(); continue; }
 
     // Con clics reales: título, nueva partida, hablar con Orsolo.
-    const clic = async (x: number, y: number, boton: 'left' | 'right' = 'left') => { await pag.mouse.move(x * 4 + 2, y * 4 + 2); await pag.mouse.click(x * 4 + 2, y * 4 + 2, { button: boton }); };
+    const clic = async (x: number, y: number, boton: 'left' | 'right' = 'left') => { await pag.mouse.move(x * 4 + 1, y * 4 + 1); await pag.mouse.click(x * 4 + 1, y * 4 + 1, { button: boton }); };
     await pag.mouse.move(640, 400); await pag.waitForTimeout(300); await pag.screenshot({ path: 'docs/capturas/01-titulo.png' });
     await clic(160, 100); await pag.waitForTimeout(600);
     if (await pag.evaluate('window.__fdm.modo') !== 'juego') fallo('el clic en «Nueva partida» no arranca');

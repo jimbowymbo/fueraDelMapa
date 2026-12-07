@@ -17,14 +17,14 @@ python3 herramientas/verifica_biblia.py   # verificador de la biblia completa (1
 
 Controles: clic izquierdo = acción principal; clic derecho = examinar; arrastrar o hacer clic con un objeto de la bolsa
 para usarlo; Espacio = ver puntos activos; doble clic en una salida = salir al instante; Esc = menú (guardar, cargar,
-idioma, sonido); clic o punto = saltar una frase.
+cuatro huecos, idioma, sonido); clic o punto = saltar una frase.
 
 ## Estructura
 
 - `public/datos/`: todo el contenido (pantallas, diálogos, objetos, audio, solución). Textos solo en `textos/es.json` y `textos/en.json`.
 - `src/logica/`: reglas del juego puras, compartidas por el navegador, el verificador y el jugador automático.
-- `src/motor/`: render con paleta indexada (320×200, escalado entero), interfaz con fuente de mapa de bits propia, caminos, audio FM.
+- `src/motor/`: render con paleta indexada (640×400 reales sobre coordenadas lógicas de 320×200, escalado entero), interfaz con fuente de mapa de bits propia, caminos, audio FM.
 - `herramientas/arte/`: biblioteca de dibujo indexado. `npm run arte` escribe `public/arte/` (PNG de grises donde el valor es el
   índice de paleta, `manifiesto.json` y `paleta.json`). El motor no dibuja arte: solo carga esos archivos.
-- `arte-manual/`: un PNG con el mismo nombre que una pieza generada la sustituye. Formato: grises de 8 bits, mismas medidas, índice 0 = transparente.
+- `arte-manual/`: un PNG con el mismo nombre que una pieza generada la sustituye. Formato: grises de 8 bits, mismas medidas en píxeles reales (un fondo mide 640×400), índice 0 = transparente.
 - `docs/biblia/`: datos de la biblia de diseño. `docs/capturas/`: capturas de la última prueba en navegador.

@@ -31,7 +31,7 @@ function cmds(l: Cmd[], donde: string) {
     else if ('muerte' in c) txt(c.muerte, donde);
   }
 }
-function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archivo); const p = PNG.sync.read(readFileSync(f)); return (x: number, y: number) => p.data[(y * p.width + x) * 4] > 0; }
+function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archivo); const p = PNG.sync.read(readFileSync(f)); const k = p.width / 320; return (x: number, y: number) => p.data[(Math.round(y * k) * p.width + Math.round(x * k)) * 4] > 0; }
 for (const [pid, p] of Object.entries(datos.pantallas)) {
   txt(p.nombre, pid); arte(p.fondo, pid); arte(p.mascara, pid); (p.capas ?? []).forEach((c) => arte(c, pid)); cmds(p.alEntrar ?? [], pid);
   if (p.puntos.length < 3) err.push(`${pid}: menos de tres puntos interactivos`);

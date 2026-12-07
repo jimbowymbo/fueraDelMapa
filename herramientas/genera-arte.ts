@@ -19,12 +19,12 @@ const manifiesto: Record<string, any> = {};
 function guarda(id: string, l: Lienzo, extra: Record<string, unknown> = {}) {
   const archivo = id + '.png';
   if (existsSync(join(manual, archivo))) copyFileSync(join(manual, archivo), join(out, archivo));
-  else { const png = new PNG({ width: l.w, height: l.h, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(l.d); writeFileSync(join(out, archivo), PNG.sync.write(png, { colorType: 0, inputColorType: 0, inputHasAlpha: false })); }
-  manifiesto[id] = { archivo, w: l.w, h: l.h, ...extra };
+  else { const png = new PNG({ width: l.pw, height: l.ph, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(l.d); writeFileSync(join(out, archivo), PNG.sync.write(png, { colorType: 0, inputColorType: 0, inputHasAlpha: false })); }
+  manifiesto[id] = { archivo, w: l.pw, h: l.ph, ...extra };
 }
 const fondos: [string, Lienzo][] = [];
 for (const [id, f] of Object.entries(ESCENAS)) {
-  const e = f(); guarda('fondo_' + id, e.fondo); guarda('mascara_' + id, e.mascara); fondos.push([id, e.fondo]);
+  const e = f(); const huecos = e.fondo.d.reduce((n, v) => n + (v === 0 ? 1 : 0), 0); if (huecos) throw new Error(`fondo ${id}: ${huecos} píxeles sin pintar`); guarda('fondo_' + id, e.fondo); guarda('mascara_' + id, e.mascara); fondos.push([id, e.fondo]);
   for (const cp of e.capas) guarda(`capa_${id}_${cp.id}`, cp.lienzo, { x: cp.x, y: cp.y, base: cp.base });
 }
 const fu = generaFuente(); guarda('fuente', fu.lienzo, fu.json);
@@ -40,8 +40,8 @@ writeFileSync(join(out, 'paleta.json'), JSON.stringify({ colores: PALETA, ciclos
 
 // Hoja de contactos en color, para revisar el arte sin arrancar el juego.
 function rgb(l: Lienzo, escala = 1, fondo = [40, 40, 48]) {
-  const png = new PNG({ width: l.w * escala, height: l.h * escala });
-  for (let y = 0; y < png.height; y++) for (let x = 0; x < png.width; x++) { const i = l.d[Math.floor(y / escala) * l.w + Math.floor(x / escala)], p = i ? PALETA[i] : fondo, o = (y * png.width + x) * 4; png.data[o] = p[0]; png.data[o + 1] = p[1]; png.data[o + 2] = p[2]; png.data[o + 3] = 255; }
+  const png = new PNG({ width: l.pw * escala, height: l.ph * escala });
+  for (let y = 0; y < png.height; y++) for (let x = 0; x < png.width; x++) { const i = l.d[Math.floor(y / escala) * l.pw + Math.floor(x / escala)], p = i ? PALETA[i] : fondo, o = (y * png.width + x) * 4; png.data[o] = p[0]; png.data[o + 1] = p[1]; png.data[o + 2] = p[2]; png.data[o + 3] = 255; }
   return png;
 }
 const cols = 2, filas = Math.ceil(fondos.length / cols), hc = new Lienzo(cols * 324 + 4, filas * 204 + 4 + 110, 1);
@@ -49,5 +49,5 @@ fondos.forEach(([, f], i) => hc.pegar(f, 4 + (i % cols) * 324, 4 + Math.floor(i 
 const y0 = filas * 204 + 6; hc.rect(0, y0 - 2, hc.w, 112, R.piedra + 2);
 hc.pegar(hojaElio(), 4, y0 - 2 - 0); let px = 104; for (const id of Object.keys(ASPECTOS)) if (id !== 'elio') { hc.pegar(hojaPnj(id), px, y0); px += 52; }
 hc.pegar(ic.l, 104, y0 + 52); hc.pegar(cu.l, 104, y0 + 72); hc.pegar(fu.lienzo, 420, y0);
-writeFileSync(join(raiz, 'docs', 'hoja-contactos.png'), PNG.sync.write(rgb(hc, 2)));
+writeFileSync(join(raiz, 'docs', 'hoja-contactos.png'), PNG.sync.write(rgb(hc, 1)));
 console.log('arte generado:', Object.keys(manifiesto).length, 'archivos');
