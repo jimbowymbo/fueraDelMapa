@@ -4,6 +4,7 @@ arte-manual/fondo_<id>.png  -> 1280x800, un canal, valor = índice de paleta 1..
 arte-manual/fondo_<id>.pal.json -> los 159 colores de esa pantalla
 Uso: python3 herramientas/pintados.py <carpeta_origen> [id ...]   (sin ids: todos los PNG de la carpeta)"""
 import sys, os, json
+import numpy as np
 from PIL import Image
 N = 159
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); dest = os.path.join(raiz, 'arte-manual'); os.makedirs(dest, exist_ok=True)
@@ -14,6 +15,6 @@ for i in ids:
     q = im.quantize(N, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
     pal = q.getpalette()[:N * 3]; pal += [0] * (N * 3 - len(pal))
     fondo = json.load(open(os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')))['fondo']  # el arte que pide esa pantalla
-    q.point(lambda v: v + 1).convert('L').save(os.path.join(dest, fondo + '.png'))
+    Image.fromarray((np.array(q, dtype=np.uint8) + 1), 'L').save(os.path.join(dest, fondo + '.png'))
     json.dump([pal[k * 3:k * 3 + 3] for k in range(N)], open(os.path.join(dest, fondo + '.pal.json'), 'w'))
     print('fondo', i)

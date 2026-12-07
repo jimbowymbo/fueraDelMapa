@@ -29,8 +29,9 @@ const PAL0 = PALETA.map((c) => [...c]);
 const pend: { id: string; l: Lienzo; extra: Record<string, unknown> }[] = [];
 function guarda(id: string, l: Lienzo, extra: Record<string, unknown> = {}) { pend.push({ id, l, extra }); }
 /** Agrupa los índices usados en «n» colores (método de Ward) y devuelve los colores y la tabla índice antiguo -> posición. */
-function reduce(cuenta: Float64Array, n: number) {
+function reduce(cuenta: Float64Array, n: number, extra: { c: number[]; w: number }[] = []) {
   let g = [...cuenta.keys()].filter((i) => i > 0 && i < 224 && cuenta[i] > 0).map((i) => ({ c: PAL0[i].map(Number), w: cuenta[i], ids: [i] }));
+  extra.forEach((e, k) => g.push({ c: e.c, w: e.w, ids: [256 + k] }));
   while (g.length > n) {
     let mejor = Infinity, A = 0, B = 1;
     for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const d = (g[i].c[0] - g[j].c[0]) ** 2 + (g[i].c[1] - g[j].c[1]) ** 2 + (g[i].c[2] - g[j].c[2]) ** 2, k = (g[i].w * g[j].w) / (g[i].w + g[j].w) * d; if (k < mejor) { mejor = k; A = i; B = j; } }
@@ -43,13 +44,25 @@ function reduce(cuenta: Float64Array, n: number) {
 const E = 2;
 const amplia = (d: Uint8Array, w: number, h: number) => { const o = new Uint8Array(w * E * h * E); for (let y = 0; y < h * E; y++) for (let x = 0; x < w * E; x++) o[y * w * E + x] = d[Math.floor(y / E) * w + Math.floor(x / E)]; return o; };
 const remapa = (d: Uint8Array, tabla: Map<number, number>, base: number) => d.map((v) => (v > 0 && v < 224 ? base + tabla.get(v)! : v));
+/** Personajes pintados: arte-manual/rgba/<id>.png (RGBA, tamaño real) y <id>.json (fw, fh, anims). Sustituyen al dibujado por código. */
+const pintados = new Map<string, { w: number; h: number; rgba: Buffer; meta: Record<string, unknown> }>();
+if (existsSync(join(manual, 'rgba'))) for (const f of readdirSync(join(manual, 'rgba'))) if (f.endsWith('.png')) { const p = PNG.sync.read(readFileSync(join(manual, 'rgba', f))), id = f.slice(0, -4); pintados.set(id, { w: p.width, h: p.height, rgba: p.data, meta: JSON.parse(readFileSync(join(manual, 'rgba', id + '.json'), 'utf8')) }); }
 function escribe() {
   const esFondo = (id: string) => id.startsWith('fondo_'), esMascara = (id: string) => id.startsWith('mascara_'), hayManual = (id: string) => existsSync(join(manual, id + '.png'));
   const cuenta = new Float64Array(256);
-  for (const p of pend) if (!esFondo(p.id) && !esMascara(p.id) && !hayManual(p.id)) for (const v of p.l.d) cuenta[v]++;
-  const fijo = reduce(cuenta, FIJO_N);
+  for (const p of pend) if (!esFondo(p.id) && !esMascara(p.id) && !hayManual(p.id) && !pintados.has(p.id)) for (const v of p.l.d) cuenta[v]++;
+  // los colores de los personajes pintados entran en el mismo reparto, como entradas extra (índices 256 en adelante)
+  const extra: { c: number[]; w: number }[] = [], idx = new Map<number, number>();
+  for (const s of pintados.values()) for (let i = 0; i < s.rgba.length; i += 4) if (s.rgba[i + 3] > 127) { const k = (s.rgba[i] << 16) | (s.rgba[i + 1] << 8) | s.rgba[i + 2]; let j = idx.get(k); if (j === undefined) { j = extra.length; idx.set(k, j); extra.push({ c: [s.rgba[i], s.rgba[i + 1], s.rgba[i + 2]], w: 0 }); } extra[j].w += 4; }
+  const fijo = reduce(cuenta, FIJO_N, extra);
   for (let i = 1; i < 224; i++) PALETA[i] = [0, 0, 0]; fijo.colores.forEach((c, k) => { PALETA[FIJO0 + k] = c as [number, number, number]; });
+  for (const [id, s] of pintados) {
+    const d = new Uint8Array(s.w * s.h); for (let i = 0; i < d.length; i++) if (s.rgba[i * 4 + 3] > 127) d[i] = FIJO0 + fijo.tabla.get(256 + idx.get((s.rgba[i * 4] << 16) | (s.rgba[i * 4 + 1] << 8) | s.rgba[i * 4 + 2])!)!;
+    const png = new PNG({ width: s.w, height: s.h, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(d); writeFileSync(join(out, id + '.png'), PNG.sync.write(png, { colorType: 0, inputColorType: 0, inputHasAlpha: false }));
+    manifiesto[id] = { archivo: id + '.png', w: s.w, h: s.h, ...s.meta, pintado: true };
+  }
   for (const p of pend) {
+    if (pintados.has(p.id)) continue;
     const archivo = p.id + '.png'; let d = p.l.d; const extra = { ...p.extra };
     if (hayManual(p.id)) { copyFileSync(join(manual, archivo), join(out, archivo)); const pj = join(manual, p.id + '.pal.json'); if (existsSync(pj)) extra.pal = JSON.parse(readFileSync(pj, 'utf8')); }
     else {
