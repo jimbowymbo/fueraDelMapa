@@ -11,7 +11,7 @@ import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } fr
 type Anim = { fila: number; col?: number; n: number };
 interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
-const CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
+const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
@@ -25,7 +25,7 @@ export class Juego {
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
-  private resaltar = false; private ahora = 0; private finVisto = false;
+  private resaltar = false; private sub: 'guardar' | 'cargar' | null = null; private ahora = 0; private finVisto = false;
 
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
@@ -138,22 +138,29 @@ export class Juego {
 
   // ------------------------------------------------------------ partida
   nueva() { this.estado = estadoInicial(this.datos); this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
-  guarda() { localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.avisa('ui.guardada'); }
-  hayPartida() { return !!localStorage.getItem(CLAVE_GUARDADO); }
-  cargaPartida() {
-    const s = localStorage.getItem(CLAVE_GUARDADO); if (!s) { this.avisa('ui.sin_partida'); return; }
-    const g = JSON.parse(s); this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.ocupado = false; this.esperas = []; this.bocadillo = null;
+  private claveHueco(n: number) { return CLAVE_GUARDADO + '.' + n; }
+  private leeHueco(n: number): any { try { return JSON.parse(localStorage.getItem(this.claveHueco(n)) ?? 'null'); } catch { return null; } }
+  guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
+  hayPartida() { for (let n = 1; n <= HUECOS; n++) if (this.leeHueco(n)) return true; return false; }
+  cargaPartida(n = 1) {
+    const g = this.leeHueco(n); if (!g) { this.avisa('ui.sin_partida'); return; }
+    this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
     this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada');
   }
   private avisa(k: string) { this.aviso = { t: this.T(k), hasta: this.ahora + 1.6 }; }
   private prefs() { localStorage.setItem(CLAVE_PREFS, JSON.stringify({ idioma: this.idioma, sonido: this.audio.activo })); }
 
   // ------------------------------------------------------------ entrada
-  private menu(): { k: string; f: () => void }[] {
+  private menu(): { k: string; f: () => void; a?: string[] }[] {
+    if (this.sub) {
+      const sub = this.sub, items: { k: string; f: () => void; a?: string[] }[] = [];
+      for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else this.cargaPartida(n); } }); }
+      items.push({ k: 'ui.atras', f: () => (this.sub = null) }); return items;
+    }
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => this.cargaPartida() }] : []), idioma, sonido];
-    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.guarda(); this.modo = 'juego'; } }, { k: 'ui.cargar', f: () => this.cargaPartida() }, idioma, sonido];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
+    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido];
   }
   private yMenu(i: number) { return (this.modo === 'titulo' ? 96 : 62) + i * 16; }
   private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - 160) < 90); }
@@ -175,7 +182,7 @@ export class Juego {
     addEventListener('dblclick', (e) => { mueve(e); const p = this.bajoRaton(); if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && p && p.cursor === 'salir' && !this.llevando) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }, true); });
     addEventListener('keydown', (e) => {
       if (e.code === 'Space') { this.resaltar = true; e.preventDefault(); }
-      else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') this.modo = 'juego'; else if (this.ocupado) this.salta(); }
+      else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') { this.modo = 'juego'; this.sub = null; } else if (this.ocupado) this.salta(); }
       else if (e.code === 'Period' && this.ocupado) this.salta();
     });
     addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
@@ -241,7 +248,7 @@ export class Juego {
     if (this.modo === 'titulo' || this.modo === 'menu') {
       if (this.modo === 'titulo') { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 170, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 182, u.blanco); }
       const m = this.menu(), sel = this.enMenu(); c.rect(70, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.negro); c.marco(70, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.gris);
-      m.forEach((o, i) => c.centrado(this.T(o.k), 160, this.yMenu(i), i === sel ? u.amarillo : u.blanco));
+      m.forEach((o, i) => c.centrado(this.T(o.k, ...(o.a ?? [])), 160, this.yMenu(i), i === sel ? u.amarillo : u.blanco));
       if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);
       cursor('andar'); return;
     }

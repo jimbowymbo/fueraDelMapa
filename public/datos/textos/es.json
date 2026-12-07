@@ -343,5 +343,8 @@
  "ui.usar_con": "Usar %1 con %2",
  "ui.bolsa": "bolsa",
  "ui.muerte": "Pulsa para volver a intentarlo.",
- "ui.cargando": "Cargando..."
+ "ui.cargando": "Cargando...",
+ "ui.hueco": "Hueco %1: %2",
+ "ui.vacio": "vacío",
+ "ui.atras": "Atrás"
 }

@@ -45,10 +45,11 @@ try {
       if (!Object.values(tomas).includes(pant)) { tomas[i] = pant; await pag.waitForTimeout(120); await pag.screenshot({ path: `docs/capturas/p-${pant}.png` }); }
       if (i === 15) {
         const antes = await pag.evaluate('JSON.stringify(window.__fdm.estado)');
-        await pag.evaluate('window.__fdm.guarda(); window.__fdm.nueva()'); await pag.waitForFunction('!window.__fdm.ocupado');
-        await pag.evaluate('window.__fdm.cargaPartida()');
+        await pag.evaluate('window.__fdm.guarda(3); window.__fdm.nueva()'); await pag.waitForFunction('!window.__fdm.ocupado');
+        await pag.evaluate('window.__fdm.cargaPartida(3)');
         if (await pag.evaluate('JSON.stringify(window.__fdm.estado)') !== antes) fallo('la partida cargada no coincide con la guardada');
-        console.log('guardado y carga: el estado cargado es idéntico al guardado (paso 16)');
+        if (await pag.evaluate('!!localStorage.getItem("fdm.partida.1")')) fallo('guardar en el hueco 3 ha tocado el hueco 1');
+        console.log('guardado y carga (hueco 3): el estado cargado es idéntico al guardado (paso 16)');
       }
     }
     const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion');

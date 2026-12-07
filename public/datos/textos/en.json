@@ -343,5 +343,8 @@
  "ui.usar_con": "Use %1 with %2",
  "ui.bolsa": "bag",
  "ui.muerte": "Click to try again.",
- "ui.cargando": "Loading..."
+ "ui.cargando": "Loading...",
+ "ui.hueco": "Slot %1: %2",
+ "ui.vacio": "empty",
+ "ui.atras": "Back"
 }
