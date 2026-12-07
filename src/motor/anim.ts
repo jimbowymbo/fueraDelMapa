@@ -16,11 +16,11 @@ export function fotograma(s: EstadoAnim, an: Anim, nombre: string, t: number, dt
   if (an.ciclo) return Math.floor((((s.fase % 1) + 1) % 1) * an.n) % an.n;
   if (an.una) return Math.min(an.n - 1, Math.floor(t * (an.fps ?? 12)));
   if (hablando && an.n > 1) {
-    // sílabas: cada golpe (unas 9 por segundo) elige una boca; de vez en cuando calla un instante y cambia de postura
-    const bocas = an.bocas ?? an.n, golpe = Math.floor(t * 9.5) + s.semilla * 7, frase = Math.floor(t / 1.6) + s.semilla;
-    let b = azar(golpe) < 0.2 ? 0 : 1 + Math.floor(azar(golpe + 0.5) * (bocas - 1));
+    // sílabas: cada golpe (unas 5,5 por segundo) elige una boca; de vez en cuando calla un instante y cambia de postura
+    const bocas = an.bocas ?? an.n, golpe = Math.floor(t * 5.5) + s.semilla * 7, frase = Math.floor(t / 2.2) + s.semilla;
+    let b = azar(golpe) < 0.28 ? 0 : 1 + Math.floor(azar(golpe + 0.5) * (bocas - 1));
     if (b === s.parp - 100) b = b > 0 ? 0 : 1; // no repite la misma boca dos golpes seguidos
-    if (Math.floor((t - dt) * 9.5) !== Math.floor(t * 9.5)) { if (b > 0) s.vEst += 0.1 + 0.06 * b; s.parp = 100 + b; }
+    if (Math.floor((t - dt) * 5.5) !== Math.floor(t * 5.5)) { if (b > 0) s.vEst += 0.1 + 0.06 * b; s.parp = 100 + b; }
     const posturas = Math.floor(an.n / bocas); return Math.min(an.n - 1, b + bocas * (posturas > 1 && azar(frase) > 0.55 ? 1 : 0));
   }
   if (an.parpadeo) {
