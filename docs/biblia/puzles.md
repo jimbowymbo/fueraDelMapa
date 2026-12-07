@@ -1,0 +1,103 @@
+# Grafo de puzles
+
+| ID | Puzle | Pantalla | Requiere | Da | Solución |
+| --- | --- | --- | --- | --- | --- |
+| P101 | El encargo de Orsolo | 1 | | O03 | Hablar con Orsolo, que entrega el tubo sellado y la misión |
+| P102 | Fabricar tinta | 1 | O04, O06, O07 | O08 | Hollín y vinagre en el tintero vacío |
+| P103 | La escalera del desván | 6 | | O10, O11, O12 | Despejar el raíl de mapas apilados para rodar la escalera hasta la trampilla |
+| P104 | Dibujar el término municipal | 2 | O01, O08 | | Copiar el catastro del tablón en el cuaderno: primer mapa propio |
+| P105 | El salvoconducto | 5 | P104, O08 | O13 | Enseñar el mapa al alcalde para probar que el pueblo existe y entintarle el tampón seco |
+| P106 | Perder para ganar | 3 | | O14 | El dado siempre saca un uno: apostar a que uno mismo pierde; Ramona lo regala por inservible |
+| P107 | La rueda del molino | 4 | O05 | O15, O16 | Sacar con el atizador la bota que atasca la rueda; el molinero paga con cuerda |
+| P108 | El mojón | 7 | O13 | | Entregar el salvoconducto al único guardia del pueblo |
+| P109 | Copiar la ruta del poste | 8 | P108, O01, O08 | | Usar el cuaderno sobre el poste: activa el viaje rápido |
+| P110 | La letra pequeña del trol | 9 | P108, O11, O14 | | La lupa revela la cláusula «un uno pasa gratis»; proponer tirada con el dado trucado |
+| P111 | Porteador por triplicado | 10 | P109, P110, O02, O08 | O17, O18, O19 | Rellenar el impreso y responder al escudero con la ruta dibujada |
+| P112 | La emboscada | 11 | P111, O19 | | Mirar a las gárgolas solo por el reflejo del escudo; mirarlas de frente es la muerte 1 |
+| P113 | Copia reducida | 12 | P112, O20, O08 | O21 | Entintar el sello caído y estamparlo en la estatua de Fulgencio |
+| P114 | El posadero indeciso | 14 | P113, O14 | O22 | Ofrecerle decidir a dados: siempre sale «uno: sí» y abre la bodega |
+| P115 | Facturarse como equipaje | 13 | O22, O16, O02 | | La diligencia solo lleva héroes o equipaje: etiquetarse y atarse |
+| P201 | La aduana de héroes | 16 | P115, O18 | | Sin clase ni nivel no se entra; el contrato lo acredita como equipaje de Don Fulgencio |
+| P202 | El turno 9.999 | 23 | P201, O20 | O39 | Estampar «COPIA REDUCIDA» en el turno: pasa a ser el 9 |
+| P203 | El sapo del aprendiz | 19 | P201, O23 | O24 | Poner el tarro dentro del yelmo de saldo donde se esconde |
+| P204 | La contraseña de la puerta | 29 | O24 | | Devolver el sapo al aprendiz en la taberna a cambio de la contraseña del día |
+| P205 | Cartografiar la escalera imposible | 30 | P204, O01, O08, O25 | | Marcar peldaños con tiza, dibujar la escalera y añadir en el mapa el rellano que falta |
+| P206 | El libro que muerde | 31 | P205, O05 | | Trabarle las tapas con el atizador para leer la receta |
+| P207 | Polvo revelador | 32 | P206, O26, O27, O28 | O29 | Sal y agua bendita en el frasco, según la receta |
+| P208 | Donde no hay nada | 33 | P207, O01 | O30 | El polvo descubre la puerta; apuntar el telescopio a Nadaquever con el mapa propio |
+| P209 | Profecías de saldo | 34 | P201, O01, O08 | O31 | Pagar al profeta con un mapa de dónde estará mañana |
+| P210 | Agua bendita | 35 | O26 | O28 | Llenar el frasco en la pila |
+| P211 | Los caracoles del sacristán | 36 | O27 | O33 | Cercar las lechugas con sal; el sacristán agradecido suelta la llave |
+| P212 | El badajo de la cripta | 37 | O33, O32 | O34 | Con la vela se ve que el tope de la puerta es el badajo |
+| P213 | El milagro del campanario | 38 | O34, O16, O31 | O35 | Colgar el badajo y atar la cuerda a la veleta: la campana suena «sin mano humana»; la profecía de saldo lo acredita como milagro anunciado |
+| P214 | El botón que no abrocha | 39 | P201 | O36 | Pedir en la mercería lo que dice el pícaro del muelle; la mercera regala un dedal |
+| P215 | El plano de las alcantarillas | 40 | P214, O32, O01, O08 | | Ir dibujando el laberinto a la luz de la vela |
+| P216 | Tres unos | 42 | P215, O14 | | La cerradura de prueba se abre sacando tres unos seguidos |
+| P217 | Lo que nadie echa de menos | 28 | P216, O16 | O38 | Bajar por la carbonera desde los tejados y llevarse copias rosas |
+| P218 | El aval robado | 41 | P217 | O37 | Entregar las copias a Doña Sisa |
+| P219 | La póliza | 20 | P202 | O40 | Declararse cartógrafo abarata el riesgo; se firma una cláusula sobre tesoros hallados |
+| P220 | El examen escrito | 25 | P202, O21 | | Las respuestas correctas son los malos consejos de Fulgencio |
+| P221 | El golem de prácticas | 27 | P202, O02, O05 | | Cambiarle con el atizador el papel de la boca por uno que diga «ríndete» |
+| P222 | El expediente completo | 23 | P220, P221, O39, O38, O30, O35, O37, O40 | | Entregar formulario, copia rosa, tres avales y póliza |
+| P223 | La impugnación de Vera | 26 | P222, O18, O29 | O41 | El polvo revela en el contrato que el porteador porta también cargas y dignidades |
+| P224 | La entrega del mapa | 24 | P223, O03 | O45 | El registrador abre el tubo: Giro 1 |
+| P225 | Tinta oficial | 24 | P224 | O42 | Opcional. Cogerla mientras el registrador archiva tres copias en tres armarios |
+| P226 | La lente del faro | 44 | P201, O07 | O43 | Limpiar la lente con vinagre; el farero presta el compás |
+| P227 | Triangular las Cerraduras | 16 | P224, O43, O01, O03 | | Mapa verdadero y compás sobre el cuaderno: aparece el Cruce |
+| P301 | La pértiga del barquero | 48 | P227, O41 | O46 | Requisar con la licencia el asta de bandera del Gremio |
+| P302 | La senda que no está | 46 | P227, O03, O11, O29 | | Polvo y lupa sobre el mapa verdadero muestran la senda; dibujarla |
+| P303 | Héroe con séquito | 58 | P227, O41, O21 | | Presentar a la estatuilla como séquito |
+| P310 | Una bota por otra | 50 | P301, O15 | | El fango se queda una bota; la vieja la sustituye. Pisar la tabla marcada es la muerte 2 |
+| P311 | El viajero perdido | 52 | P310, O23, O01 | O47 | Sostener el mapa del revés: los fatuos acuden a los perdidos y uno entra en el tarro |
+| P312 | La lágrima del héroe | 51 | P310, O36, O21 | O49 | Opcional. Contar a Fulgencio que su estatua de la plaza es ahora de Vera; recoger la lágrima en el dedal y cambiarla por sales |
+| P313 | Nadie importante | 53 | P310, O13 | | El salvoconducto de un pueblo que no sale en los mapas convence a las ranas |
+| P314 | El cofre de la barca | 55 | P310, O16, O46 | O50, O51 | Izarlo con cuerda y asta |
+| P315 | Las tres esclusas | 56 | P313, O47 | | Abrirlas en el orden del canto de las ranas, a la luz del fatuo |
+| P316 | Algo propio | 57 | P315, P104, O01 | O52 | Dejar en la Cerradura la hoja del primer mapa |
+| P320 | El plano de los túneles | 59 | P303, O01, O08, O43 | | Medir los ecos con el compás y dibujar los túneles |
+| P321 | El garfio | 60 | P320, O05 | O56 | La herrera dobla el atizador como muestra gratuita |
+| P322 | La moneda que falta | 62 | P303, O09 | O53 | Sustituir por pan duro la moneda que calza la mesa |
+| P323 | El inventario de Doña Ascua | 64 | P303, O53 | O54 | Con la moneda cuadra el inventario; la dragona firma y deja cera de escama |
+| P324 | El cambio de agujas | 61 | P320 | | Ordenar las agujas según el plano. Montar sin freno es la muerte 3 |
+| P325 | El cerrajero | 65 | P324, O54 | O55 | La cera desatasca su torno; arranca el mecanismo de la Cerradura y regala un muelle |
+| P326 | El Regente y el cartógrafo | 63 | P303, O12 | O61 | Opcional. La insignia hace hablar a Brocal de la Compañía |
+| P327 | Tengo miedo | 66 | P323, P325, O11 | O57 | La inscripción leída con lupa abre la respuesta «tengo miedo». Saltar es la muerte 4 |
+| P330 | Las estatuas que giran | 68 | P302, O19 | | Vigilarlas a la espalda con el escudo para colocarlas mirando al camino |
+| P331 | El libro lavado | 69 | P330, O29 | | El polvo devuelve el texto de la obra de la profecía |
+| P332 | El jardín detenido | 70 | P330, O55 | | El muelle pone en marcha la fuente y se abre el teatro |
+| P333 | El último verso | 71 | P331, P332 | O58 | Decir en escena el verso final que falta a los fantasmas |
+| P334 | Un libro que no existe | 72 | P331 | O59, O62 | Dictar a Lirio el viaje propio eligiendo solo hechos ciertos |
+| P335 | El puente de luz | 73 | P334, O59, O19 | | Lente élfica y escudo llevan el sol al primer espejo |
+| P336 | Las constelaciones | 74 | P335, O01, O08 | | Dibujar el cielo y alinear los tres espejos. Mirar el espejo de lo que pudo ser es la muerte 5 |
+| P337 | No lo sé | 75 | P336, P333 | O60 | A «¿quién escribió la profecía?» se responde «no lo sé» |
+| P340 | La tercera llave gira | 46 | O52, O57, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
+| P401 | El descenso | 76 | P340, O16, O56 | | Cuerda y garfio |
+| P402 | Los muertos viajan facturados | 77 | P401, O22 | | El barquero esqueleto solo lleva equipaje: la etiqueta |
+| P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora del retrato de la Compañía: abre la Notaría |
+| P404 | Recuerdos por impresos | 89 | P402, O10 | O63 | Pagar con la caja de recuerdos |
+| P405 | Recurso al Notario Perpetuo | 80 | P403, O63, O02, O08 | O64, O72 | Presentar recurso: el liche queda en trámite cincuenta años. Firmar su acta es la muerte 6 |
+| P406 | El archivo del porvenir | 81 | P405, O64, O11 | O65 | Rodar la escalera según el índice leído con lupa |
+| P407 | La taquilla de Orsolo | 82 | P402, O12 | O66 | La insignia es la llave |
+| P408 | La carta en blanco | 82 | P407, O66, O29 | O67 | El polvo revela la confesión |
+| P409 | La versión de Orsolo | 84 | P408 | | Enfrentarlo con la confesión; decisión O2 |
+| P410 | Las válvulas del acueducto | 88 | P402, O50 | O68 | Desviar el agua a ascensor y torno; arrancar plomo con el cincel |
+| P411 | El contrasello | 86 | P405, P410, O68, O47 | O69 | Con el Notario en trámite la fundición queda sin vigilancia: fundir el plomo al calor del fatuo en el molde invertido de la Marca |
+| P412 | A cara tapada | 87 | P410, O58 | O70 | La máscara protege de las esporas |
+| P413 | La condena reducida | 85 | P402, O20 | | Opcional. Estampar «COPIA REDUCIDA» en la sentencia de Vera; decisión V5 |
+| P414 | El peso del ego | 90 | P410, O21 | | Halagar a Fulgencio hasta que pese lo bastante como contrapeso |
+| P415 | El espejo vacío | 91 | P414, O51 | | Con el catalejo se localiza el único espejo que no refleja a Elio: es la puerta |
+| P416 | El torno de los dados | 94 | P410 | O71 | Opcional. Con el agua desviada, tornear el hueso que quedó montado |
+| P417 | El perro de tres turnos | 92 | P415, O70 | | Hongo en el cuenco: las tres cabezas piden el relevo |
+| P418 | La voz del Durmiente | 93 | P417, P409, O69 | | El contrasello afloja el sello del sueño y el nombre que da Orsolo, Amaro, lo hace responder: Giro 3 |
+| P419 | Dibujar lo que aún no existe | 95 | P418, O65, O01, O08 | | El acta dice que solo sube quien no está escrito: dibujar la escalera en el mapa la hace real |
+| P501 | El turno nueve millones | 96 | P419, O20 | | Otra vez el sello sobre el turno |
+| P502 | La ficha en blanco | 98 | P501 | O73 | Reclamar la ficha propia: está vacía |
+| P503 | El comprobante sin reclamar | 99 | P502, O31 | O74 | La profecía de saldo es el resguardo de una tirada que nadie cobró |
+| P504 | La regla cero | 100 | P501, O11 | O76 | Leer con lupa «la casa siempre gana» y coger el impreso de cesión |
+| P505 | La cuenta que no cuadra | 101 | P504, O73 | | Enseñar a Tanteo una ficha que no figura en su cuenta: los Árbitros dejan la Mesa |
+| P506 | El secreto de Orsolo | 102 | P504 | | Orsolo confiesa o Elio lo deduce del mapa: Nadaquever está fuera de los dados |
+| P507 | Preparar el dado | 103 | O14, O42, O71 | O75 | Viruta sobre el dado trucado y puntos con tinta oficial |
+| F1 | Final heroico | 104 | P505, O52, O57, O60, O74, ORSOLO>=1 | | Tres pasadores bajo la Mesa y la tirada pendiente vuelven a sellar al Durmiente |
+| F2 | Final rebelde | 103 | P505, P418, O61, O62, O65, O67, O69, ORSOLO<=1 | | Con los cuatro testimonios, despertar al Durmiente y sujetar el cubilete mientras él toma los dados |
+| F3 | Tercera vía | 105 | P505, P506, O75, VERA>=3 | | Vera distrae a los Árbitros y Elio cambia los dados dentro del cubilete |
+| F4 | Final cómico | 103 | P505, O21, O49, O72, O76, O38, VERA>=1 | | Sello y sales devuelven a Fulgencio; cederle la Marca por triplicado |

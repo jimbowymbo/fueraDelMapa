@@ -1,0 +1,27 @@
+{
+  "name": "fuera-del-mapa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "arte": "tsx herramientas/genera-arte.ts",
+    "dev": "npm run arte && vite",
+    "build": "npm run arte && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verifica": "tsx herramientas/verifica.ts",
+    "test:color": "tsx herramientas/prueba-color.ts",
+    "test": "tsc --noEmit && npm run verifica"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/pngjs": "6.0.5",
+    "@types/three": "0.187.0",
+    "pngjs": "7.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
