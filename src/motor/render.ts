@@ -5,10 +5,13 @@ import * as THREE from 'three';
 import type { Imagen } from './png';
 /** ANCHO x ALTO son las unidades lógicas del juego; la imagen real mide K veces más (1280x800). */
 export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
-const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform vec4 uRect; uniform float uFlip; out vec2 vUv;
-void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vUv = uRect.xy + vec2(u, uv.y) * uRect.zw; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; in vec2 vUv; out vec4 color;
-void main(){ float i = floor(texture(tIdx, vUv).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
+const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
+void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
+// uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
+void main(){ float h = (1.0 - vL.y) / uDef.y; float x = 0.5 + (vL.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
+  if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) discard;
+  float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 const VERT_P = `in vec3 position; in vec2 uv; out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const FRAG_P = `precision highp float; uniform sampler2D tPant; in vec2 vUv; out vec4 color; void main(){ color = vec4(texture(tPant, vUv).rgb, 1.0); }`;
 
@@ -24,7 +27,7 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 } } });
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) } } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
   }
@@ -33,6 +36,8 @@ export class Sprite {
     this.malla.scale.set(Math.max(1, Math.round(this.fw * escala * K)) / K, Math.max(1, Math.round(this.fh * escala * K)) / K, 1);
     this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0;
   }
+  /** Inclinación (anchos de fotograma en la cabeza), estirado vertical y respiración (fracción del alto que baja el pecho). */
+  deforma(inc: number, est: number, resp: number) { (this.mat.uniforms.uDef.value as THREE.Vector3).set(inc, est, resp); }
   set visible(v: boolean) { this.malla.visible = v; }
   quita() { this.r.escena.remove(this.malla); this.mat.dispose(); }
 }

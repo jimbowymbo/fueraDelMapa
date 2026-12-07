@@ -8,8 +8,8 @@ import { Audio, type DatosAudio } from './audio';
 import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
 
-type Anim = { fila: number; col?: number; n: number };
-interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
+import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
+interface Actor { an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
@@ -84,7 +84,7 @@ export class Juego {
   }
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); this.escena.push(sp);
-    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado };
+    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     this.actores.set(a.id, ac); return ac;
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
@@ -115,7 +115,7 @@ export class Juego {
       else if (e.t === 'ir') { await this.funde(0); this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
-      else if (e.t === 'anim') { this.elio.anim = 'coger'; await this.espera(320, false); this.elio.anim = 'quieto'; }
+      else if (e.t === 'anim') { const el = this.elio, an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = 'coger'; el.t = 0; await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null); }
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
@@ -272,20 +272,31 @@ export class Juego {
   private actualiza(dt: number) {
     this.ahora += dt;
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
-    // movimiento del protagonista
-    const el = this.elio;
+    // movimiento del protagonista: arranca y frena con suavidad, y el ciclo de andar avanza con la distancia recorrida (los pies no patinan)
+    const el = this.elio, velAntes = el.an.vel; let recorrido = 0;
     if (this.ruta.length) {
-      const [tx, ty] = this.ruta[0], dx = tx - el.x, dy = ty - el.y, d = Math.hypot(dx, dy), paso = 70 * this.escalaEn(el.y) * dt;
-      if (d <= paso) { el.x = tx; el.y = ty; this.ruta.shift(); if (!this.ruta.length) { const f = this.finRuta; this.finRuta = null; f?.(true); } }
-      else { el.x += (dx / d) * paso; el.y += ((dy / d) * paso) * 0.8; el.dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'der' : 'izq') : dy > 0 ? 'abajo' : 'arriba'; }
-      if (el.anim !== 'coger') el.anim = this.ruta.length ? 'andar' : 'quieto';
+      let resto = 0, px = el.x, py = el.y; for (const [qx, qy] of this.ruta) { resto += Math.hypot(qx - px, qy - py); px = qx; py = qy; }
+      const crucero = Math.min(1, 0.3 + resto / 9); el.an.vel += Math.max(-dt / 0.14, Math.min(dt / 0.2, crucero - el.an.vel));
+      const [tx, ty] = this.ruta[0], dx = tx - el.x, dy = ty - el.y, d = Math.hypot(dx, dy), paso = 58 * this.escalaEn(el.y) * dt * el.an.vel;
+      if (d <= paso) { el.x = tx; el.y = ty; recorrido = d; this.ruta.shift(); if (!this.ruta.length) { const f = this.finRuta; this.finRuta = null; f?.(true); } }
+      else { const dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'der' : 'izq') : dy > 0 ? 'abajo' : 'arriba'; if (dir !== el.dir && el.anim === 'andar') el.an.vEst -= 0.3; el.x += (dx / d) * paso; el.y += ((dy / d) * paso) * 0.8; recorrido = paso * Math.hypot(dx / d, (dy / d) * 0.8); el.dir = dir; }
+      if (el.anim !== 'coger') { if (el.anim !== 'andar') el.an.fase = 0.2; el.anim = this.ruta.length ? 'andar' : 'quieto'; }
     } else if (el.anim === 'andar') el.anim = 'quieto';
+    if (el.anim !== 'andar') { if (velAntes > 0.3) el.an.vEst -= 0.45; el.an.vel = 0; }
+    if (el.anim === 'coger') { const an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; if (an?.una && el.t > an.n / (an.fps ?? 12)) el.anim = 'quieto'; }
+    // tras un rato quieto de lado, Elio se vuelve hacia el jugador
+    el.an.quieto = el.anim === 'quieto' && !el.hablando && !this.ocupado && (el.dir === 'der' || el.dir === 'izq') ? el.an.quieto + dt : 0; if (el.an.quieto > 7) { el.dir = 'abajo'; el.an.vEst -= 0.3; }
     for (const a of this.actores.values()) {
       a.t += dt; const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y)); let nombre: string, espejo = false;
       if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
       else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }
-      const an = a.anims[nombre] ?? Object.values(a.anims)[0], cuadro = Math.floor(a.t * (a.hablando ? 6 : 8)) % an.n;
-      a.sp.cuadro((an.col ?? 0) + cuadro, an.fila); if (a.pintado) a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a.base ?? a.y, e, espejo); else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo); if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
+      const an: Anim = a.anims[nombre] ?? Object.values(a.anims)[0];
+      if (a === el && an.ciclo) a.an.fase += recorrido / (an.ciclo * e);
+      const cuadro = fotograma(a.an, an, nombre, a.t, dt, a.hablando);
+      a.sp.cuadro((an.col ?? 0) + cuadro, an.fila);
+      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a.base ?? a.y, e, espejo); }
+      else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
+      if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
     }
     this.dibujaInterfaz();
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();
