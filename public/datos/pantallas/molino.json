@@ -29,8 +29,8 @@
  "decorado": [
   {
    "arte": "e_bota",
-   "x": 178,
-   "y": 112,
+   "x": 182,
+   "y": 113,
    "si": "!bota_sacada"
   }
  ],

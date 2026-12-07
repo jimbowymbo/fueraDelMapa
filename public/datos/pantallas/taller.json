@@ -145,7 +145,7 @@
    "si": "!cogido_tintero",
    "sprite": {
     "arte": "e_tintero",
-    "x": 176,
+    "x": 177,
     "y": 112
    },
    "dir": "arriba"
@@ -228,7 +228,7 @@
    "si": "!rail_libre",
    "sprite": {
     "arte": "e_mapas",
-    "x": 165,
+    "x": 168,
     "y": 85,
     "base": 136
    },

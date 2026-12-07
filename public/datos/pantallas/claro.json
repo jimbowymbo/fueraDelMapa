@@ -41,8 +41,8 @@
  "decorado": [
   {
    "arte": "e_estatua",
-   "x": 151,
-   "y": 80,
+   "x": 148,
+   "y": 79,
    "si": "!fulgencio_reducido",
    "base": 150
   }
@@ -200,7 +200,7 @@
    "si": "!sello_cogido",
    "sprite": {
     "arte": "e_sello",
-    "x": 135,
+    "x": 149,
     "y": 112,
     "base": 178
    }

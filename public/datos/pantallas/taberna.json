@@ -199,7 +199,7 @@
    "sprite": {
     "arte": "e_atizador",
     "x": 95,
-    "y": 100
+    "y": 125
    },
    "dir": "izq"
   },
@@ -243,7 +243,7 @@
    "si": "!cogido_vinagre",
    "sprite": {
     "arte": "e_vinagre",
-    "x": 137,
+    "x": 138,
     "y": 82
    },
    "dir": "arriba"
@@ -287,7 +287,7 @@
    "si": "!cogido_pan",
    "sprite": {
     "arte": "e_pan",
-    "x": 192,
+    "x": 199,
     "y": 88,
     "base": 150
    },
@@ -324,7 +324,7 @@
    "sprite": {
     "arte": "e_dado",
     "x": 150,
-    "y": 122,
+    "y": 120,
     "base": 150
    },
    "dir": "arriba"

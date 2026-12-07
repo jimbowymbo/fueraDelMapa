@@ -34,15 +34,15 @@
  "decorado": [
   {
    "arte": "e_barrera_cerrada",
-   "x": 236,
-   "y": 106,
+   "x": 7,
+   "y": 101,
    "si": "!paso_libre",
    "base": 137
   },
   {
    "arte": "e_barrera_abierta",
-   "x": 231,
-   "y": 48,
+   "x": 142,
+   "y": 56,
    "si": "paso_libre",
    "base": 137
   }
