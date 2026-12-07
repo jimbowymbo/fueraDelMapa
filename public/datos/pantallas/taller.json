@@ -12,9 +12,9 @@
  },
  "entradas": {
   "inicio": {
-   "x": 160,
-   "y": 180,
-   "dir": "abajo"
+   "x": 205,
+   "y": 182,
+   "dir": "izq"
   },
   "desvan": {
    "x": 225,
