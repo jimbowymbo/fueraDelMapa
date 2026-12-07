@@ -25,7 +25,7 @@ export class Juego {
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
-  private resaltar = false; private sub: 'guardar' | 'cargar' | null = null; private ahora = 0; private finVisto = false;
+  private resaltar = false; galeriaIni = ''; private sub: 'guardar' | 'cargar' | null = null; private ahora = 0; private finVisto = false;
 
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
@@ -33,7 +33,7 @@ export class Juego {
   async carga() {
     const json = async (u: string) => (await fetch(u)).json();
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
-    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui;
+    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.galeriaIni = juego.galeria; this.ui = pal.ui;
     this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
     await Promise.all([
       ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
@@ -137,7 +137,7 @@ export class Juego {
   }
 
   // ------------------------------------------------------------ partida
-  nueva() { this.estado = estadoInicial(this.datos); this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
+  nueva(pantalla?: string) { this.estado = estadoInicial(this.datos); if (pantalla) this.estado = { ...this.estado, pantalla, inv: [] }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
   private claveHueco(n: number) { return CLAVE_GUARDADO + '.' + n; }
   private leeHueco(n: number): any { try { return JSON.parse(localStorage.getItem(this.claveHueco(n)) ?? 'null'); } catch { return null; } }
   guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
@@ -159,10 +159,10 @@ export class Juego {
     }
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), { k: 'ui.galeria', f: () => this.nueva(this.galeriaIni) }, idioma, sonido];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido];
   }
-  private yMenu(i: number) { return (this.modo === 'titulo' ? 96 : 62) + i * 16; }
+  private yMenu(i: number) { return (this.modo === 'titulo' ? 92 : 62) + i * 16; }
   private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - 160) < 90); }
   private bajoRaton(): Punto | null {
     let mejor: Punto | null = null, area = Infinity;
@@ -246,7 +246,7 @@ export class Juego {
     const cursor = (n: string) => c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x, this.raton.y);
     if (this.modo === 'carga') return;
     if (this.modo === 'titulo' || this.modo === 'menu') {
-      if (this.modo === 'titulo') { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 170, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 182, u.blanco); }
+      if (this.modo === 'titulo') { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 176, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 187, u.blanco); }
       const m = this.menu(), sel = this.enMenu(); c.rect(70, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.negro); c.marco(70, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.gris);
       m.forEach((o, i) => c.centrado(this.T(o.k, ...(o.a ?? [])), 160, this.yMenu(i), i === sel ? u.amarillo : u.blanco));
       if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);

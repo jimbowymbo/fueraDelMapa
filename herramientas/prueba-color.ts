@@ -55,6 +55,11 @@ try {
     const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion');
     console.log(`jugador automático en navegador: ${sol.length} pasos, ${fin ? 'llega al final' : 'NO llega al final'}; pantallas visitadas: ${Object.values(tomas).join(', ')}`);
     if (!fin) fallo('la partida automática no termina');
+    // Galería de la Fase 2: se recorren los seis fondos por sus salidas.
+    await pag.evaluate('window.__fdm.nueva(window.__fdm.galeriaIni)'); await pag.waitForFunction('!window.__fdm.ocupado');
+    const vistas: string[] = [];
+    for (let i = 0; i < 6; i++) { const id = await pag.evaluate('window.__fdm.estado.pantalla') as string; vistas.push(id); await pag.mouse.move(640, 600); await pag.waitForTimeout(150); await pag.screenshot({ path: `docs/capturas/${id}.png` }); if (i < 5) await pag.evaluate(`window.__fdm.accionAuto({ t: 'punto', id: 'siguiente', modo: 'usar' })`); }
+    console.log('galería: ' + vistas.join(', ')); if (new Set(vistas).size !== 6) fallo('la galería no recorre seis pantallas');
     await pag.evaluate('window.__fdm.bolsa = true'); await pag.mouse.move(200, 40); await pag.waitForTimeout(150); await pag.screenshot({ path: 'docs/capturas/05-bolsa.png' });
     await pag.close();
   }

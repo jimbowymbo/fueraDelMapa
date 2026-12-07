@@ -1,0 +1,100 @@
+{
+ "id": "g_posada",
+ "nombre": "g_posada.nombre",
+ "fondo": "fondo_posada",
+ "mascara": "mascara_posada",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 134,
+  "e0": 0.95,
+  "y1": 198,
+  "e1": 1.2
+ },
+ "entradas": {
+  "inicio": {
+   "x": 120,
+   "y": 160,
+   "dir": "abajo"
+  },
+  "g_puerto": {
+   "x": 212,
+   "y": 166,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "anterior",
+   "nombre": "gal.anterior",
+   "rect": [
+    0,
+    110,
+    14,
+    90
+   ],
+   "ir": [
+    20,
+    160
+   ],
+   "cursor": "salir",
+   "dir": "izq",
+   "mirar": [
+    {
+     "decir": "gal.anterior"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "gal.ini"
+    }
+   ]
+  },
+  {
+   "id": "siguiente",
+   "nombre": "gal.siguiente",
+   "rect": [
+    306,
+    110,
+    14,
+    90
+   ],
+   "ir": [
+    222,
+    166
+   ],
+   "cursor": "salir",
+   "dir": "der",
+   "mirar": [
+    {
+     "decir": "gal.siguiente"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "g_puerto"
+    }
+   ]
+  },
+  {
+   "id": "chimenea",
+   "nombre": "g_posada.p.nombre",
+   "rect": [
+    22,
+    78,
+    56,
+    50
+   ],
+   "ir": [
+    60,
+    140
+   ],
+   "cursor": "mirar",
+   "dir": "arriba",
+   "mirar": [
+    {
+     "decir": "g_posada.p"
+    }
+   ]
+  }
+ ]
+}

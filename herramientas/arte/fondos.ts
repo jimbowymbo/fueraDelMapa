@@ -7,18 +7,19 @@ export interface Capa { id: string; lienzo: Lienzo; x: number; y: number; base: 
 export interface Escena { fondo: Lienzo; mascara: Lienzo; capas: Capa[] }
 const W = 320, H = 200;
 
-function mascara(p: number[][], huecos: number[][] = []) {
+export function mascara(p: number[][], huecos: number[][] = []) {
   const m = new Lienzo(W, H); m.poliC(p, 1);
   for (const [x, y, w, h] of huecos) m.rect(x, y, w, h, 0);
   return m;
 }
 /** Dibuja en un lienzo aparte y lo pega al fondo: sirve a la vez de capa de oclusión. */
-function capa(f: Lienzo, id: string, x: number, y: number, w: number, h: number, base: number, dib: (l: Lienzo) => void): Capa {
+export function capa(f: Lienzo, id: string, x: number, y: number, w: number, h: number, base: number, dib: (l: Lienzo) => void): Capa {
   const l = new Lienzo(w, h); dib(l); f.pegar(l, x, y); return { id, lienzo: l, x, y, base };
 }
-function cielo(l: Lienzo, yh: number, semilla: number, t0 = 0.45, t1 = 0.95) {
+export function cielo(l: Lienzo, yh: number, semilla: number, t0 = 0.45, t1 = 0.95, rampa = 'cielo', dia = true) {
   const sx = 40 + (semilla * 37) % 240, sy = yh * 0.3;
-  l.zona(0, 0, W - 1, yh + 16, 'cielo', (x, y) => t0 + (t1 - t0) * Math.min(1, y / yh) + 0.08 * (fbm(x * 0.02, y * 0.05, semilla) - 0.5) + 0.1 * Math.exp(-(((x - sx) / 110) ** 2 + ((y - sy) / 60) ** 2)));
+  l.zona(0, 0, W - 1, yh + 16, rampa, (x, y) => t0 + (t1 - t0) * Math.min(1, y / yh) + 0.08 * (fbm(x * 0.02, y * 0.05, semilla) - 0.5) + 0.1 * Math.exp(-(((x - sx) / 110) ** 2 + ((y - sy) / 60) ** 2)));
+  if (!dia) return;
   // sol velado
   l.zona(sx - 12, sy - 12, sx + 12, sy + 12, 'hueso', (x, y) => { const d = Math.hypot(x - sx, y - sy); return d < 6.5 ? 1 - 0.02 * d : null; });
   // nubes con volumen: masa por ruido, base plana y vientre en sombra
@@ -34,7 +35,7 @@ function cielo(l: Lienzo, yh: number, semilla: number, t0 = 0.45, t1 = 0.95) {
   // pájaros lejanos
   for (let i = 0; i < 4; i++) { const x = r() * W, y = 6 + r() * yh * 0.45; l.fina(x - 1.5, y - 0.5, x, y + 0.5, c('noche', 2)); l.fina(x, y + 0.5, x + 1.5, y - 0.5, c('noche', 2)); }
 }
-function colinas(l: Lienzo, y: number, amp: number, rampa: string, semilla: number, t = 0.45) {
+export function colinas(l: Lienzo, y: number, amp: number, rampa: string, semilla: number, t = 0.45) {
   const r = azar(semilla), f1 = 0.01 + r() * 0.02, f2 = 0.04 + r() * 0.03, p1 = r() * 6, p2 = r() * 6;
   const frondoso = rampa === 'bosque';
   const cima = (x: number) => y - amp * (0.5 + 0.35 * Math.sin(x * f1 + p1) + 0.15 * Math.sin(x * f2 + p2)) - (frondoso ? 2.2 * Math.abs(Math.sin(x * 0.45 + p1)) + 2 * fbm(x * 0.3, 0, semilla) : 1.5 * fbm(x * 0.1, 0, semilla));
@@ -44,18 +45,18 @@ function colinas(l: Lienzo, y: number, amp: number, rampa: string, semilla: numb
     return t + 0.2 - 0.3 * prof + (frondoso ? 0.28 * (fbm(x * 0.35, yy * 0.45, semilla + 5) - 0.5) : 0.14 * (fbm(x * 0.08, yy * 0.2, semilla + 5) - 0.5)) - 0.08 * Math.sin(x * f2);
   });
 }
-function suelo(l: Lienzo, y0: number, rampa: string, semilla: number, t0 = 0.5, t1 = 0.7) {
+export function suelo(l: Lienzo, y0: number, rampa: string, semilla: number, t0 = 0.5, t1 = 0.7) {
   l.zona(0, y0, W - 1, H - 1, rampa, (x, y) => t0 + (t1 - t0) * ((y - y0) / (H - y0)) + 0.16 * (fbm(x * 0.05, y * 0.12, semilla) - 0.5) + 0.06 * (fbm(x * 0.4, y * 0.6, semilla + 3) - 0.5));
   l.motas(0, y0, W, H - y0, 0.06, semilla);
 }
 /** Camino de tierra: polígono con rodadas, piedrecillas y borde irregular. */
-function camino(l: Lienzo, p: number[][], semilla: number, t0 = 0.45, t1 = 0.75) {
+export function camino(l: Lienzo, p: number[][], semilla: number, t0 = 0.45, t1 = 0.75) {
   const ys = p.map((q) => q[1]), ya = Math.min(...ys), yb = Math.max(...ys);
   l.poli(p, 'arena', (x, y) => t0 + (t1 - t0) * ((y - ya) / (yb - ya)) + 0.14 * (fbm(x * 0.07, y * 0.2, semilla) - 0.5) - 0.07 * Math.max(0, Math.sin(x * 0.05 + y * 0.35)) ** 6);
   const r = azar(semilla);
   for (let i = 0; i < 90; i++) { const x = r() * W, y = ya + r() * (yb - ya); if (!l.dentro(p, x, y)) continue; const s = 0.5 + r() * 1.1 * ((y - ya) / (yb - ya) + 0.4); l.bola(x, y, s * 1.3, s * 0.8, r() < 0.5 ? 'piedra' : 'tierra', 0.6, 0.3); }
 }
-function hierbajos(l: Lienzo, x: number, y: number, w: number, h: number, semilla: number, rampa = 'hierba') {
+export function hierbajos(l: Lienzo, x: number, y: number, w: number, h: number, semilla: number, rampa = 'hierba') {
   const r = azar(semilla);
   for (let i = 0; i < (w * h) / 5; i++) {
     const px = x + r() * w, py = y + r() * h, prof = (py - y) / h, alto = 1 + r() * (1.5 + 2.5 * prof), inc = (r() - 0.5) * 2;
@@ -64,7 +65,7 @@ function hierbajos(l: Lienzo, x: number, y: number, w: number, h: number, semill
     if (r() < 0.035) { const col = [c('hueso', 7), c('oro', 6), c('carmin', 5), c('magia', 5)][Math.floor(r() * 4)]; l.bola(px, py - alto, 0.8, 0.8, 'hueso', 0.9, 0.1); l.px(Math.round(px * 2), Math.round((py - alto) * 2), col); l.px(Math.round(px * 2) + 1, Math.round((py - alto) * 2), col); }
   }
 }
-function arbol(l: Lienzo, x: number, y: number, r: number, rampa = 'bosque') {
+export function arbol(l: Lienzo, x: number, y: number, r: number, rampa = 'bosque') {
   const az = azar(Math.round(x * 13 + y * 7 + r));
   l.luz(x - r * 1.3, y - 1.5, r * 2.6, 4, -1, (xx, yy) => ((xx - x - 2) / (r * 1.25)) ** 2 + ((yy - y - 0.5) / 2) ** 2 <= 1);
   l.zona(x - 4, y - r * 1.2, x + 4, y + 0.5, 'cuero', (xx, yy) => { const m = 1.6 + 1.8 * Math.max(0, (yy - y + 4) / 4) ** 2 + 0.3 * Math.sin(yy); return Math.abs(xx - x) > m ? null : 0.55 - 0.22 * ((xx - x) / m) + 0.1 * Math.sin(xx * 3 + yy * 0.7); });
@@ -75,7 +76,7 @@ function arbol(l: Lienzo, x: number, y: number, r: number, rampa = 'bosque') {
   l.matiz(x - r * 1.3, y - r * 2.5, r * 2.6, r * 1.8, (xx, yy) => (l.get(xx, yy) >= R[rampa] && l.get(xx, yy) < R[rampa] + 8 ? 1.6 * (fbm(xx * 0.9, yy * 0.9, Math.round(x)) - 0.5) : 0));
 }
 /** Casa de entramado: muro revocado con vigas vistas, zócalo de piedra y tejado de tejas en hiladas. */
-function casa(l: Lienzo, x: number, y: number, w: number, h: number, pared: string, tejado: string, torcida = 3) {
+export function casa(l: Lienzo, x: number, y: number, w: number, h: number, pared: string, tejado: string, torcida = 3) {
   const s = Math.round(x * 7 + y);
   const muro = [[x + torcida, y], [x + w, y + 2], [x + w - torcida, y + h], [x, y + h]];
   l.poli(muro, pared, (xx, yy) => 0.76 - 0.26 * ((xx - x) / w) - 0.1 * ((yy - y) / h) + 0.2 * (fbm(xx * 0.09, yy * 0.11, s) - 0.5) + 0.07 * (fbm(xx * 0.6, yy * 0.6, s + 1) - 0.5));
@@ -96,7 +97,7 @@ function casa(l: Lienzo, x: number, y: number, w: number, h: number, pared: stri
   // chimenea
   const chx = x + w * 0.72, chy = yT + (y - yT) * 0.62; l.degH(chx, chy - 9, 7, 13, 'teja', 0.6, 0.3); l.rect(chx - 1, chy - 10, 9, 2, c('piedra', 3)); for (let i = 0; i < 3; i++) l.fina(chx, chy - 6 + i * 3, chx + 6.5, chy - 6 + i * 3, c('teja', 1));
 }
-function puerta(l: Lienzo, x: number, y: number, w: number, h: number, rampa = 'madera', abierta = false) {
+export function puerta(l: Lienzo, x: number, y: number, w: number, h: number, rampa = 'madera', abierta = false) {
   l.rect(x - 2, y - 2, w + 4, h + 2, c('cuero', 1)); l.fina(x - 2, y - 2, x + w + 1.5, y - 2, c('cuero', 4)); l.fina(x - 2, y - 2, x - 2, y + h, c('cuero', 3));
   if (abierta) { l.deg(x, y, w, h, 'sombra', 0.1, 0.5); return; }
   const n = Math.max(3, Math.round(w / 5));
@@ -105,7 +106,7 @@ function puerta(l: Lienzo, x: number, y: number, w: number, h: number, rampa = '
   l.bola(x + w - 4, y + h * 0.52, 1.6, 1.6, 'oro', 0.7, 0.35); l.fina(x + w - 4.5, y + h * 0.52 + 2, x + w - 4.5, y + h * 0.52 + 4, c('sombra', 1));
   l.zona(x - 3, y + h, x + w + 2, y + h + 2, 'piedra', (xx) => 0.7 - 0.2 * ((xx - x) / w));
 }
-function ventana(l: Lienzo, x: number, y: number, w: number, h: number, interior = false) {
+export function ventana(l: Lienzo, x: number, y: number, w: number, h: number, interior = false) {
   l.rect(x - 2, y - 2, w + 4, h + 4, c('cuero', 2)); l.fina(x - 2, y - 2, x + w + 1.5, y - 2, c('cuero', 5)); l.fina(x - 2, y - 2, x - 2, y + h + 1.5, c('cuero', 4));
   if (interior) {
     l.zona(x, y, x + w - 1, y + h - 1, 'cielo', (xx, yy) => 0.62 + 0.3 * ((yy - y) / h) + 0.1 * (fbm(xx * 0.2, yy * 0.3, x) - 0.5));
@@ -124,7 +125,7 @@ function ventana(l: Lienzo, x: number, y: number, w: number, h: number, interior
   l.rect(x + w / 2 - 1, y, 2, h, c('cuero', 2)); l.rect(x, y + h / 2 - 1, w, 2, c('cuero', 2)); l.fina(x + w / 2 - 1, y, x + w / 2 - 1, y + h - 0.5, c('cuero', 4)); l.fina(x, y + h / 2 - 1, x + w - 0.5, y + h / 2 - 1, c('cuero', 4));
   if (interior) { l.zona(x - 4, y + h + 2, x + w + 3, y + h + 4, 'madera', (xx) => 0.75 - 0.2 * ((xx - x) / w)); }
 }
-function interior(l: Lienzo, ySuelo: number, pared: string, semilla: number, t0 = 0.55, t1 = 0.35) {
+export function interior(l: Lienzo, ySuelo: number, pared: string, semilla: number, t0 = 0.55, t1 = 0.35) {
   // pared: revoco con manchas, más oscura hacia el techo y los rincones
   l.zona(0, 0, W - 1, ySuelo, pared, (x, y) => t1 + (t0 - t1) * Math.sin((y / ySuelo) * Math.PI * 0.8) * 0.9 + 0.22 * (fbm(x * 0.045, y * 0.07, semilla) - 0.5) + 0.07 * (fbm(x * 0.5, y * 0.5, semilla + 1) - 0.5) - 0.12 * Math.abs((x - 160) / 160) ** 2);
   const viga = (x: number, y: number, w: number, h: number, vert: boolean) => l.zona(x, y, x + w - 1, y + h - 1, 'cuero', (xx, yy) => { const a = vert ? (xx - x) / w : (yy - y) / h, b = vert ? yy : xx; return 0.55 - 0.32 * a + 0.2 * (fbm((vert ? xx : yy) * 1.4, b * 0.08, semilla + 7) - 0.5) - (a > 0.85 ? 0.12 : 0); });
@@ -142,17 +143,17 @@ function interior(l: Lienzo, ySuelo: number, pared: string, semilla: number, t0 
   l.zona(0, ySuelo - 4, W - 1, ySuelo, 'cuero', (x, y) => 0.42 - 0.07 * (y - ySuelo + 4) + 0.1 * (fbm(x * 0.3, y, semilla) - 0.5));
   l.fina(0, ySuelo - 4, W, ySuelo - 4, c('cuero', 5));
 }
-function mesa(l: Lienzo, x: number, y: number, w: number, h: number) {
+export function mesa(l: Lienzo, x: number, y: number, w: number, h: number) {
   l.poli([[x + 4, y], [x + w - 4, y], [x + w, y + 6], [x, y + 6]], 'madera', (xx, yy) => 0.78 - 0.2 * ((xx - x) / w) + 0.14 * (fbm(xx * 0.15, yy * 1.6, x) - 0.5));
   l.zona(x, y + 6, x + w - 1, y + 8.5, 'madera', (xx, yy) => 0.45 - 0.08 * (yy - y - 6) - 0.1 * ((xx - x) / w)); l.fina(x, y + 6, x + w - 0.5, y + 6, c('madera', 7));
   for (const px of [x + 3, x + w - 8]) { l.zona(px, y + 9, px + 4.5, y + h - 1, 'madera', (xx, yy) => 0.5 - 0.25 * ((xx - px) / 5) + 0.1 * (fbm(xx * 2, yy * 0.2, px) - 0.5)); }
   l.matiz(x + 3, y + 9, w - 6, 5, (_x, yy) => -1.5 * (1 - (yy - y - 9) / 5));
 }
-function barril(l: Lienzo, x: number, y: number, w = 16, h = 22) {
+export function barril(l: Lienzo, x: number, y: number, w = 16, h = 22) {
   l.zona(x, y, x + w - 1, y + h - 1, 'madera', (xx, yy) => { const u = (xx - x - w / 2) / (w / 2), v = (yy - y - h / 2) / (h / 2), m = 1 - 0.18 * v * v; if (Math.abs(u) > m) return null; const d = ((u / m + 1) * 3) % 1; return 0.74 - 0.38 * (u + 1) / 2 - (d < 0.12 ? 0.18 : 0) + 0.06 * Math.sin(yy * 2); });
   for (const yy of [y + 4, y + h - 5]) { l.rect(x + 1, yy, w - 2, 1.5, c('metal', 2)); l.fina(x + 1, yy, x + w * 0.4, yy, c('metal', 5)); }
 }
-function estante(l: Lienzo, x: number, y: number, w: number, h: number, semilla: number, rollos = true) {
+export function estante(l: Lienzo, x: number, y: number, w: number, h: number, semilla: number, rollos = true) {
   l.zona(x, y, x + w - 1, y + h - 1, 'cuero', (xx, yy) => 0.22 - 0.1 * ((yy - y) / h) + 0.08 * (fbm(xx * 0.3, yy * 0.3, semilla) - 0.5));
   l.degH(x, y, 2.5, h, 'madera', 0.75, 0.5); l.degH(x + w - 2.5, y, 2.5, h, 'madera', 0.5, 0.3); l.deg(x, y, w, 2.5, 'madera', 0.75, 0.5);
   const r = azar(semilla);
@@ -166,7 +167,7 @@ function estante(l: Lienzo, x: number, y: number, w: number, h: number, semilla:
     l.deg(x, yy, w, 2.5, 'madera', 0.75, 0.45);
   }
 }
-function fuego(l: Lienzo, x: number, y: number, w: number, h: number, semilla: number) {
+export function fuego(l: Lienzo, x: number, y: number, w: number, h: number, semilla: number) {
   for (let Y = Math.round(y * 2); Y < (y + h) * 2; Y++) for (let X = Math.round(x * 2); X < (x + w) * 2; X++) {
     const xx = X / 2, yy = Y / 2, u = (xx - x) / w, v = (y + h - yy) / h, alto = (0.45 + 0.55 * Math.sin(u * Math.PI)) * (0.55 + 0.6 * fbm(xx * 0.35, 0, semilla)) + 0.3 * (fbm(xx * 0.5, yy * 0.4, semilla + 1) - 0.5);
     if (v <= alto) l.px(X, Y, 232 + ((Math.floor((v / Math.max(0.05, alto)) * 5 + fbm(xx * 0.6, yy * 0.6, semilla + 2) * 4) + 64) % 8));
@@ -174,15 +175,15 @@ function fuego(l: Lienzo, x: number, y: number, w: number, h: number, semilla: n
   // leños y brasas
   l.capsula(x + 2, y + h - 1.5, x + w - 3, y + h - 3, 1.6, 'cuero', 0.3, 0.2); l.capsula(x + 4, y + h - 3.5, x + w - 6, y + h - 1, 1.5, 'cuero', 0.25, 0.2);
 }
-function agua(l: Lienzo, p: number[][]) {
+export function agua(l: Lienzo, p: number[][]) {
   const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
   for (let Y = Math.min(...ys) * 2; Y <= Math.max(...ys) * 2; Y++) for (let X = Math.min(...xs) * 2; X <= Math.max(...xs) * 2; X++) { const x = X / 2, y = Y / 2; if (l.dentro(p, x + 0.25, y + 0.25)) l.px(X, Y, 224 + ((Math.floor(x / 3 + Math.sin(y * 0.9) * 2 + y * 0.7 + fbm(x * 0.2, y * 0.6, 3) * 3) % 8) + 8) % 8); }
 }
-function sombraSuelo(l: Lienzo, cx: number, cy: number, rx: number, ry: number) { l.matiz(cx - rx, cy - ry, rx * 2, ry * 2, (x, y) => -2.2 * Math.max(0, 1 - (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2))); }
+export function sombraSuelo(l: Lienzo, cx: number, cy: number, rx: number, ry: number) { l.matiz(cx - rx, cy - ry, rx * 2, ry * 2, (x, y) => -2.2 * Math.max(0, 1 - (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2))); }
 /** Acabado común: viñeta suave en las esquinas (no toca el centro, donde están las capas de oclusión). */
-function acabado(l: Lienzo, fuerza = 2.2) { l.matiz(0, 0, W, H, (x, y) => { const d = Math.hypot((x - 160) / 160, (y - 100) / 100); return d > 1.02 ? -fuerza * Math.min(1, (d - 1.02) / 0.4) : 0; }); }
+export function acabado(l: Lienzo, fuerza = 2.2) { l.matiz(0, 0, W, H, (x, y) => { const d = Math.hypot((x - 160) / 160, (y - 100) / 100); return d > 1.02 ? -fuerza * Math.min(1, (d - 1.02) / 0.4) : 0; }); }
 /** Charco o foco de luz: aclara con caída suave. */
-function foco(l: Lienzo, cx: number, cy: number, rx: number, ry: number, fuerza = 1.6) { l.matiz(cx - rx, cy - ry, rx * 2, ry * 2, (x, y) => fuerza * Math.max(0, 1 - (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2))); }
+export function foco(l: Lienzo, cx: number, cy: number, rx: number, ry: number, fuerza = 1.6) { l.matiz(cx - rx, cy - ry, rx * 2, ry * 2, (x, y) => fuerza * Math.max(0, 1 - (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2))); }
 
 function taller(): Escena {
   const f = new Lienzo(W, H); interior(f, 130, 'calido', 11);
@@ -341,4 +342,5 @@ function encrucijada(): Escena {
   return { fondo: f, mascara: mascara([[0, 128], [200, 126], [226, 110], [262, 110], [240, 126], [320, 124], [320, 199], [0, 199]], [[58, 134, 34, 16]]), capas: [] };
 }
 const con = (f: () => Escena, v = 2.2) => () => { const e = f(); if (v) acabado(e.fondo, v); return e; };
-export const ESCENAS: Record<string, () => Escena> = { taller: con(taller), plaza: con(plaza, 0), taberna: con(taberna, 2.6), molino: con(molino, 0), alcalde: con(alcalde), desvan: con(desvan, 2.6), mojon: con(mojon, 0), encrucijada: con(encrucijada, 0) };
+import { ESCENAS2 } from './fondos2';
+export const ESCENAS: Record<string, () => Escena> = { ...ESCENAS2, taller: con(taller), plaza: con(plaza, 0), taberna: con(taberna, 2.6), molino: con(molino, 0), alcalde: con(alcalde), desvan: con(desvan, 2.6), mojon: con(mojon, 0), encrucijada: con(encrucijada, 0) };

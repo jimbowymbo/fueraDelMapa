@@ -14,7 +14,13 @@
   "alcalde",
   "desvan",
   "mojon",
-  "encrucijada"
+  "encrucijada",
+  "g_posada",
+  "g_puerto",
+  "g_cienaga",
+  "g_enana",
+  "g_elficas",
+  "g_ciudadela"
  ],
  "dialogos": [
   "orsolo",
@@ -42,5 +48,6 @@
   "molinero": 251,
   "alcalde": 254,
   "guardia": 251
- }
+ },
+ "galeria": "g_posada"
 }

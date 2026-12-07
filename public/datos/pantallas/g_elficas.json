@@ -1,0 +1,105 @@
+{
+ "id": "g_elficas",
+ "nombre": "g_elficas.nombre",
+ "fondo": "fondo_elficas",
+ "mascara": "mascara_elficas",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 124,
+  "e0": 0.7,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "inicio": {
+   "x": 160,
+   "y": 160,
+   "dir": "abajo"
+  },
+  "g_enana": {
+   "x": 26,
+   "y": 170,
+   "dir": "der"
+  },
+  "g_ciudadela": {
+   "x": 294,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "anterior",
+   "nombre": "gal.anterior",
+   "rect": [
+    0,
+    110,
+    14,
+    90
+   ],
+   "ir": [
+    16,
+    170
+   ],
+   "cursor": "salir",
+   "dir": "izq",
+   "mirar": [
+    {
+     "decir": "gal.anterior"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "g_enana"
+    }
+   ]
+  },
+  {
+   "id": "siguiente",
+   "nombre": "gal.siguiente",
+   "rect": [
+    306,
+    110,
+    14,
+    90
+   ],
+   "ir": [
+    304,
+    170
+   ],
+   "cursor": "salir",
+   "dir": "der",
+   "mirar": [
+    {
+     "decir": "gal.siguiente"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "g_ciudadela"
+    }
+   ]
+  },
+  {
+   "id": "estanque",
+   "nombre": "g_elficas.p.nombre",
+   "rect": [
+    138,
+    104,
+    46,
+    18
+   ],
+   "ir": [
+    160,
+    128
+   ],
+   "cursor": "mirar",
+   "dir": "arriba",
+   "mirar": [
+    {
+     "decir": "g_elficas.p"
+    }
+   ]
+  }
+ ]
+}

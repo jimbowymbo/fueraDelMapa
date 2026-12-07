@@ -31,6 +31,10 @@ function cmds(l: Cmd[], donde: string) {
     else if ('muerte' in c) txt(c.muerte, donde);
   }
 }
+// Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.
+{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }> };
+  for (const [id, t] of Object.entries(au.temas)) { const tot = t.pistas.map((p) => { if (!au.parches[p.instr]) err.push(`audio ${id}: parche desconocido ${p.instr}`); let n = 0; for (const tok of p.notas.trim().split(/\s+/)) { if (!/^(-|[A-G][#b]?-?\d(\+[A-G][#b]?-?\d)*):\d+$/.test(tok)) err.push(`audio ${id}: nota mal escrita ${tok}`); n += parseInt(tok.split(':')[1]); } return n; }); if (new Set(tot).size > 1) err.push(`audio ${id}: las pistas duran distinto (${tot})`); }
+  for (const p of Object.values(datos.pantallas)) if (p.musica && !au.temas[p.musica]) err.push(`${p.id}: tema musical desconocido ${p.musica}`); }
 function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archivo); const p = PNG.sync.read(readFileSync(f)); const k = p.width / 320; return (x: number, y: number) => p.data[(Math.round(y * k) * p.width + Math.round(x * k)) * 4] > 0; }
 for (const [pid, p] of Object.entries(datos.pantallas)) {
   txt(p.nombre, pid); arte(p.fondo, pid); arte(p.mascara, pid); (p.capas ?? []).forEach((c) => arte(c, pid)); cmds(p.alEntrar ?? [], pid);

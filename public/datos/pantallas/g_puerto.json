@@ -1,0 +1,105 @@
+{
+ "id": "g_puerto",
+ "nombre": "g_puerto.nombre",
+ "fondo": "fondo_puerto",
+ "mascara": "mascara_puerto",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 138,
+  "e0": 0.8,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "inicio": {
+   "x": 110,
+   "y": 160,
+   "dir": "abajo"
+  },
+  "g_posada": {
+   "x": 26,
+   "y": 160,
+   "dir": "der"
+  },
+  "g_cienaga": {
+   "x": 190,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "puntos": [
+  {
+   "id": "anterior",
+   "nombre": "gal.anterior",
+   "rect": [
+    0,
+    110,
+    14,
+    90
+   ],
+   "ir": [
+    16,
+    160
+   ],
+   "cursor": "salir",
+   "dir": "izq",
+   "mirar": [
+    {
+     "decir": "gal.anterior"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "g_posada"
+    }
+   ]
+  },
+  {
+   "id": "siguiente",
+   "nombre": "gal.siguiente",
+   "rect": [
+    306,
+    110,
+    14,
+    90
+   ],
+   "ir": [
+    200,
+    170
+   ],
+   "cursor": "salir",
+   "dir": "der",
+   "mirar": [
+    {
+     "decir": "gal.siguiente"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "g_cienaga"
+    }
+   ]
+  },
+  {
+   "id": "gremio",
+   "nombre": "g_puerto.p.nombre",
+   "rect": [
+    48,
+    62,
+    54,
+    70
+   ],
+   "ir": [
+    74,
+    142
+   ],
+   "cursor": "mirar",
+   "dir": "arriba",
+   "mirar": [
+    {
+     "decir": "g_puerto.p"
+    }
+   ]
+  }
+ ]
+}
