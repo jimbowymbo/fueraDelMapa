@@ -139,6 +139,7 @@ export class Juego {
     const ficha = ++this.ficha;
     if (!(await this.andar(p.ir[0], p.ir[1], instantaneo)) || ficha !== this.ficha) return;
     if (p.dir) this.elio.dir = p.dir;
+    else { const dx = p.rect[0] + p.rect[2] / 2 - this.elio.x, dy = p.rect[1] + p.rect[3] - this.elio.y; this.elio.dir = Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 0.6 ? (dx > 0 ? 'der' : 'izq') : dy < 0 ? 'arriba' : 'abajo'; } // mira hacia lo que toca
     await this.ejecuta(a);
   }
   /** Para el jugador automático y las pruebas: ejecuta una acción por la misma vía que un clic. */
