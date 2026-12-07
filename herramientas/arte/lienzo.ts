@@ -112,6 +112,11 @@ export class Lienzo {
       return ex * ex + ey * ey > r * r ? null : t - contraste * ((ex * 0.7 + ey * 0.5) / r);
     });
   }
+  /** Deforma toda la imagen: inv devuelve, para cada punto de destino, de dónde se toma (coordenadas lógicas). */
+  tuerce(inv: (x: number, y: number) => [number, number]) {
+    const o = this.d.slice();
+    for (let Y = 0; Y < this.ph; Y++) for (let X = 0; X < this.pw; X++) { const [sx, sy] = inv(X / K, Y / K); const SX = Math.max(0, Math.min(this.pw - 1, Math.round(sx * K))), SY = Math.max(0, Math.min(this.ph - 1, Math.round(sy * K))); this.d[Y * this.pw + X] = o[SY * this.pw + SX]; }
+  }
   pegar(o: Lienzo, dx: number, dy: number, espejo = false) {
     const DX = Math.round(dx * K), DY = Math.round(dy * K);
     for (let y = 0; y < o.ph; y++) for (let x = 0; x < o.pw; x++) { const c = o.d[y * o.pw + (espejo ? o.pw - 1 - x : x)]; if (c) this.px(DX + x, DY + y, c); }

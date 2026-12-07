@@ -1,0 +1,86 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "veraD.op.1",
+    "hacer": [
+     {
+      "decir": "veraD.1",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraD.2"
+     },
+     {
+      "decir": "veraD.3",
+      "quien": "vera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "veraD.op.2",
+    "hacer": [
+     {
+      "decir": "veraD.4",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraD.5"
+     },
+     {
+      "decir": "veraD.6",
+      "quien": "vera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "veraD.op.3",
+    "hacer": [
+     {
+      "decir": "veraD.7",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraD.8"
+     },
+     {
+      "decir": "veraD.9",
+      "quien": "vera"
+     }
+    ],
+    "si": "marca",
+    "unaVez": true
+   },
+   {
+    "texto": "veraD.op.4",
+    "hacer": [
+     {
+      "decir": "veraD.10",
+      "quien": "vera"
+     },
+     {
+      "decir": "veraD.11"
+     },
+     {
+      "decir": "veraD.12",
+      "quien": "vera"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "veraD.op.5",
+    "hacer": [
+     {
+      "decir": "veraD.13",
+      "quien": "vera"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

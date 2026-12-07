@@ -343,4 +343,5 @@ function encrucijada(): Escena {
 }
 const con = (f: () => Escena, v = 2.2) => () => { const e = f(); if (v) acabado(e.fondo, v); return e; };
 import { ESCENAS2 } from './fondos2';
-export const ESCENAS: Record<string, () => Escena> = { ...ESCENAS2, taller: con(taller), plaza: con(plaza, 0), taberna: con(taberna, 2.6), molino: con(molino, 0), alcalde: con(alcalde), desvan: con(desvan, 2.6), mojon: con(mojon, 0), encrucijada: con(encrucijada, 0) };
+import { ESCENAS3 } from './fondos3';
+export const ESCENAS: Record<string, () => Escena> = { ...ESCENAS2, ...ESCENAS3, taller: con(taller), plaza: con(plaza, 0), taberna: con(taberna, 2.6), molino: con(molino, 0), alcalde: con(alcalde), desvan: con(desvan, 2.6), mojon: con(mojon, 0), encrucijada: con(encrucijada, 0) };

@@ -1,0 +1,64 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "fulgD.op.1",
+    "hacer": [
+     {
+      "decir": "fulgD.1",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "fulgD.2"
+     },
+     {
+      "decir": "fulgD.3",
+      "quien": "fulgencio"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "fulgD.op.2",
+    "hacer": [
+     {
+      "decir": "fulgD.4",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "fulgD.5"
+     },
+     {
+      "decir": "fulgD.6",
+      "quien": "fulgencio"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "fulgD.op.3",
+    "hacer": [
+     {
+      "decir": "fulgD.7",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "fulgD.8",
+      "quien": "fulgencio"
+     }
+    ]
+   },
+   {
+    "texto": "fulgD.op.4",
+    "hacer": [
+     {
+      "decir": "fulgD.9",
+      "quien": "fulgencio"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "id": "patio",
+ "nombre": "patio.nombre",
+ "fondo": "fondo_patio",
+ "mascara": "mascara_patio",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 134,
+  "e0": 0.7,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "claro": {
+   "x": 14,
+   "y": 176,
+   "dir": "der"
+  },
+  "salon": {
+   "x": 176,
+   "y": 144,
+   "dir": "abajo"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_patio",
+   "entonces": [
+    {
+     "set": "vista_patio"
+    },
+    {
+     "decir": "patio.6"
+    }
+   ]
+  }
+ ],
+ "actores": [
+  {
+   "id": "cochero",
+   "arte": "pnj_cochero",
+   "x": 208,
+   "y": 176,
+   "color": 251
+  }
+ ],
+ "puntos": [
+  {
+   "id": "cochero",
+   "nombre": "patio.cochero.nombre",
+   "rect": [
+    197,
+    132,
+    22,
+    46
+   ],
+   "ir": [
+    186,
+    180
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "patio.7"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "cochero"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "diligencia",
+   "nombre": "patio.diligencia.nombre",
+   "rect": [
+    224,
+    96,
+    86,
+    70
+   ],
+   "ir": [
+    232,
+    182
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "patio.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "patio.9",
+     "quien": "cochero"
+    }
+   ],
+   "con": {
+    "etiqueta": [
+     {
+      "decir": "patio.10"
+     }
+    ],
+    "etiqueta_escrita": [
+     {
+      "si": "etiquetado",
+      "entonces": [
+       {
+        "decir": "patio.11"
+       }
+      ],
+      "sino": [
+       {
+        "quitar": "etiqueta_escrita"
+       },
+       {
+        "set": "etiquetado"
+       },
+       {
+        "decir": "patio.12"
+       },
+       {
+        "decir": "patio.13",
+        "quien": "cochero"
+       }
+      ]
+     }
+    ],
+    "cuerda": [
+     {
+      "si": "etiquetado",
+      "entonces": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "patio.1"
+       },
+       {
+        "decir": "patio.2",
+        "quien": "cochero"
+       },
+       {
+        "decir": "patio.3"
+       },
+       {
+        "decir": "patio.4",
+        "quien": "cochero"
+       },
+       {
+        "decir": "patio.5",
+        "quien": "fulgencio"
+       },
+       {
+        "sonido": "rueda"
+       },
+       {
+        "fin": true
+       }
+      ],
+      "sino": [
+       {
+        "decir": "patio.14"
+       }
+      ]
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "patio.15",
+      "quien": "cochero"
+     }
+    ],
+    "contrato": [
+     {
+      "decir": "patio.16",
+      "quien": "cochero"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "puerta",
+   "nombre": "patio.puerta.nombre",
+   "rect": [
+    160,
+    84,
+    28,
+    48
+   ],
+   "ir": [
+    176,
+    140
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "patio.17"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "puerta"
+    },
+    {
+     "ir": "salon"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "rotulo",
+   "nombre": "patio.rotulo.nombre",
+   "rect": [
+    122,
+    70,
+    30,
+    26
+   ],
+   "ir": [
+    150,
+    142
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "patio.18"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "abrevadero",
+   "nombre": "patio.abrevadero.nombre",
+   "rect": [
+    18,
+    156,
+    46,
+    22
+   ],
+   "ir": [
+    70,
+    180
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "patio.19"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "paso_oeste",
+   "nombre": "patio.paso_oeste.nombre",
+   "rect": [
+    0,
+    140,
+    12,
+    58
+   ],
+   "ir": [
+    8,
+    176
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "patio.20"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "claro"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

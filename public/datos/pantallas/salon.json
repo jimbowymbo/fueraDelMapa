@@ -1,0 +1,273 @@
+{
+ "id": "salon",
+ "nombre": "salon.nombre",
+ "fondo": "fondo_posada",
+ "mascara": "mascara_posada",
+ "musica": "nadaquever",
+ "escala": {
+  "y0": 134,
+  "e0": 0.95,
+  "y1": 198,
+  "e1": 1.2
+ },
+ "entradas": {
+  "patio": {
+   "x": 20,
+   "y": 164,
+   "dir": "der"
+  },
+  "bodega": {
+   "x": 286,
+   "y": 158,
+   "dir": "izq"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_salon",
+   "entonces": [
+    {
+     "set": "vista_salon"
+    },
+    {
+     "decir": "salon.5"
+    }
+   ]
+  }
+ ],
+ "actores": [
+  {
+   "id": "vera",
+   "arte": "pnj_vera",
+   "x": 96,
+   "y": 150,
+   "color": 253
+  },
+  {
+   "id": "posadero",
+   "arte": "pnj_posadero",
+   "x": 226,
+   "y": 146,
+   "color": 254
+  }
+ ],
+ "puntos": [
+  {
+   "id": "vera",
+   "nombre": "salon.vera.nombre",
+   "rect": [
+    85,
+    102,
+    22,
+    50
+   ],
+   "ir": [
+    112,
+    160
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "salon.6"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "vera"
+    }
+   ],
+   "con": {
+    "fulgencio": [
+     {
+      "decir": "salon.7",
+      "quien": "vera"
+     },
+     {
+      "decir": "salon.8"
+     }
+    ],
+    "mapa_sellado": [
+     {
+      "decir": "salon.9",
+      "quien": "vera"
+     }
+    ],
+    "dado": [
+     {
+      "decir": "salon.10",
+      "quien": "vera"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "posadero",
+   "nombre": "salon.posadero.nombre",
+   "rect": [
+    214,
+    96,
+    26,
+    52
+   ],
+   "ir": [
+    204,
+    158
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "salon.11"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "posadero"
+    }
+   ],
+   "con": {
+    "dado": [
+     {
+      "si": "bodega_abierta",
+      "entonces": [
+       {
+        "decir": "salon.12",
+        "quien": "posadero"
+       }
+      ],
+      "sino": [
+       {
+        "sonido": "dado"
+       },
+       {
+        "decir": "salon.1"
+       },
+       {
+        "decir": "salon.2",
+        "quien": "posadero"
+       },
+       {
+        "decir": "salon.3"
+       },
+       {
+        "decir": "salon.4",
+        "quien": "posadero"
+       },
+       {
+        "set": "bodega_abierta"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "chimenea",
+   "nombre": "salon.chimenea.nombre",
+   "rect": [
+    22,
+    78,
+    56,
+    50
+   ],
+   "ir": [
+    60,
+    150
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "salon.13"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "mesa",
+   "nombre": "salon.mesa.nombre",
+   "rect": [
+    104,
+    100,
+    98,
+    34
+   ],
+   "ir": [
+    150,
+    146
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "salon.14"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "puerta_bodega",
+   "nombre": "salon.puerta_bodega.nombre",
+   "rect": [
+    284,
+    82,
+    28,
+    50
+   ],
+   "ir": [
+    288,
+    156
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "salon.15"
+    }
+   ],
+   "usar": [
+    {
+     "si": "bodega_abierta",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "bodega"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "salon.16"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "salida",
+   "nombre": "salon.salida.nombre",
+   "rect": [
+    0,
+    110,
+    12,
+    90
+   ],
+   "ir": [
+    10,
+    164
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "salon.17"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "patio"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

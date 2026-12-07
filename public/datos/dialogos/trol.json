@@ -1,0 +1,98 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "trolD.op.1",
+    "hacer": [
+     {
+      "decir": "trolD.1",
+      "quien": "trol"
+     },
+     {
+      "decir": "trolD.2"
+     },
+     {
+      "decir": "trolD.3",
+      "quien": "trol"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "trolD.op.2",
+    "hacer": [
+     {
+      "decir": "trolD.4",
+      "quien": "trol"
+     },
+     {
+      "decir": "trolD.5"
+     },
+     {
+      "decir": "trolD.6",
+      "quien": "trol"
+     }
+    ],
+    "si": "!trol_pagado"
+   },
+   {
+    "texto": "trolD.op.3",
+    "hacer": [
+     {
+      "sonido": "dado"
+     },
+     {
+      "decir": "puente.1"
+     },
+     {
+      "decir": "puente.2",
+      "quien": "trol"
+     },
+     {
+      "decir": "puente.3",
+      "quien": "trol"
+     },
+     {
+      "set": "trol_pagado"
+     }
+    ],
+    "ir": "fin",
+    "si": "clausula_vista&tiene:dado&!trol_pagado"
+   },
+   {
+    "texto": "trolD.op.4",
+    "hacer": [
+     {
+      "decir": "trolD.7",
+      "quien": "trol"
+     },
+     {
+      "decir": "trolD.8"
+     }
+    ],
+    "si": "clausula_vista&!tiene:dado&!trol_pagado"
+   },
+   {
+    "texto": "trolD.op.5",
+    "hacer": [
+     {
+      "decir": "trolD.9",
+      "quien": "trol"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "trolD.op.6",
+    "hacer": [
+     {
+      "decir": "trolD.10",
+      "quien": "trol"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

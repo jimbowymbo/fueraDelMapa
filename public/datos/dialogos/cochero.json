@@ -1,0 +1,52 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "cochD.op.1",
+    "hacer": [
+     {
+      "decir": "cochD.1",
+      "quien": "cochero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "cochD.op.2",
+    "hacer": [
+     {
+      "decir": "cochD.2",
+      "quien": "cochero"
+     },
+     {
+      "decir": "cochD.3"
+     },
+     {
+      "decir": "cochD.4",
+      "quien": "cochero"
+     }
+    ]
+   },
+   {
+    "texto": "cochD.op.3",
+    "hacer": [
+     {
+      "decir": "cochD.5",
+      "quien": "cochero"
+     }
+    ]
+   },
+   {
+    "texto": "cochD.op.4",
+    "hacer": [
+     {
+      "decir": "cochD.6",
+      "quien": "cochero"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

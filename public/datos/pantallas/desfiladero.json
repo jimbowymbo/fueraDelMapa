@@ -1,0 +1,401 @@
+{
+ "id": "desfiladero",
+ "nombre": "desfiladero.nombre",
+ "fondo": "fondo_desfiladero",
+ "mascara": "mascara_desfiladero",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 118,
+  "e0": 0.5,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "campamento": {
+   "x": 180,
+   "y": 186,
+   "dir": "arriba"
+  },
+  "claro": {
+   "x": 182,
+   "y": 128,
+   "dir": "abajo"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_desfiladero",
+   "entonces": [
+    {
+     "set": "vista_desfiladero"
+    },
+    {
+     "decir": "desfiladero.6"
+    },
+    {
+     "decir": "desfiladero.7"
+    }
+   ]
+  }
+ ],
+ "actores": [
+  {
+   "id": "gargola",
+   "arte": "pnj_gargola",
+   "x": 94,
+   "y": 80,
+   "color": 255,
+   "base": 500
+  },
+  {
+   "id": "gargola2",
+   "arte": "pnj_gargola",
+   "x": 226,
+   "y": 64,
+   "color": 255,
+   "base": 500
+  }
+ ],
+ "puntos": [
+  {
+   "id": "gargola",
+   "nombre": "desfiladero.gargola.nombre",
+   "rect": [
+    80,
+    44,
+    30,
+    38
+   ],
+   "ir": [
+    150,
+    150
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "gargolas_vencidas",
+     "entonces": [
+      {
+       "decir": "desfiladero.8"
+      }
+     ],
+     "sino": [
+      {
+       "muerte": "desfiladero.muerte"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "gargolas_vencidas",
+     "entonces": [
+      {
+       "decir": "desfiladero.9"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "desfiladero.10"
+      },
+      {
+       "decir": "desfiladero.11",
+       "quien": "gargola"
+      },
+      {
+       "decir": "desfiladero.12"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "escudo": [
+     {
+      "si": "gargolas_vencidas",
+      "entonces": [
+       {
+        "decir": "desfiladero.13"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "desfiladero.1"
+       },
+       {
+        "decir": "desfiladero.2",
+        "quien": "gargola"
+       },
+       {
+        "decir": "desfiladero.3",
+        "quien": "gargola"
+       },
+       {
+        "decir": "desfiladero.4",
+        "quien": "gargola2"
+       },
+       {
+        "sonido": "sello"
+       },
+       {
+        "set": "gargolas_vencidas"
+       },
+       {
+        "decir": "desfiladero.5"
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "si": "gargolas_vencidas",
+      "entonces": [
+       {
+        "decir": "desfiladero.14"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "desfiladero.15"
+       }
+      ]
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "desfiladero.16"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "gargola2",
+   "nombre": "desfiladero.gargola2.nombre",
+   "rect": [
+    212,
+    28,
+    30,
+    38
+   ],
+   "ir": [
+    200,
+    150
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "si": "gargolas_vencidas",
+     "entonces": [
+      {
+       "decir": "desfiladero.17"
+      }
+     ],
+     "sino": [
+      {
+       "muerte": "desfiladero.muerte"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "gargolas_vencidas",
+     "entonces": [
+      {
+       "decir": "desfiladero.18"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "desfiladero.19"
+      },
+      {
+       "decir": "desfiladero.20",
+       "quien": "gargola"
+      },
+      {
+       "decir": "desfiladero.21"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "escudo": [
+     {
+      "si": "gargolas_vencidas",
+      "entonces": [
+       {
+        "decir": "desfiladero.22"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "desfiladero.1"
+       },
+       {
+        "decir": "desfiladero.2",
+        "quien": "gargola"
+       },
+       {
+        "decir": "desfiladero.3",
+        "quien": "gargola"
+       },
+       {
+        "decir": "desfiladero.4",
+        "quien": "gargola2"
+       },
+       {
+        "sonido": "sello"
+       },
+       {
+        "set": "gargolas_vencidas"
+       },
+       {
+        "decir": "desfiladero.5"
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "si": "gargolas_vencidas",
+      "entonces": [
+       {
+        "decir": "desfiladero.23"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "desfiladero.24"
+       }
+      ]
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "desfiladero.25"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "archivador",
+   "nombre": "desfiladero.archivador.nombre",
+   "rect": [
+    12,
+    146,
+    36,
+    52
+   ],
+   "ir": [
+    112,
+    190
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desfiladero.26"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "desfiladero.27"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "papeles",
+   "nombre": "desfiladero.papeles.nombre",
+   "rect": [
+    120,
+    150,
+    120,
+    40
+   ],
+   "ir": [
+    180,
+    172
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desfiladero.28"
+    }
+   ],
+   "dir": "abajo"
+  },
+  {
+   "id": "paso_norte",
+   "nombre": "desfiladero.paso_norte.nombre",
+   "rect": [
+    164,
+    64,
+    36,
+    58
+   ],
+   "ir": [
+    182,
+    126
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "desfiladero.29"
+    }
+   ],
+   "usar": [
+    {
+     "si": "gargolas_vencidas",
+     "entonces": [
+      {
+       "ir": "claro"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "desfiladero.30"
+      },
+      {
+       "muerte": "desfiladero.muerte"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "paso_sur",
+   "nombre": "desfiladero.paso_sur.nombre",
+   "rect": [
+    100,
+    188,
+    160,
+    12
+   ],
+   "ir": [
+    180,
+    192
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "desfiladero.31"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "campamento"
+    }
+   ],
+   "dir": "abajo"
+  }
+ ]
+}

@@ -5,7 +5,7 @@ import { type Escena, mascara, cielo, colinas, interior, mesa, barril, fuego, ag
 const c = (r: string, i: number) => R[r] + i;
 const W = 320, H = 200;
 /** Sillares: muro de piedra con hiladas, juntas y variación por bloque. */
-function sillares(l: Lienzo, x0: number, y0: number, x1: number, y1: number, rampa: string, semilla: number, t = 0.55, alto = 9, ancho = 18, dentro?: (x: number, y: number) => boolean) {
+export function sillares(l: Lienzo, x0: number, y0: number, x1: number, y1: number, rampa: string, semilla: number, t = 0.55, alto = 9, ancho = 18, dentro?: (x: number, y: number) => boolean) {
   l.zona(x0, y0, x1, y1, rampa, (x, y) => {
     if (dentro && !dentro(x, y)) return null;
     const fila = Math.floor(y / alto), u = (x + (fila % 2) * ancho * 0.5) / ancho, col = Math.floor(u), fx = u - col, fy = y / alto - fila;
@@ -13,17 +13,17 @@ function sillares(l: Lienzo, x0: number, y0: number, x1: number, y1: number, ram
   });
 }
 /** Columna cilíndrica con basa y capitel. */
-function columna(l: Lienzo, x: number, y0: number, y1: number, r: number, rampa: string, estrias = true) {
+export function columna(l: Lienzo, x: number, y0: number, y1: number, r: number, rampa: string, estrias = true) {
   l.zona(x - r, y0, x + r, y1, rampa, (xx, yy) => { const u = (xx - x) / r; if (Math.abs(u) > 1) return null; return 0.72 - 0.42 * (u * 0.5 + 0.5) + (estrias ? 0.07 * Math.sin(u * 9) : 0) + 0.1 * (fbm(xx * 0.4, yy * 0.15, x) - 0.5); });
   for (const [yy, h, e] of [[y0, 5, 1.35], [y1 - 5, 6, 1.45]]) l.zona(x - r * e, yy, x + r * e, yy + h - 1, rampa, (xx, y2) => 0.78 - 0.4 * ((xx - x) / (r * e) * 0.5 + 0.5) - 0.06 * (y2 - yy));
 }
-function antorcha(l: Lienzo, x: number, y: number, s = 1) {
+export function antorcha(l: Lienzo, x: number, y: number, s = 1) {
   l.capsula(x, y, x, y + 9 * s, 0.9 * s, 'cuero', 0.4, 0.3); l.zona(x - 2 * s, y - 1, x + 2 * s, y + 1, 'metal', (xx) => 0.5 - 0.2 * ((xx - x) / 2));
   fuego(l, x - 2.5 * s, y - 8 * s, 5 * s, 7.5 * s, Math.round(x * 3 + y));
 }
-function estrellas(l: Lienzo, yMax: number, semilla: number, n = 150) { const r = azar(semilla); for (let i = 0; i < n; i++) { const X = Math.floor(r() * W * 2), Y = Math.floor(r() * yMax * 2), b = r(); l.px(X, Y, c('hueso', 3 + Math.floor(b * 5))); if (b > 0.93) { l.px(X + 1, Y, c('hueso', 5)); l.px(X - 1, Y, c('hueso', 5)); l.px(X, Y + 1, c('hueso', 5)); l.px(X, Y - 1, c('hueso', 5)); } } }
+export function estrellas(l: Lienzo, yMax: number, semilla: number, n = 150) { const r = azar(semilla); for (let i = 0; i < n; i++) { const X = Math.floor(r() * W * 2), Y = Math.floor(r() * yMax * 2), b = r(); l.px(X, Y, c('hueso', 3 + Math.floor(b * 5))); if (b > 0.93) { l.px(X + 1, Y, c('hueso', 5)); l.px(X - 1, Y, c('hueso', 5)); l.px(X, Y + 1, c('hueso', 5)); l.px(X, Y - 1, c('hueso', 5)); } } }
 /** Árbol muerto y retorcido en silueta. */
-function arbolSeco(l: Lienzo, x: number, y: number, h: number, rampa: string, t: number, semilla: number) {
+export function arbolSeco(l: Lienzo, x: number, y: number, h: number, rampa: string, t: number, semilla: number) {
   const r = azar(semilla), rama = (x0: number, y0: number, an: number, len: number, g: number, n: number) => {
     const x1 = x0 + Math.cos(an) * len, y1 = y0 + Math.sin(an) * len; l.capsula(x0, y0, x1, y1, g, rampa, t, 0.22);
     if (n > 0) { rama(x1, y1, an - 0.35 - r() * 0.5, len * (0.6 + r() * 0.2), g * 0.62, n - 1); rama(x1, y1, an + 0.3 + r() * 0.5, len * (0.55 + r() * 0.2), g * 0.62, n - 1); }
@@ -48,6 +48,7 @@ function posada(): Escena {
   // escalera al piso de arriba
   for (let i = 0; i < 9; i++) { const x = 236 + i * 9, y = 120 - i * 10; f.zona(x, y, 319, y + 10, 'madera', (xx, yy) => (yy - y < 2.5 ? 0.78 - 0.2 * ((xx - x) / 80) : 0.42 - 0.012 * (xx - x) + 0.08 * (fbm(xx * 0.2, yy * 1.4, i) - 0.5))); }
   f.linea(232, 100, 316, 6, c('cuero', 2), 1.5); for (let i = 0; i < 9; i++) f.capsula(238 + i * 9, 116 - i * 10, 238 + i * 9, 95 - i * 10, 0.8, 'madera', 0.6, 0.3);
+  f.zona(286, 84, 310, 128, 'cuero', (x, y) => (y > 92 || Math.hypot(x - 298, y - 92) < 12 ? 0.34 - 0.12 * ((x - 286) / 24) + 0.1 * Math.sin((x - 286) * 1.3) : null)); f.bola(291, 110, 1.4, 1.4, 'metal', 0.6, 0.3); f.zona(284, 82, 312, 128, 'sombra', (x, y) => { const d = y > 92 ? Math.abs(x - 298) : Math.hypot(x - 298, y - 92); return d >= 12 && d < 14 ? 0.2 : null; }); // puerta de la bodega
   // estante de barriles y cornamenta de madera tallada
   for (let i = 0; i < 4; i++) barril(f, 168 + i * 16, 34, 14, 22); f.zona(164, 56, 234, 59, 'madera', (x) => 0.75 - 0.2 * ((x - 164) / 70));
   for (let i = 0; i < 3; i++) barril(f, 176 + i * 17, 100, 15, 26);

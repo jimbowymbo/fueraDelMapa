@@ -76,6 +76,29 @@ export const ICONOS: Record<string, D> = {
   dado: (l) => dado(l, 2.4, 2.2, 1.02),
   bota: (l) => bota(l, 1.4, 1.2, 1),
   cuerda: (l) => { for (let i = 3; i >= 0; i--) l.zona(1.5, 2 + i * 2.6, 14.5, 9 + i * 2.6, 'arena', (x, y) => { const cy = 5 + i * 2.6, u = (x - 8) / 6, v = (y - cy) / 2.6, d = u * u + v * v; return d > 1 || d < 0.3 ? null : 0.75 - 0.25 * u - 0.12 * i + 0.14 * Math.sin((Math.atan2(v, u) * 9)); }); l.capsula(13, 12.5, 14.6, 15, 0.9, 'arena', 0.6, 0.3); },
+  impreso: (l) => hojaPapel(l, 4, false),
+  impreso_relleno: (l) => hojaPapel(l, 4, true),
+  mochila: (l) => { l.zona(2, 3, 14, 15, 'oliva', (x, y) => { const u = (x - 8) / 5.6, v = (y - 9) / 6; return u * u * u * u + v * v * v * v > 1 ? null : 0.62 - 0.26 * u - 0.1 * v + 0.1 * (fbm(x, y, 3) - 0.5); }); l.zona(3.4, 3, 12.6, 7.6, 'oliva', (x, y) => (y < 3.6 + 4 * (1 - ((x - 8) / 4.8) ** 2) ? 0.78 - 0.2 * ((x - 3) / 10) : null)); l.zona(5, 9.6, 11, 13.6, 'oliva', (x) => 0.4 - 0.1 * ((x - 5) / 6)); l.capsula(8, 6.4, 8, 8.4, 0.6, 'cuero', 0.5, 0.2); l.bola(8, 8.8, 0.9, 0.9, 'oro', 0.8, 0.2); l.capsula(4.6, 1.6, 11.4, 1.6, 0.8, 'cuero', 0.4, 0.2); },
+  contrato: (l) => { rollo(l, 3, 4, 13, 4, 1.6); l.zona(3.4, 4.6, 12.6, 14, 'papel', (x, y) => 0.92 - 0.1 * ((x - 3) / 10) - 0.05 * (y - 5)); for (let i = 0; i < 4; i++) l.fina(4.6, 7 + i * 1.6, 11.4 - (i % 2), 7 + i * 1.6, c('cuero', 2)); l.bola(10.4, 12.6, 1.7, 1.7, 'oro', 0.75, 0.35); l.fina(5, 12.8, 8, 12.2, c('noche', 1)); },
+  escudo: (l) => { const p = [[2.5, 2], [13.5, 2], [13.5, 8], [8, 15], [2.5, 8]]; l.poli(p, 'oro', (x) => 0.7 - 0.03 * (x - 2)); l.poli([[3.8, 3.2], [12.2, 3.2], [12.2, 7.6], [8, 13.2], [3.8, 7.6]], 'metal', (x, y) => 0.95 - 0.35 * Math.abs(((x - 3.8) + (y - 3.2)) / 12 - 0.5) * 2 + ((x - y > 1.6 && x - y < 3.4) ? 0.2 : 0)); brillo(l, 5, 4.4, 3); brillo(l, 5, 5, 2); },
+  sello: (l) => selloD(l, 3, 2, 1, false),
+  sello_entintado: (l) => { selloD(l, 3, 2, 1, true); l.bola(4.4, 14.6, 0.8, 0.6, 'noche', 0.2, 0.1); },
+  fulgencio: (l) => { l.zona(4.4, 12, 11.6, 14.6, 'piedra', (x) => 0.5 - 0.2 * ((x - 4.4) / 7)); l.zona(5.6, 5.6, 10.4, 12, 'piedra', (x, y) => 0.66 - 0.3 * ((x - 5.6) / 4.8) + 0.06 * Math.sin(y * 3)); l.bola(8, 3.8, 2.3, 2.5, 'piedra', 0.7, 0.3); l.capsula(10.4, 6.6, 12.6, 4, 0.8, 'piedra', 0.55, 0.3); l.capsula(5.6, 6.6, 4.4, 10, 0.8, 'piedra', 0.6, 0.3); l.px(15, 7, 1); l.px(17, 7, 1); l.fina(7, 5.2, 9, 5.2, c('piedra', 1)); },
+  etiqueta: (l) => etiquetaD(l, false),
+  etiqueta_escrita: (l) => etiquetaD(l, true),
+};
+const selloD = (l: Lienzo, ox: number, oy: number, s: number, tinta: boolean) => {
+  l.bola(ox + 5 * s, oy + 2.4 * s, 2.6 * s, 2.2 * s, 'madera', 0.75, 0.35); l.capsula(ox + 5 * s, oy + 4 * s, ox + 5 * s, oy + 8 * s, 1.3 * s, 'madera', 0.6, 0.35);
+  l.zona(ox + 0.6 * s, oy + 8.4 * s, ox + 9.4 * s, oy + 11 * s, 'metal', (x, y) => 0.6 - 0.3 * ((x - ox) / (10 * s)) - 0.1 * ((y - oy - 8.4 * s) / (2.6 * s)));
+  l.zona(ox + 0.6 * s, oy + 11 * s, ox + 9.4 * s, oy + 12 * s, tinta ? 'noche' : 'carmin', () => (tinta ? 0.2 : 0.45));
+};
+const hojaPapel = (l: Lienzo, lineas: number, relleno: boolean) => {
+  l.zona(2.5, 1.5, 13.5, 14.5, 'papel', (x, y) => 0.95 - 0.12 * ((x - 2.5) / 11) - 0.06 * ((y - 1.5) / 13)); l.zona(4, 3, 12, 4.4, 'tela', () => 0.5);
+  for (let i = 0; i < lineas; i++) { l.fina(4, 6.4 + i * 1.8, 6.4, 6.4 + i * 1.8, c('cuero', 2)); if (relleno) l.fina(7.2, 6.4 + i * 1.8, 11.6 - (i % 2), 6.2 + i * 1.8, c('noche', 1)); else l.fina(7.2, 6.8 + i * 1.8, 12, 6.8 + i * 1.8, c('papel', 3)); }
+};
+const etiquetaD = (l: Lienzo, escrita: boolean) => {
+  l.poli([[5, 5], [13.5, 5], [13.5, 13], [5, 13], [2, 9]], 'arena', (x, y) => 0.8 - 0.15 * ((x - 2) / 12) - 0.06 * ((y - 5) / 8)); l.elipse(4.6, 9, 0.8, 0.8, c('sombra', 1)); l.fina(4.6, 9, 1.4, 3, c('arena', 3)); l.fina(1.4, 3, 6, 1.6, c('arena', 3));
+  if (escrita) for (let i = 0; i < 3; i++) l.fina(6.4, 7 + i * 2, 12 - i, 6.8 + i * 2, c('noche', 1));
 };
 const flecha = (l: Lienzo, n = 11) => { l.poliC([[0.5, 0.5], [0.5, n], [3.2, n - 2.6], [5.2, n + 1.6], [6.8, n + 0.8], [4.9, n - 3], [8.4, n - 3]], UI.blanco); };
 const punta: D = (l) => flecha(l, 7);
@@ -103,6 +126,7 @@ export const ESCENA: Record<string, [number, number, D]> = {
   e_bota: [10, 10, (l) => bota(l, -0.6, 0, 0.74)],
   e_tampon: [9, 7, (l) => { l.zona(0, 4, 8.5, 6.6, 'madera', (x, y) => 0.5 - 0.2 * (x / 9) - 0.1 * (y - 4)); l.zona(0.5, 6, 8, 6.6, 'carmin', () => 0.4); l.capsula(4.4, 1.4, 4.4, 4, 1.1, 'madera', 0.7, 0.35); l.bola(4.4, 1.3, 2, 1.3, 'madera', 0.78, 0.35); }],
   e_caja: [16, 11, (l) => caja(l, 0, 0, 16, 11)],
+  e_sello: [8, 9, (l) => { selloD(l, 0.4, 0, 0.68, false); l.contorno(c('sombra', 0)); }],
   e_barrera_cerrada: [76, 8, (l) => { l.zona(4, 2, 75, 5.6, 'hueso', (x, y) => 0.95 - 0.5 * ((y - 2) / 3.6)); l.zona(4, 2, 75, 5.6, 'carmin', (x, y) => (Math.floor((x + (y - 2)) / 8) % 2 ? 0.75 - 0.45 * ((y - 2) / 3.6) : null)); l.bola(75, 3.8, 1, 1.8, 'hueso', 0.7, 0.3); l.zona(0, 0, 4, 7.6, 'madera', (x) => 0.7 - 0.3 * (x / 4)); l.bola(2, 3.8, 1, 1, 'metal', 0.6, 0.3); }],
   e_barrera_abierta: [8, 60, (l) => { l.zona(2, 0, 5.6, 56, 'hueso', (x) => 0.95 - 0.5 * ((x - 2) / 3.6)); l.zona(2, 0, 5.6, 56, 'carmin', (x, y) => (Math.floor((y + (x - 2)) / 8) % 2 ? 0.75 - 0.45 * ((x - 2) / 3.6) : null)); l.zona(0, 56, 7.6, 59.6, 'madera', (x) => 0.7 - 0.3 * (x / 8)); l.bola(3.8, 58, 1, 1, 'metal', 0.6, 0.3); }],
 };

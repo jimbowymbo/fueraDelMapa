@@ -1,0 +1,318 @@
+{
+ "id": "claro",
+ "nombre": "claro.nombre",
+ "fondo": "fondo_claro",
+ "mascara": "mascara_claro",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 146,
+  "e0": 0.78,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "desfiladero": {
+   "x": 14,
+   "y": 172,
+   "dir": "der"
+  },
+  "patio": {
+   "x": 304,
+   "y": 170,
+   "dir": "izq"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_claro",
+   "entonces": [
+    {
+     "set": "vista_claro"
+    },
+    {
+     "decir": "claro.6"
+    },
+    {
+     "decir": "claro.7"
+    }
+   ]
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "e_estatua",
+   "x": 151,
+   "y": 80,
+   "si": "!fulgencio_reducido",
+   "base": 150
+  }
+ ],
+ "puntos": [
+  {
+   "id": "estatua",
+   "nombre": "claro.estatua.nombre",
+   "rect": [
+    150,
+    78,
+    28,
+    50
+   ],
+   "ir": [
+    164,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "claro.8"
+    },
+    {
+     "decir": "claro.9"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "claro.10"
+    }
+   ],
+   "con": {
+    "sello": [
+     {
+      "decir": "claro.11"
+     }
+    ],
+    "sello_entintado": [
+     {
+      "anim": "coger"
+     },
+     {
+      "sonido": "sello"
+     },
+     {
+      "decir": "claro.1"
+     },
+     {
+      "set": "fulgencio_reducido"
+     },
+     {
+      "quitar": "sello_entintado"
+     },
+     {
+      "dar": "sello"
+     },
+     {
+      "dar": "fulgencio"
+     },
+     {
+      "decir": "claro.2"
+     },
+     {
+      "decir": "claro.3"
+     },
+     {
+      "decir": "claro.4"
+     },
+     {
+      "decir": "claro.5"
+     },
+     {
+      "set": "marca"
+     }
+    ],
+    "contrato": [
+     {
+      "decir": "claro.12"
+     }
+    ],
+    "cuerda": [
+     {
+      "decir": "claro.13"
+     }
+    ],
+    "mochila": [
+     {
+      "decir": "claro.14"
+     }
+    ]
+   },
+   "dir": "arriba",
+   "si": "!fulgencio_reducido"
+  },
+  {
+   "id": "pedestal",
+   "nombre": "claro.pedestal.nombre",
+   "rect": [
+    140,
+    122,
+    48,
+    26
+   ],
+   "ir": [
+    164,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "claro.15"
+    }
+   ],
+   "dir": "arriba",
+   "si": "fulgencio_reducido"
+  },
+  {
+   "id": "sello",
+   "nombre": "claro.sello.nombre",
+   "rect": [
+    206,
+    166,
+    12,
+    12
+   ],
+   "ir": [
+    204,
+    178
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "claro.16"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "sello"
+    },
+    {
+     "set": "sello_cogido"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "claro.17"
+    }
+   ],
+   "dir": "der",
+   "si": "!sello_cogido",
+   "sprite": {
+    "arte": "e_sello",
+    "x": 208,
+    "y": 168,
+    "base": 178
+   }
+  },
+  {
+   "id": "compania",
+   "nombre": "claro.compania.nombre",
+   "rect": [
+    26,
+    92,
+    76,
+    52
+   ],
+   "ir": [
+    70,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "claro.18"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "claro.19"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "compania2",
+   "nombre": "claro.compania2.nombre",
+   "rect": [
+    236,
+    96,
+    64,
+    58
+   ],
+   "ir": [
+    250,
+    166
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "claro.20"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "paso_este",
+   "nombre": "claro.paso_este.nombre",
+   "rect": [
+    308,
+    130,
+    12,
+    60
+   ],
+   "ir": [
+    306,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "claro.21"
+    }
+   ],
+   "usar": [
+    {
+     "si": "fulgencio_reducido",
+     "entonces": [
+      {
+       "ir": "patio"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "claro.22"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "paso_oeste",
+   "nombre": "claro.paso_oeste.nombre",
+   "rect": [
+    0,
+    136,
+    12,
+    60
+   ],
+   "ir": [
+    8,
+    172
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "claro.23"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "desfiladero"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

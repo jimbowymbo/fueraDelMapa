@@ -55,6 +55,17 @@ try {
     const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion');
     console.log(`jugador automático en navegador: ${sol.length} pasos, ${fin ? 'llega al final' : 'NO llega al final'}; pantallas visitadas: ${Object.values(tomas).join(', ')}`);
     if (!fin) fallo('la partida automática no termina');
+    // Muerte cómica: mirar de frente a una gárgola muestra el cartel y devuelve el control sin perder nada.
+    await pag.evaluate('window.__fdm.rapido = false; window.__fdm.nueva("desfiladero")'); await pag.waitForTimeout(400);
+    for (let i = 0; i < 40 && (await pag.evaluate('window.__fdm.ocupado')); i++) { await pag.mouse.click(700, 300); await pag.waitForTimeout(250); }
+    const gar = await pag.evaluate(`window.__fdm.datos.pantallas.desfiladero.puntos.find(p=>p.id==='gargola').rect`) as number[];
+    await clic(gar[0] + gar[2] / 2, gar[1] + gar[3] / 2, 'right');
+    let visto = false; for (let i = 0; i < 60 && !visto; i++) { await pag.waitForTimeout(250); visto = await pag.evaluate('!!window.__fdm.cartel') as boolean; }
+    if (!visto) fallo('mirar a la gárgola no muestra la muerte');
+    await pag.screenshot({ path: 'docs/capturas/06-muerte.png' }); await pag.mouse.click(700, 300); await pag.waitForTimeout(400);
+    if (await pag.evaluate('!!window.__fdm.cartel || window.__fdm.estado.pantalla !== "desfiladero"')) fallo('tras la muerte no se vuelve al juego');
+    console.log('muerte cómica: cartel mostrado y vuelta al juego en la misma pantalla');
+    await pag.evaluate('window.__fdm.rapido = true');
     // Galería de la Fase 2: se recorren los seis fondos por sus salidas.
     await pag.evaluate('window.__fdm.nueva(window.__fdm.galeriaIni)'); await pag.waitForFunction('!window.__fdm.ocupado');
     const vistas: string[] = [];

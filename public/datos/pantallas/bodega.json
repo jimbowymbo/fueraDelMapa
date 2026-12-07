@@ -1,0 +1,167 @@
+{
+ "id": "bodega",
+ "nombre": "bodega.nombre",
+ "fondo": "fondo_bodega",
+ "mascara": "mascara_bodega",
+ "musica": "durmiente",
+ "escala": {
+  "y0": 140,
+  "e0": 0.85,
+  "y1": 198,
+  "e1": 1.15
+ },
+ "entradas": {
+  "salon": {
+   "x": 48,
+   "y": 156,
+   "dir": "der"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!fulgencio_habla",
+   "entonces": [
+    {
+     "set": "fulgencio_habla"
+    },
+    {
+     "decir": "bodega.1",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "bodega.2"
+    },
+    {
+     "decir": "bodega.3",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "bodega.4"
+    }
+   ]
+  }
+ ],
+ "puntos": [
+  {
+   "id": "equipaje",
+   "nombre": "bodega.equipaje.nombre",
+   "rect": [
+    104,
+    98,
+    82,
+    46
+   ],
+   "ir": [
+    146,
+    156
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "bodega.5"
+    }
+   ],
+   "usar": [
+    {
+     "si": "etiqueta_cogida",
+     "entonces": [
+      {
+       "decir": "bodega.6"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "etiqueta"
+      },
+      {
+       "set": "etiqueta_cogida"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "bodega.7"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "toneles",
+   "nombre": "bodega.toneles.nombre",
+   "rect": [
+    196,
+    96,
+    120,
+    50
+   ],
+   "ir": [
+    250,
+    162
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "bodega.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "bodega.9"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "vela",
+   "nombre": "bodega.vela.nombre",
+   "rect": [
+    58,
+    96,
+    24,
+    44
+   ],
+   "ir": [
+    80,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "bodega.10"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "escalera",
+   "nombre": "bodega.escalera.nombre",
+   "rect": [
+    0,
+    60,
+    44,
+    84
+   ],
+   "ir": [
+    44,
+    154
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "bodega.11"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "salon"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

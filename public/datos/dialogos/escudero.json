@@ -1,0 +1,154 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "escD.op.1",
+    "hacer": [
+     {
+      "decir": "escD.7",
+      "quien": "escudero"
+     },
+     {
+      "dar": "impreso"
+     },
+     {
+      "set": "impreso_dado"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "escD.8",
+      "quien": "escudero"
+     }
+    ],
+    "ir": "fin",
+    "si": "!impreso_dado"
+   },
+   {
+    "texto": "escD.op.2",
+    "hacer": [
+     {
+      "decir": "escD.9",
+      "quien": "escudero"
+     },
+     {
+      "decir": "escD.10",
+      "quien": "escudero"
+     }
+    ],
+    "ir": "ruta",
+    "si": "tiene:impreso_relleno"
+   },
+   {
+    "texto": "escD.op.3",
+    "hacer": [
+     {
+      "decir": "escD.11",
+      "quien": "escudero"
+     },
+     {
+      "decir": "escD.12"
+     },
+     {
+      "decir": "escD.13",
+      "quien": "escudero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "escD.op.4",
+    "hacer": [
+     {
+      "decir": "escD.14",
+      "quien": "escudero"
+     },
+     {
+      "decir": "escD.15"
+     },
+     {
+      "decir": "escD.16",
+      "quien": "escudero"
+     }
+    ],
+    "unaVez": true
+   },
+   {
+    "texto": "escD.op.5",
+    "hacer": [
+     {
+      "decir": "escD.17",
+      "quien": "escudero"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "ruta": [
+   {
+    "texto": "escD.op.6",
+    "hacer": [
+     {
+      "decir": "escD.18",
+      "quien": "escudero"
+     }
+    ]
+   },
+   {
+    "texto": "escD.op.7",
+    "hacer": [
+     {
+      "decir": "escD.19",
+      "quien": "escudero"
+     }
+    ]
+   },
+   {
+    "texto": "escD.op.ruta",
+    "hacer": [
+     {
+      "decir": "escD.2",
+      "quien": "escudero"
+     },
+     {
+      "quitar": "impreso_relleno"
+     },
+     {
+      "dar": "mochila"
+     },
+     {
+      "dar": "contrato"
+     },
+     {
+      "dar": "escudo"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "escD.3",
+      "quien": "escudero"
+     },
+     {
+      "decir": "escD.4",
+      "quien": "escudero"
+     },
+     {
+      "decir": "escD.5",
+      "quien": "fulgencio"
+     },
+     {
+      "set": "contratado"
+     },
+     {
+      "decir": "escD.6"
+     }
+    ],
+    "ir": "fin",
+    "si": "ruta_copiada"
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "viaje.op.1",
+    "hacer": [
+     {
+      "ir": "plaza"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "viaje.op.2",
+    "hacer": [
+     {
+      "ir": "encrucijada"
+     }
+    ],
+    "ir": "fin"
+   },
+   {
+    "texto": "viaje.op.3",
+    "hacer": [
+     {
+      "ir": "campamento"
+     }
+    ],
+    "ir": "fin",
+    "si": "trol_pagado"
+   },
+   {
+    "texto": "viaje.op.4",
+    "hacer": [
+     {
+      "ir": "patio"
+     }
+    ],
+    "ir": "fin",
+    "si": "fulgencio_reducido"
+   },
+   {
+    "texto": "viaje.op.5",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ]
+ }
+}

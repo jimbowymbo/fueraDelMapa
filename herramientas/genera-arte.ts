@@ -9,7 +9,7 @@ import { Lienzo } from './arte/lienzo';
 import { PALETA, CICLOS, UI, R } from './arte/paleta';
 import { ESCENAS } from './arte/fondos';
 import { generaFuente } from './arte/fuente';
-import { hojaElio, hojaPnj, ANIMS_ELIO, ASPECTOS, FW, FH } from './arte/personajes';
+import { persona, hojaElio, hojaPnj, ANIMS_ELIO, ASPECTOS, FW, FH } from './arte/personajes';
 import { ICONOS, CURSORES, ESCENA, primerPlanoMapa } from './arte/objetos';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,6 +34,7 @@ const hoja = (d: Record<string, (l: Lienzo) => void>, borde: number) => { const 
 const ic = hoja(ICONOS, R.sombra); guarda('iconos', ic.l, { fw: 16, fh: 16, indice: ic.indice });
 const cu = hoja(CURSORES, UI.negro); guarda('cursores', cu.l, { fw: 16, fh: 16, indice: cu.indice });
 for (const [id, [w, h, d]] of Object.entries(ESCENA)) { const l = new Lienzo(w, h); d(l); guarda(id, l); }
+{ const l = new Lienzo(FW, FH); persona(l, 0, 0, { piel: 'piedra', pelo: 'piedra', camisa: 'piedra', pantalon: 'piedra', zapato: 'piedra', ancho: 5, alto: 44 }, { dir: 'abajo', brazo: true }); guarda('e_estatua', l); }
 guarda('pp_mapa_vacio', primerPlanoMapa(false)); guarda('pp_mapa_nadaquever', primerPlanoMapa(true));
 writeFileSync(join(out, 'manifiesto.json'), JSON.stringify(manifiesto, null, 1));
 writeFileSync(join(out, 'paleta.json'), JSON.stringify({ colores: PALETA, ciclos: CICLOS, ui: UI, rampas: R }));

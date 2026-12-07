@@ -11,7 +11,7 @@ import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } fr
 type Anim = { fila: number; col?: number; n: number };
 interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
-const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
+const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
@@ -61,7 +61,7 @@ export class Juego {
     for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
-    for (const a of p.actores ?? []) this.creaActor(a);
+    for (const a of p.actores ?? []) { const ac = this.creaActor(a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
     this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
     this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null);
@@ -101,7 +101,7 @@ export class Juego {
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim') { this.elio.anim = 'coger'; await this.espera(320, false); this.elio.anim = 'quieto'; }
       else if (e.t === 'esperar') await this.espera(e.ms);
-      else if (e.t === 'muerte') { this.r.tinte = [1, 0.35, 0.35]; this.cartel = [this.T(e.clave), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; }
+      else if (e.t === 'muerte') { this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; }
       else if (e.t === 'fin' && !this.finVisto) { this.finVisto = true; await this.espera(300, false); this.cartel = [this.T('ui.fin1'), '', this.T('ui.fin2'), this.T('ui.fin3')]; await this.clic(); this.cartel = null; }
     }
     this.sincronizaVista();
@@ -169,7 +169,8 @@ export class Juego {
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
     return mejor;
   }
-  private objBajoRaton(): string | null { if (!this.bolsa || this.raton.y > 21) return null; const i = Math.floor((this.raton.x - 22) / 18); return this.raton.x >= 22 && i < this.vista.inv.length ? this.vista.inv[i] : null; }
+  private altoBolsa() { return this.vista.inv.length > POR_FILA ? 40 : 22; }
+  private objBajoRaton(): string | null { if (!this.bolsa || this.raton.y >= this.altoBolsa() - 1 || this.raton.x < 22) return null; const col = Math.floor((this.raton.x - 22) / 18), i = col + (this.raton.y >= 21 ? POR_FILA : 0); return col < POR_FILA && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
   private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
 
@@ -199,7 +200,7 @@ export class Juego {
   }
   private sobreEscena() {
     const p = this.bajoRaton();
-    if (this.llevando) { if (p) { const obj = this.llevando; this.llevando = null; void this.sobrePunto(p, { t: 'con', obj, punto: p.id }); } else if (this.raton.y > 22) this.llevando = null; return; }
+    if (this.llevando) { if (p) { const obj = this.llevando; this.llevando = null; void this.sobrePunto(p, { t: 'con', obj, punto: p.id }); } else if (this.raton.y > this.altoBolsa()) this.llevando = null; return; }
     if (p) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: p.usar ? 'usar' : 'mirar' });
     else { this.ficha++; void this.andar(this.raton.x, this.raton.y); this.bolsa = false; }
   }
@@ -254,7 +255,7 @@ export class Juego {
     }
     // bolsa e inventario
     if (!this.ocupado && !this.estado.dlg) {
-      if (this.bolsa) { c.rect(0, 0, ANCHO, 22, u.negro); c.rect(0, 22, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + i * 18, 3); }); }
+      if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % POR_FILA) * 18, 3 + Math.floor(i / POR_FILA) * 18); }); }
       c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2);
     }
     if (this.resaltar && !this.ocupado) for (const p of this.puntos()) { const x = p.rect[0] + p.rect[2] / 2, y = p.rect[1] + p.rect[3] / 2; c.rect(Math.round(x) - 2, Math.round(y) - 2, 5, 5, u.negro); c.rect(Math.round(x) - 1, Math.round(y) - 1, 3, 3, u.amarillo); }
@@ -274,6 +275,6 @@ export class Juego {
     else if (this.raton.x < 20 && this.raton.y < 20) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor); }
     else cursor('andar');
-    if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y < 23 ? 26 : 187, u.blanco);
+    if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco);
   }
 }

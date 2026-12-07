@@ -1,0 +1,289 @@
+{
+ "id": "puente",
+ "nombre": "puente.nombre",
+ "fondo": "fondo_puente",
+ "mascara": "mascara_puente",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 104,
+  "e0": 0.62,
+  "y1": 176,
+  "e1": 1.05
+ },
+ "entradas": {
+  "encrucijada": {
+   "x": 14,
+   "y": 156,
+   "dir": "der"
+  },
+  "campamento": {
+   "x": 300,
+   "y": 112,
+   "dir": "izq"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_puente",
+   "entonces": [
+    {
+     "set": "vista_puente"
+    },
+    {
+     "decir": "puente.4"
+    }
+   ]
+  }
+ ],
+ "actores": [
+  {
+   "id": "trol",
+   "arte": "pnj_trol",
+   "x": 146,
+   "y": 146,
+   "color": 252
+  }
+ ],
+ "puntos": [
+  {
+   "id": "trol",
+   "nombre": "puente.trol.nombre",
+   "rect": [
+    134,
+    100,
+    26,
+    48
+   ],
+   "ir": [
+    120,
+    150
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "puente.5"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "trol"
+    }
+   ],
+   "con": {
+    "dado": [
+     {
+      "si": "trol_pagado",
+      "entonces": [
+       {
+        "decir": "puente.6",
+        "quien": "trol"
+       }
+      ],
+      "sino": [
+       {
+        "si": "clausula_vista",
+        "entonces": [
+         {
+          "sonido": "dado"
+         },
+         {
+          "decir": "puente.1"
+         },
+         {
+          "decir": "puente.2",
+          "quien": "trol"
+         },
+         {
+          "decir": "puente.3",
+          "quien": "trol"
+         },
+         {
+          "set": "trol_pagado"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "puente.7",
+          "quien": "trol"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "puente.8",
+      "quien": "trol"
+     }
+    ],
+    "pan": [
+     {
+      "decir": "puente.9",
+      "quien": "trol"
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "puente.10",
+      "quien": "trol"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "cartel",
+   "nombre": "puente.cartel.nombre",
+   "rect": [
+    84,
+    78,
+    30,
+    36
+   ],
+   "ir": [
+    98,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puente.11"
+    },
+    {
+     "decir": "puente.12"
+    }
+   ],
+   "con": {
+    "lupa": [
+     {
+      "set": "clausula_vista"
+     },
+     {
+      "decir": "puente.13"
+     },
+     {
+      "decir": "puente.14"
+     },
+     {
+      "decir": "puente.15"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
+   "id": "garita",
+   "nombre": "puente.garita.nombre",
+   "rect": [
+    20,
+    60,
+    58,
+    50
+   ],
+   "ir": [
+    60,
+    140
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puente.16"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "puente.17"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "rio",
+   "nombre": "puente.rio.nombre",
+   "rect": [
+    170,
+    160,
+    150,
+    40
+   ],
+   "ir": [
+    126,
+    164
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "puente.18"
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "paso_este",
+   "nombre": "puente.paso_este.nombre",
+   "rect": [
+    292,
+    84,
+    28,
+    44
+   ],
+   "ir": [
+    304,
+    112
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puente.19"
+    }
+   ],
+   "usar": [
+    {
+     "si": "trol_pagado",
+     "entonces": [
+      {
+       "ir": "campamento"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "puente.20",
+       "quien": "trol"
+      },
+      {
+       "decir": "puente.21"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "paso_oeste",
+   "nombre": "puente.paso_oeste.nombre",
+   "rect": [
+    0,
+    128,
+    12,
+    60
+   ],
+   "ir": [
+    8,
+    156
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "puente.22"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "encrucijada"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

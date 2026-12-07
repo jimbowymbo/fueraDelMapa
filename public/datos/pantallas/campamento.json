@@ -1,0 +1,340 @@
+{
+ "id": "campamento",
+ "nombre": "campamento.nombre",
+ "fondo": "fondo_campamento",
+ "mascara": "mascara_campamento",
+ "musica": "puertoluengo",
+ "escala": {
+  "y0": 142,
+  "e0": 0.8,
+  "y1": 198,
+  "e1": 1.1
+ },
+ "entradas": {
+  "puente": {
+   "x": 14,
+   "y": 166,
+   "dir": "der"
+  },
+  "desfiladero": {
+   "x": 304,
+   "y": 166,
+   "dir": "izq"
+  }
+ },
+ "alEntrar": [
+  {
+   "si": "!vista_campamento",
+   "entonces": [
+    {
+     "set": "vista_campamento"
+    },
+    {
+     "decir": "campamento.1"
+    },
+    {
+     "decir": "campamento.2",
+     "quien": "fulgencio"
+    }
+   ]
+  }
+ ],
+ "actores": [
+  {
+   "id": "fulgencio",
+   "arte": "pnj_fulgencio",
+   "x": 228,
+   "y": 152,
+   "color": 250,
+   "si": "!contratado"
+  },
+  {
+   "id": "escudero",
+   "arte": "pnj_escudero",
+   "x": 168,
+   "y": 158,
+   "color": 251,
+   "si": "!contratado"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "fulgencio",
+   "nombre": "campamento.fulgencio.nombre",
+   "rect": [
+    216,
+    104,
+    24,
+    50
+   ],
+   "ir": [
+    204,
+    160
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "campamento.3"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "fulgencio"
+    }
+   ],
+   "con": {
+    "mapa_sellado": [
+     {
+      "decir": "campamento.4",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "campamento.5"
+     }
+    ],
+    "dado": [
+     {
+      "decir": "campamento.6",
+      "quien": "fulgencio"
+     }
+    ]
+   },
+   "dir": "der",
+   "si": "!contratado"
+  },
+  {
+   "id": "escudero",
+   "nombre": "campamento.escudero.nombre",
+   "rect": [
+    157,
+    116,
+    22,
+    44
+   ],
+   "ir": [
+    146,
+    162
+   ],
+   "cursor": "hablar",
+   "mirar": [
+    {
+     "decir": "campamento.7"
+    }
+   ],
+   "usar": [
+    {
+     "dialogo": "escudero"
+    }
+   ],
+   "con": {
+    "impreso": [
+     {
+      "decir": "campamento.8",
+      "quien": "escudero"
+     }
+    ],
+    "impreso_relleno": [
+     {
+      "dialogo": "escudero"
+     }
+    ]
+   },
+   "dir": "der",
+   "si": "!contratado"
+  },
+  {
+   "id": "pabellon",
+   "nombre": "campamento.pabellon.nombre",
+   "rect": [
+    150,
+    30,
+    150,
+    110
+   ],
+   "ir": [
+    214,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "campamento.9"
+    }
+   ],
+   "usar": [
+    {
+     "si": "contratado",
+     "entonces": [
+      {
+       "decir": "campamento.10"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "campamento.11",
+       "quien": "escudero"
+      }
+     ]
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "mesa",
+   "nombre": "campamento.mesa.nombre",
+   "rect": [
+    108,
+    116,
+    46,
+    32
+   ],
+   "ir": [
+    130,
+    156
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "campamento.12"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "hoguera",
+   "nombre": "campamento.hoguera.nombre",
+   "rect": [
+    62,
+    148,
+    30,
+    28
+   ],
+   "ir": [
+    98,
+    176
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "campamento.13"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "campamento.14"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "armero",
+   "nombre": "campamento.armero.nombre",
+   "rect": [
+    6,
+    86,
+    42,
+    64
+   ],
+   "ir": [
+    40,
+    160
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "campamento.15"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "campamento.16"
+    }
+   ],
+   "dir": "izq"
+  },
+  {
+   "id": "estandarte",
+   "nombre": "campamento.estandarte.nombre",
+   "rect": [
+    58,
+    56,
+    48,
+    46
+   ],
+   "ir": [
+    70,
+    158
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "campamento.17"
+    }
+   ],
+   "dir": "arriba"
+  },
+  {
+   "id": "paso_este",
+   "nombre": "campamento.paso_este.nombre",
+   "rect": [
+    308,
+    130,
+    12,
+    60
+   ],
+   "ir": [
+    306,
+    166
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "campamento.18"
+    }
+   ],
+   "usar": [
+    {
+     "si": "contratado",
+     "entonces": [
+      {
+       "ir": "desfiladero"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "campamento.19",
+       "quien": "escudero"
+      }
+     ]
+    }
+   ],
+   "dir": "der"
+  },
+  {
+   "id": "paso_oeste",
+   "nombre": "campamento.paso_oeste.nombre",
+   "rect": [
+    0,
+    130,
+    12,
+    60
+   ],
+   "ir": [
+    8,
+    166
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "campamento.20"
+    }
+   ],
+   "usar": [
+    {
+     "ir": "puente"
+    }
+   ],
+   "dir": "izq"
+  }
+ ]
+}

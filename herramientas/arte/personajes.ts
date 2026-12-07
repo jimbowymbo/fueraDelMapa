@@ -99,6 +99,13 @@ export const ASPECTOS: Record<string, Aspecto> = {
   parroquiano: { pelo: 'calido', camisa: 'oliva', pantalon: 'cuero', sombrero: 'tierra', barba: 'calido' },
   molinero: { pelo: 'arena', camisa: 'hueso', pantalon: 'calido', delantal: 'hueso', ancho: 5, sombrero: 'hueso' },
   alcalde: { pelo: 'pizarra', camisa: 'tela', pantalon: 'noche', ancho: 5, sombrero: 'noche', alto: 38 },
+  trol: { piel: 'musgo', pelo: 'musgo', calvo: true, camisa: 'cuero', pantalon: 'tierra', ancho: 6, alto: 44 },
+  fulgencio: { pelo: 'oro', camisa: 'metal', pantalon: 'metal', zapato: 'metal', ancho: 5, alto: 44 },
+  escudero: { pelo: 'arena', camisa: 'tela', pantalon: 'cuero', alto: 36 },
+  gargola: { piel: 'piedra', pelo: 'piedra', calvo: true, camisa: 'pizarra', pantalon: 'piedra', zapato: 'piedra', ancho: 5, alto: 32 },
+  vera: { pelo: 'teja', camisa: 'cuero', pantalon: 'noche', bolsa: true, alto: 41 },
+  posadero: { pelo: 'pizarra', camisa: 'papel', pantalon: 'vino', delantal: 'oliva', ancho: 6, calvo: true, barba: 'pizarra' },
+  cochero: { pelo: 'sombra', camisa: 'noche', pantalon: 'pizarra', sombrero: 'sombra' },
   guardia: { pelo: 'madera', camisa: 'metal', pantalon: 'tela', sombrero: 'metal', alto: 42 },
 };
 /** Hoja del protagonista: filas = andar abajo/arriba/der (4), quieto (3), hablar (abajo x2, der x2), coger (der, abajo). */

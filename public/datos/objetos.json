@@ -21,6 +21,14 @@
       "decir": "obj.3"
      }
     ]
+   },
+   {
+    "si": "ruta_copiada",
+    "entonces": [
+     {
+      "dialogo": "viaje"
+     }
+    ]
    }
   ],
   "con": {
@@ -280,6 +288,230 @@
   "mirar": [
    {
     "decir": "obj.27"
+   }
+  ]
+ },
+ "impreso": {
+  "nombre": "obj.impreso.nombre",
+  "icono": "impreso",
+  "mirar": [
+   {
+    "decir": "objB.2"
+   }
+  ],
+  "con": {
+   "pluma": [
+    {
+     "quitar": "impreso"
+    },
+    {
+     "dar": "impreso_relleno"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objB.1"
+    }
+   ],
+   "tinta": [
+    {
+     "quitar": "impreso"
+    },
+    {
+     "dar": "impreso_relleno"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objB.1"
+    }
+   ]
+  }
+ },
+ "impreso_relleno": {
+  "nombre": "obj.impreso_relleno.nombre",
+  "icono": "impreso_relleno",
+  "mirar": [
+   {
+    "decir": "objB.3"
+   }
+  ]
+ },
+ "mochila": {
+  "nombre": "obj.mochila.nombre",
+  "icono": "mochila",
+  "mirar": [
+   {
+    "decir": "objB.4"
+   }
+  ]
+ },
+ "contrato": {
+  "nombre": "obj.contrato.nombre",
+  "icono": "contrato",
+  "mirar": [
+   {
+    "decir": "objB.5"
+   }
+  ],
+  "con": {
+   "lupa": [
+    {
+     "decir": "objB.6"
+    }
+   ]
+  }
+ },
+ "escudo": {
+  "nombre": "obj.escudo.nombre",
+  "icono": "escudo",
+  "mirar": [
+   {
+    "decir": "objB.7"
+   }
+  ]
+ },
+ "sello": {
+  "nombre": "obj.sello.nombre",
+  "icono": "sello",
+  "mirar": [
+   {
+    "decir": "objB.9"
+   }
+  ],
+  "con": {
+   "tinta": [
+    {
+     "quitar": "sello"
+    },
+    {
+     "dar": "sello_entintado"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objB.8"
+    }
+   ]
+  }
+ },
+ "sello_entintado": {
+  "nombre": "obj.sello_entintado.nombre",
+  "icono": "sello_entintado",
+  "mirar": [
+   {
+    "decir": "objB.10"
+   }
+  ],
+  "con": {
+   "cuaderno": [
+    {
+     "decir": "objB.11"
+    }
+   ]
+  }
+ },
+ "fulgencio": {
+  "nombre": "obj.fulgencio.nombre",
+  "icono": "fulgencio",
+  "mirar": [
+   {
+    "si": "fulgencio_habla",
+    "entonces": [
+     {
+      "si": "etiquetado",
+      "entonces": [
+       {
+        "decir": "objB.12",
+        "quien": "fulgencio"
+       }
+      ],
+      "sino": [
+       {
+        "si": "tiene:etiqueta_escrita",
+        "entonces": [
+         {
+          "decir": "objB.13",
+          "quien": "fulgencio"
+         }
+        ],
+        "sino": [
+         {
+          "si": "tiene:etiqueta",
+          "entonces": [
+           {
+            "decir": "objB.14",
+            "quien": "fulgencio"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "objB.15",
+            "quien": "fulgencio"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "sino": [
+     {
+      "decir": "objB.16"
+     }
+    ]
+   }
+  ]
+ },
+ "etiqueta": {
+  "nombre": "obj.etiqueta.nombre",
+  "icono": "etiqueta",
+  "mirar": [
+   {
+    "decir": "objB.18"
+   }
+  ],
+  "con": {
+   "pluma": [
+    {
+     "quitar": "etiqueta"
+    },
+    {
+     "dar": "etiqueta_escrita"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objB.17"
+    }
+   ],
+   "tinta": [
+    {
+     "quitar": "etiqueta"
+    },
+    {
+     "dar": "etiqueta_escrita"
+    },
+    {
+     "sonido": "pluma"
+    },
+    {
+     "decir": "objB.17"
+    }
+   ]
+  }
+ },
+ "etiqueta_escrita": {
+  "nombre": "obj.etiqueta_escrita.nombre",
+  "icono": "etiqueta_escrita",
+  "mirar": [
+   {
+    "decir": "objB.19"
    }
   ]
  }
