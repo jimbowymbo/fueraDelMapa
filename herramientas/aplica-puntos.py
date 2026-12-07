@@ -21,12 +21,13 @@ for i in ids:
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
     def cerca(x, y):  # el punto pisable más próximo
         x, y = int(x), int(y)
-        if pisa(x, y): return x, y
+        cc = lambda a, b: (a // C * C + C // 2, b // C * C + C // 2)  # centro de la celda: lo que mira el motor (y el verificador)
+        if pisa(x, y): return cc(x, y)
         for rad in range(1, 200):
             for dx in range(-rad, rad + 1):
                 for dy in (-rad, rad):
                     for a, b in ((x + dx, y + dy), (x + dy, y + dx)):
-                        if pisa(a, b): return a, b
+                        if pisa(a, b): return cc(a, b)
         return x, y
     ptos = r.get('puntos', {})
     for q in p['puntos']:

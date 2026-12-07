@@ -8,17 +8,17 @@
   "y0": 108,
   "e0": 0.4,
   "y1": 190,
-  "e1": 0.58
+  "e1": 1.479
  },
  "entradas": {
   "tronera": {
-   "x": 115,
-   "y": 165,
+   "x": 114,
+   "y": 166,
    "dir": "der"
   },
   "casilla_salida": {
-   "x": 165,
-   "y": 112,
+   "x": 166,
+   "y": 114,
    "dir": "abajo"
   }
  },
@@ -33,8 +33,8 @@
     60
    ],
    "ir": [
-    92,
-    140
+    94,
+    142
    ],
    "cursor": "hablar",
    "mirar": [
@@ -86,8 +86,8 @@
     15
    ],
    "ir": [
-    96,
-    120
+    98,
+    122
    ],
    "cursor": "coger",
    "mirar": [
@@ -97,13 +97,8 @@
    ],
    "usar": [
     {
-     "si": "tiene:turno_mesa|tiene:turno_mesa_9|turno_atendido",
+     "si": "!tiene:turno_mesa&!tiene:turno_mesa_9&!turno_atendido",
      "entonces": [
-      {
-       "decir": "umbral.6"
-      }
-     ],
-     "sino": [
       {
        "anim": "coger"
       },
@@ -112,6 +107,11 @@
       },
       {
        "decir": "umbral.7"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "umbral.6"
       }
      ]
     }
@@ -128,8 +128,8 @@
     75
    ],
    "ir": [
-    156,
-    108
+    158,
+    110
    ],
    "cursor": "usar",
    "mirar": [
@@ -167,8 +167,8 @@
     38
    ],
    "ir": [
-    148,
-    187
+    150,
+    186
    ],
    "cursor": "mirar",
    "mirar": [
@@ -188,8 +188,8 @@
     50
    ],
    "ir": [
-    92,
-    140
+    94,
+    142
    ],
    "cursor": "salir",
    "mirar": [
@@ -222,7 +222,8 @@
      "decir": "umbral.13",
      "quien": "fulgencio"
     }
-   ]
+   ],
+   "sino": []
   },
   {
    "si": "v1_favor",
@@ -240,22 +241,18 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ]
           }
@@ -265,22 +262,18 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ]
           }
@@ -295,22 +288,18 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ]
           }
@@ -320,22 +309,15 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -355,22 +337,18 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ]
           }
@@ -380,22 +358,15 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -410,22 +381,15 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -435,22 +399,12 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -475,22 +429,18 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ]
           }
@@ -500,22 +450,15 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -530,22 +473,15 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -555,22 +491,12 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -590,22 +516,15 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
+             "set": "vera_1"
             },
             {
-             "set": "vera_3",
-             "valor": true
+             "set": "vera_3"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -615,22 +534,12 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -645,22 +554,12 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ],
            "sino": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ]
           }
@@ -670,24 +569,10 @@
            "si": "v5_favor",
            "entonces": [
             {
-             "set": "vera_1",
-             "valor": true
-            },
-            {
-             "set": "vera_3",
-             "valor": false
+             "set": "vera_1"
             }
            ],
-           "sino": [
-            {
-             "set": "vera_1",
-             "valor": false
-            },
-            {
-             "set": "vera_3",
-             "valor": false
-            }
-           ]
+           "sino": []
           }
          ]
         }
@@ -704,22 +589,15 @@
      "si": "o2_favor",
      "entonces": [
       {
-       "set": "orsolo_1",
-       "valor": true
+       "set": "orsolo_1"
       },
       {
-       "set": "orsolo_2",
-       "valor": true
+       "set": "orsolo_2"
       }
      ],
      "sino": [
       {
-       "set": "orsolo_1",
-       "valor": true
-      },
-      {
-       "set": "orsolo_2",
-       "valor": false
+       "set": "orsolo_1"
       }
      ]
     }
@@ -729,24 +607,10 @@
      "si": "o2_favor",
      "entonces": [
       {
-       "set": "orsolo_1",
-       "valor": true
-      },
-      {
-       "set": "orsolo_2",
-       "valor": false
+       "set": "orsolo_1"
       }
      ],
-     "sino": [
-      {
-       "set": "orsolo_1",
-       "valor": false
-      },
-      {
-       "set": "orsolo_2",
-       "valor": false
-      }
-     ]
+     "sino": []
     }
    ]
   }

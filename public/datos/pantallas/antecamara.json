@@ -8,17 +8,17 @@
   "y0": 145,
   "e0": 0.854,
   "y1": 198,
-  "e1": 1.239
+  "e1": 1.583
  },
  "entradas": {
   "espejos_destino": {
-   "x": 40,
-   "y": 160,
+   "x": 42,
+   "y": 162,
    "dir": "der"
   },
   "camara_durmiente": {
    "x": 130,
-   "y": 152,
+   "y": 154,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "perro",
    "nombre": "antecamara.perro.nombre",
    "rect": [
-    218,
-    118,
-    23,
-    47
+    216,
+    111,
+    27,
+    54
    ],
    "ir": [
-    209,
-    165
+    206,
+    166
    ],
    "cursor": "hablar",
    "mirar": [
@@ -91,7 +91,7 @@
    ],
    "ir": [
     234,
-    148
+    150
    ],
    "cursor": "mirar",
    "mirar": [
@@ -132,7 +132,7 @@
    ],
    "ir": [
     130,
-    147
+    146
    ],
    "cursor": "usar",
    "mirar": [
@@ -170,8 +170,8 @@
     90
    ],
    "ir": [
-    40,
-    152
+    42,
+    154
    ],
    "cursor": "salir",
    "mirar": [

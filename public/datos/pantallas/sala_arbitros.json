@@ -8,12 +8,12 @@
   "y0": 140,
   "e0": 0.667,
   "y1": 198,
-  "e1": 0.967
+  "e1": 1.375
  },
  "entradas": {
   "pasillo_reglas": {
-   "x": 55,
-   "y": 145,
+   "x": 54,
+   "y": 146,
    "dir": "der"
   }
  },
@@ -22,13 +22,13 @@
    "id": "tanteo",
    "nombre": "sala_arbitros.tanteo.nombre",
    "rect": [
-    250,
-    131,
-    19,
-    39
+    248,
+    121,
+    24,
+    49
    ],
    "ir": [
-    241,
+    238,
     170
    ],
    "cursor": "hablar",
@@ -103,13 +103,13 @@
    "id": "albur",
    "nombre": "sala_arbitros.albur.nombre",
    "rect": [
-    170,
-    131,
-    19,
-    39
+    168,
+    121,
+    24,
+    49
    ],
    "ir": [
-    161,
+    158,
     170
    ],
    "cursor": "hablar",
@@ -156,8 +156,8 @@
     70
    ],
    "ir": [
-    260,
-    148
+    262,
+    150
    ],
    "cursor": "mirar",
    "mirar": [
@@ -177,8 +177,8 @@
     110
    ],
    "ir": [
-    53,
-    136
+    54,
+    138
    ],
    "cursor": "salir",
    "mirar": [

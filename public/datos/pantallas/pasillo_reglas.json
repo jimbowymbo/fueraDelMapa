@@ -8,22 +8,22 @@
   "y0": 95,
   "e0": 0.4,
   "y1": 198,
-  "e1": 0.58
+  "e1": 1.25
  },
  "entradas": {
   "casilla_salida": {
-   "x": 160,
+   "x": 162,
    "y": 190,
    "dir": "der"
   },
   "sala_arbitros": {
    "x": 70,
-   "y": 175,
+   "y": 174,
    "dir": "abajo"
   },
   "balcon_mundo": {
-   "x": 160,
-   "y": 100,
+   "x": 162,
+   "y": 102,
    "dir": "izq"
   }
  },
@@ -32,14 +32,14 @@
    "id": "norma",
    "nombre": "pasillo_reglas.norma.nombre",
    "rect": [
-    218,
-    143,
-    14,
-    25
+    213,
+    120,
+    24,
+    48
    ],
    "ir": [
-    208,
-    168
+    202,
+    170
    ],
    "cursor": "hablar",
    "mirar": [
@@ -64,8 +64,8 @@
     28
    ],
    "ir": [
-    191,
-    135
+    190,
+    134
    ],
    "cursor": "mirar",
    "mirar": [
@@ -98,8 +98,8 @@
     95
    ],
    "ir": [
-    92,
-    140
+    94,
+    142
    ],
    "cursor": "mirar",
    "mirar": [
@@ -119,8 +119,8 @@
     65
    ],
    "ir": [
-    56,
-    168
+    58,
+    170
    ],
    "cursor": "salir",
    "mirar": [
@@ -149,7 +149,7 @@
    ],
    "ir": [
     162,
-    97
+    98
    ],
    "cursor": "salir",
    "mirar": [
@@ -174,8 +174,8 @@
     23
    ],
    "ir": [
-    160,
-    199
+    162,
+    198
    ],
    "cursor": "salir",
    "mirar": [

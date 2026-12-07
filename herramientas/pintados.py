@@ -14,7 +14,8 @@ for i in ids:
     if im.size != (1280, 800): im = im.resize((1280, 800), Image.LANCZOS)
     q = im.quantize(N, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
     pal = q.getpalette()[:N * 3]; pal += [0] * (N * 3 - len(pal))
-    fondo = json.load(open(os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')))['fondo']  # el arte que pide esa pantalla
+    pj = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')
+    fondo = json.load(open(pj))['fondo'] if os.path.exists(pj) else 'fondo_' + i  # el arte que pide esa pantalla (o una ilustración suelta, p. ej. final_heroico)
     Image.fromarray((np.array(q, dtype=np.uint8) + 1), 'L').save(os.path.join(dest, fondo + '.png'))
     json.dump([pal[k * 3:k * 3 + 3] for k in range(N)], open(os.path.join(dest, fondo + '.pal.json'), 'w'))
     print('fondo', i)
