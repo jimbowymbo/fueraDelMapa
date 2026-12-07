@@ -31,14 +31,18 @@ export class Juego {
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
 
   async carga() {
-    const json = async (u: string) => (await fetch(u)).json();
+    // Versión publicada: arte y datos van juntos en paq-N.png (los bytes de cada archivo son píxeles) con su índice paq.json.
+    const idx: Record<string, [number, number, number]> | null = await fetch('paq.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const paq = new Map<number, Promise<Uint8Array>>();
+    const trae = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
+    const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u)));
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
     this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.galeriaIni = juego.galeria; this.ui = pal.ui;
     this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
     await Promise.all([
       ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
       ...juego.dialogos.map(async (d: string) => (this.datos.dialogos[d] = await json(`datos/dialogos/${d}.json`))),
-      ...Object.keys(man).map(async (id) => this.imgs.set(id, await decodificaPNG(await (await fetch('arte/' + man[id].archivo)).arrayBuffer()))),
+      ...Object.keys(man).map(async (id) => this.imgs.set(id, await decodificaPNG(await trae('arte/' + man[id].archivo)))),
     ]);
     this.r = new Render(this.lienzo, pal.colores, Object.values(pal.ciclos) as [number, number][]);
     this.capa = new Capa2D({ img: this.img('fuente'), celda: man.fuente.celda, glifos: man.fuente.glifos }, this.ui.negro);
