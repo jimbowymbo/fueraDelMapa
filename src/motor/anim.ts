@@ -12,7 +12,7 @@ const PARPADEO = [1, 2, 2, 1];
 
 /** Fotograma (columna relativa) de la animación `an` para un actor cuyo reloj de animación es `t`. */
 export function fotograma(s: EstadoAnim, an: Anim, nombre: string, t: number, dt: number, hablando: boolean): number {
-  if (nombre !== s.previo) { if (hablando || s.previo.startsWith('hablar')) s.vEst += 0.25; s.previo = nombre; }
+  s.previo = nombre;
   if (an.ciclo) return Math.floor((((s.fase % 1) + 1) % 1) * an.n) % an.n;
   if (an.una) return Math.min(an.n - 1, Math.floor(t * (an.fps ?? 12)));
   if (hablando && an.n > 1) {
@@ -20,7 +20,7 @@ export function fotograma(s: EstadoAnim, an: Anim, nombre: string, t: number, dt
     const bocas = an.bocas ?? an.n, golpe = Math.floor(t * 5.5) + s.semilla * 7, frase = Math.floor(t / 2.2) + s.semilla;
     let b = azar(golpe) < 0.28 ? 0 : 1 + Math.floor(azar(golpe + 0.5) * (bocas - 1));
     if (b === s.parp - 100) b = b > 0 ? 0 : 1; // no repite la misma boca dos golpes seguidos
-    if (Math.floor((t - dt) * 5.5) !== Math.floor(t * 5.5)) { if (b > 0) s.vEst += 0.1 + 0.06 * b; s.parp = 100 + b; }
+    if (Math.floor((t - dt) * 5.5) !== Math.floor(t * 5.5)) { s.parp = 100 + b; }
     const posturas = Math.floor(an.n / bocas); return Math.min(an.n - 1, b + bocas * (posturas > 1 && azar(frase) > 0.55 ? 1 : 0));
   }
   // de vez en cuando, un gesto: la postura ladeada durante un momento
@@ -39,5 +39,5 @@ export function deforma(s: EstadoAnim, dt: number, acel: number, lateral: boolea
   s.vInc += (-190 * (s.inc - objetivo) - 15 * s.vInc) * dt; s.inc += s.vInc * dt;
   s.vEst += (-260 * (s.est - 1) - 17 * s.vEst) * dt; s.est = Math.max(0.9, Math.min(1.1, s.est + s.vEst * dt));
   s.resp += dt * s.ritmo * (andando ? 0 : 1);
-  return [s.inc, s.est, andando ? 0 : respira * (0.5 + 0.5 * Math.sin(s.resp))];
+  void respira; return [s.inc, s.est, 0]; // sin respiración: a Jimbo le parecía que los personajes se estiraban y encogían
 }
