@@ -10,6 +10,7 @@ import { PALETA, CICLOS, UI, R } from './arte/paleta';
 import { ESCENAS } from './arte/fondos';
 import { generaFuente } from './arte/fuente';
 import { persona, hojaElio, hojaPnj, ANIMS_ELIO, ASPECTOS, FW, FH } from './arte/personajes';
+import { CRIATURAS, hojaCriatura } from './arte/criaturas';
 import { ICONOS, CURSORES, ESCENA, primerPlanoMapa } from './arte/objetos';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,6 +31,7 @@ for (const [id, f] of Object.entries(ESCENAS)) {
 const fu = generaFuente(); guarda('fuente', fu.lienzo, fu.json);
 guarda('elio', hojaElio(), { fw: FW, fh: FH, anims: ANIMS_ELIO });
 for (const id of Object.keys(ASPECTOS)) if (id !== 'elio') guarda('pnj_' + id, hojaPnj(id), { fw: FW, fh: FH, anims: { quieto: { fila: 0, col: 0, n: 1 }, hablar: { fila: 0, col: 0, n: 2 } } });
+for (const [id, k] of Object.entries(CRIATURAS)) guarda('pnj_' + id, hojaCriatura(id), { fw: k.fw, fh: k.fh, anims: { quieto: { fila: 0, col: 0, n: 1 }, hablar: { fila: 0, col: 0, n: 2 } } });
 const hoja = (d: Record<string, (l: Lienzo) => void>, borde: number) => { const ks = Object.keys(d), l = new Lienzo(16 * ks.length, 16); ks.forEach((k, i) => { const t = new Lienzo(16, 16); d[k](t); t.contorno(borde); l.pegar(t, i * 16, 0); }); return { l, indice: Object.fromEntries(ks.map((k, i) => [k, i])) }; };
 const ic = hoja(ICONOS, R.sombra); guarda('iconos', ic.l, { fw: 16, fh: 16, indice: ic.indice });
 const cu = hoja(CURSORES, UI.negro); guarda('cursores', cu.l, { fw: 16, fh: 16, indice: cu.indice });

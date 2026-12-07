@@ -49,10 +49,10 @@
    "id": "trol",
    "nombre": "puente.trol.nombre",
    "rect": [
-    134,
-    100,
-    26,
-    48
+    127,
+    90,
+    38,
+    56
    ],
    "ir": [
     120,

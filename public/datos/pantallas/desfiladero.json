@@ -63,10 +63,10 @@
    "id": "gargola",
    "nombre": "desfiladero.gargola.nombre",
    "rect": [
-    83,
-    37,
-    22,
-    43
+    74,
+    39,
+    40,
+    41
    ],
    "ir": [
     150,
@@ -177,10 +177,10 @@
    "id": "gargola2",
    "nombre": "desfiladero.gargola2.nombre",
    "rect": [
-    215,
-    21,
-    22,
-    43
+    206,
+    23,
+    40,
+    41
    ],
    "ir": [
     200,
