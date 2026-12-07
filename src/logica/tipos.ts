@@ -42,7 +42,7 @@ export interface Estado {
 }
 export type Evento =
   | { t: 'decir'; quien: string; clave: string }
-  | { t: 'inv' } | { t: 'refrescar' }
+  | { t: 'inv'; inv: string[] } | { t: 'refrescar'; vars: Record<string, boolean> }
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
   | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'esperar'; ms: number }

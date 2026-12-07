@@ -1,0 +1,272 @@
+// Bucle de juego e interfaz: cursor contextual de dos botones, bolsa de inventario con arrastre,
+// diálogos por árbol, guardado y carga. Todo el contenido llega de public/datos y public/arte.
+import { decodificaPNG, type Imagen } from './png';
+import { Render, Sprite, ANCHO, ALTO } from './render';
+import { Capa2D } from './capa2d';
+import { Caminos } from './caminos';
+import { Audio, type DatosAudio } from './audio';
+import { aplicar, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
+import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
+
+type Anim = { fila: number; col?: number; n: number };
+interface Actor { id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean }
+interface Espera { t: number; res: () => void; saltable: boolean }
+const CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
+
+export class Juego {
+  r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
+  private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
+  private hablantes: Record<string, number> = {}; private ui: Record<string, number> = {};
+  idioma = 'es'; estado!: Estado; private vista = { inv: [] as string[], vars: {} as Record<string, boolean> };
+  modo: 'carga' | 'titulo' | 'juego' | 'menu' = 'carga'; ocupado = false; rapido = false;
+  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
+  private actores = new Map<string, Actor>(); private elio!: Actor;
+  private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
+  private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
+  private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
+  private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
+  private resaltar = false; private ahora = 0; private finVisto = false;
+
+  constructor(private lienzo: HTMLCanvasElement) {}
+  T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
+
+  async carga() {
+    const json = async (u: string) => (await fetch(u)).json();
+    const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
+    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui;
+    this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
+    await Promise.all([
+      ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
+      ...juego.dialogos.map(async (d: string) => (this.datos.dialogos[d] = await json(`datos/dialogos/${d}.json`))),
+      ...Object.keys(man).map(async (id) => this.imgs.set(id, await decodificaPNG(await (await fetch('arte/' + man[id].archivo)).arrayBuffer()))),
+    ]);
+    this.r = new Render(this.lienzo, pal.colores, Object.values(pal.ciclos) as [number, number][]);
+    this.capa = new Capa2D({ img: this.img('fuente'), celda: man.fuente.celda, glifos: man.fuente.glifos }, this.ui.negro);
+    this.spCapa = this.r.sprite(this.capa.img); this.spCapa.pon(0, 0, 100000);
+    this.audio = new Audio(audio as DatosAudio);
+    try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; } catch { /* sin preferencias */ }
+    this.estado = estadoInicial(this.datos); this.montaPantalla('mojon', null); this.elio.sp.visible = false; this.modo = 'titulo';
+    this.eventos(); let previo = performance.now();
+    const cuadro = (t: number) => { const dt = Math.min(0.1, (t - previo) / 1000); previo = t; this.actualiza(dt); requestAnimationFrame(cuadro); };
+    requestAnimationFrame(cuadro);
+  }
+  private img(id: string) { const i = this.imgs.get(id); if (!i) throw new Error('arte desconocido: ' + id); return i; }
+
+  // ------------------------------------------------------------ pantalla
+  private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
+    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
+    const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara));
+    const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.pon(x, y, orden); this.escena.push(s); return s; };
+    pon(p.fondo, 0, 0, -1);
+    for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
+    for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h), si: d.si });
+    for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h), si: q.si });
+    for (const a of p.actores ?? []) this.creaActor(a);
+    const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
+    this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
+    this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null);
+  }
+  private creaActor(a: ActorDef, fijo = true): Actor {
+    const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); this.escena.push(sp);
+    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false };
+    this.actores.set(a.id, ac); return ac;
+  }
+  private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) c.sp.visible = cumple(s, c.si); }
+  private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
+  private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
+
+  // ------------------------------------------------------------ esperas y representación de eventos
+  private espera(ms: number, saltable = true) { if (this.rapido) return Promise.resolve(); return new Promise<void>((res) => this.esperas.push({ t: this.ahora + ms / 1000, res, saltable })); }
+  private clic() { if (this.rapido) return Promise.resolve(); return new Promise<void>((res) => this.esperas.push({ t: Infinity, res, saltable: true })); }
+  private salta() { const s = this.esperas.filter((e) => e.saltable); this.esperas = this.esperas.filter((e) => !e.saltable); s.forEach((e) => e.res()); }
+  private async funde(a: number) { const de = this.r.brillo; for (let i = 1; i <= 6; i++) { this.r.brillo = de + ((a - de) * i) / 6; await this.espera(25, false); } this.r.brillo = a; }
+
+  private async di(quien: string, clave: string) {
+    const ac = this.actores.get(quien), t = this.T(clave), lineas = this.capa.parte(t, 190);
+    const cx = ac ? ac.x : 160, arriba = ac ? ac.y - 50 * this.escalaEn(ac.y) : 40;
+    const an = Math.max(...lineas.map((l) => this.capa.ancho(l)));
+    this.bocadillo = { lineas, x: Math.max(4 + an / 2, Math.min(ANCHO - 4 - an / 2, cx)), y: Math.max(24, arriba - lineas.length * 11), color: this.hablantes[quien] ?? this.ui.blanco };
+    if (ac) ac.hablando = true;
+    await this.espera(Math.max(1400, t.length * 65));
+    if (ac) ac.hablando = false; this.bocadillo = null;
+  }
+  private async representa(ev: Evento[]) {
+    for (const e of ev) {
+      if (e.t === 'decir') await this.di(e.quien, e.clave);
+      else if (e.t === 'inv') this.vista.inv = e.inv;
+      else if (e.t === 'refrescar') { this.vista.vars = e.vars; this.refresca(); }
+      else if (e.t === 'ir') { await this.funde(0); this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); }
+      else if (e.t === 'sonido') this.audio.toca(e.id);
+      else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
+      else if (e.t === 'anim') { this.elio.anim = 'coger'; await this.espera(320, false); this.elio.anim = 'quieto'; }
+      else if (e.t === 'esperar') await this.espera(e.ms);
+      else if (e.t === 'muerte') { this.r.tinte = [1, 0.35, 0.35]; this.cartel = [this.T(e.clave), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; }
+      else if (e.t === 'fin' && !this.finVisto) { this.finVisto = true; await this.espera(300, false); this.cartel = [this.T('ui.fin1'), '', this.T('ui.fin2'), this.T('ui.fin3')]; await this.clic(); this.cartel = null; }
+    }
+    this.sincronizaVista();
+  }
+  private sincronizaVistaParcial() { /* al cambiar de pantalla la vista conserva lo ya mostrado */ }
+
+  /** Ejecuta una acción de la lógica y representa sus eventos. */
+  private async ejecuta(a: Accion) {
+    this.ocupado = true; this.bolsa = false;
+    const res = aplicar(this.datos, this.estado, a); this.estado = res.estado;
+    await this.representa(res.eventos);
+    this.ocupado = false;
+  }
+  private andar(x: number, y: number, instantaneo = false): Promise<boolean> {
+    this.finRuta?.(false); this.finRuta = null;
+    const destino = this.cam.cercano(x, y);
+    if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
+    this.ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
+    if (!this.ruta.length) return Promise.resolve(Math.hypot(this.elio.x - destino[0], this.elio.y - destino[1]) < 6);
+    return new Promise((res) => (this.finRuta = res));
+  }
+  /** Camina hasta un punto activo y actúa sobre él. */
+  private async sobrePunto(p: Punto, a: Accion, instantaneo = false) {
+    const ficha = ++this.ficha;
+    if (!(await this.andar(p.ir[0], p.ir[1], instantaneo)) || ficha !== this.ficha) return;
+    if (p.dir) this.elio.dir = p.dir;
+    await this.ejecuta(a);
+  }
+  /** Para el jugador automático y las pruebas: ejecuta una acción por la misma vía que un clic. */
+  async accionAuto(a: Accion) {
+    if (a.t === 'punto' || a.t === 'con') { const p = this.puntos().find((q) => q.id === (a.t === 'punto' ? a.id : a.punto)); if (!p) throw new Error('punto no visible: ' + JSON.stringify(a)); await this.sobrePunto(p, a); }
+    else await this.ejecuta(a);
+  }
+
+  // ------------------------------------------------------------ partida
+  nueva() { this.estado = estadoInicial(this.datos); this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
+  guarda() { localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.avisa('ui.guardada'); }
+  hayPartida() { return !!localStorage.getItem(CLAVE_GUARDADO); }
+  cargaPartida() {
+    const s = localStorage.getItem(CLAVE_GUARDADO); if (!s) { this.avisa('ui.sin_partida'); return; }
+    const g = JSON.parse(s); this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.ocupado = false; this.esperas = []; this.bocadillo = null;
+    this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada');
+  }
+  private avisa(k: string) { this.aviso = { t: this.T(k), hasta: this.ahora + 1.6 }; }
+  private prefs() { localStorage.setItem(CLAVE_PREFS, JSON.stringify({ idioma: this.idioma, sonido: this.audio.activo })); }
+
+  // ------------------------------------------------------------ entrada
+  private menu(): { k: string; f: () => void }[] {
+    const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
+    const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => this.cargaPartida() }] : []), idioma, sonido];
+    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.guarda(); this.modo = 'juego'; } }, { k: 'ui.cargar', f: () => this.cargaPartida() }, idioma, sonido];
+  }
+  private yMenu(i: number) { return (this.modo === 'titulo' ? 96 : 62) + i * 16; }
+  private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - 160) < 90); }
+  private bajoRaton(): Punto | null {
+    let mejor: Punto | null = null, area = Infinity;
+    for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
+    return mejor;
+  }
+  private objBajoRaton(): string | null { if (!this.bolsa || this.raton.y > 21) return null; const i = Math.floor((this.raton.x - 22) / 18); return this.raton.x >= 22 && i < this.vista.inv.length ? this.vista.inv[i] : null; }
+  private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
+  private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
+
+  private eventos() {
+    const mueve = (e: MouseEvent) => { const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
+    addEventListener('mousemove', mueve);
+    addEventListener('contextmenu', (e) => e.preventDefault());
+    addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
+    addEventListener('mouseup', (e) => { mueve(e); if (e.button === 0) this.suelta(); });
+    addEventListener('dblclick', (e) => { mueve(e); const p = this.bajoRaton(); if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && p && p.cursor === 'salir' && !this.llevando) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }, true); });
+    addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { this.resaltar = true; e.preventDefault(); }
+      else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') this.modo = 'juego'; else if (this.ocupado) this.salta(); }
+      else if (e.code === 'Period' && this.ocupado) this.salta();
+    });
+    addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
+  }
+  private izquierdo() {
+    if (this.modo === 'titulo' || this.modo === 'menu') { const i = this.enMenu(); if (i >= 0) this.menu()[i].f(); return; }
+    if (this.modo !== 'juego') return;
+    if (this.ocupado) { this.salta(); return; }
+    if (this.estado.dlg) { const i = this.opcionBajoRaton(); if (i >= 0) void this.ejecuta({ t: 'opcion', i }); return; }
+    if (this.raton.x < 20 && this.raton.y < 20) { this.bolsa = !this.bolsa; return; }
+    const o = this.objBajoRaton();
+    if (o) { if (this.llevando && this.llevando !== o) { const a = this.llevando; this.llevando = null; void this.ejecuta({ t: 'combinar', a, b: o }); } else { this.llevando = o; this.pulsado = { ...this.raton, obj: o }; } return; }
+    this.sobreEscena();
+  }
+  private sobreEscena() {
+    const p = this.bajoRaton();
+    if (this.llevando) { if (p) { const obj = this.llevando; this.llevando = null; void this.sobrePunto(p, { t: 'con', obj, punto: p.id }); } else if (this.raton.y > 22) this.llevando = null; return; }
+    if (p) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: p.usar ? 'usar' : 'mirar' });
+    else { this.ficha++; void this.andar(this.raton.x, this.raton.y); this.bolsa = false; }
+  }
+  /** Arrastre: si se suelta un objeto recién cogido lejos de donde se pulsó, se usa ahí. */
+  private suelta() {
+    const pu = this.pulsado; this.pulsado = null;
+    if (!pu || this.llevando !== pu.obj || this.ocupado || Math.hypot(this.raton.x - pu.x, this.raton.y - pu.y) < 6) return;
+    const o = this.objBajoRaton();
+    if (o && o !== pu.obj) { this.llevando = null; void this.ejecuta({ t: 'combinar', a: pu.obj, b: o }); } else if (!o && this.bajoRaton()) this.sobreEscena();
+  }
+  private derecho() {
+    if (this.modo !== 'juego') return;
+    if (this.ocupado) { this.salta(); return; }
+    if (this.llevando) { this.llevando = null; return; }
+    if (this.estado.dlg) return;
+    const o = this.objBajoRaton(); if (o) { void this.ejecuta({ t: 'mirarObj', obj: o }); return; }
+    const p = this.bajoRaton(); if (p) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' });
+  }
+
+  // ------------------------------------------------------------ bucle
+  private actualiza(dt: number) {
+    this.ahora += dt;
+    const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
+    // movimiento del protagonista
+    const el = this.elio;
+    if (this.ruta.length) {
+      const [tx, ty] = this.ruta[0], dx = tx - el.x, dy = ty - el.y, d = Math.hypot(dx, dy), paso = 70 * this.escalaEn(el.y) * dt;
+      if (d <= paso) { el.x = tx; el.y = ty; this.ruta.shift(); if (!this.ruta.length) { const f = this.finRuta; this.finRuta = null; f?.(true); } }
+      else { el.x += (dx / d) * paso; el.y += ((dy / d) * paso) * 0.8; el.dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'der' : 'izq') : dy > 0 ? 'abajo' : 'arriba'; }
+      if (el.anim !== 'coger') el.anim = this.ruta.length ? 'andar' : 'quieto';
+    } else if (el.anim === 'andar') el.anim = 'quieto';
+    for (const a of this.actores.values()) {
+      a.t += dt; const e = this.escalaEn(a.y); let nombre: string, espejo = false;
+      if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
+      else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }
+      const an = a.anims[nombre] ?? Object.values(a.anims)[0], cuadro = Math.floor(a.t * (a.hablando ? 6 : 8)) % an.n;
+      a.sp.cuadro((an.col ?? 0) + cuadro, an.fila); a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo); if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
+    }
+    this.dibujaInterfaz();
+    this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();
+  }
+  private dibujaInterfaz() {
+    const c = this.capa, u = this.ui; c.limpia();
+    const cursor = (n: string) => c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x, this.raton.y);
+    if (this.modo === 'carga') return;
+    if (this.modo === 'titulo' || this.modo === 'menu') {
+      if (this.modo === 'titulo') { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 170, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 182, u.blanco); }
+      const m = this.menu(), sel = this.enMenu(); c.rect(70, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.negro); c.marco(70, this.yMenu(0) - 8, 180, m.length * 16 + 12, u.gris);
+      m.forEach((o, i) => c.centrado(this.T(o.k), 160, this.yMenu(i), i === sel ? u.amarillo : u.blanco));
+      if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);
+      cursor('andar'); return;
+    }
+    // bolsa e inventario
+    if (!this.ocupado && !this.estado.dlg) {
+      if (this.bolsa) { c.rect(0, 0, ANCHO, 22, u.negro); c.rect(0, 22, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + i * 18, 3); }); }
+      c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2);
+    }
+    if (this.resaltar && !this.ocupado) for (const p of this.puntos()) { const x = p.rect[0] + p.rect[2] / 2, y = p.rect[1] + p.rect[3] / 2; c.rect(Math.round(x) - 2, Math.round(y) - 2, 5, 5, u.negro); c.rect(Math.round(x) - 1, Math.round(y) - 1, 3, 3, u.amarillo); }
+    if (this.primerPlano) { const i = this.primerPlano; c.rect(0, 0, ANCHO, ALTO, u.negro); c.copia(i, 0, 0, i.w, i.h, Math.round((ANCHO - i.w) / 2), Math.round((ALTO - i.h) / 2)); }
+    if (this.bocadillo) this.bocadillo.lineas.forEach((l, i) => c.centrado(l, this.bocadillo!.x, Math.round(this.bocadillo!.y) + i * 11, this.bocadillo!.color));
+    if (this.cartel) { const h = this.cartel.length * 13 + 16; c.rect(30, 100 - h / 2, 260, h, u.negro); c.marco(30, 100 - h / 2, 260, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, 100 - h / 2 + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); }
+    if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 40, u.verde);
+    const ops = this.opciones();
+    if (ops.length) { const y0 = ALTO - ops.length * 11 - 3, sel = this.opcionBajoRaton(); c.rect(0, y0 - 2, ANCHO, ALTO - y0 + 2, u.negro); ops.forEach((o, k) => c.texto(this.T(o.o.texto), 6, y0 + k * 11, o.i === sel ? u.amarillo : u.cian, 1, false)); cursor('andar'); return; }
+    if (this.ocupado) return; // sin cursor mientras corre una escena
+    const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
+    if (this.llevando) {
+      const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : p ? this.T(p.nombre) : '';
+      rotulo = sobre ? this.T('ui.usar_con', n, sobre) : n;
+      c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[this.llevando].icono] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
+    } else if (o) { rotulo = this.T(this.datos.objetos[o].nombre); cursor('coger'); }
+    else if (this.raton.x < 20 && this.raton.y < 20) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
+    else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor); }
+    else cursor('andar');
+    if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y < 23 ? 26 : 187, u.blanco);
+  }
+}

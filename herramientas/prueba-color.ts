@@ -1,0 +1,63 @@
+// Prueba en navegador real (Chrome sin ventana): colores exactos de la paleta leyendo píxeles,
+// una partida completa con el jugador automático por la misma vía que los clics, guardado y carga,
+// y unas capturas para revisión visual. Requiere `npm run build` antes.
+import { preview } from 'vite';
+import { chromium } from 'playwright-core';
+import { readFileSync, mkdirSync } from 'node:fs';
+
+const fallo = (m: string): never => { console.error('FALLO: ' + m); process.exit(1); };
+const servidor = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'silent' });
+const nav = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const errores: string[] = [];
+try {
+  mkdirSync('docs/capturas', { recursive: true });
+  for (const [ancho, alto] of [[1280, 800], [1000, 700]]) {
+    const pag = await nav.newPage({ viewport: { width: ancho, height: alto } });
+    pag.on('pageerror', (e) => errores.push(String(e))); pag.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+    await pag.goto('http://localhost:4179/'); await pag.waitForFunction('window.__fdm', null, { timeout: 20000 });
+    const c = await pag.evaluate('window.__fdm.r.pruebaColor()') as { pixeles: number; escala: number; fallosRT: number; fallosPantalla: number };
+    console.log(`color ${ancho}x${alto}: escala ${c.escala}, ${c.pixeles} píxeles, fallos en 320x200: ${c.fallosRT}, fallos en pantalla: ${c.fallosPantalla}`);
+    if (c.fallosRT || c.fallosPantalla) fallo('colores inexactos');
+    if (ancho !== 1280) { await pag.close(); continue; }
+
+    // Con clics reales: título, nueva partida, hablar con Orsolo.
+    const clic = async (x: number, y: number, boton: 'left' | 'right' = 'left') => { await pag.mouse.move(x * 4 + 2, y * 4 + 2); await pag.mouse.click(x * 4 + 2, y * 4 + 2, { button: boton }); };
+    await pag.mouse.move(640, 400); await pag.waitForTimeout(300); await pag.screenshot({ path: 'docs/capturas/01-titulo.png' });
+    await clic(160, 100); await pag.waitForTimeout(600);
+    if (await pag.evaluate('window.__fdm.modo') !== 'juego') fallo('el clic en «Nueva partida» no arranca');
+    await pag.waitForFunction('!window.__fdm.ocupado', null, { timeout: 60000 });
+    await pag.mouse.move(700, 500); await pag.keyboard.down('Space'); await pag.waitForTimeout(200); await pag.screenshot({ path: 'docs/capturas/02-taller-puntos.png' }); await pag.keyboard.up('Space');
+    const ors = await pag.evaluate(`window.__fdm.datos.pantallas.taller.puntos.find(p=>p.id==='orsolo').rect`) as number[];
+    await clic(ors[0] + ors[2] / 2, ors[1] + ors[3] / 2, 'right'); await pag.waitForTimeout(2500); await pag.screenshot({ path: 'docs/capturas/03-examinar.png' });
+    await pag.waitForFunction('!window.__fdm.ocupado', null, { timeout: 60000 });
+    await clic(ors[0] + ors[2] / 2, ors[1] + ors[3] / 2); await pag.waitForTimeout(400);
+    for (let i = 0; i < 80 && !(await pag.evaluate('!window.__fdm.ocupado && !!window.__fdm.estado.dlg')); i++) { await pag.mouse.click(700, 300); await pag.waitForTimeout(250); }
+    if (!(await pag.evaluate('!!window.__fdm.estado.dlg'))) fallo('el clic sobre Orsolo no abre el diálogo');
+    await pag.waitForTimeout(200); await pag.screenshot({ path: 'docs/capturas/04-dialogo.png' });
+
+    // Partida completa con el jugador automático (modo rápido), con guardado y carga a mitad.
+    const sol = JSON.parse(readFileSync('public/datos/solucion.json', 'utf8')) as unknown[];
+    await pag.evaluate('window.__fdm.rapido = true; window.__fdm.nueva()'); await pag.waitForFunction('!window.__fdm.ocupado');
+    const tomas: Record<number, string> = {};
+    for (let i = 0; i < sol.length; i++) {
+      await pag.evaluate((a) => (window as any).__fdm.accionAuto(a), sol[i]);
+      const pant = await pag.evaluate('window.__fdm.estado.pantalla') as string;
+      if (!Object.values(tomas).includes(pant)) { tomas[i] = pant; await pag.waitForTimeout(120); await pag.screenshot({ path: `docs/capturas/p-${pant}.png` }); }
+      if (i === 15) {
+        const antes = await pag.evaluate('JSON.stringify(window.__fdm.estado)');
+        await pag.evaluate('window.__fdm.guarda(); window.__fdm.nueva()'); await pag.waitForFunction('!window.__fdm.ocupado');
+        await pag.evaluate('window.__fdm.cargaPartida()');
+        if (await pag.evaluate('JSON.stringify(window.__fdm.estado)') !== antes) fallo('la partida cargada no coincide con la guardada');
+        console.log('guardado y carga: el estado cargado es idéntico al guardado (paso 16)');
+      }
+    }
+    const fin = await pag.evaluate('!!window.__fdm.estado.vars.fin_porcion');
+    console.log(`jugador automático en navegador: ${sol.length} pasos, ${fin ? 'llega al final' : 'NO llega al final'}; pantallas visitadas: ${Object.values(tomas).join(', ')}`);
+    if (!fin) fallo('la partida automática no termina');
+    await pag.evaluate('window.__fdm.bolsa = true'); await pag.mouse.move(200, 40); await pag.waitForTimeout(150); await pag.screenshot({ path: 'docs/capturas/05-bolsa.png' });
+    await pag.close();
+  }
+  if (errores.length) fallo('errores de consola:\n' + errores.join('\n'));
+  console.log('prueba en navegador correcta');
+} finally { await nav.close(); await servidor.close(); }
+process.exit(0);

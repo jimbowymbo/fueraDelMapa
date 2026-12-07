@@ -18,9 +18,9 @@ class Muerte extends Error { constructor(public clave: string) { super('muerte')
 function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
   for (const c of cmds) {
     if ('decir' in c) ev.push({ t: 'decir', quien: c.quien ?? 'elio', clave: c.decir });
-    else if ('dar' in c) { if (!s.inv.includes(c.dar)) s.inv.push(c.dar); ev.push({ t: 'inv' }); }
-    else if ('quitar' in c) { s.inv = s.inv.filter((o) => o !== c.quitar); ev.push({ t: 'inv' }); }
-    else if ('set' in c) { if (c.valor === false) delete s.vars[c.set]; else s.vars[c.set] = true; ev.push({ t: 'refrescar' }); }
+    else if ('dar' in c) { if (!s.inv.includes(c.dar)) s.inv.push(c.dar); ev.push({ t: 'inv', inv: [...s.inv] }); }
+    else if ('quitar' in c) { s.inv = s.inv.filter((o) => o !== c.quitar); ev.push({ t: 'inv', inv: [...s.inv] }); }
+    else if ('set' in c) { if (c.valor === false) delete s.vars[c.set]; else s.vars[c.set] = true; ev.push({ t: 'refrescar', vars: { ...s.vars } }); }
     else if ('ir' in c) { const desde = s.pantalla; s.pantalla = c.ir; ev.push({ t: 'ir', pantalla: c.ir, desde }); alEntrar(d, s, ev); }
     else if ('si' in c) ejecutar(d, s, cumple(s, c.si) ? c.entonces : c.sino ?? [], ev);
     else if ('dialogo' in c) { s.dlg = { id: c.dialogo, nodo: d.dialogos[c.dialogo].inicio }; ev.push({ t: 'dialogo' }); }
