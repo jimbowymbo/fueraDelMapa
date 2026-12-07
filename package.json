@@ -9,9 +9,11 @@
     "build": "npm run arte && tsc --noEmit && vite build",
     "preview": "vite preview",
     "arte:valida": "tsx herramientas/valida-arte.ts",
-    "verifica": "tsx herramientas/verifica.ts",
+    "verifica": "ETAPA=1 tsx herramientas/verifica.ts",
     "test:color": "tsx herramientas/prueba-color.ts",
-    "test": "tsc --noEmit && npm run verifica"
+    "test": "tsc --noEmit && npm run verifica",
+    "verifica:acto3": "ETAPA=2 tsx herramientas/verifica.ts",
+    "verifica:completo": "npm run verifica && npm run verifica:acto3"
   },
   "dependencies": {
     "three": "0.187.0"

@@ -5,7 +5,7 @@ import { Render, Sprite, ANCHO, ALTO, K } from './render';
 import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Audio, type DatosAudio } from './audio';
-import { aplicar, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
+import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
 
 type Anim = { fila: number; col?: number; n: number };
@@ -25,7 +25,7 @@ export class Juego {
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
-  private resaltar = false; private sub: 'guardar' | 'cargar' | null = null; private ahora = 0; private finVisto = false;
+  private resaltar = false; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private finVisto = false;
 
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
@@ -50,10 +50,15 @@ export class Juego {
     this.audio = new Audio(audio as DatosAudio); this.audio.trae = trae;
     try { const ff = new FontFace('Titulo', await trae('fuentes/luckiest-guy.woff2')); await ff.load(); document.fonts.add(ff); } catch { /* sin letra de imprenta: se usa la de píxel */ }
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; } catch { /* sin preferencias */ }
-    this.estado = estadoInicial(this.datos); this.montaPantalla('mojon', null); this.elio.sp.visible = false; this.modo = 'titulo'; this.fondoTitulo(); this.audio.musica('menu');
+    this.alTitulo();
     this.eventos(); let previo = performance.now();
     const cuadro = (t: number) => { const dt = Math.min(0.1, (t - previo) / 1000); previo = t; this.actualiza(dt); requestAnimationFrame(cuadro); };
     requestAnimationFrame(cuadro);
+  }
+  /** Vuelve a la pantalla de título (al arrancar y con «Salir al título»). */
+  private alTitulo() {
+    this.estado = estadoInicial(this.datos); this.llevando = null; this.ocupado = false; this.esperas = []; this.bocadillo = null; this.cartel = null; this.bolsa = false; this.sub = null; this.claveGuardada = null; this.ficha++;
+    this.montaPantalla('mojon', null); this.elio.sp.visible = false; this.modo = 'titulo'; this.fondoTitulo(); this.audio.musica('menu');
   }
   private img(id: string) { const i = this.imgs.get(id); if (!i) throw new Error('arte desconocido: ' + id); return i; }
 
@@ -152,18 +157,19 @@ export class Juego {
   nueva(pantalla?: string) { this.estado = estadoInicial(this.datos); if (pantalla) this.estado = { ...this.estado, pantalla, inv: [] }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
   private claveHueco(n: number) { return CLAVE_GUARDADO + '.' + n; }
   private leeHueco(n: number): any { try { return JSON.parse(localStorage.getItem(this.claveHueco(n)) ?? 'null'); } catch { return null; } }
-  guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
+  guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.claveGuardada = clave(this.estado); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
   hayPartida() { for (let n = 1; n <= HUECOS; n++) if (this.leeHueco(n)) return true; return false; }
   cargaPartida(n = 1) {
     const g = this.leeHueco(n); if (!g) { this.avisa('ui.sin_partida'); return; }
     this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
-    this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada');
+    this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
   }
   private avisa(k: string) { this.aviso = { t: this.T(k), hasta: this.ahora + 1.6 }; }
   private prefs() { localStorage.setItem(CLAVE_PREFS, JSON.stringify({ idioma: this.idioma, sonido: this.audio.activo })); }
 
   // ------------------------------------------------------------ entrada
   private menu(): { k: string; f: () => void; a?: string[] }[] {
+    if (this.sub === 'salir') return [{ k: 'ui.salir_si', f: () => this.alTitulo() }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.atras', f: () => (this.sub = null) }];
     if (this.sub) {
       const sub = this.sub, items: { k: string; f: () => void; a?: string[] }[] = [];
       for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else this.cargaPartida(n); } }); }
@@ -172,7 +178,7 @@ export class Juego {
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
     if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
-    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido];
+    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
   /** Menú sobre pergamino: en el título (hoja titulo_ui, a la derecha) o en pausa (hoja pintada menu_ui, centrado). */

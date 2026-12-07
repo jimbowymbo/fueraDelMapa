@@ -2346,5 +2346,7 @@
  "objH.34": "My... my pedestal? With MY good side? I am not crying. It is heroic condensation.",
  "objH.35": "One bronze tear. It just fits the thimble. I shall tell him it was a lie later. Later.",
  "objH.36": "Fulgencio in a thimble. He fits, but takes offence.",
- "viaje.op.cruce3": "Go to Three Roads Crossing"
+ "viaje.op.cruce3": "Go to Three Roads Crossing",
+ "ui.salir": "Quit to title",
+ "ui.salir_si": "Quit without saving"
 }

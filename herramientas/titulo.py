@@ -89,9 +89,9 @@ json.dump(meta, open(os.path.join(man, 'titulo_ui.json'), 'w'))
 print('titulo: hoja', W, 'x', H, ';', len(piezas), 'piezas')
 
 # 6) menú de pausa (Esc): mismo pergamino y letra, pero como sprite pintado (va al bloque fijo de la paleta, vale en cualquier pantalla)
-pz = {f'panel:{h}': pergamino(PW_, h * K, True) for h in (96, 106)}
+pz = {f'panel:{h}': pergamino(PW_, h * K, True) for h in (70, 106, 124)}
 for l in ('es', 'en'):
-    for k in ('ui.volver', 'ui.guardar', 'ui.cargar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.atras'):
+    for k in ('ui.volver', 'ui.guardar', 'ui.cargar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.atras', 'ui.salir', 'ui.salir_si'):
         tx = textos[l][k].upper(); pz[f'{l}:{k}'] = rotulo(tx, f_menu, ((92, 50, 22),), False, False); pz[f'{l}:{k}:s'] = rotulo(tx, f_menu, ((255, 226, 80), (240, 140, 20)), True, False)
 for nombre, col in (('tinta', (92, 50, 22)), ('oro', (240, 160, 30))): pz[nombre] = Image.new('RGBA', (4, 4), col + (255,))
 x = y = fila = 0; ps = {}

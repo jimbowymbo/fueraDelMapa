@@ -38,9 +38,10 @@ function cmds(l: Cmd[], donde: string) {
   }
 }
 // Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.
-{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }> };
+{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }>; grabadas?: string[] };
+  for (const g of au.grabadas ?? []) if (!existsSync(join(RAIZ, 'public/musica', g + '.ogg'))) err.push(`música grabada sin archivo: ${g}.ogg`);
   for (const [id, t] of Object.entries(au.temas)) { const tot = t.pistas.map((p) => { if (!au.parches[p.instr]) err.push(`audio ${id}: parche desconocido ${p.instr}`); let n = 0; for (const tok of p.notas.trim().split(/\s+/)) { if (!/^(-|[A-G][#b]?-?\d(\+[A-G][#b]?-?\d)*):\d+$/.test(tok)) err.push(`audio ${id}: nota mal escrita ${tok}`); n += parseInt(tok.split(':')[1]); } return n; }); if (new Set(tot).size > 1) err.push(`audio ${id}: las pistas duran distinto (${tot})`); }
-  for (const p of Object.values(datos.pantallas)) if (p.musica && !au.temas[p.musica]) err.push(`${p.id}: tema musical desconocido ${p.musica}`); }
+  for (const p of Object.values(datos.pantallas)) if (p.musica && !au.temas[p.musica] && !au.grabadas?.includes(p.musica)) err.push(`${p.id}: tema musical desconocido ${p.musica}`); }
 function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archivo); const p = PNG.sync.read(readFileSync(f)); const k = p.width / 320; return (x: number, y: number) => p.data[(Math.round(y * k) * p.width + Math.round(x * k)) * 4] > 0; }
 for (const [pid, p] of Object.entries(datos.pantallas)) {
   txt(p.nombre, pid); arte(p.fondo, pid); arte(p.mascara, pid); (p.capas ?? []).forEach((c) => arte(c, pid)); cmds(p.alEntrar ?? [], pid);
@@ -143,6 +144,12 @@ function cierre(s: Estado, hk = hechosK(s)): string[] {
   }
   const r = [...vistas].sort(); cacheCierre.set(ck, r); return r;
 }
+/** Pantallas alcanzables andando aunque al entrar cambie algo (p. ej. un «alEntrar» que marca una variable): descarta falsos «sin vuelta». */
+function cierreLibre(s: Estado): Set<string> {
+  const vistas = new Map<string, Estado>([[s.pantalla, s]]), cola = [s];
+  while (cola.length) { const u = cola.pop()!; for (const c of candPant.get(u.pantalla)!) { if (!c.mueve || !posible(u, c)) continue; const r = aplicar(datos, u, c.a).estado; if (!r.dlg && !r.vars.fin_porcion && !vistas.has(r.pantalla)) { vistas.set(r.pantalla, r); cola.push(r); } } }
+  return new Set(vistas.keys());
+}
 function canon(s: Estado): Estado { if (s.dlg) return s; const hk = hechosK(s); for (const p of cierre(s, hk)) { if (p === s.pantalla) return s; if (cierre(en(s, p), hk).includes(s.pantalla)) return en(s, p); } return s; }
 // c) acciones ávidas
 function avida(u: Estado, x: Cand, hk: string): Estado | null {
@@ -189,7 +196,7 @@ function expande(desde: number) { for (let i = desde; i < est.length; i++) {
       const r = aplicar(datos, u, c.a).estado; if (reducida(r) === ku) continue;
       for (const t of r.dlg ? salidasDialogo(r) : [normal(r)]) {
         const j = alta(t); if (j !== i) predL[j].push(i);
-        if (!t.vars.fin_porcion) { const D = cierre(t); for (const q of C) if (!D.includes(q)) sinVuelta.add(`${q} deja de ser accesible tras ${JSON.stringify(c.a)} en ${p}`); }
+        if (!t.vars.fin_porcion) { const D = cierre(t); let L: Set<string> | null = null; for (const q of C) if (!D.includes(q) && !(L ??= cierreLibre(t)).has(q)) sinVuelta.add(`${q} deja de ser accesible tras ${JSON.stringify(c.a)} en ${p}`); }
       }
     }
   }

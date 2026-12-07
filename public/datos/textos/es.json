@@ -2346,5 +2346,7 @@
  "objH.34": "¿Mi... mi pedestal? ¿Con MI perfil bueno? No estoy llorando. Es condensación heroica.",
  "objH.35": "Una lágrima de bronce. Cabe justa en el dedal. Luego le digo que era mentira. Luego.",
  "objH.36": "Fulgencio dentro de un dedal. Cabe, pero se ofende.",
- "viaje.op.cruce3": "Ir al Cruce de los Tres Caminos"
+ "viaje.op.cruce3": "Ir al Cruce de los Tres Caminos",
+ "ui.salir": "Salir al título",
+ "ui.salir_si": "Salir sin guardar"
 }
