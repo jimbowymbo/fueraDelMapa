@@ -4,6 +4,7 @@ import { decodificaPNG, type Imagen } from './png';
 import { Render, Sprite, ANCHO, ALTO, K } from './render';
 import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
+import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
 import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
@@ -20,7 +21,7 @@ export class Juego {
   idioma = 'es'; estado!: Estado; private vista = { inv: [] as string[], vars: {} as Record<string, boolean> };
   modo: 'carga' | 'titulo' | 'juego' | 'menu' = 'carga'; ocupado = false; rapido = false;
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
-  private actores = new Map<string, Actor>(); private elio!: Actor;
+  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {};
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
@@ -37,6 +38,7 @@ export class Juego {
     const trae = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
     const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u)));
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
+    this.datosFx = await json('datos/efectos.json').catch(() => ({}));
     this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui;
     this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
     await Promise.all([
@@ -73,7 +75,7 @@ export class Juego {
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara));
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.pon(x, y, orden); this.escena.push(s); return s; };
-    this.r.paletaFondo(this.man[p.fondo]?.pal); pon(p.fondo, 0, 0, -1);
+    this.r.paletaFondo(this.man[p.fondo]?.pal); const sf = this.r.fondo(this.img(p.fondo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, this.datosFx[id] ?? []);
     for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
@@ -269,8 +271,9 @@ export class Juego {
   }
 
   // ------------------------------------------------------------ bucle
+  private dtFx = 0;
   private actualiza(dt: number) {
-    this.ahora += dt;
+    this.ahora += dt; this.dtFx = dt;
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
     // movimiento del protagonista: arranca y frena con suavidad, y el ciclo de andar avanza con la distancia recorrida (los pies no patinan)
     const el = this.elio, velAntes = el.an.vel; let recorrido = 0;
@@ -302,7 +305,7 @@ export class Juego {
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();
   }
   private dibujaInterfaz() {
-    const c = this.capa, u = this.ui; c.limpia();
+    const c = this.capa, u = this.ui; c.limpia(); if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
     const cursor = (n: string) => { const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
     if (this.modo === 'carga') return;
     if (this.cartelAbajo) { if (this.cartel) { const h = this.cartel.length * 13 + 16, y = 196 - h; c.rect(10, y, 300, h, u.negro); c.marco(10, y, 300, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, y + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); } return; }

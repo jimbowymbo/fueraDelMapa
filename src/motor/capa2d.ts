@@ -11,6 +11,10 @@ export class Capa2D {
   /** Rectángulo en píxeles reales. */
   private rpx(X: number, Y: number, W: number, H: number, c: number) { const x0 = Math.max(0, X), x1 = Math.min(PW, X + W); if (x1 > x0) for (let j = Math.max(0, Y); j < Math.min(PH, Y + H); j++) this.img.d.fill(c, j * PW + x0, j * PW + x1); }
   rect(x: number, y: number, w: number, h: number, c: number) { this.rpx(Math.round(x * K), Math.round(y * K), Math.round(w * K), Math.round(h * K), c); }
+  /** Punto de «tam» píxeles reales en una posición lógica. */
+  punto(x: number, y: number, tam: number, c: number) { this.rpx(Math.round(x * K), Math.round(y * K), tam, tam, c); }
+  /** Disco tramado (humo): radio lógico; «hueco» 2 = ajedrezado, 4 = uno de cada cuatro. */
+  disco(x: number, y: number, r: number, c: number, hueco: number) { const X = Math.round(x * K), Y = Math.round(y * K), R = Math.round(r * K); for (let j = -R; j <= R; j += 2) for (let i = -R; i <= R; i += 2) if (i * i + j * j <= R * R && (((i + R) / 2 + ((j + R) / 2) * (hueco === 4 ? 2 : 1)) % hueco === 0)) this.rpx(X + i, Y + j, 2, 2, c); }
   marco(x: number, y: number, w: number, h: number, c: number) { const X = Math.round(x * K), Y = Math.round(y * K), W = Math.round(w * K), H = Math.round(h * K); this.rpx(X, Y, W, K, c); this.rpx(X, Y + H - K, W, K, c); this.rpx(X, Y, K, H, c); this.rpx(X + W - K, Y, K, H, c); }
   copia(o: Imagen, sx: number, sy: number, w: number, h: number, dx: number, dy: number) {
     const SX = Math.round(sx * K), SY = Math.round(sy * K), DX = Math.round(dx * K), DY = Math.round(dy * K);
