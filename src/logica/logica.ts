@@ -99,14 +99,19 @@ function produce(s: Estado, cmds: Cmd[] | undefined, obj: string, ob: Set<string
   return false;
 }
 /** Para depurar: el primer uso que aún mantiene el objeto. */
-export function porQueSirve(d: Datos, s: Estado, obj: string) { const ob = obtenibles(d, s); return (usos(d).get(obj) ?? []).find((u) => !imposible(s, u.guarda, ob) && (u.cmds === undefined || produce(s, u.cmds, obj, ob))); }
-function sirve(d: Datos, s: Estado, obj: string) { return !!porQueSirve(d, s, obj); }
-const utilAlPrincipio = new WeakMap<Datos, Set<string>>();
+export function porQueSirve(d: Datos, s: Estado, obj: string, ob = obtenibles(d, s)) { return (usos(d).get(obj) ?? []).find((u) => !imposible(s, u.guarda, ob) && (u.cmds === undefined || produce(s, u.cmds, obj, ob))); }
+function sirve(d: Datos, s: Estado, obj: string, ob?: Set<string>) { return !!porQueSirve(d, s, obj, ob); }
+const utilAlPrincipio = new WeakMap<Datos, Set<string>>(); const memoGast = new WeakMap<Datos, Map<string, string[]>>();
 /** Quita de la bolsa los objetos que tuvieron uso y ya no tienen ninguno posible. Los que nunca sirvieron (bromas) se quedan. */
 export function gastados(d: Datos, s: Estado): string[] {
   let ini = utilAlPrincipio.get(d);
   if (!ini) { const s0 = estadoInicial(d); ini = new Set(Object.keys(d.objetos).filter((o) => sirve(d, { ...s0, inv: [...Object.keys(d.objetos)] }, o))); utilAlPrincipio.set(d, ini); }
-  return s.inv.filter((o) => ini!.has(o) && !sirve(d, s, o));
+  // memo por estado (variables + bolsa): el verificador repite muchísimas veces los mismos
+  let memo = memoGast.get(d); if (!memo) { memo = new Map(); memoGast.set(d, memo); }
+  const k = Object.keys(s.vars).sort().join(',') + '|' + [...s.inv].sort().join(',');
+  let r = memo.get(k);
+  if (!r) { const ob = obtenibles(d, s); r = s.inv.filter((o) => ini!.has(o) && !sirve(d, s, o, ob)); if (memo.size > 200000) memo.clear(); memo.set(k, r); }
+  return r;
 }
 
 /** Aplica una acción. Devuelve el estado nuevo y los eventos que el motor debe representar. Una muerte deja el estado intacto. */
