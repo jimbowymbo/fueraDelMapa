@@ -23,7 +23,7 @@ try {
     // Con clics reales: título, nueva partida, hablar con Orsolo.
     const clic = async (x: number, y: number, boton: 'left' | 'right' = 'left') => { await pag.mouse.move(x * 4 + 1, y * 4 + 1); await pag.mouse.click(x * 4 + 1, y * 4 + 1, { button: boton }); };
     await pag.mouse.move(640, 400); await pag.waitForTimeout(300); await pag.screenshot({ path: 'docs/capturas/01-titulo.png' });
-    await clic(236, 114); await pag.waitForTimeout(900);
+    { const [mx, my] = await pag.evaluate('[window.__fdm.xMenu(), window.__fdm.yMenu(0) + 6]') as number[]; await clic(mx, my); } await pag.waitForTimeout(900); // la primera opción (Nueva partida), donde quede según el número de opciones
     if (await pag.evaluate('window.__fdm.modo') !== 'intro') fallo('el clic en «Nueva partida» no abre la intro');
     await pag.waitForTimeout(1500); await pag.screenshot({ path: 'docs/capturas/01b-intro.png' });
     await pag.keyboard.press('Escape'); await pag.waitForTimeout(1200);

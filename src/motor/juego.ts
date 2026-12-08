@@ -204,6 +204,8 @@ export class Juego {
     this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
     this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
   }
+  /** Pantalla completa (también con la tecla F). Dentro de un iframe sin permiso el navegador la niega: se avisa. */
+  pantallaCompleta() { if (document.fullscreenElement) void document.exitFullscreen(); else { const p = document.documentElement.requestFullscreen?.(); if (!p) this.avisa('ui.completa_falla'); else p.catch(() => this.avisa('ui.completa_falla')); } }
   private avisa(k: string) { this.aviso = { t: this.T(k), hasta: this.ahora + 1.6 }; }
   private prefs() { localStorage.setItem(CLAVE_PREFS, JSON.stringify({ idioma: this.idioma, sonido: this.audio.activo })); }
 
@@ -217,8 +219,9 @@ export class Juego {
     }
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
-    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
+    const completa = { k: document.fullscreenElement ? 'ui.completa_si' : 'ui.completa_no', f: () => this.pantallaCompleta() };
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa];
+    return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, completa, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
   /** Menú sobre pergamino: en el título (hoja titulo_ui, a la derecha) o en pausa (hoja pintada menu_ui, centrado). */
@@ -255,6 +258,7 @@ export class Juego {
       else if (this.modo === 'intro' && (e.code === 'Escape' || e.code === 'Enter')) { this.saltarIntro = true; this.salta(); }
       else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') { this.modo = 'juego'; this.sub = null; } else if (this.ocupado) this.salta(); }
       else if (e.code === 'Period' && (this.ocupado || this.modo === 'intro')) this.salta();
+      else if (e.code === 'KeyF' && !e.repeat) this.pantallaCompleta();
     });
     addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
   }
@@ -325,7 +329,7 @@ export class Juego {
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
     }
-    if (this.intro_) { const it = this.intro_; it.t += dt; const u = Math.min(1, it.t / (it.dur + 0.5)), e = 1 + 0.045 * (u * u * (3 - 2 * u)); it.sp.pon(-(e - 1) * 160, -(e - 1) * 100, -1, e); }
+    if (this.intro_) { const it = this.intro_; it.t += dt; it.sp.pon(0, 0, -1, 1); } // intro fija: un zoom lento cuantizado a la rejilla de 1280x800 hacía temblar los píxeles
     this.dibujaInterfaz();
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();
   }
