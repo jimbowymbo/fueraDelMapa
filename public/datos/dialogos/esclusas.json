@@ -3,19 +3,19 @@
  "nodos": {
   "n0": [
    {
-    "texto": "escD.op.1",
+    "texto": "esclD.op.1",
     "hacer": [
      {
       "sonido": "agua"
      },
      {
-      "decir": "escD.1"
+      "decir": "esclD.1"
      }
     ],
     "ir": "fin"
    },
    {
-    "texto": "escD.op.2",
+    "texto": "esclD.op.2",
     "hacer": [
      {
       "si": "canto_oido",
@@ -24,7 +24,7 @@
         "sonido": "rueda"
        },
        {
-        "decir": "escD.2"
+        "decir": "esclD.2"
        }
       ],
       "sino": [
@@ -32,7 +32,7 @@
         "sonido": "rueda"
        },
        {
-        "decir": "escD.3"
+        "decir": "esclD.3"
        }
       ]
      }
@@ -40,44 +40,44 @@
     "ir": "n1"
    },
    {
-    "texto": "escD.op.3",
+    "texto": "esclD.op.3",
     "hacer": [
      {
       "sonido": "agua"
      },
      {
-      "decir": "escD.1"
+      "decir": "esclD.1"
      }
     ],
     "ir": "fin"
    },
    {
-    "texto": "escD.op.4",
+    "texto": "esclD.op.4",
     "hacer": [],
     "ir": "fin"
    }
   ],
   "n1": [
    {
-    "texto": "escD.op.5",
+    "texto": "esclD.op.5",
     "hacer": [
      {
       "sonido": "agua"
      },
      {
-      "decir": "escD.1"
+      "decir": "esclD.1"
      }
     ],
     "ir": "fin"
    },
    {
-    "texto": "escD.op.6",
+    "texto": "esclD.op.6",
     "hacer": [
      {
       "sonido": "rueda"
      },
      {
-      "decir": "escD.4"
+      "decir": "esclD.4"
      }
     ],
     "ir": "n2"
@@ -85,13 +85,13 @@
   ],
   "n2": [
    {
-    "texto": "escD.op.7",
+    "texto": "esclD.op.7",
     "hacer": [
      {
       "sonido": "rueda"
      },
      {
-      "decir": "escD.5"
+      "decir": "esclD.5"
      },
      {
       "set": "esclusas_abiertas"
@@ -100,7 +100,7 @@
       "sonido": "agua"
      },
      {
-      "decir": "escD.6"
+      "decir": "esclD.6"
      }
     ],
     "ir": "fin"
