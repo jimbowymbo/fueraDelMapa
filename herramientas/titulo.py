@@ -34,7 +34,7 @@ def pergamino(w, h, plano=False):
     col[filo] = TINTA; img = np.dstack([np.clip(col, 0, 255), dentro * 255.0]).astype(np.uint8)
     return Image.fromarray(img, 'RGBA')
 PW_ = 600  # 150 lógicos de ancho; un pergamino por cada alto que usa el menú (3 o 4 opciones a 18, carga de 6 a 16)
-paneles = {h: pergamino(PW_, h * K) for h in (70, 88, 96, 106, 112)}
+paneles = {h: pergamino(PW_, h * K) for h in (70, 88, 96, 106, 112, 124)}
 
 # 3) rótulos
 textos = {l: json.load(open(os.path.join(raiz, 'public', 'datos', 'textos', l + '.json'))) for l in ('es', 'en')}
@@ -52,7 +52,7 @@ def rotulo(t, fuente, relleno, contorno, sombra):
     return im
 piezas = {f'panel:{h}': im for h, im in paneles.items()}
 for l in ('es', 'en'):
-    for k in ('ui.nueva', 'ui.continuar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.atras'):
+    for k in ('ui.nueva', 'ui.continuar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.imagen_prop', 'ui.imagen_llena', 'ui.atras'):
         t = textos[l][k].upper()
         piezas[f'{l}:{k}'] = rotulo(t, f_menu, ((92, 50, 22),), False, False)
         piezas[f'{l}:{k}:s'] = rotulo(t, f_menu, ((255, 226, 80), (240, 140, 20)), True, False)
@@ -89,9 +89,9 @@ json.dump(meta, open(os.path.join(man, 'titulo_ui.json'), 'w'))
 print('titulo: hoja', W, 'x', H, ';', len(piezas), 'piezas')
 
 # 6) menú de pausa (Esc): mismo pergamino y letra, pero como sprite pintado (va al bloque fijo de la paleta, vale en cualquier pantalla)
-pz = {f'panel:{h}': pergamino(PW_, h * K, True) for h in (70, 106, 124, 142)}
+pz = {f'panel:{h}': pergamino(PW_, h * K, True) for h in (70, 106, 124, 142, 160)}
 for l in ('es', 'en'):
-    for k in ('ui.volver', 'ui.guardar', 'ui.cargar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.atras', 'ui.salir', 'ui.salir_si'):
+    for k in ('ui.volver', 'ui.guardar', 'ui.cargar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.imagen_prop', 'ui.imagen_llena', 'ui.atras', 'ui.salir', 'ui.salir_si'):
         tx = textos[l][k].upper(); pz[f'{l}:{k}'] = rotulo(tx, f_menu, ((92, 50, 22),), False, False); pz[f'{l}:{k}:s'] = rotulo(tx, f_menu, ((255, 226, 80), (240, 140, 20)), True, False)
 for nombre, col in (('tinta', (92, 50, 22)), ('oro', (240, 160, 30))): pz[nombre] = Image.new('RGBA', (4, 4), col + (255,))
 x = y = fila = 0; ps = {}

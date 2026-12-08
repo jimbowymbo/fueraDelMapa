@@ -73,7 +73,12 @@ export class Render {
   private escenaP = new THREE.Scene(); private camP = new THREE.Camera(); private matP: THREE.RawShaderMaterial;
   private texturas = new Map<Imagen, THREE.DataTexture>();
   brillo = 1; tinte: [number, number, number] = [1, 1, 1]; private desfase = [0, 0, 0]; private tCiclo = 0;
-  vista = { x: 0, y: 0, s: 1 };
+  vista = { x: 0, y: 0, s: 1, sx: 1, sy: 1 };
+  /** 'proporcion': lo más grande que cabe sin deformar (bandas solo si la pantalla no es 16:10); 'llenar': amplía hasta ocupar toda la ventana y recorta lo que sobra por los bordes;
+   *  'exacta': escala entera y píxeles idénticos (la usa la prueba de color). */
+  modoImagen: 'proporcion' | 'llenar' | 'exacta' = 'proporcion';
+  /** Lo que queda fuera de la ventana por cada lado en modo 'llenar' (unidades lógicas). */
+  margen = { x: 0, y: 0 };
   constructor(public lienzo: HTMLCanvasElement, colores: number[][], private ciclos: [number, number][]) {
     THREE.ColorManagement.enabled = false;
     this.gl = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
@@ -113,13 +118,18 @@ export class Render {
   ajusta() {
     const dpr = window.devicePixelRatio || 1, W = Math.floor(innerWidth * dpr), H = Math.floor(innerHeight * dpr);
     this.gl.setSize(W, H, false);
-    // Escala entera si cabe; si la ventana es menor que 1280x800 se reduce con filtro lineal para que se vea entera.
-    const f = Math.min(W / PW, H / PH), s = f >= 1 ? Math.floor(f) : f;
-    this.rt.texture.magFilter = this.rt.texture.minFilter = f >= 1 ? THREE.NearestFilter : THREE.LinearFilter; this.rt.texture.needsUpdate = true;
-    this.vista = { x: Math.floor((W - PW * s) / 2), y: Math.floor((H - PH * s) / 2), s };
+    const f = Math.min(W / PW, H / PH);
+    let sx: number, sy: number;
+    if (this.modoImagen === 'llenar') sx = sy = Math.max(W / PW, H / PH); // llena recortando los bordes, sin deformar
+    else if (this.modoImagen === 'exacta') sx = sy = f >= 1 ? Math.floor(f) : f;
+    else sx = sy = f;
+    const entera = Number.isInteger(sx) && sx === sy;
+    this.rt.texture.magFilter = this.rt.texture.minFilter = entera ? THREE.NearestFilter : THREE.LinearFilter; this.rt.texture.needsUpdate = true;
+    this.vista = { x: Math.floor((W - PW * sx) / 2), y: Math.floor((H - PH * sy) / 2), s: sx, sx, sy };
+    this.margen = { x: Math.max(0, Math.ceil(-this.vista.x / sx / K)), y: Math.max(0, Math.ceil(-this.vista.y / sy / K)) };
   }
   /** Convierte coordenadas de ratón (CSS) a píxeles del juego. */
-  aJuego(cx: number, cy: number) { const dpr = window.devicePixelRatio || 1; return { x: Math.floor((cx * dpr - this.vista.x) / this.vista.s) / K, y: Math.floor((cy * dpr - this.vista.y) / this.vista.s) / K }; }
+  aJuego(cx: number, cy: number) { const dpr = window.devicePixelRatio || 1; return { x: Math.floor((cx * dpr - this.vista.x) / this.vista.sx) / K, y: Math.floor((cy * dpr - this.vista.y) / this.vista.sy) / K }; }
   /** Cada pantalla trae los colores de su fondo: ocupan los índices 1..n de la paleta. */
   paletaFondo(pal?: number[][]) { if (pal) pal.forEach((c, i) => this.base.set([c[0], c[1], c[2], 255], (i + 1) * 4)); }
   /** Ciclos de color, fundidos y tintes: todo se hace modificando la textura de paleta. */
@@ -134,13 +144,14 @@ export class Render {
     this.gl.setRenderTarget(this.rt); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam);
     this.gl.setRenderTarget(null); const W = this.lienzo.width, H = this.lienzo.height;
     this.gl.setViewport(0, 0, W, H); this.gl.clear();
-    this.gl.setViewport(this.vista.x, this.vista.y, Math.round(PW * this.vista.s), Math.round(PH * this.vista.s)); this.gl.render(this.escenaP, this.camP);
+    this.gl.setViewport(this.vista.x, this.vista.y, Math.round(PW * this.vista.sx), Math.round(PH * this.vista.sy)); this.gl.render(this.escenaP, this.camP);
   }
   /**
    * Prueba automática de color: dibuja un patrón con los 255 índices visibles, lee los píxeles del render target
    * y de la pantalla escalada, y comprueba que cada uno es exactamente el color de la paleta maestra.
    */
   pruebaColor() {
+    const modo = this.modoImagen; this.modoImagen = 'exacta'; this.ajusta();
     const d = new Uint8Array(PW * PH); for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) d[y * PW + x] = ((x + y * 7) % 255) + 1;
     const img = { w: PW, h: PH, d }, esc = new THREE.Scene(), tex = this.textura(d, PW, PH, THREE.RedFormat);
     const sp = new Sprite(this, img, tex); this.escena.remove(sp.malla); esc.add(sp.malla); sp.pon(0, 0, 0);
@@ -156,6 +167,7 @@ export class Render {
       for (const [ax, ay] of [[0, 0], [s - 1, s - 1]]) { const q = (((PH - 1 - y) * s + ay) * PW * s + x * s + ax) * 4; if (pp[q] !== this.base[i] || pp[q + 1] !== this.base[i + 1] || pp[q + 2] !== this.base[i + 2]) fallosPantalla++; }
     }
     this.brillo = b; this.tinte = t; sp.mat.dispose(); tex.dispose();
+    this.modoImagen = modo; this.ajusta();
     return { pixeles: PW * PH, escala: s, fallosRT, fallosPantalla };
   }
 }

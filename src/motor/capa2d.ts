@@ -6,10 +6,12 @@ export interface Fuente { img: Imagen; celda: { w: number; h: number; cols: numb
 export class Capa2D {
   img: Imagen = { w: PW, h: PH, d: new Uint8Array(PW * PH) };
   constructor(public fuente: Fuente, private negro: number) {}
-  limpia() { this.img.d.fill(0); }
-  private px(X: number, Y: number, c: number) { if (X >= 0 && Y >= 0 && X < PW && Y < PH) this.img.d[Y * PW + X] = c; }
+  /** Desplazamiento en píxeles reales que se suma a todo lo que se dibuja (para apartar la interfaz de los bordes recortados). */
+  dx = 0; dy = 0;
+  limpia() { this.img.d.fill(0); this.dx = this.dy = 0; }
+  private px(X: number, Y: number, c: number) { X += this.dx; Y += this.dy; if (X >= 0 && Y >= 0 && X < PW && Y < PH) this.img.d[Y * PW + X] = c; }
   /** Rectángulo en píxeles reales. */
-  private rpx(X: number, Y: number, W: number, H: number, c: number) { const x0 = Math.max(0, X), x1 = Math.min(PW, X + W); if (x1 > x0) for (let j = Math.max(0, Y); j < Math.min(PH, Y + H); j++) this.img.d.fill(c, j * PW + x0, j * PW + x1); }
+  private rpx(X: number, Y: number, W: number, H: number, c: number) { X += this.dx; Y += this.dy; const x0 = Math.max(0, X), x1 = Math.min(PW, X + W); if (x1 > x0) for (let j = Math.max(0, Y); j < Math.min(PH, Y + H); j++) this.img.d.fill(c, j * PW + x0, j * PW + x1); }
   rect(x: number, y: number, w: number, h: number, c: number) { this.rpx(Math.round(x * K), Math.round(y * K), Math.round(w * K), Math.round(h * K), c); }
   /** Punto de «tam» píxeles reales en una posición lógica. */
   punto(x: number, y: number, tam: number, c: number) { this.rpx(Math.round(x * K), Math.round(y * K), tam, tam, c); }

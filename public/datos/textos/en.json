@@ -333,6 +333,8 @@
  "ui.completa_si": "Screen: full",
  "ui.completa_no": "Screen: window",
  "ui.completa_falla": "The browser does not allow full screen here",
+ "ui.imagen_prop": "Picture: keep ratio",
+ "ui.imagen_llena": "Picture: fill",
  "ui.volver": "Back to the game",
  "ui.guardada": "Game saved.",
  "ui.cargada": "Game loaded.",

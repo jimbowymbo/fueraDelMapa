@@ -333,6 +333,8 @@
  "ui.completa_si": "Pantalla: completa",
  "ui.completa_no": "Pantalla: ventana",
  "ui.completa_falla": "Aquí el navegador no deja usar pantalla completa",
+ "ui.imagen_prop": "Imagen: proporción",
+ "ui.imagen_llena": "Imagen: llenar",
  "ui.volver": "Volver al juego",
  "ui.guardada": "Partida guardada.",
  "ui.cargada": "Partida cargada.",
