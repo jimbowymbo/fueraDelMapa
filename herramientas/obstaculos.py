@@ -12,7 +12,8 @@ for i, rects in obs.items():
     if not os.path.exists(ruta): print('AVISO: no existe', i); continue
     p = json.load(open(ruta)); mf = os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'); m = Image.open(mf).convert('L'); d = ImageDraw.Draw(m)
     for x, y, w, h in rects: d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=0)
-    pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
+    # pisable en el centro de su celda (lo que usa el buscador de caminos) y en el punto exacto (lo que comprueba el verificador)
+    pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0 and m.getpixel((min(1279, round(x * K)), min(799, round(y * K)))) > 0
     def cerca(x, y):
         for rad in range(0, 160):
             for dx in range(-rad, rad + 1):
