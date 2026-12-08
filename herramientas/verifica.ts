@@ -190,8 +190,12 @@ if (INICIO_ETAPA) {
   while (colaP.length) { const p = datos.pantallas[colaP.pop()!]; recorre(p.alEntrar ?? []); for (const q of p.puntos) { if (![q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})].every(inerte)) lee(q.si); recorre(q.mirar); recorre(q.usar ?? []); for (const l of Object.values(q.con ?? {})) recorre(l); } for (const a of p.actores ?? []) lee(a.si); for (const d of p.decorado ?? []) lee(d.si); }
   for (const o of Object.values(datos.objetos)) { recorre(o.mirar); for (const l of Object.values(o.con ?? {})) recorre(l); }
   const fl = llegadas(ETAPA - 1), partes = existsSync(fl) ? [fl] : readdirSync(dirname(fl)).filter((f) => f.startsWith(basename(fl) + '.')).map((f) => join(dirname(fl), f));
-  const semillas = partes.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')) as Estado[]);
-  for (const e of semillas) for (const v of Object.keys(e.vars)) if (!usadasV.has(v) && v !== 'fin_porcion' && importan.has(v)) pasivas.add(v);
+  // Formato de llegadas: lista de estados, o {estados, combos} (cada estado vale con cualquiera de las combinaciones de variables)
+  const crudo = partes.map((f) => JSON.parse(readFileSync(f, 'utf8')) as Estado[] | { estados: Estado[]; combos: Record<string, boolean>[] });
+  const base = crudo.flatMap((c) => (Array.isArray(c) ? c : c.estados)), combosIn = crudo.flatMap((c) => (Array.isArray(c) ? [] : c.combos));
+  for (const e of [...base.map((x) => x.vars), ...combosIn]) for (const v of Object.keys(e)) if (!usadasV.has(v) && v !== 'fin_porcion' && importan.has(v)) pasivas.add(v);
+  const proy = new Map<string, Record<string, boolean>>(); for (const c of combosIn.length ? combosIn : [{}]) { const q: Record<string, boolean> = {}; for (const [v, b] of Object.entries(c)) if (b) q[v] = true; proy.set(JSON.stringify(Object.keys(q).sort()), q); }
+  const semillas = base.flatMap((e) => [...proy.values()].map((q) => ({ ...e, vars: { ...e.vars, ...q } })));
   const combos = new Map<string, Record<string, boolean>>();
   const unicas = new Map<string, Estado>();
   for (const e of semillas) { const c: Record<string, boolean> = {}; for (const v of pasivas) if (e.vars[v]) { c[v] = true; delete e.vars[v]; } combos.set(JSON.stringify(Object.keys(c).sort()), c);
@@ -270,7 +274,7 @@ let s = estadoInicial(datos); entrarInicial(datos, s); let pasos = 0;
 for (const a of solucion as Accion[]) { if (s.vars.fin_porcion) break; const r = aplicar(datos, s, a); if (clave(r.estado) === clave(s) && !r.eventos.length) err.push(`solución: el paso ${pasos} no hace nada: ${JSON.stringify(a)}`); s = r.estado; pasos++; }
 if (!s.vars.fin_porcion) err.push('el jugador automático no llega al final con la solución escrita');
 
-if (CORTE_ETAPA) { const lleg = fin.flatMap((i) => pasivasCombos.map((c) => ({ ...est[i], vars: { ...est[i].vars, ...c } }))); const vistos = new Set<string>(); writeFileSync(llegadas(ETAPA) + (PARTE ? '.' + PARTE[0].join('-') : ''), JSON.stringify(lleg.filter((e) => { const k = clave(e); if (vistos.has(k)) return false; vistos.add(k); return true; }))); console.log(`etapa ${ETAPA}: ${fin.length} estados de llegada a ${CORTE_ETAPA} guardados`); }
+if (CORTE_ETAPA) { const vistos = new Set<string>(); const estados = fin.map((i) => est[i]).filter((e) => { const k = clave(e); if (vistos.has(k)) return false; vistos.add(k); return true; }); writeFileSync(llegadas(ETAPA) + (PARTE ? '.' + PARTE[0].join('-') : ''), JSON.stringify({ estados, combos: pasivasCombos })); console.log(`etapa ${ETAPA}: ${fin.length} estados de llegada a ${CORTE_ETAPA} guardados`); }
 if (INICIO_ETAPA) console.log(`etapa ${ETAPA}: ${sembrados} estados de partida en ${INICIO_ETAPA}`);
 console.log(`pantallas: ${Object.keys(datos.pantallas).length} · objetos: ${Object.keys(datos.objetos).length} · textos: ${Object.keys(textos.es).length} por idioma`);
 console.log(`estados (espacio reducido): ${nReducido} · acciones ávidas aplicadas: ${nAvidas} · estados finales: ${finales} · estados sin salida: ${muertos.length}`);

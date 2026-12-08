@@ -242,28 +242,38 @@
    ],
    "usar": [
     {
-     "si": "!acto4",
+     "si": "tiene:garfio&tiene:cuerda",
      "entonces": [
       {
-       "decir": "cruce3.12"
+       "si": "!acto4",
+       "entonces": [
+        {
+         "decir": "cruce3.12"
+        },
+        {
+         "decir": "cruce3.13",
+         "quien": "fulgencio"
+        },
+        {
+         "decir": "cruce3.14"
+        },
+        {
+         "decir": "cruce3.15"
+        }
+       ]
       },
       {
-       "decir": "cruce3.13",
-       "quien": "fulgencio"
+       "sonido": "puerta"
       },
       {
-       "decir": "cruce3.14"
-      },
+       "ir": "grieta"
+      }
+     ],
+     "sino": [
       {
-       "decir": "cruce3.15"
+       "decir": "cruce3.sin_garfio"
       }
      ]
-    },
-    {
-     "sonido": "puerta"
-    },
-    {
-     "ir": "grieta"
     }
    ],
    "dir": "abajo",
