@@ -6,9 +6,9 @@
  "musica": "puertoluengo",
  "escala": {
   "y0": 138,
-  "e0": 0.667,
+  "e0": 1.067,
   "y1": 198,
-  "e1": 0.967
+  "e1": 1.547
  },
  "entradas": {
   "muelle": {

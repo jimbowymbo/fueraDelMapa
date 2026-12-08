@@ -6,9 +6,9 @@
  "musica": "gremio",
  "escala": {
   "y0": 152,
-  "e0": 1.167,
+  "e0": 1.355,
   "y1": 198,
-  "e1": 1.667
+  "e1": 1.935
  },
  "entradas": {
   "practicas": {

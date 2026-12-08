@@ -6,9 +6,9 @@
  "musica": "ciudadela",
  "escala": {
   "y0": 128,
-  "e0": 0.458,
+  "e0": 0.63,
   "y1": 172,
-  "e1": 0.938
+  "e1": 1.289
  },
  "entradas": {
   "plaza_relojes": {

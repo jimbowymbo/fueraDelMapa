@@ -6,9 +6,9 @@
  "musica": "durmiente",
  "escala": {
   "y0": 128,
-  "e0": 0.854,
+  "e0": 1.227,
   "y1": 198,
-  "e1": 1.667
+  "e1": 2.395
  },
  "entradas": {
   "plaza_relojes": {

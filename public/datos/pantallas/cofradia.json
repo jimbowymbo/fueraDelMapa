@@ -6,9 +6,9 @@
  "musica": "cofradia",
  "escala": {
   "y0": 145,
-  "e0": 0.85,
+  "e0": 1.078,
   "y1": 198,
-  "e1": 1.232
+  "e1": 1.563
  },
  "entradas": {
   "alcantarillas": {

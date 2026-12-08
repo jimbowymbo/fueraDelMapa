@@ -6,9 +6,9 @@
  "musica": "cienaga",
  "escala": {
   "y0": 82,
-  "e0": 0.36,
+  "e0": 0.456,
   "y1": 198,
-  "e1": 1.144
+  "e1": 1.45
  },
  "entradas": {
   "pasarelas": {

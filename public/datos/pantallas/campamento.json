@@ -6,9 +6,9 @@
  "musica": "camino",
  "escala": {
   "y0": 112,
-  "e0": 0.48,
+  "e0": 0.768,
   "y1": 198,
-  "e1": 1.65
+  "e1": 2.64
  },
  "entradas": {
   "puente": {
@@ -106,13 +106,13 @@
    "id": "escudero",
    "nombre": "campamento.escudero.nombre",
    "rect": [
-    90,
-    115,
-    22,
-    42
+    80,
+    71,
+    39,
+    79
    ],
    "ir": [
-    120,
+    130,
     150
    ],
    "cursor": "hablar",
@@ -139,7 +139,7 @@
      }
     ]
    },
-   "dir": "der",
+   "dir": "izq",
    "si": "!contratado"
   },
   {

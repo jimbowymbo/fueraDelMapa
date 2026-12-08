@@ -6,9 +6,9 @@
  "musica": "gremio",
  "escala": {
   "y0": 140,
-  "e0": 1.367,
+  "e0": 1.536,
   "y1": 172,
-  "e1": 1.9
+  "e1": 2.135
  },
  "entradas": {
   "vestibulo": {

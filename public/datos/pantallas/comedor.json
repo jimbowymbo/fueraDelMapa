@@ -6,9 +6,9 @@
  "musica": "hondaforja",
  "escala": {
   "y0": 130,
-  "e0": 1.042,
+  "e0": 1.184,
   "y1": 198,
-  "e1": 1.51
+  "e1": 1.716
  },
  "entradas": {
   "gran_escalera": {
