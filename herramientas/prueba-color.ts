@@ -23,8 +23,11 @@ try {
     // Con clics reales: título, nueva partida, hablar con Orsolo.
     const clic = async (x: number, y: number, boton: 'left' | 'right' = 'left') => { await pag.mouse.move(x * 4 + 1, y * 4 + 1); await pag.mouse.click(x * 4 + 1, y * 4 + 1, { button: boton }); };
     await pag.mouse.move(640, 400); await pag.waitForTimeout(300); await pag.screenshot({ path: 'docs/capturas/01-titulo.png' });
-    await clic(236, 114); await pag.waitForTimeout(600);
-    if (await pag.evaluate('window.__fdm.modo') !== 'juego') fallo('el clic en «Nueva partida» no arranca');
+    await clic(236, 114); await pag.waitForTimeout(900);
+    if (await pag.evaluate('window.__fdm.modo') !== 'intro') fallo('el clic en «Nueva partida» no abre la intro');
+    await pag.waitForTimeout(1500); await pag.screenshot({ path: 'docs/capturas/01b-intro.png' });
+    await pag.keyboard.press('Escape'); await pag.waitForTimeout(1200);
+    if (await pag.evaluate('window.__fdm.modo') !== 'juego') fallo('Esc no salta la intro');
     await pag.waitForFunction('!window.__fdm.ocupado', null, { timeout: 60000 });
     await pag.mouse.move(700, 500); await pag.keyboard.down('Space'); await pag.waitForTimeout(200); await pag.screenshot({ path: 'docs/capturas/02-taller-puntos.png' }); await pag.keyboard.up('Space');
     const ors = await pag.evaluate(`window.__fdm.datos.pantallas.taller.puntos.find(p=>p.id==='orsolo').rect`) as number[];

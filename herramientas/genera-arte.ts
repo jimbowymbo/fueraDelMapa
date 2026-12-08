@@ -87,6 +87,7 @@ const hoja = (d: Record<string, (l: Lienzo) => void>, borde: number) => { const 
 // Arte provisional para lo que los datos piden y todavía no existe (se anota en el manifiesto con «provisional»).
 const provisionales: string[] = [];
 for (const f of ['heroico', 'rebelde', 'tercera', 'comico']) if (existsSync(join(manual, `fondo_final_${f}.png`))) guarda(`fondo_final_${f}`, new Lienzo(320, 200)); // ilustraciones de los finales
+for (let i = 1; existsSync(join(manual, `fondo_intro_${i}.png`)); i++) guarda(`fondo_intro_${i}`, new Lienzo(320, 200)); // intro cinemática (herramientas/intro: FLUX)
 if (existsSync(join(manual, 'fondo_inicio.png'))) guarda('fondo_inicio', new Lienzo(320, 200)); // pantalla de título (ilustración con el logo ya compuesto)
 if (existsSync(join(manual, 'titulo_ui.json'))) { const m = JSON.parse(readFileSync(join(manual, 'titulo_ui.json'), 'utf8')); guarda('titulo_ui', new Lienzo(m.w / 4, m.h / 4), { indice: m.indice, tinta: m.tinta, oro: m.oro }); } // menú del título (herramientas/titulo.py)
 { const dd = join(raiz, 'public', 'datos'), objetos = JSON.parse(readFileSync(join(dd, 'objetos.json'), 'utf8'));
