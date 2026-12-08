@@ -6,9 +6,9 @@
  "musica": "nadaquever",
  "escala": {
   "y0": 146,
-  "e0": 0.962,
+  "e0": 1.251,
   "y1": 198,
-  "e1": 1.396
+  "e1": 1.815
  },
  "entradas": {
   "taller": {
