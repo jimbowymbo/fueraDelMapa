@@ -16,9 +16,9 @@
  },
  "entradas": {
   "plaza": {
-   "x": 45,
-   "y": 150,
-   "dir": "der"
+   "x": 47,
+   "y": 139,
+   "dir": "abajo"
   }
  },
  "actores": [
@@ -49,8 +49,8 @@
     78
    ],
    "ir": [
-    238,
-    158
+    297,
+    162
    ],
    "cursor": "hablar",
    "mirar": [
@@ -137,7 +137,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "tampon",
@@ -149,8 +149,8 @@
     10
    ],
    "ir": [
-    83,
-    157
+    78,
+    154
    ],
    "cursor": "usar",
    "mirar": [

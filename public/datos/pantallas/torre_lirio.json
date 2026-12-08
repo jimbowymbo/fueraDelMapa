@@ -12,14 +12,14 @@
  },
  "entradas": {
   "biblio_rota": {
-   "x": 90,
-   "y": 180,
-   "dir": "der"
+   "x": 65,
+   "y": 190,
+   "dir": "abajo"
   },
   "puente_luz": {
-   "x": 262,
-   "y": 160,
-   "dir": "izq"
+   "x": 258,
+   "y": 145,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -33,8 +33,8 @@
     46
    ],
    "ir": [
-    198,
-    166
+    244,
+    162
    ],
    "cursor": "hablar",
    "mirar": [
@@ -67,7 +67,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "estantes",

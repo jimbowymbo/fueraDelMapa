@@ -12,9 +12,9 @@
  },
  "entradas": {
   "salon": {
-   "x": 90,
-   "y": 148,
-   "dir": "der"
+   "x": 77,
+   "y": 147,
+   "dir": "abajo"
   }
  },
  "alEntrar": [

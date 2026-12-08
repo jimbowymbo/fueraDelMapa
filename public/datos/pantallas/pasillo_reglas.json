@@ -17,8 +17,8 @@
    "dir": "der"
   },
   "sala_arbitros": {
-   "x": 70,
-   "y": 174,
+   "x": 58,
+   "y": 170,
    "dir": "abajo"
   },
   "balcon_mundo": {
@@ -38,8 +38,8 @@
     48
    ],
    "ir": [
-    202,
-    170
+    204,
+    168
    ],
    "cursor": "hablar",
    "mirar": [

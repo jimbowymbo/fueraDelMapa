@@ -15,6 +15,12 @@ interface Espera { t: number; res: () => void; saltable: boolean }
 const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 const FONDO = 0.5;
+/** Cursor de salida que apunta hacia donde va el camino: «flecha» del punto, o por su posición (borde izquierdo, derecho, de abajo; si no, hacia el fondo). */
+function flechaSalida(p: Punto): string {
+  const f = p.flecha; if (f) return f === 'der' ? 'salir' : 'salir_' + f;
+  const [x, y, w, h] = p.rect;
+  if (x <= 4 && w <= 90) return 'salir_izq'; if (x + w >= 316 && w <= 90) return 'salir'; if (y + h >= 196 && h <= 50) return 'salir_abajo'; return 'salir_arriba';
+}
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
@@ -101,11 +107,31 @@ export class Juego {
   private salta() { const s = this.esperas.filter((e) => e.saltable); this.esperas = this.esperas.filter((e) => !e.saltable); s.forEach((e) => e.res()); }
   private async funde(a: number) { const de = this.r.brillo; for (let i = 1; i <= 6; i++) { this.r.brillo = de + ((a - de) * i) / 6; await this.espera(25, false); } this.r.brillo = a; }
 
+  /** Caja visible de un personaje en pantalla (lógicos): x0, y0 (cabeza), x1, y1 (pies). */
+  private cajaActor(a: Actor): [number, number, number, number] {
+    const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y));
+    const w = (a.pintado ? a.sp.fw * 0.55 : 24) * e, h = (a.pintado ? a.sp.fh * 0.92 : 46) * e; return [a.x - w / 2, a.y - h, a.x + w / 2, a.y];
+  }
+  /** Dónde va el texto de un diálogo: encima de la cabeza de quien habla, sin tapar la cara de nadie; si no cabe encima, al lado libre. */
+  private sitioTexto(ac: Actor | undefined, an: number, alto: number): [number, number] {
+    const m = this.r.margen, x0 = 4 + m.x + an / 2, x1 = ANCHO - 4 - m.x - an / 2, ymin = 24 + m.y, ymax = ALTO - 14 - m.y - alto;
+    if (!ac) return [160, Math.max(ymin, 40 - alto)];
+    const caja = this.cajaActor(ac), cabezas = [...this.actores.values()].filter((o) => o.sp.malla.visible).map((o) => { const c = this.cajaActor(o); return [c[0], c[1] - 2, c[2], c[1] + (c[3] - c[1]) * 0.3] as const; });
+    const tapa = (x: number, y: number) => cabezas.some((c) => x - an / 2 < c[2] && x + an / 2 > c[0] && y < c[3] && y + alto > c[1]);
+    const lim = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const cands: [number, number][] = [];
+    const yArriba = caja[1] - 3 - alto;
+    for (const dx of [0, -0.5, 0.5, -1, 1]) cands.push([lim(ac.x + dx * an, x0, x1), lim(yArriba, ymin, ymax)]);
+    for (let y = yArriba - 11; y >= ymin; y -= 11) cands.push([lim(ac.x, x0, x1), y]);
+    const ancho = caja[2] - caja[0], yLado = lim(caja[1], ymin, ymax);
+    cands.push([lim(caja[0] - 4 - an / 2, x0, x1), yLado], [lim(caja[2] + 4 + an / 2, x0, x1), yLado], [lim(ac.x - ancho - an / 2, x0, x1), yLado + 22]);
+    return cands.find(([x, y]) => !tapa(x, y)) ?? cands[0];
+  }
   private async di(quien: string, clave: string) {
     const ac = this.actores.get(quien), t = this.T(clave), lineas = this.capa.parte(t, 190);
-    const cx = ac ? ac.x : 160, arriba = ac ? ac.y - 50 * (ac.escala ?? this.escalaEn(ac.y)) : 40;
-    const an = Math.max(...lineas.map((l) => this.capa.ancho(l)));
-    this.bocadillo = { lineas, x: Math.max(4 + this.r.margen.x + an / 2, Math.min(ANCHO - 4 - this.r.margen.x - an / 2, cx)), y: Math.max(24 + this.r.margen.y, arriba - lineas.length * 11), color: this.hablantes[quien] ?? this.ui.blanco };
+    const an = Math.max(...lineas.map((l) => this.capa.ancho(l))), alto = lineas.length * 11;
+    const pos = this.sitioTexto(ac, an, alto);
+    this.bocadillo = { lineas, x: pos[0], y: pos[1], color: this.hablantes[quien] ?? this.ui.blanco };
     if (ac) ac.hablando = true;
     await this.espera(Math.max(1400, t.length * 65));
     if (ac) ac.hablando = false; this.bocadillo = null;
@@ -175,6 +201,7 @@ export class Juego {
     this.finRuta?.(false); this.finRuta = null;
     const destino = this.cam.cercano(x, y);
     if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
+    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { x: o.x, y: o.y, rx: 11 * e, ry: 4 * e }; });
     this.ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
     if (!this.ruta.length) return Promise.resolve(Math.hypot(this.elio.x - destino[0], this.elio.y - destino[1]) < 6);
     return new Promise((res) => (this.finRuta = res));
@@ -183,7 +210,9 @@ export class Juego {
   private async sobrePunto(p: Punto, a: Accion, instantaneo = false) {
     const ficha = ++this.ficha;
     if (!(await this.andar(p.ir[0], p.ir[1], instantaneo)) || ficha !== this.ficha) return;
-    if (p.dir) this.elio.dir = p.dir;
+    const pnj = this.actores.get(p.id);
+    if (pnj && pnj !== this.elio && pnj.sp.malla.visible && Math.abs(pnj.x - this.elio.x) > 2) this.elio.dir = pnj.x > this.elio.x ? 'der' : 'izq'; // a quien le habla, se le mira
+    else if (p.dir) this.elio.dir = p.dir;
     else { const dx = p.rect[0] + p.rect[2] / 2 - this.elio.x, dy = p.rect[1] + p.rect[3] - this.elio.y; this.elio.dir = Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 0.6 ? (dx > 0 ? 'der' : 'izq') : dy < 0 ? 'arriba' : 'abajo'; } // mira hacia lo que toca
     await this.ejecuta(a);
   }
@@ -414,7 +443,7 @@ export class Juego {
     else if (this.enBolsa()) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('menu')) { rotulo = this.T('ui.menu'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
-    else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor); }
+    else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
     else cursor('andar');
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
   }

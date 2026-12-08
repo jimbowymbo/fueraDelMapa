@@ -12,9 +12,9 @@
  },
  "entradas": {
   "balcon_mundo": {
-   "x": 302,
-   "y": 174,
-   "dir": "der"
+   "x": 306,
+   "y": 162,
+   "dir": "izq"
   },
   "bajo_mesa": {
    "x": 86,
@@ -22,9 +22,9 @@
    "dir": "der"
   },
   "cubilete": {
-   "x": 250,
-   "y": 162,
-   "dir": "izq"
+   "x": 290,
+   "y": 150,
+   "dir": "abajo"
   }
  },
  "puntos": [

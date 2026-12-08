@@ -28,8 +28,8 @@
     69
    ],
    "ir": [
-    262,
-    162
+    257,
+    160
    ],
    "cursor": "hablar",
    "mirar": [
@@ -166,7 +166,7 @@
     46
    ],
    "ir": [
-    156,
+    99,
     152
    ],
    "cursor": "hablar",
@@ -181,7 +181,7 @@
      "quien": "vera"
     }
    ],
-   "dir": "izq",
+   "dir": "der",
    "si": "impugnado&!licenciado"
   },
   {

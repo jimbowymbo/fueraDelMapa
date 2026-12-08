@@ -17,13 +17,13 @@
    "dir": "arriba"
   },
   "biblioteca": {
-   "x": 105,
-   "y": 180,
+   "x": 18,
+   "y": 170,
    "dir": "abajo"
   },
   "laboratorio": {
-   "x": 250,
-   "y": 180,
+   "x": 164,
+   "y": 170,
    "dir": "abajo"
   }
  },

@@ -12,8 +12,8 @@
  },
  "entradas": {
   "grieta": {
-   "x": 30,
-   "y": 182,
+   "x": 38,
+   "y": 158,
    "dir": "der"
   },
   "puerta_ciudadela": {
@@ -33,7 +33,7 @@
     35
    ],
    "ir": [
-    186,
+    191,
     138
    ],
    "cursor": "hablar",

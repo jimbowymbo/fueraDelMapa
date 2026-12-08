@@ -13,12 +13,12 @@
  "entradas": {
   "desfiladero": {
    "x": 12,
-   "y": 165,
+   "y": 192,
    "dir": "der"
   },
   "patio": {
    "x": 308,
-   "y": 172,
+   "y": 194,
    "dir": "izq"
   }
  },

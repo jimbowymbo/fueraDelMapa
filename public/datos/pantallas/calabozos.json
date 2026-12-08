@@ -12,9 +12,9 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 94,
-   "y": 166,
-   "dir": "der"
+   "x": 70,
+   "y": 178,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -28,8 +28,8 @@
     44
    ],
    "ir": [
-    182,
-    150
+    144,
+    148
    ],
    "cursor": "hablar",
    "mirar": [
@@ -62,7 +62,7 @@
      ]
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "sentencia",

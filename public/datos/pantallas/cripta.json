@@ -12,9 +12,9 @@
  },
  "entradas": {
   "nave": {
-   "x": 90,
-   "y": 160,
-   "dir": "der"
+   "x": 37,
+   "y": 150,
+   "dir": "abajo"
   }
  },
  "puntos": [

@@ -19,6 +19,7 @@ export interface Punto {
   id: string; nombre: string; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
   cursor: 'mirar' | 'coger' | 'hablar' | 'usar' | 'salir';
   si?: string; sprite?: { arte: string; x: number; y: number; base?: number };
+  /** Salida: hacia dónde apunta la flecha (si falta, se deduce de la posición). */ flecha?: 'izq' | 'der' | 'arriba' | 'abajo';
   mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
 }
 export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number }

@@ -12,9 +12,9 @@
  },
  "entradas": {
   "muelle": {
-   "x": 55,
-   "y": 152,
-   "dir": "der"
+   "x": 40,
+   "y": 147,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -28,7 +28,7 @@
     37
    ],
    "ir": [
-    238,
+    234,
     162
    ],
    "cursor": "hablar",

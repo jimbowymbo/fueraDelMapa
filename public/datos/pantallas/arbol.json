@@ -12,13 +12,13 @@
  },
  "entradas": {
   "islote": {
-   "x": 30,
-   "y": 180,
+   "x": 52,
+   "y": 146,
    "dir": "der"
   },
   "barca": {
-   "x": 225,
-   "y": 162,
+   "x": 251,
+   "y": 167,
    "dir": "izq"
   }
  },
@@ -92,7 +92,8 @@
      "ir": "islote"
     }
    ],
-   "dir": "izq"
+   "dir": "izq",
+   "flecha": "izq"
   },
   {
    "id": "barca",
@@ -118,7 +119,8 @@
      "ir": "barca"
     }
    ],
-   "dir": "der"
+   "dir": "der",
+   "flecha": "der"
   }
  ],
  "luz": [

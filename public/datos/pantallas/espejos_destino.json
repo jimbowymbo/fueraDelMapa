@@ -12,9 +12,9 @@
  },
  "entradas": {
   "ascensor": {
-   "x": 22,
-   "y": 174,
-   "dir": "arriba"
+   "x": 18,
+   "y": 162,
+   "dir": "der"
   },
   "antecamara": {
    "x": 302,

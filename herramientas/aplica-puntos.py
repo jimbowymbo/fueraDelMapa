@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
 ESC = json.load(open(os.path.join(raiz, 'herramientas', 'escalas.json')))
 RECORTES = json.load(open(os.path.join(raiz, 'herramientas', 'recortes.json')))  # {pantalla: [[x,y,w,h], ...]}: zonas no pisables
+_an = os.path.join(raiz, 'herramientas', 'anadidos.json'); ANADIDOS = json.load(open(_an)) if os.path.exists(_an) else {}  # suelo añadido a mano (obstaculos.py ... 'mas')
 origen = sys.argv[1]; ids = sys.argv[2:] or sorted(f[:-5] for f in os.listdir(origen) if f.endswith('.json'))
 for i in ids:
     ruta = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')
@@ -16,6 +17,7 @@ for i in ids:
     m = Image.new('L', (320 * K, 200 * K), 0); d = ImageDraw.Draw(m)
     for pol in r.get('pisable', []): d.polygon([(x * K, y * K) for x, y in pol], fill=255)
     m = m.filter(ImageFilter.MaxFilter(4 * K + 1))  # ensancha 2 px lógicos: une polígonos que solo se tocan por un borde
+    for x, y, w, h in ANADIDOS.get(i, []): ImageDraw.Draw(m).rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=255)
     for x, y, w, h in RECORTES.get(i, []): d = ImageDraw.Draw(m); d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=0)  # muebles pintados dentro del suelo
     C = 4  # la rejilla de caminos del motor mira el centro de cada celda de 4x4
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0

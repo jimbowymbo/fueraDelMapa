@@ -20,8 +20,8 @@
    "dir": "abajo"
   },
   "taberna": {
-   "x": 130,
-   "y": 146,
+   "x": 166,
+   "y": 141,
    "dir": "abajo"
   },
   "alcalde": {
@@ -30,13 +30,13 @@
    "dir": "abajo"
   },
   "molino": {
-   "x": 10,
-   "y": 170,
+   "x": 19,
+   "y": 187,
    "dir": "der"
   },
   "mojon": {
-   "x": 310,
-   "y": 165,
+   "x": 301,
+   "y": 187,
    "dir": "izq"
   }
  },
@@ -183,13 +183,13 @@
    "id": "puerta_taberna",
    "nombre": "plaza.puerta_taberna.nombre",
    "rect": [
-    120,
-    100,
-    20,
-    30
+    152,
+    99,
+    24,
+    33
    ],
    "ir": [
-    122,
+    166,
     141
    ],
    "cursor": "salir",

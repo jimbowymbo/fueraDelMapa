@@ -12,9 +12,9 @@
  },
  "entradas": {
   "plaza": {
-   "x": 150,
-   "y": 188,
-   "dir": "izq"
+   "x": 155,
+   "y": 194,
+   "dir": "arriba"
   }
  },
  "actores": [

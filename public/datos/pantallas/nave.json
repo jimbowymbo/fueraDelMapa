@@ -12,14 +12,14 @@
  },
  "entradas": {
   "atrio": {
-   "x": 60,
-   "y": 152,
-   "dir": "arriba"
+   "x": 44,
+   "y": 148,
+   "dir": "abajo"
   },
   "claustro": {
-   "x": 222,
-   "y": 152,
-   "dir": "der"
+   "x": 226,
+   "y": 141,
+   "dir": "abajo"
   },
   "cripta": {
    "x": 102,
@@ -27,9 +27,9 @@
    "dir": "abajo"
   },
   "campanario": {
-   "x": 250,
-   "y": 156,
-   "dir": "izq"
+   "x": 262,
+   "y": 152,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -43,8 +43,8 @@
     48
    ],
    "ir": [
-    182,
-    162
+    144,
+    160
    ],
    "cursor": "hablar",
    "mirar": [
@@ -107,7 +107,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "pila",

@@ -1,0 +1,174 @@
+{
+ "plaza": [
+  {
+   "caja": [
+    17,
+    107,
+    45,
+    127
+   ],
+   "imagen": "/mnt/project-files/juego/flux/objetos4/catastro.png"
+  }
+ ],
+ "encrucijada": [
+  {
+   "caja": [
+    133,
+    35,
+    175,
+    53
+   ],
+   "lineas": [
+    "Nadaquever",
+    "(dicen)"
+   ]
+  },
+  {
+   "caja": [
+    134,
+    61,
+    170,
+    75
+   ],
+   "lineas": [
+    "Puertoluengo"
+   ],
+   "giro": 2
+  },
+  {
+   "caja": [
+    141,
+    82,
+    164,
+    91
+   ],
+   "lineas": [
+    "Mar Calmo"
+   ],
+   "tachar": [
+    0
+   ]
+  }
+ ],
+ "borde": [
+  {
+   "caja": [
+    95,
+    59,
+    121,
+    75
+   ],
+   "lineas": [
+    "PASARELAS",
+    "EN MAL ESTADO",
+    "La de la cruz NO"
+   ],
+   "giro": -3
+  }
+ ],
+ "embarcadero": [
+  {
+   "caja": [
+    222,
+    57,
+    257,
+    77
+   ],
+   "lineas": [
+    "Travesías a la Ciénaga",
+    "Horario: cuando",
+    "haya pértiga"
+   ]
+  }
+ ],
+ "puente": [
+  {
+   "caja": [
+    117,
+    83,
+    145,
+    106
+   ],
+   "lineas": [
+    "PEAJE SINDICAL",
+    "40 monedas",
+    "Niños: la mitad",
+    "Héroes: y media"
+   ]
+  }
+ ],
+ "puerta_ciudad": [
+  {
+   "caja": [
+    20,
+    89,
+    52,
+    114
+   ],
+   "lineas": [
+    "TASAS",
+    "Guerrero: 2",
+    "Mago: 3",
+    "Bardo: 5"
+   ],
+   "giro": -2
+  }
+ ],
+ "patio": [
+  {
+   "caja": [
+    171,
+    83,
+    194,
+    96
+   ],
+   "lineas": [
+    "El Jabalí",
+    "Indeciso"
+   ],
+   "giro": -3
+  }
+ ],
+ "callejon": [
+  {
+   "caja": [
+    263,
+    60,
+    278,
+    76
+   ],
+   "lineas": [
+    "Seguros",
+    "Último",
+    "Aliento"
+   ],
+   "tinta": "clara"
+  }
+ ],
+ "cruce3": [
+  {
+   "caja": [
+    133,
+    73,
+    173,
+    90
+   ],
+   "lineas": [
+    "Hondaforja: arriba"
+   ],
+   "giro": -14
+  },
+  {
+   "caja": [
+    114,
+    101,
+    155,
+    114
+   ],
+   "lineas": [
+    "Ciénaga: abajo"
+   ],
+   "giro": 4
+  }
+ ]
+}

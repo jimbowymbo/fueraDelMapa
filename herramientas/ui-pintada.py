@@ -7,7 +7,7 @@ raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4; O 
 spec = importlib.util.spec_from_file_location('op', os.path.join(raiz, 'herramientas', 'objetos-pintados.py'))
 # reutiliza recorta() y encaja() sin ejecutar el resto del script
 src = open(os.path.join(raiz, 'herramientas', 'objetos-pintados.py')).read(); ns = {}
-exec(src[src.index('def recorta'):src.index('objetos = ')], {'np': __import__('numpy'), 'Image': Image, 'os': os}, ns); recorta, encaja = ns['recorta'], ns['encaja']
+exec(src[src.index('def recorta'):src.index('objetos = ')], {'np': __import__('numpy'), 'Image': Image, 'os': os, 'json': json}, ns); recorta, encaja = ns['recorta'], ns['encaja']
 # cursores: celda de 16x16 lógicos; «punta» = punto activo dentro de la celda (lógicos)
 CEL = {'andar': 'cursor_andar', 'mirar': 'cursor_mirar', 'coger': 'cursor_usar', 'hablar': 'cursor_hablar', 'usar': 'cursor_usar', 'salir': 'cursor_salir', 'bolsa': 'bolsa_icono'}
 C = 16 * K; hoja = Image.new('RGBA', (C * len(CEL), C)); punta = {}
@@ -17,7 +17,14 @@ for n, (k, f) in enumerate(CEL.items()):
     ox, oy = (x - n * C) / K, y / K; w, h = im.width / K, im.height / K
     punta[k] = {'mirar': (ox + w * .36, oy + h * .36), 'coger': (ox + w * .45, oy + 1), 'usar': (ox + w * .45, oy + 1), 'salir': (ox + w - 1, oy + h * .5)}.get(k, (8, 8))
     punta[k] = [round(v) for v in punta[k]]
-hoja.save(os.path.join(dest, 'cursores.png')); json.dump({'fw': 16, 'fh': 16, 'indice': {k: n for n, k in enumerate(CEL)}, 'punta': punta}, open(os.path.join(dest, 'cursores.json'), 'w'))
+indice = {k: n for n, k in enumerate(CEL)}
+# flechas de salida en las cuatro direcciones (la pintada apunta a la derecha), para que apunten hacia donde va el camino
+s0 = hoja.crop((indice['salir'] * C, 0, indice['salir'] * C + C, C)); px, py = punta['salir']
+extra = {'salir_izq': (ImageOps.mirror(s0), [15 - px, py]), 'salir_arriba': (s0.rotate(90), [py, 15 - px]), 'salir_abajo': (s0.rotate(-90), [15 - py, px])}
+h2 = Image.new('RGBA', (hoja.width + C * len(extra), C)); h2.paste(hoja, (0, 0))
+for k, (im, pt) in extra.items(): indice[k] = len(indice); h2.paste(im, (indice[k] * C, 0)); punta[k] = pt
+hoja = h2
+hoja.save(os.path.join(dest, 'cursores.png')); json.dump({'fw': 16, 'fh': 16, 'indice': indice, 'punta': punta}, open(os.path.join(dest, 'cursores.json'), 'w'))
 # barrera del mojón: la bisagra va sobre el poste del fondo (x 149, suelo y 137); el poste mide ~36 lógicos
 POSTE_X, SUELO, POSTE_H, LARGO = 149, 137, 36, 146
 c = recorta(os.path.join(O, 'barrera_cerrada.png')); c = ImageOps.mirror(c)  # bisagra a la derecha

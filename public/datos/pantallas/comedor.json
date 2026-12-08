@@ -126,10 +126,10 @@
    "id": "comensales",
    "nombre": "comedor.comensales.nombre",
    "rect": [
-    85,
-    130,
-    145,
-    30
+    110,
+    97,
+    92,
+    26
    ],
    "ir": [
     157,
@@ -208,5 +208,13 @@
  "capas": [
   "capa_comedor_o0",
   "capa_comedor_x_mesa"
+ ],
+ "decorado": [
+  {
+   "arte": "e_enanos",
+   "x": 110,
+   "y": 97,
+   "base": 125.0
+  }
  ]
 }

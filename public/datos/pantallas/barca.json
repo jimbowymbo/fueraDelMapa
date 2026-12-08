@@ -12,8 +12,8 @@
  },
  "entradas": {
   "arbol": {
-   "x": 25,
-   "y": 182,
+   "x": 44,
+   "y": 118,
    "dir": "der"
   }
  },
@@ -217,7 +217,8 @@
      "ir": "arbol"
     }
    ],
-   "dir": "izq"
+   "dir": "izq",
+   "flecha": "izq"
   }
  ],
  "luz": [

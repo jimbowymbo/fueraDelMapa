@@ -12,9 +12,9 @@
  },
  "entradas": {
   "torre_lirio": {
-   "x": 78,
-   "y": 138,
-   "dir": "der"
+   "x": 65,
+   "y": 132,
+   "dir": "abajo"
   },
   "espejos": {
    "x": 240,

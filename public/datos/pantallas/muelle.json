@@ -12,9 +12,9 @@
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 60,
-   "y": 168,
-   "dir": "izq"
+   "x": 38,
+   "y": 173,
+   "dir": "der"
   },
   "lonja": {
    "x": 168,
@@ -22,9 +22,9 @@
    "dir": "abajo"
   },
   "faro": {
-   "x": 255,
-   "y": 165,
-   "dir": "der"
+   "x": 239,
+   "y": 150,
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -38,7 +38,7 @@
     44
    ],
    "ir": [
-    203,
+    206,
     156
    ],
    "cursor": "hablar",

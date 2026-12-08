@@ -12,9 +12,9 @@
  },
  "entradas": {
   "casilla_salida": {
-   "x": 26,
-   "y": 142,
-   "dir": "izq"
+   "x": 22,
+   "y": 126,
+   "dir": "abajo"
   },
   "almacen_tiradas": {
    "x": 302,

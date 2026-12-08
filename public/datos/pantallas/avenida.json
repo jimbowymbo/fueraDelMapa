@@ -12,24 +12,24 @@
  },
  "entradas": {
   "linde": {
-   "x": 150,
-   "y": 190,
-   "dir": "der"
+   "x": 155,
+   "y": 194,
+   "dir": "arriba"
   },
   "biblio_rota": {
-   "x": 130,
-   "y": 134,
+   "x": 97,
+   "y": 129,
    "dir": "abajo"
   },
   "jardin": {
-   "x": 225,
-   "y": 140,
+   "x": 237,
+   "y": 149,
    "dir": "abajo"
   },
   "teatro": {
-   "x": 200,
-   "y": 130,
-   "dir": "izq"
+   "x": 158,
+   "y": 126,
+   "dir": "abajo"
   }
  },
  "puntos": [

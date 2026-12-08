@@ -17,9 +17,9 @@
    "dir": "arriba"
   },
   "torre_lirio": {
-   "x": 225,
-   "y": 152,
-   "dir": "izq"
+   "x": 138,
+   "y": 154,
+   "dir": "abajo"
   }
  },
  "puntos": [

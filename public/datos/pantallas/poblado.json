@@ -17,9 +17,9 @@
    "dir": "abajo"
   },
   "antesala": {
-   "x": 228,
-   "y": 93,
-   "dir": "izq"
+   "x": 247,
+   "y": 97,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -235,5 +235,22 @@
   1.036,
   1.011,
   0.873
+ ],
+ "decorado": [
+  {
+   "arte": "e_rana_consejo",
+   "x": 134,
+   "y": 86
+  },
+  {
+   "arte": "e_rana_consejo",
+   "x": 152,
+   "y": 86
+  },
+  {
+   "arte": "e_rana_consejo",
+   "x": 174,
+   "y": 86
+  }
  ]
 }

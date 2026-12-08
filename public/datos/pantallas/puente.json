@@ -12,14 +12,14 @@
  },
  "entradas": {
   "encrucijada": {
-   "x": 15,
-   "y": 175,
+   "x": 12,
+   "y": 194,
    "dir": "der"
   },
   "campamento": {
-   "x": 135,
-   "y": 128,
-   "dir": "izq"
+   "x": 130,
+   "y": 140,
+   "dir": "abajo"
   }
  },
  "alEntrar": [
@@ -55,7 +55,7 @@
     60
    ],
    "ir": [
-    148,
+    151,
     165
    ],
    "cursor": "hablar",
@@ -142,8 +142,8 @@
     32
    ],
    "ir": [
-    126,
-    116
+    118,
+    138
    ],
    "cursor": "mirar",
    "mirar": [
@@ -208,8 +208,8 @@
     40
    ],
    "ir": [
-    260,
-    167
+    190,
+    178
    ],
    "cursor": "mirar",
    "mirar": [
@@ -223,14 +223,14 @@
    "id": "paso_este",
    "nombre": "puente.paso_este.nombre",
    "rect": [
-    240,
-    75,
-    80,
-    45
+    195,
+    72,
+    125,
+    30
    ],
    "ir": [
-    238,
-    164
+    130,
+    139
    ],
    "cursor": "salir",
    "mirar": [
@@ -257,7 +257,8 @@
      ]
     }
    ],
-   "dir": "der"
+   "dir": "arriba",
+   "flecha": "der"
   },
   {
    "id": "paso_oeste",

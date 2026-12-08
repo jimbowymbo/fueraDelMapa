@@ -62,8 +62,8 @@
     48
    ],
    "ir": [
-    109,
-    152
+    57,
+    146
    ],
    "cursor": "hablar",
    "mirar": [
@@ -99,7 +99,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "posadero",

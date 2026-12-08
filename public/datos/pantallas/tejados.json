@@ -12,13 +12,13 @@
  },
  "entradas": {
   "cofradia": {
-   "x": 45,
-   "y": 142,
-   "dir": "der"
+   "x": 52,
+   "y": 158,
+   "dir": "abajo"
   },
   "sotano": {
-   "x": 140,
-   "y": 180,
+   "x": 165,
+   "y": 193,
    "dir": "izq"
   }
  },

@@ -103,7 +103,8 @@
    "sprite": {
     "arte": "e_caja",
     "x": 18,
-    "y": 133
+    "y": 133,
+    "base": 159
    },
    "dir": "der"
   },

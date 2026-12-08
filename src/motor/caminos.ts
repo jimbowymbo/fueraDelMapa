@@ -4,8 +4,14 @@ import { K } from './render';
 const C = 4; // tamaño de celda de la rejilla de búsqueda
 export class Caminos {
   private cw: number; private ch: number;
+  /** Personajes quietos: elipses (pies en x,y) que no se pueden atravesar. Solo cuentan en camino(). */
+  obstaculos: { x: number; y: number; rx: number; ry: number }[] = []; private conObst = false;
   constructor(private m: Imagen) { this.cw = Math.floor(m.w / K / C); this.ch = Math.floor(m.h / K / C); }
-  pisable(x: number, y: number) { x = Math.round(x * K); y = Math.round(y * K); return x >= 0 && y >= 0 && x < this.m.w && y < this.m.h && this.m.d[y * this.m.w + x] > 0; }
+  private enObst(x: number, y: number) { return this.obstaculos.some((o) => ((x - o.x) / o.rx) ** 2 + ((y - o.y) / o.ry) ** 2 < 1); }
+  pisable(x: number, y: number) {
+    if (this.conObst && this.enObst(x, y)) return false;
+    x = Math.round(x * K); y = Math.round(y * K); return x >= 0 && y >= 0 && x < this.m.w && y < this.m.h && this.m.d[y * this.m.w + x] > 0;
+  }
   cercano(x: number, y: number): [number, number] {
     if (this.pisable(x, y)) return [x, y];
     for (let r = 1; r < 200; r++) for (let a = 0; a < 32; a++) { const px = x + Math.cos((a * Math.PI) / 16) * r, py = y + Math.sin((a * Math.PI) / 16) * r; if (this.pisable(px, py)) return [Math.round(px), Math.round(py)]; }
@@ -13,7 +19,15 @@ export class Caminos {
   }
   private celda(cx: number, cy: number) { return cx >= 0 && cy >= 0 && cx < this.cw && cy < this.ch && this.pisable(cx * C + C / 2, cy * C + C / 2); }
   private visible(a: [number, number], b: [number, number]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])); for (let i = 0; i <= n; i++) if (!this.pisable(a[0] + ((b[0] - a[0]) * i) / Math.max(1, n), a[1] + ((b[1] - a[1]) * i) / Math.max(1, n))) return false; return true; }
+  /** Camino que rodea a los personajes; si salir o llegar cae encima de uno, o no hay paso, se ignoran. */
   camino(desde: [number, number], hasta: [number, number]): [number, number][] {
+    const b = this.cercano(hasta[0], hasta[1]);
+    if (this.obstaculos.length && !this.enObst(desde[0], desde[1]) && !this.enObst(b[0], b[1])) {
+      this.conObst = true; try { const r = this.ruta(desde, hasta); if (r.length) return r; } finally { this.conObst = false; }
+    }
+    return this.ruta(desde, hasta);
+  }
+  private ruta(desde: [number, number], hasta: [number, number]): [number, number][] {
     const a = this.cercano(desde[0], desde[1]), b = this.cercano(hasta[0], hasta[1]);
     if (this.visible(a, b)) return [b];
     const cel = (p: [number, number]): [number, number] => { const c: [number, number] = [Math.floor(p[0] / C), Math.floor(p[1] / C)]; if (this.celda(c[0], c[1])) return c; for (let r = 1; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (this.celda(c[0] + dx, c[1] + dy)) return [c[0] + dx, c[1] + dy]; return c; };

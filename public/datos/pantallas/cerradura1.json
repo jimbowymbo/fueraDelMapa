@@ -12,9 +12,9 @@
  },
  "entradas": {
   "antesala": {
-   "x": 55,
-   "y": 156,
-   "dir": "arriba"
+   "x": 42,
+   "y": 152,
+   "dir": "abajo"
   }
  },
  "puntos": [

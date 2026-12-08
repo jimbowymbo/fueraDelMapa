@@ -12,9 +12,9 @@
  },
  "entradas": {
   "escalera": {
-   "x": 52,
-   "y": 150,
-   "dir": "izq"
+   "x": 41,
+   "y": 147,
+   "dir": "abajo"
   }
  },
  "puntos": [

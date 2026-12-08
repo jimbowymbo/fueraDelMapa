@@ -12,13 +12,13 @@
  },
  "entradas": {
   "puente": {
-   "x": 12,
-   "y": 122,
+   "x": 19,
+   "y": 143,
    "dir": "der"
   },
   "desfiladero": {
    "x": 308,
-   "y": 180,
+   "y": 194,
    "dir": "izq"
   }
  },
@@ -42,7 +42,7 @@
  "actores": [
   {
    "id": "fulgencio",
-   "arte": "pnj_fulgencio",
+   "arte": "pnj_fulgencio_humano",
    "x": 165,
    "y": 170,
    "color": 250,
@@ -62,13 +62,13 @@
    "id": "fulgencio",
    "nombre": "campamento.fulgencio.nombre",
    "rect": [
-    158,
-    150,
-    14,
-    20
+    141,
+    73,
+    48,
+    97
    ],
    "ir": [
-    150,
+    130,
     170
    ],
    "cursor": "hablar",
@@ -112,7 +112,7 @@
     79
    ],
    "ir": [
-    130,
+    73,
     150
    ],
    "cursor": "hablar",
@@ -139,7 +139,7 @@
      }
     ]
    },
-   "dir": "izq",
+   "dir": "der",
    "si": "!contratado"
   },
   {

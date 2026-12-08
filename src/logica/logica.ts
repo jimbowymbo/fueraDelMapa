@@ -42,8 +42,75 @@ export function opcionesVisibles(d: Datos, s: Estado): { i: number; o: Opcion }[
 }
 function generico(lista: string[], s: Estado, ev: Evento[]) { ev.push({ t: 'decir', quien: 'elio', clave: lista[s.n++ % lista.length] }); }
 
+// ---- Objetos gastados: los que ya no sirven para nada desaparecen de la bolsa ----
+// Las variables nunca se borran (ningún dato usa `valor: false`), así que una condición con `!var` y `var` ya puesta no se cumplirá nunca más.
+type Uso = { guarda?: string; cmds?: Cmd[] };
+const usosCache = new WeakMap<Datos, Map<string, Uso[]>>();
+function usos(d: Datos): Map<string, Uso[]> {
+  let u = usosCache.get(d); if (u) return u; u = new Map();
+  const pon = (o: string, x: Uso) => { if (!u!.has(o)) u!.set(o, []); u!.get(o)!.push(x); };
+  const y = (...g: (string | undefined)[]) => g.filter(Boolean).join('&') || undefined;
+  const conds = (cmds: Cmd[] | undefined, guarda: string | undefined) => { for (const c of cmds ?? []) if ('si' in c) { for (const o of tienes(c.si)) pon(o, { guarda: y(guarda, c.si), cmds: c.entonces }); conds(c.entonces, y(guarda, c.si)); conds(c.sino, guarda); } };
+  for (const p of Object.values(d.pantallas)) {
+    for (const q of p.puntos) {
+      const todo = [...q.mirar, ...(q.usar ?? []), ...Object.values(q.con ?? {}).flat()];
+      for (const o of tienes(q.si)) pon(o, { guarda: q.si, cmds: todo });
+      for (const [o, cmds] of Object.entries(q.con ?? {})) { pon(o, { guarda: q.si, cmds }); conds(cmds, q.si); }
+      conds(q.mirar, q.si); conds(q.usar, q.si);
+    }
+    conds(p.alEntrar, undefined);
+  }
+  for (const [a, ob] of Object.entries(d.objetos)) {
+    pon(a, { cmds: ob.mirar }); conds(ob.mirar, undefined);
+    for (const [b, cmds] of Object.entries(ob.con ?? {})) { pon(a, { guarda: 'tiene:' + b, cmds }); pon(b, { guarda: 'tiene:' + a, cmds }); conds(cmds, undefined); }
+  }
+  for (const dl of Object.values(d.dialogos)) {
+    const todo = Object.values(dl.nodos).flat().flatMap((o) => o.hacer);
+    for (const nodo of Object.values(dl.nodos)) for (const o of nodo) { for (const t of tienes(o.si)) pon(t, { guarda: o.si, cmds: o.ir && o.ir !== 'fin' ? todo : o.hacer }); conds(o.hacer, o.si); }
+  }
+  usosCache.set(d, u); return u;
+}
+function tienes(cond?: string): string[] { return (cond ?? '').split('&').map((t) => t.trim()).filter((t) => t.startsWith('tiene:')).map((t) => t.slice(6)); }
+/** Objetos que aún se pueden conseguir: los de la bolsa y los que da algún comando cuya condición no es ya imposible. */
+const daCache = new WeakMap<Datos, { guarda?: string; obj: string }[]>();
+function dadores(d: Datos) {
+  let r = daCache.get(d); if (r) return r; r = [];
+  const mira = (cmds: Cmd[] | undefined, g: string | undefined) => { for (const c of cmds ?? []) { if ('dar' in c) r!.push({ guarda: g, obj: c.dar }); else if ('si' in c) { mira(c.entonces, [g, c.si].filter(Boolean).join('&')); mira(c.sino, g); } } };
+  for (const p of Object.values(d.pantallas)) { mira(p.alEntrar, undefined); for (const q of p.puntos) { mira(q.mirar, q.si); mira(q.usar, q.si); for (const c of Object.values(q.con ?? {})) mira(c, q.si); } }
+  for (const ob of Object.values(d.objetos)) { mira(ob.mirar, undefined); for (const c of Object.values(ob.con ?? {})) mira(c, undefined); }
+  for (const dl of Object.values(d.dialogos)) for (const n of Object.values(dl.nodos)) for (const o of n) mira(o.hacer, o.si);
+  daCache.set(d, r); return r;
+}
+function obtenibles(d: Datos, s: Estado): Set<string> { const r = new Set(s.inv); for (const x of dadores(d)) if (!imposibleVars(s, x.guarda)) r.add(x.obj); return r; }
+function imposibleVars(s: Estado, cond?: string) { return !!cond && cond.split('&').some((t) => { t = t.trim(); return t.startsWith('!') && !t.startsWith('!tiene:') && !!s.vars[t.slice(1)]; }); }
+/** La condición ya no se puede cumplir nunca: pide `!var` con `var` puesta, o un objeto que ya no se puede conseguir. */
+function imposible(s: Estado, cond: string | undefined, ob?: Set<string>) { return imposibleVars(s, cond) || (!!ob && tienes(cond).some((o) => !ob.has(o))); }
+/** La condición se cumple para siempre (solo variables ya puestas). */
+function siempre(s: Estado, cond: string) { return cond.split('&').every((t) => { t = t.trim(); return !t.startsWith('!') && !t.startsWith('tiene:') && !!s.vars[t]; }); }
+/** Los comandos aún cambiarían algo (más allá de frases y efectos). */
+function produce(s: Estado, cmds: Cmd[] | undefined, obj: string, ob: Set<string>): boolean {
+  for (const c of cmds ?? []) {
+    if ('set' in c) { if (!s.vars[c.set]) return true; }
+    else if ('dar' in c) { if (!s.inv.includes(c.dar)) return true; }
+    else if ('quitar' in c) { if (c.quitar !== obj && s.inv.includes(c.quitar)) return true; }
+    else if ('si' in c) { if ((!imposible(s, c.si, ob) && produce(s, c.entonces, obj, ob)) || (!siempre(s, c.si) && produce(s, c.sino, obj, ob))) return true; }
+    else if ('ir' in c || 'dialogo' in c || 'fin' in c || 'cartel' in c) return true;
+  }
+  return false;
+}
+/** Para depurar: el primer uso que aún mantiene el objeto. */
+export function porQueSirve(d: Datos, s: Estado, obj: string) { const ob = obtenibles(d, s); return (usos(d).get(obj) ?? []).find((u) => !imposible(s, u.guarda, ob) && (u.cmds === undefined || produce(s, u.cmds, obj, ob))); }
+function sirve(d: Datos, s: Estado, obj: string) { return !!porQueSirve(d, s, obj); }
+const utilAlPrincipio = new WeakMap<Datos, Set<string>>();
+/** Quita de la bolsa los objetos que tuvieron uso y ya no tienen ninguno posible. Los que nunca sirvieron (bromas) se quedan. */
+export function gastados(d: Datos, s: Estado): string[] {
+  let ini = utilAlPrincipio.get(d);
+  if (!ini) { const s0 = estadoInicial(d); ini = new Set(Object.keys(d.objetos).filter((o) => sirve(d, { ...s0, inv: [...Object.keys(d.objetos)] }, o))); utilAlPrincipio.set(d, ini); }
+  return s.inv.filter((o) => ini!.has(o) && !sirve(d, s, o));
+}
+
 /** Aplica una acción. Devuelve el estado nuevo y los eventos que el motor debe representar. Una muerte deja el estado intacto. */
-export function aplicar(d: Datos, s0: Estado, a: Accion): { estado: Estado; eventos: Evento[] } {
+export function aplicar(d: Datos, s0: Estado, a: Accion, poda = true): { estado: Estado; eventos: Evento[] } {
   const s: Estado = { pantalla: s0.pantalla, inv: [...s0.inv], vars: { ...s0.vars }, dlg: s0.dlg ? { ...s0.dlg } : null, usadas: { ...s0.usadas }, n: s0.n }; const ev: Evento[] = [];
   try {
     if (a.t === 'opcion') {
@@ -71,6 +138,7 @@ export function aplicar(d: Datos, s0: Estado, a: Accion): { estado: Estado; even
     if (e instanceof Muerte) return { estado: s0, eventos: [...ev, { t: 'muerte', clave: e.clave }] };
     throw e;
   }
+  const fuera = poda ? gastados(d, s) : []; if (fuera.length) { s.inv = s.inv.filter((o) => !fuera.includes(o)); ev.push({ t: 'inv', inv: [...s.inv] }); }
   return { estado: s, eventos: ev };
 }
 /** Todas las acciones posibles en un estado (para el verificador). */

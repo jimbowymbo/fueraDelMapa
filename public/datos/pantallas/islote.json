@@ -12,14 +12,14 @@
  },
  "entradas": {
   "pasarelas": {
-   "x": 30,
-   "y": 125,
+   "x": 44,
+   "y": 149,
    "dir": "der"
   },
   "arbol": {
-   "x": 215,
-   "y": 130,
-   "dir": "izq"
+   "x": 240,
+   "y": 132,
+   "dir": "abajo"
   }
  },
  "puntos": [

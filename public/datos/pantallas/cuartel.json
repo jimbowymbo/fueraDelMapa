@@ -12,13 +12,13 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 14,
-   "y": 174,
+   "x": 12,
+   "y": 194,
    "dir": "der"
   },
   "retratos": {
-   "x": 294,
-   "y": 166,
+   "x": 302,
+   "y": 158,
    "dir": "izq"
   },
   "cuarto_mapas": {

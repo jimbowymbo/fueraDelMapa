@@ -18,12 +18,12 @@
   },
   "sala_espera": {
    "x": 22,
-   "y": 150,
+   "y": 174,
    "dir": "der"
   },
   "pasillo_reglas": {
    "x": 302,
-   "y": 150,
+   "y": 174,
    "dir": "izq"
   }
  },

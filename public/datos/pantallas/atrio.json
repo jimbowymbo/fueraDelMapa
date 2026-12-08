@@ -13,8 +13,8 @@
  "entradas": {
   "plaza_gremio": {
    "x": 15,
-   "y": 160,
-   "dir": "arriba"
+   "y": 147,
+   "dir": "der"
   },
   "nave": {
    "x": 164,
@@ -33,7 +33,7 @@
     46
    ],
    "ir": [
-    129,
+    94,
     160
    ],
    "cursor": "hablar",
@@ -87,7 +87,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "profetas",

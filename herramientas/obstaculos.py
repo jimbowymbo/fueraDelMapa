@@ -7,11 +7,13 @@ import sys, os, json
 from PIL import Image, ImageDraw
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4; C = 4
 obs = json.load(open(sys.argv[1])); rec_f = os.path.join(raiz, 'herramientas', 'recortes.json'); rec = json.load(open(rec_f))
+an_f = os.path.join(raiz, 'herramientas', 'anadidos.json'); an = json.load(open(an_f)) if os.path.exists(an_f) else {}
 for i, rects in obs.items():
     ruta = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json')
     if not os.path.exists(ruta): print('AVISO: no existe', i); continue
     p = json.load(open(ruta)); mf = os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'); m = Image.open(mf).convert('L'); d = ImageDraw.Draw(m)
-    for x, y, w, h in rects: d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=0)
+    for r in rects:  # [x,y,w,h] quita suelo; [x,y,w,h,'mas'] lo añade (se guarda en anadidos.json)
+        x, y, w, h = r[:4]; d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=255 if r[4:] == ['mas'] else 0)
     # pisable en el centro de su celda (lo que usa el buscador de caminos) y en el punto exacto (lo que comprueba el verificador)
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0 and m.getpixel((min(1279, round(x * K)), min(799, round(y * K)))) > 0
     def cerca(x, y):
@@ -27,8 +29,11 @@ for i, rects in obs.items():
     for k, e in p['entradas'].items():
         if not pisa(e['x'], e['y']): n = cerca(e['x'], e['y']); mov.append(f"entrada {k} ->{n}"); e['x'], e['y'] = n
     for a in p.get('actores', []):
-        if any(x <= a['x'] < x + w and y <= a['y'] < y + h for x, y, w, h in rects): mov.append(f"OJO actor {a['id']} pisa un mueble")
+        if any(r[0] <= a['x'] < r[0] + r[2] and r[1] <= a['y'] < r[1] + r[3] for r in rects if r[4:] != ['mas']): mov.append(f"OJO actor {a['id']} pisa un mueble")
     m.save(mf); json.dump(p, open(ruta, 'w'), ensure_ascii=False, indent=1)
-    rec[i] = [r for r in rec.get(i, []) if r not in rects] + rects
+    cortes = [r for r in rects if r[4:] != ['mas']]; mas = [r[:4] for r in rects if r[4:] == ['mas']]
+    rec[i] = [r for r in rec.get(i, []) if r not in cortes and r not in mas] + cortes  # un añadido anula un corte igual anterior
+    if mas: an[i] = [r for r in an.get(i, []) if r not in mas] + mas
     print(i, '; '.join(mov) if mov else 'bien')
 json.dump(rec, open(rec_f, 'w'), indent=1)
+json.dump(an, open(an_f, 'w'), indent=1)

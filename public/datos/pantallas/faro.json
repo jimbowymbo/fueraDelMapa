@@ -12,9 +12,9 @@
  },
  "entradas": {
   "muelle": {
-   "x": 45,
-   "y": 160,
-   "dir": "izq"
+   "x": 22,
+   "y": 161,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -28,8 +28,8 @@
     46
    ],
    "ir": [
-    117,
-    153
+    92,
+    165
    ],
    "cursor": "hablar",
    "mirar": [
@@ -42,7 +42,7 @@
      "dialogo": "farero"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "lente",

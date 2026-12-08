@@ -12,9 +12,9 @@
  },
  "entradas": {
   "cruce3": {
-   "x": 80,
-   "y": 172,
-   "dir": "arriba"
+   "x": 55,
+   "y": 167,
+   "dir": "abajo"
   },
   "gran_escalera": {
    "x": 185,
@@ -33,7 +33,7 @@
     44
    ],
    "ir": [
-    200,
+    203,
     162
    ],
    "cursor": "hablar",

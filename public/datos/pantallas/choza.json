@@ -13,8 +13,8 @@
  "entradas": {
   "pasarelas": {
    "x": 155,
-   "y": 186,
-   "dir": "izq"
+   "y": 194,
+   "dir": "arriba"
   }
  },
  "puntos": [
@@ -28,7 +28,7 @@
     46
    ],
    "ir": [
-    129,
+    94,
     156
    ],
    "cursor": "hablar",
@@ -87,7 +87,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "choza",

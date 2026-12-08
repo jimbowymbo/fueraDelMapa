@@ -12,9 +12,9 @@
  },
  "entradas": {
   "merceria": {
-   "x": 60,
-   "y": 135,
-   "dir": "der"
+   "x": 42,
+   "y": 127,
+   "dir": "abajo"
   },
   "cofradia": {
    "x": 275,

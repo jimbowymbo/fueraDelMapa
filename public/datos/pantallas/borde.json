@@ -17,9 +17,9 @@
    "dir": "der"
   },
   "pasarelas": {
-   "x": 262,
-   "y": 138,
-   "dir": "izq"
+   "x": 235,
+   "y": 152,
+   "dir": "abajo"
   }
  },
  "puntos": [

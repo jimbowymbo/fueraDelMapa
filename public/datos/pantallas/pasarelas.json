@@ -17,19 +17,19 @@
    "dir": "der"
   },
   "choza": {
-   "x": 98,
-   "y": 93,
+   "x": 84,
+   "y": 90,
    "dir": "abajo"
   },
   "islote": {
-   "x": 165,
-   "y": 124,
-   "dir": "izq"
+   "x": 176,
+   "y": 114,
+   "dir": "abajo"
   },
   "poblado": {
-   "x": 226,
-   "y": 90,
-   "dir": "arriba"
+   "x": 239,
+   "y": 86,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -176,7 +176,7 @@
     46
    ],
    "ir": [
-    145,
+    148,
     136
    ],
    "cursor": "hablar",

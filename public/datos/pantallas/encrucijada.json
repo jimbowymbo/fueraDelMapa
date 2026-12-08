@@ -12,14 +12,14 @@
  },
  "entradas": {
   "mojon": {
-   "x": 20,
-   "y": 100,
+   "x": 30,
+   "y": 117,
    "dir": "der"
   },
   "puente": {
-   "x": 300,
-   "y": 92,
-   "dir": "abajo"
+   "x": 277,
+   "y": 107,
+   "dir": "izq"
   }
  },
  "alEntrar": [
@@ -98,10 +98,10 @@
    "id": "cuervo",
    "nombre": "encrucijada.cuervo.nombre",
    "rect": [
-    150,
-    20,
+    148,
+    11,
     14,
-    12
+    13
    ],
    "ir": [
     218,
@@ -211,5 +211,12 @@
   1.05,
   1.012,
   0.85
+ ],
+ "decorado": [
+  {
+   "arte": "e_cuervo",
+   "x": 148,
+   "y": 11
+  }
  ]
 }

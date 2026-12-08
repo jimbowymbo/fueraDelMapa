@@ -33,8 +33,8 @@
     77
    ],
    "ir": [
-    178,
-    182
+    118,
+    180
    ],
    "cursor": "hablar",
    "mirar": [
@@ -55,7 +55,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "botones",

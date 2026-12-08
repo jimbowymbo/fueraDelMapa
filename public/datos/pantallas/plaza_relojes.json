@@ -12,9 +12,9 @@
  },
  "entradas": {
   "puerta_ciudadela": {
-   "x": 306,
-   "y": 182,
-   "dir": "arriba"
+   "x": 308,
+   "y": 194,
+   "dir": "izq"
   },
   "notaria": {
    "x": 46,
@@ -32,9 +32,9 @@
    "dir": "abajo"
   },
   "acueducto": {
-   "x": 10,
-   "y": 182,
-   "dir": "izq"
+   "x": 12,
+   "y": 194,
+   "dir": "der"
   },
   "mercado_muertos": {
    "x": 210,

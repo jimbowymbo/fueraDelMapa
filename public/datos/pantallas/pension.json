@@ -12,9 +12,9 @@
  },
  "entradas": {
   "callejon": {
-   "x": 60,
-   "y": 146,
-   "dir": "der"
+   "x": 53,
+   "y": 139,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -28,7 +28,7 @@
     46
    ],
    "ir": [
-    180,
+    174,
     150
    ],
    "cursor": "hablar",
@@ -42,7 +42,7 @@
      "dialogo": "casera"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "cuarto",

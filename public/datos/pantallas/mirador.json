@@ -12,8 +12,8 @@
  },
  "entradas": {
   "cruce3": {
-   "x": 270,
-   "y": 185,
+   "x": 262,
+   "y": 194,
    "dir": "arriba"
   }
  },
@@ -28,7 +28,7 @@
     46
    ],
    "ir": [
-    179,
+    144,
     166
    ],
    "cursor": "hablar",
@@ -42,7 +42,7 @@
      "dialogo": "vera_mirador"
     }
    ],
-   "dir": "izq",
+   "dir": "der",
    "si": "!paso_pasarelas"
   },
   {

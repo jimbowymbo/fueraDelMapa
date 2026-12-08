@@ -12,9 +12,9 @@
  },
  "entradas": {
   "trono": {
-   "x": 62,
-   "y": 116,
-   "dir": "der"
+   "x": 53,
+   "y": 110,
+   "dir": "abajo"
   },
   "cerradura2": {
    "x": 225,
@@ -33,7 +33,7 @@
     44
    ],
    "ir": [
-    122,
+    82,
     134
    ],
    "cursor": "hablar",
@@ -107,7 +107,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "tesoro",
