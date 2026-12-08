@@ -3066,5 +3066,12 @@
  "creditos.3": "Design, code, writing and commissioned music: Claude",
  "creditos.4": "Illustrations: FLUX (fal.ai). Music: Stable Audio",
  "creditos.5": "Title lettering: Luckiest Guy (Apache 2.0)",
- "creditos.6": "Thanks for playing."
+ "creditos.6": "Thanks for playing.",
+ "intro.1": "In the beginning, the gods made the world. Then they invented dice, and the world started going so-so.",
+ "intro.2": "Ever since, every fate is settled by a roll. The Heroes' Guild writes down the results. In triplicate.",
+ "intro.3": "And somewhere, far below, something sleeps. There is a prophecy about it. Nobody has read it all the way through.",
+ "intro.4": "The maps of the realm agree on almost nothing. They agree on just one thing: Nowt-to-See does not exist.",
+ "intro.5": "Nowt-to-See exists. It has a mill, a tavern, a guard and a mapmaker, Master Orsolo, who changes the subject if you ask why it isn't on any map.",
+ "intro.6": "And it has Elio Borrón, his apprentice, who has mapped half the realm without leaving his room. That is about to change.",
+ "intro.saltar": "Esc: skip"
 }

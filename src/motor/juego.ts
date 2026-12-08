@@ -19,7 +19,7 @@ export class Juego {
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
   private hablantes: Record<string, number> = {}; private ui: Record<string, number> = {};
   idioma = 'es'; estado!: Estado; private vista = { inv: [] as string[], vars: {} as Record<string, boolean> };
-  modo: 'carga' | 'titulo' | 'juego' | 'menu' = 'carga'; ocupado = false; rapido = false;
+  modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' = 'carga'; ocupado = false; rapido = false;
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
   private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {};
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
@@ -143,6 +143,24 @@ export class Juego {
     for (let i = 1; this.T(`creditos.${i}`) !== `creditos.${i}`; i++) { this.cartel = [this.T('creditos.1'), ...(i > 1 ? this.capa.parte(this.T(`creditos.${i}`), 280) : [])]; await this.clic(); }
     this.cartel = null; this.cartelAbajo = false; this.r.tinte = [1, 1, 1]; this.alTitulo();
   }
+  /** Intro cinemática entre «Nueva partida» y el taller: ilustraciones fondo_intro_N con su texto intro.N, avance solo, clic pasa página, Esc la salta entera. */
+  private intro_: { sp: Sprite; t: number; dur: number; lineas: string[] } | null = null; private saltarIntro = false;
+  async intro() {
+    const n = Array.from({ length: 12 }, (_, i) => `fondo_intro_${i + 1}`).filter((id) => this.man[id]).length;
+    if (!n || this.rapido) { this.nueva(); return; }
+    const ficha = ++this.ficha; this.saltarIntro = false; this.sub = null;
+    await this.funde(0); if (ficha !== this.ficha) return;
+    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); this.elio.sp.visible = false;
+    this.modo = 'intro'; this.audio.musica('intro');
+    for (let i = 1; i <= n && !this.saltarIntro; i++) {
+      const id = `fondo_intro_${i}`, t = this.T(`intro.${i}`), dur = Math.max(6, 2.5 + t.length * 0.06);
+      this.intro_?.sp.quita(); this.r.paletaFondo(this.man[id].pal); const sp = this.r.sprite(this.img(id)); sp.pon(0, 0, -1);
+      this.intro_ = { sp, t: 0, dur, lineas: this.capa.parte(t, 292) };
+      await this.funde(1); if (!this.saltarIntro) await this.espera(dur * 1000); await this.funde(0);
+      if (ficha !== this.ficha) return;
+    }
+    this.intro_?.sp.quita(); this.intro_ = null; this.nueva(); await this.funde(1);
+  }
   private sincronizaVistaParcial() { /* al cambiar de pantalla la vista conserva lo ya mostrado */ }
 
   /** Ejecuta una acción de la lógica y representa sus eventos. */
@@ -198,7 +216,7 @@ export class Juego {
     }
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => this.nueva() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
@@ -233,12 +251,14 @@ export class Juego {
     addEventListener('dblclick', (e) => { mueve(e); const p = this.bajoRaton(); if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && p && p.cursor === 'salir' && !this.llevando) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }, true); });
     addEventListener('keydown', (e) => {
       if (e.code === 'Space') { this.resaltar = true; e.preventDefault(); }
+      else if (this.modo === 'intro' && (e.code === 'Escape' || e.code === 'Enter')) { this.saltarIntro = true; this.salta(); }
       else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') { this.modo = 'juego'; this.sub = null; } else if (this.ocupado) this.salta(); }
-      else if (e.code === 'Period' && this.ocupado) this.salta();
+      else if (e.code === 'Period' && (this.ocupado || this.modo === 'intro')) this.salta();
     });
     addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
   }
   private izquierdo() {
+    if (this.modo === 'intro') { this.salta(); return; }
     if (this.modo === 'titulo' || this.modo === 'menu') { const i = this.enMenu(); if (i >= 0) this.menu()[i].f(); return; }
     if (this.modo !== 'juego') return;
     if (this.ocupado) { this.salta(); return; }
@@ -262,6 +282,7 @@ export class Juego {
     if (o && o !== pu.obj) { this.llevando = null; void this.ejecuta({ t: 'combinar', a: pu.obj, b: o }); } else if (!o && this.bajoRaton()) this.sobreEscena();
   }
   private derecho() {
+    if (this.modo === 'intro') { this.saltarIntro = true; this.salta(); return; }
     if (this.modo !== 'juego') return;
     if (this.ocupado) { this.salta(); return; }
     if (this.llevando) { this.llevando = null; return; }
@@ -301,6 +322,7 @@ export class Juego {
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
     }
+    if (this.intro_) { const it = this.intro_; it.t += dt; const u = Math.min(1, it.t / (it.dur + 0.5)), e = 1 + 0.045 * (u * u * (3 - 2 * u)); it.sp.pon(-(e - 1) * 160, -(e - 1) * 100, -1, e); }
     this.dibujaInterfaz();
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();
   }
@@ -308,6 +330,10 @@ export class Juego {
     const c = this.capa, u = this.ui; c.limpia(); if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
     const cursor = (n: string) => { const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
     if (this.modo === 'carga') return;
+    if (this.modo === 'intro') {
+      const it = this.intro_; if (it) { const h = it.lineas.length * 11 + 10, y = ALTO - h; c.rect(0, y, ANCHO, h, u.negro); c.rect(0, y, ANCHO, 1, u.gris); it.lineas.forEach((l, i) => c.centrado(l, 160, y + 6 + i * 11, u.blanco)); }
+      const ay = this.T('intro.saltar'); c.texto(ay, ANCHO - 4 - this.capa.ancho(ay), 4, u.gris, 1, false); return;
+    }
     if (this.cartelAbajo) { if (this.cartel) { const h = this.cartel.length * 13 + 16, y = 196 - h; c.rect(10, y, 300, h, u.negro); c.marco(10, y, 300, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, y + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); } return; }
     if (this.modo === 'titulo' || this.modo === 'menu') {
       if (this.modo === 'titulo' && !this.tituloPintado()) { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 176, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 187, u.blanco); }
