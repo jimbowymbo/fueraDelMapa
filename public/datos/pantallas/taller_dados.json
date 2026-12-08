@@ -123,5 +123,13 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.923,
+  0.838,
+  0.845
+ ],
+ "capas": [
+  "capa_taller_dados_x_banco"
  ]
 }

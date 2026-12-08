@@ -195,5 +195,15 @@
    "y": 166,
    "color": 251
   }
+ ],
+ "luz": [
+  0.999,
+  0.874,
+  0.832
+ ],
+ "capas": [
+  "capa_trono_o0",
+  "capa_trono_o1",
+  "capa_trono_x_escritorio"
  ]
 }

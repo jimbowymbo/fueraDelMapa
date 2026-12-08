@@ -135,5 +135,13 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.901,
+  0.838,
+  0.841
+ ],
+ "capas": [
+  "capa_puerta_ciudadela_o0"
  ]
 }

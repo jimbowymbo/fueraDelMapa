@@ -208,5 +208,14 @@
    "y": 128,
    "color": 252
   }
+ ],
+ "luz": [
+  0.958,
+  0.938,
+  0.885
+ ],
+ "capas": [
+  "capa_embarcadero_o0",
+  "capa_embarcadero_o1"
  ]
 }

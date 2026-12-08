@@ -147,5 +147,18 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  1.05,
+  0.911,
+  0.815
+ ],
+ "capas": [
+  "capa_bajo_mesa_o0",
+  "capa_bajo_mesa_o1",
+  "capa_bajo_mesa_o2",
+  "capa_bajo_mesa_o3",
+  "capa_bajo_mesa_o4",
+  "capa_bajo_mesa_o5"
  ]
 }

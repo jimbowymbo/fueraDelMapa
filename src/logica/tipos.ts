@@ -24,7 +24,7 @@ export interface Punto {
 export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
-  capas?: string[]; escala: { y0: number; e0: number; y1: number; e1: number };
+  capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number };
   entradas: Record<string, { x: number; y: number; dir: Dir }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number }[];

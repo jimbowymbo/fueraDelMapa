@@ -218,5 +218,14 @@
     }
    ]
   }
+ ],
+ "luz": [
+  0.875,
+  0.819,
+  0.801
+ ],
+ "capas": [
+  "capa_observatorio_o0",
+  "capa_observatorio_x_telescopio"
  ]
 }

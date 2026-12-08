@@ -181,5 +181,16 @@
    ],
    "dir": "arriba"
   }
+ ],
+ "luz": [
+  0.962,
+  0.933,
+  0.929
+ ],
+ "capas": [
+  "capa_desvan_o0",
+  "capa_desvan_o1",
+  "capa_desvan_o2",
+  "capa_desvan_o3"
  ]
 }

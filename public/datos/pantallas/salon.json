@@ -269,5 +269,14 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.913,
+  0.76,
+  0.675
+ ],
+ "capas": [
+  "capa_salon_o0",
+  "capa_salon_x_mesa"
  ]
 }

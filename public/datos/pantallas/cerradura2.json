@@ -6,9 +6,9 @@
  "musica": "prueba",
  "escala": {
   "y0": 122,
-  "e0": 0.417,
+  "e0": 0.667,
   "y1": 198,
-  "e1": 0.604
+  "e1": 0.966
  },
  "entradas": {
   "tesoro": {
@@ -161,5 +161,15 @@
    ],
    "dir": "abajo"
   }
+ ],
+ "luz": [
+  1.005,
+  0.816,
+  0.743
+ ],
+ "capas": [
+  "capa_cerradura2_o0",
+  "capa_cerradura2_o1",
+  "capa_cerradura2_o2"
  ]
 }

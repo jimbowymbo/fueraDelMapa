@@ -5,8 +5,7 @@
  "mascara": "mascara_taberna",
  "musica": "taberna",
  "capas": [
-  "capa_taberna_mesa",
-  "capa_taberna_barra"
+  "capa_taberna_o0"
  ],
  "escala": {
   "y0": 140,
@@ -356,5 +355,10 @@
    ],
    "dir": "der"
   }
+ ],
+ "luz": [
+  0.927,
+  0.773,
+  0.705
  ]
 }

@@ -205,5 +205,15 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.854,
+  0.914,
+  0.811
+ ],
+ "capas": [
+  "capa_laboratorio_o0",
+  "capa_laboratorio_o1",
+  "capa_laboratorio_x_caldero"
  ]
 }

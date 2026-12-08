@@ -272,5 +272,14 @@
     }
    ]
   }
+ ],
+ "luz": [
+  0.903,
+  0.82,
+  0.799
+ ],
+ "capas": [
+  "capa_gran_escalera_o0",
+  "capa_gran_escalera_o1"
  ]
 }

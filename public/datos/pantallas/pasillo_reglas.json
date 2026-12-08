@@ -6,9 +6,9 @@
  "musica": "mesa",
  "escala": {
   "y0": 95,
-  "e0": 0.4,
+  "e0": 0.5,
   "y1": 198,
-  "e1": 1.25
+  "e1": 1.562
  },
  "entradas": {
   "casilla_salida": {
@@ -199,5 +199,13 @@
    "y": 168,
    "color": 253
   }
+ ],
+ "luz": [
+  1.046,
+  1.046,
+  0.9
+ ],
+ "capas": [
+  "capa_pasillo_reglas_o0"
  ]
 }

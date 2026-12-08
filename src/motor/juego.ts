@@ -75,8 +75,8 @@ export class Juego {
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara));
-    const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.pon(x, y, orden); this.escena.push(s); return s; };
-    this.r.paletaFondo(this.man[p.fondo]?.pal); const sf = this.r.fondo(this.img(p.fondo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
+    const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; s.pon(x, y, orden); this.escena.push(s); return s; };
+    this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(p.fondo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
     for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
@@ -86,7 +86,7 @@ export class Juego {
     this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null);
   }
   private creaActor(a: ActorDef, fijo = true): Actor {
-    const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); this.escena.push(sp);
+    const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.escena.push(sp);
     const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     this.actores.set(a.id, ac); return ac;
   }

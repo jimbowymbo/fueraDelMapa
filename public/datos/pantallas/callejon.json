@@ -173,5 +173,14 @@
    "y": 148,
    "color": 251
   }
+ ],
+ "luz": [
+  0.856,
+  0.828,
+  0.859
+ ],
+ "capas": [
+  "capa_callejon_o0",
+  "capa_callejon_o1"
  ]
 }

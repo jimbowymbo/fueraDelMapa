@@ -199,5 +199,14 @@
    ],
    "dir": "abajo"
   }
+ ],
+ "luz": [
+  1.025,
+  0.927,
+  0.884
+ ],
+ "capas": [
+  "capa_comedor_o0",
+  "capa_comedor_x_mesa"
  ]
 }

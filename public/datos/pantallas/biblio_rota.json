@@ -194,5 +194,13 @@
    ],
    "dir": "abajo"
   }
+ ],
+ "luz": [
+  0.909,
+  0.898,
+  0.91
+ ],
+ "capas": [
+  "capa_biblio_rota_o0"
  ]
 }

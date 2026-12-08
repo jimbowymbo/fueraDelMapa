@@ -151,5 +151,14 @@
     }
    ]
   }
+ ],
+ "luz": [
+  0.933,
+  0.841,
+  0.809
+ ],
+ "capas": [
+  "capa_cuarto_mapas_o0",
+  "capa_cuarto_mapas_o1"
  ]
 }

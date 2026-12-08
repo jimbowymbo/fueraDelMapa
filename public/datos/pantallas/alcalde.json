@@ -5,7 +5,8 @@
  "mascara": "mascara_alcalde",
  "musica": "nadaquever",
  "capas": [
-  "capa_alcalde_escritorio"
+  "capa_alcalde_o0",
+  "capa_alcalde_x_escritorio"
  ],
  "escala": {
   "y0": 135,
@@ -325,5 +326,10 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.872,
+  0.85,
+  0.798
  ]
 }

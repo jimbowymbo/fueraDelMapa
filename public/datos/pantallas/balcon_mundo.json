@@ -177,5 +177,15 @@
    "y": 158,
    "color": 253
   }
+ ],
+ "luz": [
+  0.85,
+  0.86,
+  0.902
+ ],
+ "capas": [
+  "capa_balcon_mundo_o0",
+  "capa_balcon_mundo_o1",
+  "capa_balcon_mundo_o2"
  ]
 }

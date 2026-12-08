@@ -176,5 +176,15 @@
    "y": 180,
    "color": 253
   }
+ ],
+ "luz": [
+  0.945,
+  0.74,
+  0.734
+ ],
+ "capas": [
+  "capa_merceria_o0",
+  "capa_merceria_o1",
+  "capa_merceria_o2"
  ]
 }

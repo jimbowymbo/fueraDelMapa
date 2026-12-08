@@ -285,5 +285,14 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.955,
+  0.878,
+  0.878
+ ],
+ "capas": [
+  "capa_puente_o0",
+  "capa_puente_o1"
  ]
 }

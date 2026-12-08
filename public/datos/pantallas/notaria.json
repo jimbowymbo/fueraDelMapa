@@ -225,5 +225,14 @@
     }
    ]
   }
+ ],
+ "luz": [
+  0.904,
+  0.827,
+  0.804
+ ],
+ "capas": [
+  "capa_notaria_o0",
+  "capa_notaria_o1"
  ]
 }

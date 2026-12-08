@@ -272,5 +272,16 @@
    "y": 170,
    "color": 255
   }
+ ],
+ "luz": [
+  1.05,
+  0.99,
+  0.862
+ ],
+ "capas": [
+  "capa_practicas_o0",
+  "capa_practicas_o1",
+  "capa_practicas_o2",
+  "capa_practicas_o3"
  ]
 }

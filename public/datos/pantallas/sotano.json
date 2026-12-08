@@ -192,5 +192,15 @@
     }
    ]
   }
+ ],
+ "luz": [
+  1.001,
+  0.809,
+  0.86
+ ],
+ "capas": [
+  "capa_sotano_o0",
+  "capa_sotano_o1",
+  "capa_sotano_o2"
  ]
 }

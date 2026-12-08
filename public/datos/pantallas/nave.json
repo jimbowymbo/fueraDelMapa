@@ -372,5 +372,15 @@
    "y": 160,
    "color": 254
   }
+ ],
+ "luz": [
+  1.05,
+  1.006,
+  0.932
+ ],
+ "capas": [
+  "capa_nave_o0",
+  "capa_nave_o1",
+  "capa_nave_x_altar"
  ]
 }

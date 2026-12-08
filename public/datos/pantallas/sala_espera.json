@@ -163,5 +163,17 @@
    ],
    "dir": "der"
   }
+ ],
+ "luz": [
+  1.03,
+  0.985,
+  0.902
+ ],
+ "capas": [
+  "capa_sala_espera_o0",
+  "capa_sala_espera_o1",
+  "capa_sala_espera_o2",
+  "capa_sala_espera_o3",
+  "capa_sala_espera_o4"
  ]
 }

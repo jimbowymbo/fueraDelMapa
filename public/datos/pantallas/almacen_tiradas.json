@@ -135,5 +135,15 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  1.046,
+  1.017,
+  0.934
+ ],
+ "capas": [
+  "capa_almacen_tiradas_o0",
+  "capa_almacen_tiradas_o1",
+  "capa_almacen_tiradas_o2"
  ]
 }

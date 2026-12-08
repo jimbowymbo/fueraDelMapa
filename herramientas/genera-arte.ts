@@ -86,6 +86,7 @@ for (const [id, k] of Object.entries(CRIATURAS)) guarda('pnj_' + id, hojaCriatur
 const hoja = (d: Record<string, (l: Lienzo) => void>, borde: number) => { const ks = Object.keys(d), l = new Lienzo(16 * ks.length, 16); ks.forEach((k, i) => { const t = new Lienzo(16, 16); d[k](t); t.contorno(borde); l.pegar(t, i * 16, 0); }); return { l, indice: Object.fromEntries(ks.map((k, i) => [k, i])) }; };
 // Arte provisional para lo que los datos piden y todavía no existe (se anota en el manifiesto con «provisional»).
 const provisionales: string[] = [];
+for (const f of readdirSync(manual).filter((n) => n.startsWith('capa_') && n.endsWith('.json'))) { const id = f.slice(0, -5), m = JSON.parse(readFileSync(join(manual, f), 'utf8')); const png = PNG.sync.read(readFileSync(join(manual, id + '.png'))); guarda(id, new Lienzo(Math.ceil(png.width / 4), Math.ceil(png.height / 4)), m); } // capas delanteras de muebles (herramientas/capas.py)
 for (const f of ['heroico', 'rebelde', 'tercera', 'comico']) if (existsSync(join(manual, `fondo_final_${f}.png`))) guarda(`fondo_final_${f}`, new Lienzo(320, 200)); // ilustraciones de los finales
 for (let i = 1; existsSync(join(manual, `fondo_intro_${i}.png`)); i++) guarda(`fondo_intro_${i}`, new Lienzo(320, 200)); // intro cinemática (herramientas/intro: FLUX)
 if (existsSync(join(manual, 'fondo_inicio.png'))) guarda('fondo_inicio', new Lienzo(320, 200)); // pantalla de título (ilustración con el logo ya compuesto)

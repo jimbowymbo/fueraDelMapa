@@ -163,5 +163,14 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.876,
+  0.816,
+  0.794
+ ],
+ "capas": [
+  "capa_bodega_x_barril",
+  "capa_bodega_x_baules"
  ]
 }

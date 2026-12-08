@@ -255,5 +255,14 @@
    "y": 165,
    "color": 253
   }
+ ],
+ "luz": [
+  0.969,
+  0.832,
+  0.759
+ ],
+ "capas": [
+  "capa_septima_o0",
+  "capa_septima_o1"
  ]
 }

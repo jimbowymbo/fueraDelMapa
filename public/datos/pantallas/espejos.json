@@ -246,5 +246,16 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  1.05,
+  0.99,
+  0.934
+ ],
+ "capas": [
+  "capa_espejos_o0",
+  "capa_espejos_o1",
+  "capa_espejos_o2",
+  "capa_espejos_o3"
  ]
 }

@@ -265,5 +265,16 @@
    "y": 162,
    "color": 254
   }
+ ],
+ "luz": [
+  0.936,
+  0.871,
+  0.77
+ ],
+ "capas": [
+  "capa_registro_o0",
+  "capa_registro_o1",
+  "capa_registro_o2",
+  "capa_registro_o3"
  ]
 }

@@ -614,5 +614,16 @@
     }
    ]
   }
+ ],
+ "luz": [
+  1.011,
+  1.05,
+  0.91
+ ],
+ "capas": [
+  "capa_umbral_o0",
+  "capa_umbral_o1",
+  "capa_umbral_o2",
+  "capa_umbral_o3"
  ]
 }

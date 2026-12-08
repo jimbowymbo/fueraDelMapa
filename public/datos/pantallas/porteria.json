@@ -182,5 +182,14 @@
    ],
    "dir": "abajo"
   }
+ ],
+ "luz": [
+  0.858,
+  0.726,
+  0.779
+ ],
+ "capas": [
+  "capa_porteria_o0",
+  "capa_porteria_o1"
  ]
 }

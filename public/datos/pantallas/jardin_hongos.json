@@ -132,5 +132,15 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.942,
+  0.93,
+  0.905
+ ],
+ "capas": [
+  "capa_jardin_hongos_o0",
+  "capa_jardin_hongos_o1",
+  "capa_jardin_hongos_o2"
  ]
 }

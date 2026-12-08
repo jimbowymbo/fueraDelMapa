@@ -211,5 +211,15 @@
    "color": 251,
    "si": "!arbitros_fuera"
   }
+ ],
+ "luz": [
+  0.951,
+  0.947,
+  0.84
+ ],
+ "capas": [
+  "capa_sala_arbitros_o0",
+  "capa_sala_arbitros_o1",
+  "capa_sala_arbitros_o2"
  ]
 }

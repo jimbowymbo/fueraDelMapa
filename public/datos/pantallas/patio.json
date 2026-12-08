@@ -302,5 +302,14 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.875,
+  0.856,
+  0.873
+ ],
+ "capas": [
+  "capa_patio_o0",
+  "capa_patio_o1"
  ]
 }

@@ -174,5 +174,15 @@
    "y": 165,
    "color": 251
   }
+ ],
+ "luz": [
+  0.917,
+  0.961,
+  0.928
+ ],
+ "capas": [
+  "capa_faro_o0",
+  "capa_faro_o1",
+  "capa_faro_o2"
  ]
 }

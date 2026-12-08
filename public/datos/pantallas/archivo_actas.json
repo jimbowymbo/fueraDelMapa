@@ -158,5 +158,13 @@
    ],
    "dir": "izq"
   }
+ ],
+ "luz": [
+  0.811,
+  0.737,
+  0.738
+ ],
+ "capas": [
+  "capa_archivo_actas_x_mesa"
  ]
 }

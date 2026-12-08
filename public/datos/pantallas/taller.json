@@ -340,5 +340,14 @@
    ],
    "dir": "der"
   }
+ ],
+ "luz": [
+  0.975,
+  0.866,
+  0.812
+ ],
+ "capas": [
+  "capa_taller_o0",
+  "capa_taller_o1"
  ]
 }

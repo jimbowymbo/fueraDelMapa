@@ -207,5 +207,13 @@
    "color": 253,
    "si": "!paso_pasarelas"
   }
+ ],
+ "luz": [
+  0.897,
+  0.846,
+  0.774
+ ],
+ "capas": [
+  "capa_mirador_o0"
  ]
 }

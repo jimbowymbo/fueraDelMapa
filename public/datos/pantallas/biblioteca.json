@@ -28,8 +28,8 @@
     16
    ],
    "ir": [
-    98,
-    138
+    94,
+    142
    ],
    "cursor": "usar",
    "mirar": [
@@ -175,5 +175,14 @@
    ],
    "dir": "der"
   }
+ ],
+ "luz": [
+  0.928,
+  0.837,
+  0.798
+ ],
+ "capas": [
+  "capa_biblioteca_o0",
+  "capa_biblioteca_x_atril"
  ]
 }

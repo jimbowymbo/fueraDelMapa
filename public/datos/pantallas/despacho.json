@@ -269,5 +269,13 @@
    "color": 253,
    "si": "impugnado&!licenciado"
   }
+ ],
+ "luz": [
+  1.05,
+  0.888,
+  0.856
+ ],
+ "capas": [
+  "capa_despacho_o0"
  ]
 }

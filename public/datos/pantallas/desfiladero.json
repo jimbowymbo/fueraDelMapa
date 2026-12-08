@@ -397,5 +397,13 @@
    ],
    "dir": "abajo"
   }
+ ],
+ "luz": [
+  0.992,
+  0.824,
+  0.772
+ ],
+ "capas": [
+  "capa_desfiladero_o0"
  ]
 }

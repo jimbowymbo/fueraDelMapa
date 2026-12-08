@@ -257,5 +257,14 @@
     }
    ]
   }
+ ],
+ "luz": [
+  0.742,
+  0.668,
+  0.635
+ ],
+ "capas": [
+  "capa_cofradia_o0",
+  "capa_cofradia_o1"
  ]
 }

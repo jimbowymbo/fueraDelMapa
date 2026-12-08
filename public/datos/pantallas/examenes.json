@@ -28,8 +28,8 @@
     48
    ],
    "ir": [
-    183,
-    150
+    190,
+    146
    ],
    "cursor": "hablar",
    "mirar": [
@@ -167,5 +167,14 @@
    "y": 150,
    "color": 252
   }
+ ],
+ "luz": [
+  1.05,
+  1.008,
+  0.933
+ ],
+ "capas": [
+  "capa_examenes_o0",
+  "capa_examenes_x_mesa"
  ]
 }
