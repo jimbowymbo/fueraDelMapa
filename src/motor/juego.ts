@@ -14,6 +14,7 @@ interface Actor { an: EstadoAnim; respira: number; id: string; sp: Sprite; x: nu
 interface Espera { t: number; res: () => void; saltable: boolean }
 const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
+const FONDO = 0.5;
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
@@ -294,6 +295,8 @@ export class Juego {
   // ------------------------------------------------------------ bucle
   private dtFx = 0;
   private actualiza(dt: number) {
+    // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
+
     this.ahora += dt; this.dtFx = dt;
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
     // movimiento del protagonista: arranca y frena con suavidad, y el ciclo de andar avanza con la distancia recorrida (los pies no patinan)
@@ -301,9 +304,9 @@ export class Juego {
     if (this.ruta.length) {
       let resto = 0, px = el.x, py = el.y; for (const [qx, qy] of this.ruta) { resto += Math.hypot(qx - px, qy - py); px = qx; py = qy; }
       const crucero = Math.min(1, 0.3 + resto / 9); el.an.vel += Math.max(-dt / 0.14, Math.min(dt / 0.2, crucero - el.an.vel));
-      const [tx, ty] = this.ruta[0], dx = tx - el.x, dy = ty - el.y, d = Math.hypot(dx, dy), paso = 58 * this.escalaEn(el.y) * dt * el.an.vel;
+      const [tx, ty] = this.ruta[0], dx = tx - el.x, dy = ty - el.y, d = Math.hypot(dx, dy / FONDO), paso = 58 * this.escalaEn(el.y) * dt * el.an.vel;
       if (d <= paso) { el.x = tx; el.y = ty; recorrido = d; this.ruta.shift(); if (!this.ruta.length) { const f = this.finRuta; this.finRuta = null; f?.(true); } }
-      else { const dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'der' : 'izq') : dy > 0 ? 'abajo' : 'arriba'; if (dir !== el.dir && el.anim === 'andar') el.an.vEst -= 0.3; el.x += (dx / d) * paso; el.y += ((dy / d) * paso) * 0.8; recorrido = paso * Math.hypot(dx / d, (dy / d) * 0.8); el.dir = dir; }
+      else { const dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'der' : 'izq') : dy > 0 ? 'abajo' : 'arriba'; if (dir !== el.dir && el.anim === 'andar') el.an.vEst -= 0.3; el.x += (dx / d) * paso; el.y += (dy / d) * paso; recorrido = paso; el.dir = dir; }
       if (el.anim !== 'coger') { if (el.anim !== 'andar') el.an.fase = 0.2; el.anim = this.ruta.length ? 'andar' : 'quieto'; }
     } else if (el.anim === 'andar') el.anim = 'quieto';
     if (el.anim !== 'andar') { if (velAntes > 0.3) el.an.vEst -= 0.45; el.an.vel = 0; }
