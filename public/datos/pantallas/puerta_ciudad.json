@@ -32,14 +32,14 @@
    "id": "aduanero",
    "nombre": "puerta_ciudad.aduanero.nombre",
    "rect": [
-    205,
-    100,
-    24,
-    46
+    184,
+    101,
+    22,
+    45
    ],
    "ir": [
-    217,
-    148
+    174,
+    146
    ],
    "cursor": "hablar",
    "mirar": [

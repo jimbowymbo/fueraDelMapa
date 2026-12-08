@@ -39,14 +39,14 @@
    "id": "molinero",
    "nombre": "molino.molinero.nombre",
    "rect": [
-    232,
-    98,
-    24,
+    211,
+    102,
+    22,
     44
    ],
    "ir": [
-    242,
-    145
+    202,
+    146
    ],
    "cursor": "hablar",
    "mirar": [
@@ -59,7 +59,7 @@
      "dialogo": "molinero"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "rueda",

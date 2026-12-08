@@ -22,14 +22,14 @@
    "id": "lonjista",
    "nombre": "lonja.lonjista.nombre",
    "rect": [
-    225,
-    108,
-    24,
-    46
+    246,
+    125,
+    18,
+    37
    ],
    "ir": [
-    237,
-    156
+    238,
+    162
    ],
    "cursor": "hablar",
    "mirar": [

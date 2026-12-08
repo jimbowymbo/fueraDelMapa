@@ -22,14 +22,14 @@
    "id": "colegiado",
    "nombre": "despacho.colegiado.nombre",
    "rect": [
-    232,
-    70,
-    28,
-    48
+    273,
+    91,
+    34,
+    69
    ],
    "ir": [
-    218,
-    148
+    262,
+    162
    ],
    "cursor": "hablar",
    "mirar": [

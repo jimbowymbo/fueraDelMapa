@@ -26,8 +26,7 @@
    "arte": "pnj_alcalde",
    "x": 262,
    "y": 162,
-   "color": 254,
-   "base": 100
+   "color": 254
   }
  ],
  "decorado": [
@@ -43,14 +42,14 @@
    "id": "alcalde",
    "nombre": "alcalde.alcalde.nombre",
    "rect": [
-    150,
-    62,
-    26,
-    46
+    242,
+    84,
+    39,
+    78
    ],
    "ir": [
-    101,
-    173
+    238,
+    158
    ],
    "cursor": "hablar",
    "mirar": [
@@ -137,7 +136,7 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "tampon",

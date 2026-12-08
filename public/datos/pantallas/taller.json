@@ -58,14 +58,14 @@
    "id": "orsolo",
    "nombre": "taller.orsolo.nombre",
    "rect": [
-    118,
-    100,
-    24,
-    46
+    131,
+    96,
+    38,
+    76
    ],
    "ir": [
-    118,
-    160
+    178,
+    174
    ],
    "cursor": "hablar",
    "mirar": [
@@ -104,7 +104,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "tintero",

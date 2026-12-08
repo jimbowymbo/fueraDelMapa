@@ -27,16 +27,14 @@
    "arte": "pnj_ramona",
    "x": 240,
    "y": 152,
-   "color": 253,
-   "base": 100
+   "color": 253
   },
   {
    "id": "parroquiano",
    "arte": "pnj_parroquiano",
    "x": 300,
    "y": 160,
-   "color": 252,
-   "base": 100
+   "color": 252
   }
  ],
  "puntos": [
@@ -44,14 +42,14 @@
    "id": "ramona",
    "nombre": "taberna.ramona.nombre",
    "rect": [
-    170,
-    62,
-    24,
-    40
+    222,
+    81,
+    35,
+    71
    ],
    "ir": [
-    268,
-    152
+    218,
+    154
    ],
    "cursor": "hablar",
    "mirar": [
@@ -72,7 +70,7 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "parroquiano",

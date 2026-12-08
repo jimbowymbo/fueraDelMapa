@@ -27,14 +27,14 @@
    "id": "herrera",
    "nombre": "fraguas.herrera.nombre",
    "rect": [
-    185,
-    105,
-    24,
+    204,
+    118,
+    22,
     44
    ],
    "ir": [
-    197,
-    151
+    194,
+    162
    ],
    "cursor": "hablar",
    "mirar": [

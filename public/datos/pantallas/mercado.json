@@ -27,14 +27,14 @@
    "id": "vendedor",
    "nombre": "mercado.vendedor.nombre",
    "rect": [
-    60,
-    112,
-    24,
-    46
+    78,
+    110,
+    27,
+    55
    ],
    "ir": [
-    81,
-    150
+    114,
+    166
    ],
    "cursor": "hablar",
    "mirar": [
@@ -47,7 +47,7 @@
      "dialogo": "vendedor"
     }
    ],
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "yelmo",

@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Cuadra el punto «hablar» de cada PNJ con su figura: el rectángulo cubre al actor y Elio se coloca a su lado, mirándolo,
+en suelo pisable. Quita además «base» de los actores que la tienen por debajo de sus pies (los dibujaba siempre detrás de Elio).
+Uso: python3 herramientas/cuadra-pnj.py [pantalla ...]   (sin argumentos: solo informa de los descuadres)"""
+import sys, os, json
+from PIL import Image
+raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4; C = 4
+def revisa(i, arregla):
+    ruta = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json'); p = json.load(open(ruta)); cambios = []
+    m = Image.open(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png')).convert('L')
+    pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
+    def cerca(x, y):
+        for rad in range(0, 120):
+            for dx in range(-rad, rad + 1):
+                for dy in ((-rad, rad) if rad else (0,)):
+                    for a, b in ((x + dx, y + dy), (x + dy, y + dx)):
+                        if pisa(a, b): return [a // C * C + C // 2, b // C * C + C // 2]
+        return [x, y]
+    es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
+    for a in p.get('actores', []):
+        if 'base' in a and a['base'] < a['y'] - 10: cambios.append(f"{a['id']}: quito base {a['base']}"); a.pop('base')
+        for q in p['puntos']:
+            if q['cursor'] != 'hablar' or not (q['id'] == a['id'] or a['id'].startswith(q['id'])): continue
+            r = q['rect']
+            if r[0] - 4 <= a['x'] <= r[0] + r[2] + 4 and r[1] <= a['y'] and a['y'] - 25 <= r[1] + r[3]: continue
+            h = int(48 * (a.get('escala') or esc(a['y']))); w = max(14, h // 2)
+            q['rect'] = [int(a['x'] - w / 2), a['y'] - h, w, h]
+            lado = -1 if a['x'] > 160 else 1; q['ir'] = cerca(a['x'] + lado * (w // 2 + 10), a['y']); q['dir'] = 'der' if lado < 0 else 'izq'
+            cambios.append(f"{q['id']}: rect {r} -> {q['rect']}, Elio en {q['ir']}")
+    if cambios:
+        print(i, '; '.join(cambios))
+        if arregla: json.dump(p, open(ruta, 'w'), ensure_ascii=False, indent=1)
+ids = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(os.path.join(raiz, 'public', 'datos', 'pantallas')))
+for i in ids: revisa(i, bool(sys.argv[1:]))

@@ -105,14 +105,14 @@
    "id": "posadero",
    "nombre": "salon.posadero.nombre",
    "rect": [
-    185,
-    88,
-    28,
-    48
+    222,
+    78,
+    36,
+    72
    ],
    "ir": [
-    208,
-    136
+    214,
+    150
    ],
    "cursor": "hablar",
    "mirar": [

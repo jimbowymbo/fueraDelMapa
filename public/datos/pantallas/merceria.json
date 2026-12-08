@@ -27,14 +27,14 @@
    "id": "mercera",
    "nombre": "merceria.mercera.nombre",
    "rect": [
-    150,
-    100,
-    24,
-    46
+    131,
+    103,
+    38,
+    77
    ],
    "ir": [
-    145,
-    165
+    178,
+    182
    ],
    "cursor": "hablar",
    "mirar": [
@@ -55,7 +55,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "botones",
