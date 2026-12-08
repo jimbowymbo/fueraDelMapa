@@ -193,11 +193,6 @@
     }
    ],
    "si": "!cogido_atizador",
-   "sprite": {
-    "arte": "e_atizador",
-    "x": 95,
-    "y": 125
-   },
    "dir": "izq"
   },
   {
@@ -238,11 +233,6 @@
     }
    ],
    "si": "!cogido_vinagre",
-   "sprite": {
-    "arte": "e_vinagre",
-    "x": 138,
-    "y": 82
-   },
    "dir": "arriba"
   },
   {
@@ -282,12 +272,6 @@
     }
    ],
    "si": "!cogido_pan",
-   "sprite": {
-    "arte": "e_pan",
-    "x": 199,
-    "y": 88,
-    "base": 150
-   },
    "dir": "arriba"
   },
   {
@@ -360,5 +344,28 @@
   0.927,
   0.773,
   0.705
+ ],
+ "decorado": [
+  {
+   "arte": "capa_taberna_sin_atizador",
+   "x": 89.0,
+   "y": 94.0,
+   "si": "cogido_atizador",
+   "base": 0
+  },
+  {
+   "arte": "capa_taberna_sin_vinagre",
+   "x": 131.0,
+   "y": 76.0,
+   "si": "cogido_vinagre",
+   "base": 0
+  },
+  {
+   "arte": "capa_taberna_sin_pan",
+   "x": 186.0,
+   "y": 82.0,
+   "si": "cogido_pan",
+   "base": 0
+  }
  ]
 }

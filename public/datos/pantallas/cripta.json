@@ -216,5 +216,14 @@
  ],
  "capas": [
   "capa_cripta_o0"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_cripta_sin_tope",
+   "x": 44.0,
+   "y": 94.0,
+   "si": "badajo_cogido",
+   "base": 0
+  }
  ]
 }

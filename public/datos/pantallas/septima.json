@@ -157,7 +157,13 @@
     }
    ],
    "dir": "arriba",
-   "si": "!tarro_cogido"
+   "si": "!tarro_cogido",
+   "sprite": {
+    "arte": "e_tarro",
+    "x": 192,
+    "y": 92,
+    "base": 102
+   }
   },
   {
    "id": "gato",

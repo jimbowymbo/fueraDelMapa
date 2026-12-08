@@ -61,8 +61,8 @@
     6
    ],
    "ir": [
-    124,
-    138
+    122,
+    142
    ],
    "cursor": "coger",
    "mirar": [
@@ -100,8 +100,8 @@
     65
    ],
    "ir": [
-    124,
-    138
+    122,
+    142
    ],
    "cursor": "mirar",
    "mirar": [
@@ -176,5 +176,14 @@
  "capas": [
   "capa_examenes_o0",
   "capa_examenes_x_mesa"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_examenes_sin_tiza",
+   "x": 109.0,
+   "y": 89.0,
+   "si": "tiza_cogida",
+   "base": 0
+  }
  ]
 }

@@ -276,5 +276,14 @@
   "capa_registro_o1",
   "capa_registro_o2",
   "capa_registro_o3"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_registro_sin_tinta_oficial",
+   "x": 117.0,
+   "y": 108.0,
+   "si": "tinta_registro_cogida",
+   "base": 0
+  }
  ]
 }

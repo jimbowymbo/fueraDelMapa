@@ -27,9 +27,9 @@
    "id": "frasco",
    "nombre": "laboratorio.frasco.nombre",
    "rect": [
-    98,
+    107,
     48,
-    14,
+    13,
     22
    ],
    "ir": [
@@ -215,5 +215,14 @@
   "capa_laboratorio_o0",
   "capa_laboratorio_o1",
   "capa_laboratorio_x_caldero"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_laboratorio_sin_frasco",
+   "x": 101.0,
+   "y": 42.0,
+   "si": "frasco_cogido",
+   "base": 0
+  }
  ]
 }

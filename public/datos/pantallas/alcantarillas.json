@@ -175,7 +175,13 @@
     }
    ],
    "dir": "izq",
-   "si": "alc_luz&!guardapelo_cogido"
+   "si": "alc_luz&!guardapelo_cogido",
+   "sprite": {
+    "arte": "e_guardapelo",
+    "x": 116,
+    "y": 115,
+    "base": 125
+   }
   },
   {
    "id": "rata",

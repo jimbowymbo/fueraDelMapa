@@ -143,12 +143,6 @@
     }
    ],
    "si": "!cogido_tintero",
-   "sprite": {
-    "arte": "e_tintero",
-    "x": 176,
-    "y": 112,
-    "base": 160
-   },
    "dir": "arriba"
   },
   {
@@ -227,12 +221,6 @@
     }
    ],
    "si": "!rail_libre",
-   "sprite": {
-    "arte": "e_mapas",
-    "x": 165,
-    "y": 85,
-    "base": 136
-   },
    "dir": "izq"
   },
   {
@@ -350,5 +338,21 @@
  "capas": [
   "capa_taller_o0",
   "capa_taller_o1"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_taller_sin_tintero",
+   "x": 170.0,
+   "y": 106.0,
+   "si": "cogido_tintero",
+   "base": 0
+  },
+  {
+   "arte": "capa_taller_sin_mapas",
+   "x": 159.0,
+   "y": 79.0,
+   "si": "rail_libre",
+   "base": 0
+  }
  ]
 }

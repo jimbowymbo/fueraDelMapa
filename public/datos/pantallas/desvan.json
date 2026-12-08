@@ -100,12 +100,6 @@
     }
    ],
    "si": "!cogida_caja",
-   "sprite": {
-    "arte": "e_caja",
-    "x": 18,
-    "y": 133,
-    "base": 159
-   },
    "dir": "der"
   },
   {
@@ -194,5 +188,14 @@
   "capa_desvan_o1",
   "capa_desvan_o2",
   "capa_desvan_o3"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_desvan_sin_caja",
+   "x": 9.0,
+   "y": 127.0,
+   "si": "cogida_caja",
+   "base": 0
+  }
  ]
 }
