@@ -1,0 +1,81 @@
+# Verificador de lógica completo (las 4 etapas: hasta cruce3, grieta, umbral y el final), a mano desde la pestaña Actions.
+# Cada etapa es un trabajo aparte (máximo 6 h cada uno) y pasa sus llegadas a la siguiente como artefacto.
+# El contenedor de Claude se reinicia cada pocos minutos y no aguanta ejecuciones de horas; los ejecutores de GitHub sí.
+name: Verificar la lógica del juego
+
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Primera etapa (1-4). Desde la 2 necesita las llegadas de una ejecución anterior (id en «ejecucion»).'
+        default: '1'
+      ejecucion:
+        description: 'Id de la ejecución de la que tomar las llegadas (solo si desde > 1)'
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  NODE_OPTIONS: --max-old-space-size=13000
+
+jobs:
+  etapa1:
+    if: ${{ inputs.desde == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: ETAPA=1 npx tsx herramientas/verifica.ts
+      - uses: actions/upload-artifact@v4
+        with: { name: llegadas-1, path: /tmp/fdm-llegadas.json, retention-days: 30 }
+
+  etapa2:
+    needs: etapa1
+    if: ${{ always() && (needs.etapa1.result == 'success' || (needs.etapa1.result == 'skipped' && inputs.desde == '2')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: llegadas-1, path: /tmp, run-id: '${{ inputs.ejecucion || github.run_id }}', github-token: '${{ github.token }}' }
+      - run: ETAPA=2 PASEOS=400 TRAZA=1 npx tsx herramientas/verifica.ts
+      - uses: actions/upload-artifact@v4
+        with: { name: llegadas-2, path: /tmp/fdm-llegadas-2.json, retention-days: 30 }
+
+  etapa3:
+    needs: etapa2
+    if: ${{ always() && (needs.etapa2.result == 'success' || (needs.etapa2.result == 'skipped' && inputs.desde == '3')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: llegadas-2, path: /tmp, run-id: '${{ inputs.ejecucion || github.run_id }}', github-token: '${{ github.token }}' }
+      - run: ETAPA=3 PASEOS=400 TRAZA=1 npx tsx herramientas/verifica.ts
+      - uses: actions/upload-artifact@v4
+        with: { name: llegadas-3, path: /tmp/fdm-llegadas-3.json, retention-days: 30 }
+
+  etapa4:
+    needs: etapa3
+    if: ${{ always() && (needs.etapa3.result == 'success' || (needs.etapa3.result == 'skipped' && inputs.desde == '4')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: llegadas-3, path: /tmp, run-id: '${{ inputs.ejecucion || github.run_id }}', github-token: '${{ github.token }}' }
+      - run: ETAPA=4 PASEOS=400 TRAZA=1 npx tsx herramientas/verifica.ts
