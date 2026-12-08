@@ -62,14 +62,14 @@
    "id": "fulgencio",
    "nombre": "campamento.fulgencio.nombre",
    "rect": [
+    158,
     150,
-    105,
-    26,
-    50
+    14,
+    20
    ],
    "ir": [
-    163,
-    157
+    150,
+    170
    ],
    "cursor": "hablar",
    "mirar": [

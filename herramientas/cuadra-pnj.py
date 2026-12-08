@@ -5,6 +5,8 @@ Uso: python3 herramientas/cuadra-pnj.py [pantalla ...]   (sin argumentos: solo i
 import sys, os, json
 from PIL import Image
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4; C = 4
+MAN = json.load(open(os.path.join(raiz, 'public', 'arte', 'manifiesto.json')))
+alto = lambda arte: MAN[arte]['fh'] * MAN[arte].get('zoom', 1) if arte in MAN else 48  # alto lógico de la figura a escala 1
 def revisa(i, arregla):
     ruta = os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json'); p = json.load(open(ruta)); cambios = []
     m = Image.open(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png')).convert('L')
@@ -19,11 +21,11 @@ def revisa(i, arregla):
     es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
     for a in p.get('actores', []):
         if 'base' in a and a['base'] < a['y'] - 10: cambios.append(f"{a['id']}: quito base {a['base']}"); a.pop('base')
+        exacto = any(q['cursor'] == 'hablar' and q['id'] == a['id'] for q in p['puntos'])
         for q in p['puntos']:
-            if q['cursor'] != 'hablar' or not (q['id'] == a['id'] or a['id'].startswith(q['id'])): continue
-            r = q['rect']
-            if r[0] - 4 <= a['x'] <= r[0] + r[2] + 4 and r[1] <= a['y'] and a['y'] - 25 <= r[1] + r[3]: continue
-            h = int(48 * (a.get('escala') or esc(a['y']))); w = max(14, h // 2)
+            if q['cursor'] != 'hablar' or not (q['id'] == a['id'] or (not exacto and a['id'].startswith(q['id']))): continue
+            r = q['rect']; h = int(alto(a['arte']) * (a.get('escala') or esc(a['y']))); w = max(14, h // 2); cy = a['y'] - h * 0.45  # centro de la figura
+            if r[0] <= a['x'] < r[0] + r[2] and r[1] <= cy < r[1] + r[3]: continue
             q['rect'] = [int(a['x'] - w / 2), a['y'] - h, w, h]
             lado = -1 if a['x'] > 160 else 1; q['ir'] = cerca(a['x'] + lado * (w // 2 + 10), a['y']); q['dir'] = 'der' if lado < 0 else 'izq'
             cambios.append(f"{q['id']}: rect {r} -> {q['rect']}, Elio en {q['ir']}")

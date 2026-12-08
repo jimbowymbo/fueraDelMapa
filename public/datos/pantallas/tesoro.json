@@ -27,13 +27,13 @@
    "id": "ascua",
    "nombre": "tesoro.ascua.nombre",
    "rect": [
-    50,
-    110,
-    50,
-    50
+    89,
+    90,
+    22,
+    44
    ],
    "ir": [
-    121,
+    122,
     134
    ],
    "cursor": "hablar",
@@ -107,7 +107,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "tesoro",

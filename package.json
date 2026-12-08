@@ -15,7 +15,8 @@
     "verifica:acto3": "ETAPA=2 tsx herramientas/verifica.ts",
     "verifica:completo": "npm run verifica && sh herramientas/verifica-paralelo.sh",
     "verifica:acto4": "ETAPA=3 tsx herramientas/verifica.ts",
-    "verifica:acto5": "ETAPA=4 tsx herramientas/verifica.ts"
+    "verifica:acto5": "ETAPA=4 tsx herramientas/verifica.ts",
+    "test:pnj": "tsx herramientas/prueba-pnj.ts"
   },
   "dependencies": {
     "three": "0.187.0"

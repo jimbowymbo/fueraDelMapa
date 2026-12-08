@@ -37,14 +37,14 @@
    "id": "benigno",
    "nombre": "nave.benigno.nombre",
    "rect": [
-    130,
-    98,
-    26,
-    46
+    148,
+    112,
+    24,
+    48
    ],
    "ir": [
-    143,
-    146
+    182,
+    162
    ],
    "cursor": "hablar",
    "mirar": [
@@ -107,7 +107,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "pila",

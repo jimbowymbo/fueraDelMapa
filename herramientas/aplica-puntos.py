@@ -56,8 +56,9 @@ for i in ids:
     # el punto de un PNJ (mismo id, o el id del actor empieza por el del punto) cubre su figura y Elio se pone a su lado
     es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
     for a in p.get('actores', []):
+        exacto = any(q['cursor'] == 'hablar' and q['id'] == a['id'] for q in p['puntos'])
         for q in p['puntos']:
-            if q['cursor'] == 'hablar' and (q['id'] == a['id'] or a['id'].startswith(q['id'])):
+            if q['cursor'] == 'hablar' and (q['id'] == a['id'] or (not exacto and a['id'].startswith(q['id']))):
                 h = int(48 * (a.get('escala') or esc(a['y']))); w = max(14, h // 2); q['rect'] = [int(a['x'] - w / 2), a['y'] - h, w, h]
                 lado = -1 if a['x'] > 160 else 1; q['ir'] = [int(v) for v in cerca(a['x'] + lado * (w // 2 + 10), a['y'])]; q['dir'] = 'der' if lado < 0 else 'izq'
     if r.get('pisable'): m.save(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'))
