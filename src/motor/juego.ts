@@ -27,7 +27,7 @@ export class Juego {
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
-  private resaltar = false; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private finVisto = false;
+  private resaltar = false; private verHasta = 0; private toque: { t: number; x: number; y: number; largo: boolean; arrastre: boolean } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private finVisto = false;
 
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
@@ -245,6 +245,10 @@ export class Juego {
   private altoBolsa() { return 4 + 18 * Math.max(1, Math.ceil(this.vista.inv.length / POR_FILA)); }
   /** Ratón en coordenadas de la interfaz de arriba (la bolsa se aparta del borde recortado en modo «llenar»). */
   private ui0() { return { x: this.raton.x - this.r.margen.x, y: this.raton.y - this.r.margen.y }; }
+  /** Botones táctiles arriba a la derecha (menú y ver puntos activos): rectángulos lógicos ya desplazados por el recorte. */
+  private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
+  private enBoton(b: string) { const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
+  private enSaltar() { const t = this.T('intro.saltar'), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
   private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * POR_FILA; return col < POR_FILA && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
@@ -265,12 +269,30 @@ export class Juego {
       else if (e.code === 'KeyF' && !e.repeat) this.pantallaCompleta();
     });
     addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
+    // Pantallas táctiles: toque = clic izquierdo; mantener pulsado medio segundo sin mover = clic derecho (examinar);
+    // empezar sobre un objeto de la bolsa = arrastrarlo. Se cancelan los eventos de ratón que el navegador simula.
+    const pos = (t: Touch) => { const p = this.r.aJuego(t.clientX, t.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
+    addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return; e.preventDefault(); pos(e.touches[0]); this.audio.arranca();
+      const arrastre = this.modo === 'juego' && !this.ocupado && !!this.objBajoRaton(), q = (this.toque = { t: this.ahora, x: this.raton.x, y: this.raton.y, largo: false as boolean, arrastre });
+      if (arrastre) { this.izquierdo(); return; }
+      setTimeout(() => { if (this.toque === q && !q.largo && Math.hypot(this.raton.x - q.x, this.raton.y - q.y) < 6) { q.largo = true; this.derecho(); } }, 500);
+    }, { passive: false });
+    addEventListener('touchmove', (e) => { if (e.touches.length === 1) { e.preventDefault(); pos(e.touches[0]); } }, { passive: false });
+    addEventListener('touchend', (e) => {
+      const q = this.toque; this.toque = null; if (!q) return; e.preventDefault();
+      if (q.arrastre) { this.suelta(); return; }
+      if (q.largo) return;
+      const r = this.raton; this.raton = { x: q.x, y: q.y }; this.izquierdo(); this.raton = r; this.suelta();
+    }, { passive: false });
   }
   private izquierdo() {
-    if (this.modo === 'intro') { this.salta(); return; }
+    if (this.modo === 'intro') { if (this.enSaltar()) this.saltarIntro = true; this.salta(); return; }
     if (this.modo === 'titulo' || this.modo === 'menu') { const i = this.enMenu(); if (i >= 0) this.menu()[i].f(); return; }
     if (this.modo !== 'juego') return;
     if (this.ocupado) { this.salta(); return; }
+    if (!this.estado.dlg && !this.llevando && this.enBoton('menu')) { this.modo = 'menu'; return; }
+    if (!this.estado.dlg && !this.llevando && this.enBoton('ver')) { this.resaltar = true; this.verHasta = this.ahora + 2.5; return; }
     if (this.estado.dlg) { const i = this.opcionBajoRaton(); if (i >= 0) void this.ejecuta({ t: 'opcion', i }); return; }
     if (this.enBolsa()) { this.bolsa = !this.bolsa; return; }
     const o = this.objBajoRaton();
@@ -368,7 +390,13 @@ export class Juego {
     if (!this.ocupado && !this.estado.dlg) {
       arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % POR_FILA) * 18, 3 + Math.floor(i / POR_FILA) * 18); }); }
       c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2); centro();
+      if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (tres rayas)
+        const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu;
+        c.copia(this.img('cursores'), this.man.cursores.indice.mirar * 16, 0, 16, 16, vx + 1, vy + 1);
+        for (const k of [0, 1, 2]) { c.rect(mx + 2, my + 3 + k * 5, 14, 3, u.negro); c.rect(mx + 3, my + 3.5 + k * 5, 12, 2, u.amarillo); }
+      }
     }
+    if (this.resaltar && this.verHasta && this.ahora > this.verHasta) { this.resaltar = false; this.verHasta = 0; }
     if (this.resaltar && !this.ocupado) for (const p of this.puntos()) { const x = p.rect[0] + p.rect[2] / 2, y = p.rect[1] + p.rect[3] / 2; c.rect(Math.round(x) - 2, Math.round(y) - 2, 5, 5, u.negro); c.rect(Math.round(x) - 1, Math.round(y) - 1, 3, 3, u.amarillo); }
     if (this.primerPlano) { const i = this.primerPlano; c.rect(0, 0, ANCHO, ALTO, u.negro); c.copia(i, 0, 0, i.w / K, i.h / K, Math.round((ANCHO - i.w / K) / 2), Math.round((ALTO - i.h / K) / 2)); }
     if (this.bocadillo) this.bocadillo.lineas.forEach((l, i) => c.centrado(l, this.bocadillo!.x, Math.round(this.bocadillo!.y) + i * 11, this.bocadillo!.color));
@@ -384,6 +412,8 @@ export class Juego {
       c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[this.llevando].icono] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
     } else if (o) { rotulo = this.T(this.datos.objetos[o].nombre); cursor('coger'); }
     else if (this.enBolsa()) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
+    else if (!this.estado.dlg && this.enBoton('menu')) { rotulo = this.T('ui.menu'); cursor('usar'); }
+    else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor); }
     else cursor('andar');
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
