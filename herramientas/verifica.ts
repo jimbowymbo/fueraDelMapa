@@ -2,8 +2,8 @@
 //  1. Integridad de datos (textos en los dos idiomas, arte en el manifiesto, glifos, puntos pisables).
 //  2. Recorrido completo del espacio de estados: desde cualquier estado alcanzable se puede llegar al final.
 //  3. Jugador automático: ejecuta la solución escrita y comprueba que termina.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, dirname, basename } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
 import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial } from '../src/logica/logica';
@@ -13,7 +13,7 @@ const { datos, juego, textos, solucion } = cargaDatos();
 // Verificación por etapas (el espacio entero no cabe en una pasada). Cortes: llegar por primera vez a CORTES[n-1] cuenta como final.
 //  ETAPA=1: desde el inicio hasta el Cruce del Acto III; guarda los estados de llegada.
 //  ETAPA=n (2..4): parte de las llegadas de la etapa n-1 en CORTES[n-2] y explora hasta CORTES[n-1] (la 4, hasta los finales).
-const CORTES = ['cruce3', 'grieta', 'umbral'];
+const CORTES = ['cruce3', 'grieta', 'umbral']; const PARTE = process.env.PARTE ? process.env.PARTE.split('/').map(Number) : null;
 const ETAPA = Number(process.env.ETAPA ?? 0), llegadas = (n: number) => process.env['LLEGADAS' + n] ?? (n === 1 ? (process.env.LLEGADAS ?? '/tmp/fdm-llegadas.json') : `/tmp/fdm-llegadas-${n}.json`);
 const CORTE_ETAPA = ETAPA ? CORTES[ETAPA - 1] : undefined, INICIO_ETAPA = ETAPA > 1 ? CORTES[ETAPA - 2] : undefined;
 if (CORTE_ETAPA) { const cambia = (l: Cmd[]): Cmd[] => l.map((c) => ('ir' in c && c.ir === CORTE_ETAPA ? ({ fin: true } as Cmd) : 'si' in c ? { ...c, entonces: cambia(c.entonces), sino: c.sino && cambia(c.sino) } : c));
@@ -171,12 +171,35 @@ function satura(s: Estado): Estado {
   }
   return s;
 }
-const cacheNormal = new Map<string, Estado>();
-const normal = (s: Estado) => { const k = reducida(s); let r = cacheNormal.get(k); if (!r) { r = canon(satura(s)); cacheNormal.set(k, r); } return r; };
+const cacheNormal = new Map<string, Estado>(); const pasivas = new Set<string>();
+const normal = (s0: Estado) => { let s = s0; if (pasivas.size && Object.keys(s.vars).some((v) => pasivas.has(v))) { s = { ...s, vars: { ...s.vars } }; for (const v of pasivas) delete s.vars[v]; } const k = reducida(s); let r = cacheNormal.get(k); if (!r) { r = canon(satura(s)); cacheNormal.set(k, r); } return r; };
 const s0 = estadoInicial(datos); entrarInicial(datos, s0);
 const ids = new Map<string, number>(); const est: Estado[] = []; const fin: number[] = []; const predL: number[][] = [];
 const alta = (s: Estado) => { const k = reducida(s); let i = ids.get(k); if (i === undefined) { i = est.length; ids.set(k, i); est.push(s); predL.push([]); if (s.vars.fin_porcion) fin.push(i); } return i; };
-if (INICIO_ETAPA) { for (const e of JSON.parse(readFileSync(llegadas(ETAPA - 1), 'utf8')) as Estado[]) { delete e.vars.fin_porcion; e.pantalla = INICIO_ETAPA; entrarInicial(datos, e); alta(normal(e)); } } else alta(normal(s0));
+// Variables «pasivas» de la etapa: no se leen (para algo que cambie el juego) en nada que la etapa alcance (pantallas y diálogos a los que se
+// llega desde su inicio; objetos, todos). No cambian lo que se puede hacer, así que se quitan de las semillas para explorar
+// una sola vez cada combinación útil, y se vuelven a poner en las llegadas que se guardan para la etapa siguiente.
+let pasivasCombos: Record<string, boolean>[] = [{}];
+if (INICIO_ETAPA) {
+  const usadasV = new Set<string>(), pv = new Set<string>(), dv = new Set<string>(), colaP = [INICIO_ETAPA];
+  const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
+  const lee = (c?: string) => { for (const v of varsDe(c)) usadasV.add(v); };
+  const recorre = (l: Cmd[]): void => { for (const c of l) { if ('si' in c) { if (!inerte(c.entonces) || !inerte(c.sino ?? [])) lee(c.si); recorre(c.entonces); recorre(c.sino ?? []); } else if ('ir' in c && !pv.has(c.ir)) { pv.add(c.ir); colaP.push(c.ir); } else if ('dialogo' in c && !dv.has(c.dialogo)) { dv.add(c.dialogo); for (const ops of Object.values(datos.dialogos[c.dialogo].nodos)) for (const o of ops) { lee(o.si); recorre(o.hacer); } } } };
+  pv.add(INICIO_ETAPA);
+  while (colaP.length) { const p = datos.pantallas[colaP.pop()!]; recorre(p.alEntrar ?? []); for (const q of p.puntos) { if (![q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})].every(inerte)) lee(q.si); recorre(q.mirar); recorre(q.usar ?? []); for (const l of Object.values(q.con ?? {})) recorre(l); } for (const a of p.actores ?? []) lee(a.si); for (const d of p.decorado ?? []) lee(d.si); }
+  for (const o of Object.values(datos.objetos)) { recorre(o.mirar); for (const l of Object.values(o.con ?? {})) recorre(l); }
+  const fl = llegadas(ETAPA - 1), partes = existsSync(fl) ? [fl] : readdirSync(dirname(fl)).filter((f) => f.startsWith(basename(fl) + '.')).map((f) => join(dirname(fl), f));
+  const semillas = partes.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')) as Estado[]);
+  for (const e of semillas) for (const v of Object.keys(e.vars)) if (!usadasV.has(v) && v !== 'fin_porcion' && importan.has(v)) pasivas.add(v);
+  const combos = new Map<string, Record<string, boolean>>();
+  const unicas = new Map<string, Estado>();
+  for (const e of semillas) { const c: Record<string, boolean> = {}; for (const v of pasivas) if (e.vars[v]) { c[v] = true; delete e.vars[v]; } combos.set(JSON.stringify(Object.keys(c).sort()), c);
+    delete e.vars.fin_porcion; e.pantalla = INICIO_ETAPA; entrarInicial(datos, e); const n = normal(e); unicas.set(reducida(n), n); }
+  // PARTE=k/n: esta ejecución explora solo una de cada n semillas (para repartir la etapa entre varios procesos)
+  [...unicas.values()].forEach((e, i) => { if (!PARTE || i % PARTE[1] === PARTE[0]) alta(e); });
+  pasivasCombos = [...combos.values()];
+  console.error(`etapa ${ETAPA}: ${semillas.length} llegadas, ${pasivas.size} variables pasivas (${[...pasivas].join(', ')}), ${pasivasCombos.length} combinaciones, ${est.length} semillas tras quitarlas`);
+} else alta(normal(s0));
 const sembrados = est.length; const LIMITE = 3_000_000; const sinVuelta = new Set<string>(); const pendientes: number[][] = []; let atascos = 0, nDlg = 0;
 /** Recorre un diálogo abierto sin registrar sus estados: devuelve los estados del mundo a los que se puede salir. */
 function salidasDialogo(raiz: Estado): Estado[] {
@@ -246,7 +269,7 @@ let s = estadoInicial(datos); entrarInicial(datos, s); let pasos = 0;
 for (const a of solucion as Accion[]) { if (s.vars.fin_porcion) break; const r = aplicar(datos, s, a); if (clave(r.estado) === clave(s) && !r.eventos.length) err.push(`solución: el paso ${pasos} no hace nada: ${JSON.stringify(a)}`); s = r.estado; pasos++; }
 if (!s.vars.fin_porcion) err.push('el jugador automático no llega al final con la solución escrita');
 
-if (CORTE_ETAPA) { writeFileSync(llegadas(ETAPA), JSON.stringify(fin.map((i) => est[i]))); console.log(`etapa ${ETAPA}: ${fin.length} estados de llegada a ${CORTE_ETAPA} guardados`); }
+if (CORTE_ETAPA) { const lleg = fin.flatMap((i) => pasivasCombos.map((c) => ({ ...est[i], vars: { ...est[i].vars, ...c } }))); const vistos = new Set<string>(); writeFileSync(llegadas(ETAPA) + (PARTE ? '.' + PARTE[0] : ''), JSON.stringify(lleg.filter((e) => { const k = clave(e); if (vistos.has(k)) return false; vistos.add(k); return true; }))); console.log(`etapa ${ETAPA}: ${fin.length} estados de llegada a ${CORTE_ETAPA} guardados`); }
 if (INICIO_ETAPA) console.log(`etapa ${ETAPA}: ${sembrados} estados de partida en ${INICIO_ETAPA}`);
 console.log(`pantallas: ${Object.keys(datos.pantallas).length} · objetos: ${Object.keys(datos.objetos).length} · textos: ${Object.keys(textos.es).length} por idioma`);
 console.log(`estados (espacio reducido): ${nReducido} · acciones ávidas aplicadas: ${nAvidas} · estados finales: ${finales} · estados sin salida: ${muertos.length}`);
