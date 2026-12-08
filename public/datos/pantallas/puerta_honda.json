@@ -181,7 +181,8 @@
      "ir": "cruce3"
     }
    ],
-   "dir": "abajo"
+   "dir": "abajo",
+   "flecha": "abajo"
   }
  ],
  "actores": [

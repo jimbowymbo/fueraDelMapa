@@ -180,7 +180,8 @@
      "ir": "taller"
     }
    ],
-   "dir": "arriba"
+   "dir": "arriba",
+   "flecha": "abajo"
   }
  ],
  "luz": [

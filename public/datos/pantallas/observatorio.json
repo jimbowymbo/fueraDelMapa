@@ -193,7 +193,8 @@
      "ir": "laboratorio"
     }
    ],
-   "dir": "izq"
+   "dir": "izq",
+   "flecha": "abajo"
   }
  ],
  "actores": [

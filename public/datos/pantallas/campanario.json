@@ -228,7 +228,8 @@
      "ir": "nave"
     }
    ],
-   "dir": "izq"
+   "dir": "izq",
+   "flecha": "abajo"
   }
  ],
  "luz": [

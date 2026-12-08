@@ -194,7 +194,8 @@
      "ir": "bajo_mesa"
     }
    ],
-   "dir": "izq"
+   "dir": "izq",
+   "flecha": "abajo"
   },
   {
    "id": "cubilete",

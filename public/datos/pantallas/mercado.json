@@ -204,10 +204,10 @@
    "id": "plaza",
    "nombre": "mercado.plaza.nombre",
    "rect": [
-    75,
-    105,
-    45,
-    32
+    95,
+    60,
+    35,
+    20
    ],
    "ir": [
     97,

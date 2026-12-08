@@ -183,10 +183,10 @@
    "id": "mesa",
    "nombre": "campamento.mesa.nombre",
    "rect": [
-    115,
-    110,
-    55,
-    28
+    90,
+    123,
+    40,
+    20
    ],
    "ir": [
     134,

@@ -46,8 +46,8 @@
   {
    "id": "posadero",
    "arte": "pnj_posadero",
-   "x": 240,
-   "y": 150,
+   "x": 268,
+   "y": 166,
    "color": 254
   }
  ],
@@ -105,14 +105,14 @@
    "id": "posadero",
    "nombre": "salon.posadero.nombre",
    "rect": [
-    222,
-    78,
-    36,
-    72
+    248,
+    85,
+    40,
+    81
    ],
    "ir": [
-    214,
-    150
+    240,
+    166
    ],
    "cursor": "hablar",
    "mirar": [

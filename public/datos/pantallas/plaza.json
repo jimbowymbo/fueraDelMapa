@@ -183,10 +183,10 @@
    "id": "puerta_taberna",
    "nombre": "plaza.puerta_taberna.nombre",
    "rect": [
-    152,
-    99,
-    24,
-    33
+    149,
+    97,
+    30,
+    13
    ],
    "ir": [
     166,
