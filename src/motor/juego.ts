@@ -13,7 +13,7 @@ import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
 interface Actor { an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
-const POR_FILA = 16, HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
+const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 const FONDO = 0.5;
 /** Cursor de salida que apunta hacia donde va el camino: «flecha» del punto, o por su posición (borde izquierdo, derecho, de abajo; si no, hacia el fondo). */
@@ -501,7 +501,9 @@ export class Juego {
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
     return mejor;
   }
-  private altoBolsa() { return 4 + 18 * Math.max(1, Math.ceil(this.vista.inv.length / POR_FILA)); }
+  /** Huecos por fila de la bolsa: los que caben sin llegar a los botones de pista, ver y menú (también en «llenar»). */
+  private porFila() { return Math.max(4, Math.floor((ANCHO - 60 - 2 * this.r.margen.x - 14 - 22 + 2) / 18)); }
+  private altoBolsa() { return 4 + 18 * Math.max(1, Math.ceil(this.vista.inv.length / this.porFila())); }
   /** Ratón en coordenadas de la interfaz de arriba (la bolsa se aparta del borde recortado en modo «llenar»). */
   private ui0() { return { x: this.raton.x - this.r.margen.x, y: this.raton.y - this.r.margen.y }; }
   /** Botones táctiles arriba a la derecha (menú y ver puntos activos): rectángulos lógicos ya desplazados por el recorte. */
@@ -509,7 +511,7 @@ export class Juego {
   private enBoton(b: string) { const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
   private enSaltar(k = 'intro.saltar') { const t = this.T(k), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
-  private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * POR_FILA; return col < POR_FILA && i < this.vista.inv.length ? this.vista.inv[i] : null; }
+  private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * this.porFila(); return col < this.porFila() && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
   private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
 
@@ -692,7 +694,7 @@ export class Juego {
     }
     // bolsa e inventario
     if (!this.ocupado && !this.estado.dlg) {
-      arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % POR_FILA) * 18, 3 + Math.floor(i / POR_FILA) * 18); }); }
+      arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % this.porFila()) * 18, 3 + Math.floor(i / this.porFila()) * 18); }); }
       c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2); centro();
       if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (pergamino)
         const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu, [px, py] = B.pista;
