@@ -94,6 +94,8 @@ export class Render {
   /** 'proporcion': lo más grande que cabe sin deformar (bandas solo si la pantalla no es 16:10); 'llenar': amplía hasta ocupar toda la ventana y recorta lo que sobra por los bordes;
    *  'exacta': escala entera y píxeles idénticos (la usa la prueba de color). */
   modoImagen: 'proporcion' | 'llenar' | 'exacta' = 'proporcion';
+  /** Pantallas que deben verse enteras (título): «llenar» se trata como «proporción» mientras esté activo. */
+  entera = false;
   /** Lo que queda fuera de la ventana por cada lado en modo 'llenar' (unidades lógicas). */
   margen = { x: 0, y: 0 };
   constructor(public lienzo: HTMLCanvasElement, colores: number[][], private ciclos: [number, number][]) {
@@ -121,12 +123,12 @@ export class Render {
   /** Tabla «más claro y cálido» para las luces que tiemblan, dentro de la paleta de la pantalla. */
   tablaLuz(pal?: number[][]) { for (let i = 0; i < 256; i++) this.lut[i] = i; if (pal) pal.forEach((c, i) => { this.lut[i + 1] = this.cercano(pal, Math.min(255, c[0] * 1.2 + 16), Math.min(255, c[1] * 1.17 + 9), Math.min(255, c[2] * 1.08)); }); this.texLut.needsUpdate = true; }
   /** Luz de la pantalla para personajes y objetos (bloque fijo 160..223): cada color, multiplicado por el tinte, pasa al más
-   *  parecido entre los del fondo y el bloque fijo. Llamar después de paletaFondo. Sin tinte, tabla identidad. */
+   *  parecido del bloque fijo (nunca a uno del fondo, que cambiaba el tono de la piel). Llamar después de paletaFondo. Sin tinte, tabla identidad. */
   luzPersonajes(t?: number[]) {
     for (let i = 0; i < 256; i++) this.lutPj[i] = i;
     if (t && (t[0] !== 1 || t[1] !== 1 || t[2] !== 1)) for (let i = 160; i < 224; i++) {
       const r = Math.min(255, this.base[i * 4] * t[0]), g = Math.min(255, this.base[i * 4 + 1] * t[1]), b = Math.min(255, this.base[i * 4 + 2] * t[2]);
-      let m = i, md = 1e9; for (let j = 1; j < 224; j++) { const d = (this.base[j * 4] - r) ** 2 * 0.3 + (this.base[j * 4 + 1] - g) ** 2 * 0.59 + (this.base[j * 4 + 2] - b) ** 2 * 0.11; if (d < md) { md = d; m = j; } }
+      let m = i, md = 1e9; for (let j = 160; j < 224; j++) { const R = this.base[j * 4], rm = (R + r) / 2, d = (2 + rm / 256) * (R - r) ** 2 + 4 * (this.base[j * 4 + 1] - g) ** 2 + (2 + (255 - rm) / 256) * (this.base[j * 4 + 2] - b) ** 2; if (d < md) { md = d; m = j; } } // solo el bloque fijo: la piel no toma colores del fondo (Jimbo, 9 dic: «amarillento»)
       this.lutPj[i] = m;
     }
     this.texLutPj.needsUpdate = true;
@@ -137,7 +139,7 @@ export class Render {
     this.gl.setSize(W, H, false);
     const f = Math.min(W / PW, H / PH);
     let sx: number, sy: number;
-    if (this.modoImagen === 'llenar') sx = sy = Math.max(W / PW, H / PH); // llena recortando los bordes, sin deformar
+    if (this.modoImagen === 'llenar' && !this.entera) sx = sy = Math.max(W / PW, H / PH); // llena recortando los bordes, sin deformar
     else if (this.modoImagen === 'exacta') sx = sy = f >= 1 ? Math.floor(f) : f;
     else sx = sy = f;
     const entera = Number.isInteger(sx) && sx === sy;

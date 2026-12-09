@@ -53,7 +53,7 @@ if (existsSync(join(manual, 'rgba'))) for (const f of readdirSync(join(manual, '
 // el promedio se hace en luz lineal: en sRGB los contornos oscuros ensucian y oscurecen la figura reducida
 const LIN = Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
 const SRGB = (v: number) => 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.max(0, v) ** (1 / 2.4) - 0.055);
-const NIVELES = [0.707, 0.5, 0.354, 0.25];
+const NIVELES = [0.8, 0.64, 0.5, 0.4, 0.32, 0.25];
 function reduceArea(src: Float32Array, sw: number, sh: number, dw: number, dh: number) {
   const tmp = new Float32Array(dw * sh * 4), dst = new Float32Array(dw * dh * 4);
   const pasada = (ent: Float32Array, n: number, m: number, paso: (i: number, j: number) => number, pasoD: (i: number, j: number) => number, sal: Float32Array, dn: number) => {

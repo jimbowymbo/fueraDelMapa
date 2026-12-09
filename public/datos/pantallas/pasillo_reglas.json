@@ -5,8 +5,8 @@
  "mascara": "mascara_pasillo_reglas",
  "musica": "mesa",
  "escala": {
-  "y0": 150,
-  "e0": 1.042,
+  "y0": 100,
+  "e0": 0.5,
   "y1": 198,
   "e1": 1.718
  },

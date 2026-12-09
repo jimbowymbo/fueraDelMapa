@@ -12,13 +12,13 @@
  },
  "entradas": {
   "cruce3": {
-   "x": 94,
-   "y": 160,
+   "x": 110,
+   "y": 182,
    "dir": "der"
   },
   "gran_escalera": {
-   "x": 185,
-   "y": 160,
+   "x": 186,
+   "y": 162,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "portero",
    "nombre": "puerta_honda.portero.nombre",
    "rect": [
-    190,
-    119,
-    30,
-    61
+    187,
+    107,
+    36,
+    73
    ],
    "ir": [
-    179,
-    180
+    178,
+    182
    ],
    "cursor": "hablar",
    "mirar": [
@@ -109,8 +109,8 @@
     105
    ],
    "ir": [
-    187,
-    157
+    186,
+    158
    ],
    "cursor": "salir",
    "mirar": [
@@ -146,8 +146,8 @@
     40
    ],
    "ir": [
-    99,
-    150
+    94,
+    154
    ],
    "cursor": "mirar",
    "mirar": [
@@ -161,14 +161,14 @@
    "id": "bajada",
    "nombre": "puerta_honda.bajada.nombre",
    "rect": [
-    10,
+    55,
+    165,
     95,
-    90,
-    70
+    35
    ],
    "ir": [
-    92,
-    158
+    100,
+    192
    ],
    "cursor": "salir",
    "mirar": [

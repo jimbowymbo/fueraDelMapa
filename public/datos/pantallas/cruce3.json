@@ -27,8 +27,8 @@
    "dir": "abajo"
   },
   "puerta_honda": {
-   "x": 123,
-   "y": 160,
+   "x": 116,
+   "y": 166,
    "dir": "abajo"
   },
   "linde": {
@@ -159,8 +159,8 @@
     58
    ],
    "ir": [
-    123,
-    160
+    116,
+    166
    ],
    "cursor": "salir",
    "mirar": [

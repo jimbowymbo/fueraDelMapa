@@ -12,8 +12,8 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 70,
-   "y": 178,
+   "x": 96,
+   "y": 176,
    "dir": "abajo"
   }
  },
@@ -163,8 +163,8 @@
     80
    ],
    "ir": [
-    70,
-    178
+    96,
+    176
    ],
    "cursor": "salir",
    "mirar": [

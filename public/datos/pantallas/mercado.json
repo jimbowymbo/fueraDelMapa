@@ -14,7 +14,7 @@
   "plaza_gremio": {
    "x": 100,
    "y": 142,
-   "dir": "arriba"
+   "dir": "abajo"
   },
   "merceria": {
    "x": 258,
@@ -204,10 +204,10 @@
    "id": "plaza",
    "nombre": "mercado.plaza.nombre",
    "rect": [
-    95,
-    60,
-    35,
-    20
+    76,
+    40,
+    46,
+    100
    ],
    "ir": [
     97,

@@ -12,18 +12,18 @@
  },
  "entradas": {
   "puerta_honda": {
-   "x": 40,
-   "y": 172,
-   "dir": "arriba"
+   "x": 36,
+   "y": 180,
+   "dir": "abajo"
   },
   "fraguas": {
-   "x": 62,
-   "y": 162,
+   "x": 150,
+   "y": 164,
    "dir": "abajo"
   },
   "comedor": {
-   "x": 270,
-   "y": 162,
+   "x": 174,
+   "y": 164,
    "dir": "abajo"
   },
   "trono": {
@@ -155,8 +155,8 @@
     48
    ],
    "ir": [
-    62,
-    162
+    150,
+    164
    ],
    "cursor": "salir",
    "mirar": [
@@ -191,8 +191,8 @@
     52
    ],
    "ir": [
-    270,
-    162
+    174,
+    164
    ],
    "cursor": "salir",
    "mirar": [
@@ -244,7 +244,7 @@
    ],
    "ir": [
     36,
-    172
+    180
    ],
    "cursor": "salir",
    "mirar": [

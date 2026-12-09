@@ -5,8 +5,8 @@
  "mascara": "mascara_plaza_relojes",
  "musica": "ciudadela",
  "escala": {
-  "y0": 155,
-  "e0": 1.002,
+  "y0": 153,
+  "e0": 0.47,
   "y1": 198,
   "e1": 1.375
  },
@@ -17,13 +17,13 @@
    "dir": "izq"
   },
   "notaria": {
-   "x": 46,
+   "x": 74,
    "y": 158,
    "dir": "der"
   },
   "cuartel": {
-   "x": 102,
-   "y": 158,
+   "x": 116,
+   "y": 154,
    "dir": "abajo"
   },
   "calabozos": {
@@ -37,9 +37,9 @@
    "dir": "der"
   },
   "mercado_muertos": {
-   "x": 210,
-   "y": 158,
-   "dir": "izq"
+   "x": 205,
+   "y": 154,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -100,7 +100,7 @@
     55
    ],
    "ir": [
-    46,
+    48,
     154
    ],
    "cursor": "salir",
@@ -135,11 +135,11 @@
    "rect": [
     85,
     105,
-    35,
-    40
+    38,
+    46
    ],
    "ir": [
-    98,
+    116,
     154
    ],
    "cursor": "salir",
@@ -220,7 +220,7 @@
     40
    ],
    "ir": [
-    210,
+    205,
     154
    ],
    "cursor": "salir",
