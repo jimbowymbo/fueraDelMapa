@@ -37,6 +37,8 @@ PW_ = 600  # 150 lógicos de ancho; un pergamino por cada alto que usa el menú 
 paneles = {h: pergamino(PW_, h * K) for h in (70, 88, 96, 106, 112, 124)}
 # 142 = 7 opciones (con «Continuar» e «Instalar el juego»). Con su propio azar, para no cambiar el ruido de los demás pergaminos.
 _rng = rng; rng = np.random.default_rng(142); paneles[142] = pergamino(PW_, 142 * K); rng = _rng
+# 160 = 8 opciones (con «Créditos»). También con su propio azar.
+_rng = rng; rng = np.random.default_rng(160); paneles[160] = pergamino(PW_, 160 * K); rng = _rng
 
 # 3) rótulos
 textos = {l: json.load(open(os.path.join(raiz, 'public', 'datos', 'textos', l + '.json'))) for l in ('es', 'en')}
@@ -54,7 +56,7 @@ def rotulo(t, fuente, relleno, contorno, sombra):
     return im
 piezas = {f'panel:{h}': im for h, im in paneles.items()}
 for l in ('es', 'en'):
-    for k in ('ui.nueva', 'ui.continuar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.imagen_prop', 'ui.imagen_llena', 'ui.atras', 'ui.instalar', 'ui.cargar'):
+    for k in ('ui.nueva', 'ui.continuar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.imagen_prop', 'ui.imagen_llena', 'ui.atras', 'ui.instalar', 'ui.cargar', 'ui.creditos'):
         t = textos[l][k].upper()
         piezas[f'{l}:{k}'] = rotulo(t, f_menu, ((92, 50, 22),), False, False)
         piezas[f'{l}:{k}:s'] = rotulo(t, f_menu, ((255, 226, 80), (240, 140, 20)), True, False)

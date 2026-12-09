@@ -27,7 +27,7 @@ export class Juego {
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
   private hablantes: Record<string, number> = {}; private ui: Record<string, number> = {};
   idioma = 'es'; estado!: Estado; private vista = { inv: [] as string[], vars: {} as Record<string, boolean> };
-  modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' = 'carga'; ocupado = false; rapido = false;
+  modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' | 'creditos' = 'carga'; ocupado = false; rapido = false;
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
   sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
@@ -229,10 +229,32 @@ export class Juego {
     await this.funde(1);
     this.cartel = [this.T(`final.${id}.titulo`)]; await this.clic();
     for (let i = 1; this.T(`final.${id}.${i}`) !== `final.${id}.${i}`; i++) { this.cartel = [this.T(`final.${id}.titulo`), ...this.capa.parte(this.T(`final.${id}.${i}`), 280)]; await this.clic(); }
-    this.audio.musica('creditos');
-    for (let i = 1; this.T(`creditos.${i}`) !== `creditos.${i}`; i++) { this.cartel = [this.T('creditos.1'), ...(i > 1 ? this.capa.parte(this.T(`creditos.${i}`), 280) : [])]; await this.clic(); }
-    this.cartel = null; this.cartelAbajo = false; this.r.tinte = [1, 1, 1]; this.alTitulo();
+    this.cartel = null; await this.creditos(); this.cartelAbajo = false; this.r.tinte = [1, 1, 1];
+    if (this.rapido) this.alTitulo();
   }
+  /** Créditos finales: líneas `creditos.N` que suben sobre negro con la música «creditos». Prefijos: «#» rótulo grande,
+   *  «*» cargo, «~» nota pequeña; texto suelto = nombre; vacío = hueco. Mantener pulsado acelera; Esc, Intro, clic derecho
+   *  o «Salir» vuelven al título. Al terminar, la última línea se queda en el centro hasta un clic (o 15 s). */
+  private cred: { items: { t: string; tipo: string; y: number }[]; s: number; max: number; listo: number; fin: () => void } | null = null; private apretado = false;
+  async creditos() {
+    if (this.rapido) return;
+    const ficha = ++this.ficha; await this.funde(0); if (ficha !== this.ficha) return;
+    const items: { t: string; tipo: string; y: number }[] = []; let y = 0;
+    for (let i = 1; this.T(`creditos.${i}`) !== `creditos.${i}`; i++) {
+      const v = this.T(`creditos.${i}`), tipo = v === '' ? 'hueco' : v[0] === '#' ? 'gran' : v[0] === '*' ? 'cargo' : v[0] === '~' ? 'nota' : 'nombre', t = tipo === 'nombre' ? v : v.slice(1).trim();
+      if (tipo === 'hueco') { y += 16; continue; }
+      if (tipo === 'gran') { items.push({ t, tipo, y }); y += 22; continue; }
+      if (items.length && (tipo === 'nota' || (tipo === 'cargo' && items[items.length - 1].tipo !== 'cargo'))) y += tipo === 'nota' ? 5 : 9;
+      for (const l of this.capa.parte(t, tipo === 'nota' ? 250 : 290)) { items.push({ t: l, tipo, y }); y += 11; }
+    }
+    const ult = items[items.length - 1];
+    this.bocadillo = null; this.ctx = null; this.bolsa = false; this.sub = null; this.modo = 'creditos'; this.audio.musica('creditos');
+    await new Promise<void>((res) => { this.cred = { items, s: 0, max: ALTO + (ult?.y ?? 0) - 90, listo: 0, fin: res }; void this.funde(1); });
+    this.cred = null; await this.funde(0); this.alTitulo(); await this.funde(1);
+  }
+  private cierraCreditos() { const c = this.cred; if (c) { this.cred = null; c.fin(); } }
+  /** «Créditos» desde el título. */
+  private async verCreditos() { await this.creditos(); }
   /** Intro cinemática entre «Nueva partida» y el taller: ilustraciones fondo_intro_N con su texto intro.N, avance solo, clic pasa página, Esc la salta entera. */
   private intro_: { sp: Sprite; t: number; dur: number; lineas: string[] } | null = null; private saltarIntro = false;
   async intro() {
@@ -429,7 +451,7 @@ export class Juego {
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
     const imagen = { k: this.r.modoImagen === 'llenar' ? 'ui.imagen_llena' : 'ui.imagen_prop', f: () => { this.r.modoImagen = this.r.modoImagen === 'llenar' ? 'proporcion' : 'llenar'; this.r.ajusta(); this.prefs(); } };
     const completa = { k: document.fullscreenElement ? 'ui.completa_si' : 'ui.completa_no', f: () => this.pantallaCompleta() };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : this.partidas ? [{ k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen, ...(this.opcionesTitulo?.() ?? [])];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : this.partidas ? [{ k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen, { k: 'ui.creditos', f: () => void this.verCreditos() }, ...(this.opcionesTitulo?.() ?? [])];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, completa, imagen, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
@@ -438,6 +460,12 @@ export class Juego {
     if (this.modo === 'titulo' && this.man.titulo_ui) return { id: 'titulo_ui', cx: 236, fondo: 172 };
     if (this.modo === 'menu' && this.man.menu_ui) return { id: 'menu_ui', cx: 160, fondo: 100 + (this.menu().length * this.filaMenu() + 16) / 2 };
     return null;
+  }
+  /** Aviso de propiedad al pie del título: letra del logo pequeña si está cargada; si no, la de píxel partida en dos líneas. */
+  private copyright(c: Capa2D, y: number) {
+    const t = this.T('ui.copyright'), u = this.ui;
+    if (document.fonts.check('16px Titulo')) c.ttf(t.toUpperCase(), 160, y, u.blanco, 17, u.negro);
+    else this.capa.parte(t, 310).slice(0, 2).forEach((l, i) => c.centrado(l, 160, y - 10 + i * 9, u.blanco));
   }
   private tituloPintado() { return this.modo === 'titulo' && !!this.man.titulo_ui; }
   private filaMenu() { return this.modo === 'menu' || (this.modo === 'titulo' && !this.sub) ? 18 : 16; }
@@ -456,7 +484,7 @@ export class Juego {
   /** Botones táctiles arriba a la derecha (menú y ver puntos activos): rectángulos lógicos ya desplazados por el recorte. */
   private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18], pista: [ANCHO - 60 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
   private enBoton(b: string) { const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
-  private enSaltar() { const t = this.T('intro.saltar'), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
+  private enSaltar(k = 'intro.saltar') { const t = this.T(k), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
   private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * POR_FILA; return col < POR_FILA && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
@@ -466,12 +494,13 @@ export class Juego {
     const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) this.tactil = false; const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('mousemove', mueve);
     addEventListener('contextmenu', (e) => e.preventDefault());
-    addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
-    addEventListener('mouseup', (e) => { mueve(e); if (e.button === 0) this.suelta(); });
+    addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); this.apretado = e.button === 0; if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
+    addEventListener('mouseup', (e) => { mueve(e); this.apretado = false; if (e.button === 0) this.suelta(); });
     addEventListener('dblclick', (e) => { mueve(e); const p = this.bajoRaton(); if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && p && p.cursor === 'salir' && !this.llevando) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }, true); });
     addEventListener('keydown', (e) => {
       if (e.code === 'Space') { this.resaltar = true; e.preventDefault(); }
       else if (this.modo === 'intro' && (e.code === 'Escape' || e.code === 'Enter')) { this.saltarIntro = true; this.salta(); }
+      else if (this.modo === 'creditos' && (e.code === 'Escape' || e.code === 'Enter')) this.cierraCreditos();
       else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') { this.modo = 'juego'; this.sub = null; } else if (this.ocupado) this.salta(); }
       else if (e.code === 'Period' && (this.ocupado || this.modo === 'intro')) this.salta();
       else if (e.code === 'KeyD' && e.ctrlKey && e.shiftKey) { e.preventDefault(); void this.panelDepura(); }
@@ -483,7 +512,7 @@ export class Juego {
     // empezar sobre un objeto de la bolsa = arrastrarlo. Se cancelan los eventos de ratón que el navegador simula.
     const pos = (t: Touch) => { const p = this.r.aJuego(t.clientX, t.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; pos(e.touches[0]); this.audio.arranca();
+      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
       const obj = this.modo === 'juego' && !this.ocupado && !this.ctx && !this.llevando ? this.objBajoRaton() : null, q = (this.toque = { t: this.ahora, x: this.raton.x, y: this.raton.y, largo: false as boolean, obj, movido: false as boolean });
       if (!obj && !this.ctx) setTimeout(() => { if (this.toque === q && !q.largo && !q.movido) { q.largo = true; this.derecho(); } }, 500);
     }, { passive: false });
@@ -492,7 +521,7 @@ export class Juego {
       if (q && !q.movido && Math.hypot(this.raton.x - q.x, this.raton.y - q.y) >= 6) { q.movido = true; if (q.obj && !this.llevando) { this.llevando = q.obj; this.pulsado = { x: q.x, y: q.y, obj: q.obj }; } }
     }, { passive: false });
     addEventListener('touchend', (e) => {
-      const q = this.toque; this.toque = null; if (!q) return; e.preventDefault(); this.cursorHasta = this.ahora + 0.35;
+      this.apretado = false; const q = this.toque; this.toque = null; if (!q) return; e.preventDefault(); this.cursorHasta = this.ahora + 0.35;
       if (q.obj && q.movido) { this.suelta(); return; }
       if (q.largo) return;
       const r = this.raton; this.raton = { x: q.x, y: q.y }; this.tocar(); this.raton = r;
@@ -520,6 +549,7 @@ export class Juego {
     this.ctx = null;
     if (this.raton.x < 16 + this.r.margen.x && this.raton.y < 16 + this.r.margen.y && this.modo !== 'juego') { const t = performance.now(); this.toquesEsquina = [...this.toquesEsquina.filter((v) => t - v < 3000), t]; if (this.toquesEsquina.length >= 5) { this.toquesEsquina = []; void this.panelDepura(); return; } }
     if (this.modo === 'intro') { if (this.enSaltar()) this.saltarIntro = true; this.salta(); return; }
+    if (this.modo === 'creditos') { if (this.enSaltar('creditos.saltar') || (this.cred && this.cred.listo)) this.cierraCreditos(); return; }
     if (this.modo === 'titulo' || this.modo === 'menu') { const i = this.enMenu(); if (i >= 0) this.menu()[i].f(); return; }
     if (this.modo !== 'juego') return;
     if (this.ocupado) { this.salta(); return; }
@@ -547,6 +577,7 @@ export class Juego {
   }
   private derecho() {
     if (this.modo === 'intro') { this.saltarIntro = true; this.salta(); return; }
+    if (this.modo === 'creditos') { if (!this.toque?.largo) this.cierraCreditos(); return; } // mantener pulsado en táctil acelera, no sale
     if (this.modo !== 'juego') return;
     if (this.ocupado) { this.salta(); return; }
     if (this.llevando) { this.llevando = null; return; }
@@ -588,6 +619,8 @@ export class Juego {
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
     }
+    if (this.cred && !this.cred.listo) { const c = this.cred; c.s = Math.min(c.max, c.s + dt * (this.apretado ? 90 : 15)); if (c.s >= c.max) c.listo = this.ahora; }
+    if (this.cred?.listo && this.ahora - this.cred.listo > 15) this.cierraCreditos();
     if (this.intro_) { const it = this.intro_; it.t += dt; it.sp.pon(0, 0, -1, 1); } // intro fija: un zoom lento cuantizado a la rejilla de 1280x800 hacía temblar los píxeles
     this.dibujaInterfaz();
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true;
@@ -603,9 +636,18 @@ export class Juego {
       abajo(); const it = this.intro_; if (it) { const h = it.lineas.length * 11 + 10, y = ALTO - h; c.rect(0, y, ANCHO, h, u.negro); c.rect(0, y, ANCHO, 1, u.gris); it.lineas.forEach((l, i) => c.centrado(l, 160, y + 6 + i * 11, u.blanco)); }
       arriba(); c.dx = -mg.x * K; const ay = this.T('intro.saltar'); c.texto(ay, ANCHO - 4 - this.capa.ancho(ay), 4, u.gris, 1, false); return;
     }
+    if (this.modo === 'creditos') {
+      centro(); c.rect(0, 0, ANCHO, ALTO, u.negro); const cr = this.cred;
+      if (cr) for (const it of cr.items) { const y = ALTO + it.y - cr.s; if (y < -24 || y > ALTO + 4) continue;
+        if (it.tipo === 'gran') { if (document.fonts.check('32px Titulo')) c.ttf(it.t, 160, y - 2, u.amarillo, 56, u.naranja); else c.centrado(it.t, 160, y, u.amarillo, 2); }
+        else c.centrado(it.t, 160, y, it.tipo === 'cargo' ? u.amarillo : it.tipo === 'nota' ? u.gris : u.blanco); }
+      arriba(); c.dx = -mg.x * K; const sa = this.T('creditos.saltar'); c.texto(sa, ANCHO - 4 - this.capa.ancho(sa), 4, u.gris, 1, false);
+      if (cr && !cr.listo && cr.s < 120) c.texto(this.T('creditos.acelera'), 4, 4, u.gris, 1, false);
+      centro(); cursor('usar'); return;
+    }
     if (this.cartelAbajo) { abajo(); if (this.cartel) { const h = this.cartel.length * 13 + 16, y = 196 - h; c.rect(10, y, 300, h, u.negro); c.marco(10, y, 300, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, y + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); } return; }
     if (this.modo === 'titulo' || this.modo === 'menu') {
-      if (this.modo === 'titulo' && !this.tituloPintado()) { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 176, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 187, u.blanco); }
+      if (this.modo === 'titulo' && !this.tituloPintado()) { c.rect(0, 30, ANCHO, 50, u.negro); c.centrado(this.T('ui.titulo'), 160, 38, u.amarillo, 2); c.centrado(this.T('ui.subtitulo'), 160, 64, u.gris); c.centrado(this.T('ui.ayuda1'), 160, 168, u.blanco); c.centrado(this.T('ui.ayuda2'), 160, 179, u.blanco); this.copyright(c, 190); }
       const pg = this.pergamino();
       if (pg) {
         const tu = this.man[pg.id], im = this.img(pg.id), ix = tu.indice as Record<string, number[]>, m = this.menu(), sel = this.enMenu(), top = this.topeMenu(), H = m.length * this.filaMenu() + 16, cx = pg.cx;
@@ -613,7 +655,8 @@ export class Juego {
         const color = (k: string) => (typeof tu[k] === 'number' ? tu[k] : im.d[(ix[k][1] * K + 1) * im.w + ix[k][0] * K + 1]); const tinta = color('tinta'), oro = color('oro');
         if (P[3] === H) c.copia(im, P[0], P[1], P[2], H, px, top); else { c.copia(im, P[0], P[1], P[2], H - 12, px, top); c.copia(im, P[0], P[1] + P[3] - 12, P[2], 12, px, top + H - 12); }
         m.forEach((o, i) => { const r = ix[`${this.idioma}:${o.k}${i === sel ? ':s' : ''}`]; if (r) c.copia(im, r[0], r[1], r[2], r[3], Math.round(cx - r[2] / 2), this.yMenu(i) - 3); else if (document.fonts.check('32px Titulo')) c.ttf(this.T(o.k, ...(o.a ?? [])).toUpperCase(), cx, this.yMenu(i) - 1, i === sel ? oro : tinta, 34, i === sel ? tinta : 0); else c.centrado(this.T(o.k, ...(o.a ?? [])), cx, this.yMenu(i), i === sel ? oro : tinta, 1, false); });
-        abajo(); const ay = ix[`${this.idioma}:ayuda`]; if (ay) c.copia(im, ay[0], ay[1], ay[2], ay[3], Math.round(160 - ay[2] / 2), 189);
+        abajo(); const ay = ix[`${this.idioma}:ayuda`]; if (ay) c.copia(im, ay[0], ay[1], ay[2], ay[3], Math.round(160 - ay[2] / 2), 180);
+        if (this.modo === 'titulo') this.copyright(c, 190);
         arriba(); if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);
         centro(); cursor('usar'); return;
       }

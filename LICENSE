@@ -1,0 +1,37 @@
+Fuera del mapa / Off the Map
+Copyright © 2026 Jaime Reguart. Todos los derechos reservados. All rights reserved.
+
+ESPAÑOL
+
+Este juego (código, textos, guion, diseño, ilustraciones, animaciones, música,
+efectos de sonido y demás contenido de este repositorio y de sus versiones
+publicadas) es propiedad de Jaime Reguart.
+
+No se concede ninguna licencia de uso, copia, modificación, venta ni
+distribución. Queda prohibido vender, copiar, redistribuir, publicar en otros
+sitios o explotar comercialmente este juego, en todo o en parte, sin el
+consentimiento previo y por escrito de Jaime Reguart.
+
+Jugar a la versión publicada por su autor está permitido.
+
+ENGLISH
+
+This game (code, text, script, design, artwork, animation, music, sound effects
+and all other content in this repository and in its published builds) is the
+property of Jaime Reguart.
+
+No licence is granted to use, copy, modify, sell or distribute it. Selling,
+copying, redistributing, re-hosting or commercially exploiting this game, in
+whole or in part, is prohibited without Jaime Reguart's prior written consent.
+
+Playing the version published by its author is permitted.
+
+TERCEROS / THIRD PARTIES
+
+Las siguientes piezas no son de Jaime Reguart y conservan su propia licencia
+(texto completo en public/LICENCIAS-TERCEROS.txt, que se publica con el juego):
+The following components are not owned by Jaime Reguart and keep their own
+licences (full text in public/LICENCIAS-TERCEROS.txt, shipped with the game):
+
+- three.js: MIT License, © 2010-2026 three.js authors.
+- Luckiest Guy (font): Apache License 2.0, © Astigmatic.
