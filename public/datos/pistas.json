@@ -247,12 +247,12 @@
    "Fulgencio is too heavy to carry. If only he were smaller..."
   ]
  },
- "salon|dado>posadero": {
+ "salon|fulgencio>posadero": {
   "es": [
-   "El posadero no sabe decidir. Ojalá algo decidiera por él. Algo con seis caras, o con una sola."
+   "El posadero quiere que alguien decidido le marque el camino. Un héroe que no haya dudado nunca. Llevas uno en la bolsa, aunque sea de bolsillo."
   ],
   "en": [
-   "The innkeeper cannot decide. If only something decided for him. Something with six faces, or just the one."
+   "The innkeeper wants someone decisive to show him the way. A hero who has never doubted. You have one in your bag, pocket-sized."
   ]
  },
  "salon|puerta_bodega": {
@@ -265,42 +265,42 @@
  },
  "bodega|equipaje": {
   "es": [
-   "A Puertoluengo solo viajan héroes y equipaje. Aquí hay mucho equipaje, y algo que lo acompaña."
+   "El cochero quiere capa. Los héroes que no volvieron dejaron sus baúles aquí abajo."
   ],
   "en": [
-   "Only heroes and luggage travel to Longhaven. There is plenty of luggage down here, and something that goes with it."
+   "The coachman wants a cape. The heroes who never came back left their trunks down here."
   ]
  },
- "bodega|pluma+etiqueta": {
+ "patio|escudo>cochero": {
   "es": [
-   "Una etiqueta en blanco no lleva a ninguna parte. Ponle destino."
+   "El cochero reconoce a un héroe a simple vista: escudo, capa y cara de héroe. Escudo ya tienes. Enséñaselo."
   ],
   "en": [
-   "A blank label takes you nowhere. Give it a destination."
+   "The coachman can spot a hero at a glance: shield, cape and a hero's face. You already have a shield. Show it to him."
   ]
  },
- "patio|etiqueta_escrita>diligencia": {
+ "patio|capa>cochero": {
   "es": [
-   "La diligencia no lleva aprendices. Equipaje, sí. ¿Y si fueras equipaje?"
+   "Una capa en la bolsa no impresiona a nadie. Hay que ponérsela delante del cochero."
   ],
   "en": [
-   "The coach does not carry apprentices. Luggage, yes. What if you were luggage?"
+   "A cape in a bag impresses nobody. Put it on in front of the coachman."
   ]
  },
- "patio|cuerda>diligencia": {
+ "patio|fulgencio>cochero": {
   "es": [
-   "El cochero lo ha dicho: el equipaje suelto no viaja. Atado, sí."
+   "Cara de héroe: brazos en jarras y mentón arriba, como las estatuas. En la bolsa llevas una estatua de héroe. Cópiala delante del cochero."
   ],
   "en": [
-   "The coachman said it: loose luggage does not travel. Tied down, it does."
+   "A hero's face: hands on hips, chin up, like the statues. There's a hero's statue in your bag. Copy it in front of the coachman."
   ]
  },
  "puerta_ciudad|contrato>aduanero": {
   "es": [
-   "Sin clase ni nivel no entras como héroe. Pero hoy has viajado como otra cosa, y hay un papel que lo dice."
+   "Sin clase ni nivel no entras como héroe. Pero tu contrato dice lo que eres, y un papel es un papel."
   ],
   "en": [
-   "With no class or level you cannot enter as a hero. But today you travelled as something else, and there is a paper that says so."
+   "Without a class or level you can't get in as a hero. But your contract says what you are, and paper is paper."
   ]
  },
  "septima|tarro": {

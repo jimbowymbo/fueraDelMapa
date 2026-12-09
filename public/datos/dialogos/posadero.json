@@ -27,30 +27,6 @@
     "si": "!bodega_abierta"
    },
    {
-    "texto": "posD.op.3",
-    "hacer": [
-     {
-      "decir": "salon.1"
-     },
-     {
-      "decir": "salon.2",
-      "quien": "posadero"
-     },
-     {
-      "decir": "salon.3"
-     },
-     {
-      "decir": "salon.4",
-      "quien": "posadero"
-     },
-     {
-      "set": "bodega_abierta"
-     }
-    ],
-    "ir": "fin",
-    "si": "tiene:dado&!bodega_abierta"
-   },
-   {
     "texto": "posD.op.4",
     "hacer": [
      {

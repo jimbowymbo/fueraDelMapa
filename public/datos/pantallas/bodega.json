@@ -25,11 +25,37 @@
      "set": "fulgencio_habla"
     },
     {
-     "decir": "bodega.1",
+     "decir": "bodega.1"
+    },
+    {
+     "decir": "bodega.2",
      "quien": "fulgencio"
     },
     {
-     "decir": "bodega.2"
+     "decir": "bodega.12"
+    },
+    {
+     "decir": "bodega.13"
+    },
+    {
+     "decir": "bodega.14",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "bodega.15",
+     "quien": "fulgencio"
+    },
+    {
+     "si": "fulgencio_flecha",
+     "entonces": [
+      {
+       "decir": "bodega.16",
+       "quien": "fulgencio"
+      }
+     ]
+    },
+    {
+     "decir": "bodega.17"
     },
     {
      "decir": "bodega.3",
@@ -63,7 +89,7 @@
    ],
    "usar": [
     {
-     "si": "etiqueta_cogida",
+     "si": "capa_cogida",
      "entonces": [
       {
        "decir": "bodega.6"
@@ -74,10 +100,10 @@
        "anim": "coger"
       },
       {
-       "dar": "etiqueta"
+       "dar": "capa"
       },
       {
-       "set": "etiqueta_cogida"
+       "set": "capa_cogida"
       },
       {
        "sonido": "coger"
