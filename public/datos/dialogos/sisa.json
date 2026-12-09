@@ -31,10 +31,10 @@
       "quien": "sisa"
      },
      {
-      "set": "encargo"
+      "set": "encargo_sisa"
      }
     ],
-    "si": "prueba_superada&!encargo"
+    "si": "prueba_superada&!encargo_sisa"
    },
    {
     "texto": "sisD.op.3",

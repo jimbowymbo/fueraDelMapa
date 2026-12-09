@@ -64,7 +64,7 @@
       ],
       "sino": [
        {
-        "si": "encargo",
+        "si": "encargo_sisa",
         "entonces": [
          {
           "decir": "cofradia.3",
@@ -159,7 +159,7 @@
    ],
    "usar": [
     {
-     "si": "encargo",
+     "si": "encargo_sisa",
      "entonces": [
       {
        "ir": "tejados"
