@@ -1871,7 +1871,7 @@
  "antesala.esclusas.nombre": "tres esclusas",
  "antesala.9": "La puerta del templo. El agua le llega al dintel.",
  "antesala.10": "Está bajo el agua. Hay que vaciar la antesala antes.",
- "antesala.puerta.nombre": "puerta inundada",
+ "antesala.puerta.nombre": "puerta del templo",
  "antesala.11": "Un relieve: un héroe entregando su espada a una cerradura. La cerradura no parece impresionada.",
  "antesala.relieve.nombre": "relieve",
  "antesala.12": "Por ahí se vuelve al poblado de las ranas.",
@@ -3226,5 +3226,6 @@
  "pasillo_reglas.cafe5": "...Cortado. Reglamentario. Pase, y no haga ruido con la taza.",
  "callejon.noche2": "En el Callejón de las Pólizas siempre es de noche, joven. Con luz, la gente lee la letra pequeña.",
  "callejon.noche3": "¿Y la luna?",
- "callejon.noche4": "Asegurada a todo riesgo. Por si se cae."
+ "callejon.noche4": "Asegurada a todo riesgo. Por si se cae.",
+ "antesala.13": "La puerta del templo, por fin al aire. Abajo, al fondo de la escalera, chorreando como un perro recién bañado."
 }
