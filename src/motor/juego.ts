@@ -40,6 +40,8 @@ export class Juego {
 
   /** Pantalla de carga (index.html): avisa de cada archivo que llega mientras arranca, con sus bytes. */
   alTraer: ((u: string, bytes: number) => void) | null = null;
+  /** Lista de archivos que se van a traer al arrancar (la pantalla de carga calcula con ella el total). */
+  alPrevisto: ((urls: string[]) => void) | null = null;
   /** Opciones que se añaden al final del menú del título (p. ej. «Instalar el juego», ver src/instala.ts). */
   opcionesTitulo: (() => { k: string; f: () => void }[]) | null = null;
   /** Pasar partidas a otro dispositivo (src/partidas.ts): opciones al final de los menús de guardar y cargar. */
@@ -62,8 +64,19 @@ export class Juego {
     await Promise.all([
       ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
       ...juego.dialogos.map(async (d: string) => (this.datos.dialogos[d] = await json(`datos/dialogos/${d}.json`))),
-      ...Object.keys(man).map(async (id) => this.imgs.set(id, await decodificaPNG(await trae('arte/' + man[id].archivo)))),
     ]);
+    // Los fondos de las pantallas y de la intro (dos tercios del peso) se traen cuando hacen falta, no al arrancar:
+    // al arrancar solo van los del título y de la primera pantalla. Las herramientas automáticas (navigator.webdriver) lo cargan todo, como antes.
+    this.traeImg = async (id) => { this.imgs.set(id, await decodificaPNG(await trae('arte/' + man[id].archivo))); };
+    const todo = navigator.webdriver && !location.search.includes('perezoso');
+    if (!todo) {
+      for (const p of Object.values(this.datos.pantallas)) for (const id of this.fondosDe(p.id)) this.perezosos.add(id);
+      for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_')) this.perezosos.add(id);
+      for (const id of [...this.fondosDe('mojon'), ...this.fondosDe(estadoInicial(this.datos).pantalla)]) this.perezosos.delete(id);
+    }
+    const ya = Object.keys(man).filter((id) => !this.perezosos.has(id));
+    this.alPrevisto?.(ya.map((id) => 'arte/' + man[id].archivo));
+    await Promise.all(ya.map((id) => this.traeImg(id)));
     this.r = new Render(this.lienzo, pal.colores, Object.values(pal.ciclos) as [number, number][]);
     this.capa = new Capa2D({ img: this.img('fuente'), celda: man.fuente.celda, glifos: man.fuente.glifos }, this.ui.negro);
     this.spCapa = this.r.sprite(this.capa.img); this.spCapa.pon(0, 0, 100000);
@@ -71,6 +84,7 @@ export class Juego {
     try { const ff = new FontFace('Titulo', await trae('fuentes/luckiest-guy.woff2')); await ff.load(); document.fonts.add(ff); } catch { /* sin letra de imprenta: se usa la de píxel */ }
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
     this.alTitulo();
+    if (!this.hayPartida()) void this.asegura(Object.keys(this.man).filter((id) => id.startsWith('fondo_intro_'))).catch(() => {}); // la intro, que es lo primero que verá
     this.eventos(); let previo = performance.now();
     const cuadro = (t: number) => { const dt = Math.min(0.1, (t - previo) / 1000); previo = t; this.actualiza(dt); requestAnimationFrame(cuadro); };
     requestAnimationFrame(cuadro);
@@ -80,7 +94,21 @@ export class Juego {
     this.estado = estadoInicial(this.datos); this.llevando = null; this.ocupado = false; this.esperas = []; this.bocadillo = null; this.cartel = null; this.bolsa = false; this.sub = null; this.claveGuardada = null; this.ficha++;
     this.montaPantalla('mojon', null); this.elio.sp.visible = false; this.modo = 'titulo'; this.fondoTitulo(); this.audio.musica('menu');
   }
-  private img(id: string) { const i = this.imgs.get(id); if (!i) throw new Error('arte desconocido: ' + id); return i; }
+  private img(id: string) { const i = this.imgs.get(id); if (!i) throw new Error('arte desconocido o sin cargar: ' + id); return i; }
+  // ------------------------------------------------------------ carga bajo demanda de fondos
+  private perezosos = new Set<string>(); private enCamino = new Map<string, Promise<void>>(); private traeImg: (id: string) => Promise<void> = async () => {};
+  /** Fondo de una pantalla y su versión con rótulos en inglés, si la hay. */
+  private fondosDe(pantalla: string) { const f = this.datos.pantallas[pantalla]?.fondo; return f ? [f, f + '_en'].filter((id) => this.man[id]) : []; }
+  /** Trae (si no estaban) estas imágenes; si falla la red, se reintenta la próxima vez que se pidan. */
+  asegura(ids: string[]): Promise<void> {
+    return Promise.all(ids.filter((id) => !this.imgs.has(id)).map((id) => {
+      let p = this.enCamino.get(id); if (!p) { p = this.traeImg(id).finally(() => this.enCamino.delete(id)); this.enCamino.set(id, p); } return p;
+    })).then(() => {});
+  }
+  /** Como asegura, pero sin rendirse: si la red falla (p. ej. sin conexión y sin la pantalla guardada), avisa «Cargando...» y reintenta. */
+  private async aseguraSiempre(ids: string[]) { for (;;) { try { await this.asegura(ids); return; } catch { this.avisa('ui.cargando'); await new Promise((r) => setTimeout(r, 3000)); } } }
+  /** Adelanta en segundo plano los fondos de las pantallas vecinas (las que tienen entrada hacia esta). */
+  private adelanta(pantalla: string) { const p = this.datos.pantallas[pantalla]; if (p) void this.asegura(Object.keys(p.entradas).flatMap((v) => this.fondosDe(v))).catch(() => {}); }
 
   // ------------------------------------------------------------ pantalla
   /** La pantalla de título sustituye la escena por la ilustración de inicio. */
@@ -91,7 +119,7 @@ export class Juego {
   }
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
-    const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara));
+    const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
     this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
@@ -173,7 +201,7 @@ export class Juego {
       if (e.t === 'decir') await this.di(e.quien, e.clave);
       else if (e.t === 'inv') this.vista.inv = e.inv;
       else if (e.t === 'refrescar') { this.vista.vars = e.vars; this.refresca(); }
-      else if (e.t === 'ir') { await this.funde(0); this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
+      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim') { const el = this.elio, an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = 'coger'; el.t = 0; await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
@@ -208,11 +236,13 @@ export class Juego {
     const n = Array.from({ length: 12 }, (_, i) => `fondo_intro_${i + 1}`).filter((id) => this.man[id]).length;
     if (!n || this.rapido) { this.nueva(); return; }
     const ficha = ++this.ficha; this.saltarIntro = false; this.sub = null;
-    await this.funde(0); if (ficha !== this.ficha) return;
+    const fotos = Array.from({ length: n }, (_, i) => `fondo_intro_${i + 1}`); void this.asegura(fotos).catch(() => {});
+    await this.funde(0); await this.asegura(fotos.slice(0, 1)).catch(() => {}); if (ficha !== this.ficha) return;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); this.elio.sp.visible = false;
     this.modo = 'intro'; this.audio.musica('intro');
     for (let i = 1; i <= n && !this.saltarIntro; i++) {
       const id = `fondo_intro_${i}`, t = this.T(`intro.${i}`), dur = Math.max(6, 2.5 + t.length * 0.06);
+      try { await this.asegura([id]); } catch { break; } if (ficha !== this.ficha) return;
       this.intro_?.sp.quita(); this.r.paletaFondo(this.man[id].pal); const sp = this.r.sprite(this.img(id)); sp.pon(0, 0, -1);
       this.intro_ = { sp, t: 0, dur, lineas: this.capa.parte(t, 292) };
       await this.funde(1); if (!this.saltarIntro) await this.espera(dur * 1000); await this.funde(0);
@@ -278,6 +308,7 @@ export class Juego {
     const s = await this.preparaSolucion(); paso = Math.max(0, Math.min(s.pasos.length, paso));
     let { estado, desde } = s.antes[paso];
     if (pantalla && pantalla !== estado.pantalla) { desde = estado.pantalla; estado = { ...estado, pantalla }; }
+    await this.asegura(this.fondosDe(estado.pantalla));
     this.ficha++; this.estado = { ...estado, dlg: null }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null; this.cartel = null;
     this.montaPantalla(this.estado.pantalla, desde && this.datos.pantallas[this.estado.pantalla].entradas[desde] ? desde : null); this.sincronizaVista();
   }
@@ -353,8 +384,9 @@ export class Juego {
   private leeHueco(n: number): any { try { return JSON.parse(localStorage.getItem(this.claveHueco(n)) ?? 'null'); } catch { return null; } }
   guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.claveGuardada = clave(this.estado); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
   hayPartida() { for (let n = 1; n <= HUECOS; n++) if (this.leeHueco(n)) return true; return false; }
-  cargaPartida(n = 1) {
+  async cargaPartida(n = 1) {
     const g = this.leeHueco(n); if (!g) { this.avisa('ui.sin_partida'); return; }
+    try { await this.asegura(this.fondosDe(g.estado.pantalla)); } catch { this.avisa('ui.sin_partida'); return; }
     this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
     this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
   }
@@ -368,7 +400,7 @@ export class Juego {
     if (this.sub === 'salir') return [{ k: 'ui.salir_si', f: () => this.alTitulo() }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.atras', f: () => (this.sub = null) }];
     if (this.sub) {
       const sub = this.sub, items: { k: string; f: () => void; a?: string[] }[] = [];
-      for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else this.cargaPartida(n); } }); }
+      for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else void this.cargaPartida(n); } }); }
       if (this.partidas) { const pt = this.partidas; items.push({ k: 'ui.exportar', f: () => pt.exporta() }, { k: 'ui.importar', f: () => pt.importa() }); }
       items.push({ k: 'ui.atras', f: () => (this.sub = null) }); return items;
     }
