@@ -72,6 +72,12 @@ def proceso(i, rev=None):
     eo = aj.get('ojos'); lista = [] if eo is False else ([tuple(e) for e in eo] if eo else (ojos(a, y0, alto, by0 if hay_boca else None, bcx, True) or ojos(a, y0, alto, by0 if hay_boca else None, bcx)))
     if eo and eo is not True: lista = [(e[0] + MARGEN, e[1] + MARGEN, e[2], e[3]) for e in eo]
     quietos = [a, cierra(a, lista, 1), cierra(a, lista, 2)] if lista else [a]
+    fc = os.path.join(orig, 'cerrado', f'pnj_{i}.png')
+    if os.path.exists(fc) and aj.get('cerrado') is not False:  # ojos cerrados pintados (edición FLUX): solo se toma lo que cambia en la cabeza
+        c = amplia(cv2.cvtColor(cv2.imread(fc, cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32)[:H, :W])
+        dd = (np.abs(c[..., :3] - a[..., :3]).sum(2) > 45) & m; dd[y0 + int(alto * (0.36 if 'cuello' not in aj else aj['cuello'] + 0.05)):] = False
+        dd = cv2.dilate(dd.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & m & ~((c[..., 0] - c[..., 1] > 60) & (c[..., 2] - c[..., 1] > 50))
+        cc = a.copy(); cc[dd, :3] = c[dd, :3]; quietos = [a, cc, cc]; print(f'{i}: cerrado pintado, {dd.sum()} px')
     # esqueleto mínimo: cuerpo y cabeza (todo lo que queda por encima del cuello, cerca del eje de la cara)
     cuello = y0 + aj['cuello'] * alto if 'cuello' in aj else min(by1 + alto * 0.045, y0 + alto * 0.45); YY, XX = np.mgrid[0:H2, 0:W2].astype(np.float32)
     cab = suave(cuello + alto * 0.02, cuello - alto * 0.02, YY) * (1 - suave(alto * 0.2, alto * 0.3, np.abs(XX - bcx)))
