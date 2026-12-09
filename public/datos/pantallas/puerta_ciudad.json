@@ -6,7 +6,7 @@
  "musica": "puertoluengo",
  "escala": {
   "y0": 138,
-  "e0": 0.833,
+  "e0": 1.0,
   "y1": 198,
   "e1": 1.667
  },
@@ -146,14 +146,14 @@
    "id": "diligencia",
    "nombre": "puerta_ciudad.diligencia.nombre",
    "rect": [
-    45,
-    125,
-    72,
-    52
+    58,
+    73,
+    74,
+    77
    ],
    "ir": [
-    81,
-    179
+    96,
+    160
    ],
    "cursor": "usar",
    "mirar": [
@@ -172,7 +172,7 @@
      "ir": "patio"
     }
    ],
-   "dir": "izq"
+   "dir": "arriba"
   },
   {
    "id": "tablon",
@@ -184,7 +184,7 @@
     50
    ],
    "ir": [
-    38,
+    46,
     178
    ],
    "cursor": "mirar",
