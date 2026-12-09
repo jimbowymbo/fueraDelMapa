@@ -23,7 +23,7 @@ try {
   await toca(300, 6); await p.waitForTimeout(1500); ok(await ev('window.__fdm.modo') === 'juego', 'tocar «Saltar intro» lleva al juego');
   await ev('(() => { const j = window.__fdm; j.rapido = true; j.nueva("taller"); j.rapido = false; })()'); await p.waitForTimeout(600); await libre();
   // botón de menú
-  await toca(310, 10); ok(await ev('window.__fdm.modo') === 'menu', 'el botón de tres rayas abre el menú');
+  await toca(310, 10); ok(await ev('window.__fdm.modo') === 'menu', 'el botón del pergamino abre el menú');
   const [vx, vy] = await ev('[window.__fdm.xMenu(), window.__fdm.yMenu(0) + 6]') as number[]; await toca(vx, vy); ok(await ev('window.__fdm.modo') === 'juego', '«Volver al juego» por toque');
   // botón de ver puntos
   await toca(290, 10); ok(await ev('window.__fdm.resaltar') === true, 'el botón del ojo muestra los puntos activos');
@@ -37,10 +37,28 @@ try {
   const pt = await ev('(() => { const q = window.__fdm.pantalla.puntos.find((q) => q.id === "estanteria"); return [q.rect[0] + q.rect[2] / 2, q.rect[1] + q.rect[3] / 2]; })()') as number[];
   await toca(pt[0], pt[1], 800); let habla = false; for (let k = 0; k < 40 && !habla; k++) { habla = await ev('!!window.__fdm.bocadillo') as boolean; await p.waitForTimeout(200); } ok(habla, 'mantener pulsado examina (Elio va y lo describe)');
   await libre();
+  // toque corto sobre un punto: menú con «mirar» y la acción
+  const pe = await ev('(() => { const q = window.__fdm.pantalla.puntos.find((q) => q.id === "orsolo"); return [q.rect[0] + q.rect[2] / 2, q.rect[1] + q.rect[3] / 2]; })()') as number[];
+  await toca(pe[0], pe[1]); ok(await ev('!!window.__fdm.ctx && window.__fdm.ctx.ops.length === 2') as boolean, 'tocar un punto abre el menú mirar / usar'); await p.screenshot({ path: '/tmp/ctx1.png' });
+  let cj = await ev('window.__fdm.ctxCajas()') as number[][]; await toca(cj[0][0] + 12, cj[0][1] + 12);
+  habla = false; for (let k = 0; k < 40 && !habla; k++) { habla = await ev('!!window.__fdm.bocadillo') as boolean; await p.waitForTimeout(200); } ok(habla, '«mirar» del menú de toque examina');
+  await libre();
+  await toca(pe[0], pe[1]); await toca(5, 190); ok(await ev('window.__fdm.ctx') === null, 'tocar fuera cierra el menú de toque');
+  await libre();
+  // cuaderno: tocarlo en la bolsa y «mirar» abre el viaje rápido; elegir destino cambia de pantalla
+  await ev('(() => { const j = window.__fdm; j.vista.inv = ["cuaderno", "pluma"]; j.estado.inv = ["cuaderno", "pluma"]; j.estado.vars.ruta_copiada = true; j.estado.vars.mapa_dibujado = true; })()');
+  await toca(8, 8); await toca(30, 10); ok(await ev('!!window.__fdm.ctx') as boolean, 'tocar un objeto de la bolsa abre mirar / usar'); await p.screenshot({ path: '/tmp/ctx2.png' });
+  cj = await ev('window.__fdm.ctxCajas()') as number[][]; await toca(cj[0][0] + 12, cj[0][1] + 12);
+  let dlg = false; for (let k = 0; k < 60 && !dlg; k++) { if (await ev('window.__fdm.ocupado')) await toca(160, 100); dlg = await ev('!!window.__fdm.estado.dlg && window.__fdm.opciones().length > 0') as boolean; await p.waitForTimeout(150); }
+  ok(dlg, '«mirar» el cuaderno abre el viaje rápido');
+  const p0 = await ev('window.__fdm.estado.pantalla'), ops = await ev('window.__fdm.opciones().length') as number;
+  const y0 = 200 - ops * 11 - 3; await toca(40, y0 + 4); await p.waitForTimeout(1500); await libre();
+  ok(await ev('window.__fdm.estado.pantalla') !== p0, 'tocar un destino del cuaderno lleva allí (' + await ev('window.__fdm.estado.pantalla') + ')');
   // arrastrar un objeto de la bolsa
   await ev('(() => { const j = window.__fdm; j.vista.inv = ["cuaderno", "pluma"]; j.estado.inv = ["cuaderno", "pluma"]; })()');
-  await toca(8, 8); ok(await ev('window.__fdm.bolsa') === true, 'tocar la bolsa la abre');
-  await toca(30, 10, 60, [160, 120]); ok(await ev('window.__fdm.llevando') === null, 'arrastrar un objeto y soltarlo lo deja de llevar');
+  await p.waitForTimeout(1500); await libre(); await ev('window.__fdm.bolsa = false'); await toca(8, 8); ok(await ev('window.__fdm.bolsa') === true, 'tocar la bolsa la abre');
+  const dst = await ev('(() => { const q = window.__fdm.puntos().find((q) => q.rect[1] > 50 && q.cursor !== "salir"); return [q.rect[0] + q.rect[2] / 2, q.rect[1] + q.rect[3] / 2]; })()') as number[];
+  await toca(30, 10, 60, [dst[0], dst[1]]); ok(await ev('window.__fdm.llevando') === null, 'arrastrar un objeto y soltarlo lo deja de llevar');
   await p.screenshot({ path: '/tmp/tactil.png' });
 } finally { await nav.close(); await s.close(); }
 console.log(fallos ? `prueba táctil: ${fallos} fallos` : 'prueba táctil correcta'); process.exit(fallos ? 1 : 0);
