@@ -18,13 +18,13 @@
   },
   "bajo_mesa": {
    "x": 162,
-   "y": 172,
+   "y": 174,
    "dir": "abajo"
   },
   "cubilete": {
-   "x": 290,
-   "y": 158,
-   "dir": "abajo"
+   "x": 274,
+   "y": 190,
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -201,14 +201,14 @@
    "id": "cubilete",
    "nombre": "mesa.cubilete.nombre",
    "rect": [
-    235,
-    60,
-    40,
-    40
+    232,
+    58,
+    36,
+    134
    ],
    "ir": [
-    290,
-    158
+    274,
+    188
    ],
    "cursor": "salir",
    "mirar": [
@@ -221,7 +221,7 @@
      "ir": "cubilete"
     }
    ],
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "balcon",
@@ -264,9 +264,11 @@
   }
  ],
  "luz": [
-  0.913,
-  0.886,
-  0.871
+  0.911,
+  0.891,
+  0.874
  ],
- "capas": []
+ "capas": [
+  "capa_mesa_x_escalera"
+ ]
 }
