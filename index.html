@@ -2,18 +2,134 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#052056">
+<meta name="description" content="Aventura gráfica de fantasía: un aprendiz de cartógrafo sale de su pueblo, se sale del mapa y acaba salvando el mundo.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fuera del mapa">
 <title>Fuera del mapa</title>
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixelated}</style>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixelated}
+@font-face{font-family:'FdmTitulo';src:url('fuentes/luckiest-guy.woff2') format('woff2');font-display:swap}
+/* Pantalla de carga: se pinta al instante, antes de que llegue el código del juego; la quita src/main.ts al llegar al título. */
+#carga{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vmin;
+  background:radial-gradient(ellipse at 50% 45%,#0b2c74 0%,#052056 55%,#020c26 100%);color:#f3dfa8;font-family:'FdmTitulo',Georgia,serif;
+  transition:opacity .6s ease;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+#carga.fuera{opacity:0;pointer-events:none}
+#carga h1{margin:0;font-weight:normal;font-size:min(11vmin,9vw);letter-spacing:.04em;color:#f8c22e;text-transform:uppercase;line-height:1;
+  text-shadow:0 .06em 0 #b0560f,.05em .05em 0 #4a2208,-.05em .05em 0 #4a2208,.05em -.03em 0 #4a2208,-.05em -.03em 0 #4a2208,0 .14em .12em rgba(0,0,0,.55)}
+#carga svg{width:min(86vw,150vmin*1.4,1100px);max-height:58vh;height:auto;overflow:visible}
+#carga .estado{font-size:min(4.6vmin,4.2vw);text-transform:uppercase;letter-spacing:.05em;color:#f3dfa8;text-shadow:0 .08em 0 #021033;min-height:1.2em;text-align:center}
+#carga .chiste{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:min(3.2vmin,3.4vw);color:#b8c4e6;min-height:1.3em;text-align:center;transition:opacity .35s}
+#carga .falla{display:none;margin-top:1vmin;font:inherit;font-size:min(4vmin,4vw);color:#3a1d08;background:#ecd39b;border:.35vmin solid #6b3f1d;border-radius:1vmin;padding:1.2vmin 3vmin;cursor:pointer}
+#carga.error .falla{display:block}
+@keyframes fdm-late{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes fdm-sello{0%{transform:scale(2.4) rotate(-20deg);opacity:0}70%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#carga .cabeza{transform-box:fill-box;transform-origin:center;animation:fdm-late .9s ease-in-out infinite}
+#carga .x{opacity:.22;transform-box:fill-box;transform-origin:center}
+#carga.lista .x{animation:fdm-sello .45s ease-out forwards}
+/* Instrucciones de instalación (src/instala.ts) */
+.fdm-velo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(2,10,30,.72);cursor:auto}
+.fdm-carta{max-width:min(88vw,560px);background:linear-gradient(135deg,#f1dca6,#e2c385 60%,#cfa968);color:#3a1d08;border:3px solid #5e3514;border-radius:10px;
+  box-shadow:0 0 0 2px #e9d29a inset,0 10px 40px rgba(0,0,0,.6);padding:18px 24px 20px;font:18px/1.45 Georgia,'Times New Roman',serif;text-align:center}
+.fdm-carta h2{margin:0 0 10px;text-transform:uppercase;font:normal 30px 'FdmTitulo',Georgia,serif;color:#8a2a10;letter-spacing:.03em}
+.fdm-carta p{margin:0 0 12px}.fdm-carta .nota{font-size:15px;font-style:italic;color:#5e3514}
+.fdm-carta .ic{display:inline-block;border:2px solid #3a1d08;border-radius:4px;padding:0 4px;font-size:15px;line-height:1.3}
+.fdm-carta button{font:22px 'FdmTitulo',Georgia,serif;text-transform:uppercase;color:#f3dfa8;background:#8a2a10;border:2px solid #3a1d08;border-radius:8px;padding:10px 28px;min-height:48px;cursor:pointer}
+</style>
 </head>
-<body><canvas id="juego"></canvas><script type="module" src="/src/main.ts"></script></body>
+<body>
+<div id="carga" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <h1>Fuera del mapa</h1>
+  <svg viewBox="0 0 320 170" aria-hidden="true">
+    <defs>
+      <linearGradient id="fdm-perg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca6"/><stop offset=".55" stop-color="#e5c88c"/><stop offset="1" stop-color="#cfa968"/></linearGradient>
+      <radialGradient id="fdm-quemado" cx=".5" cy=".5" r=".62"><stop offset=".62" stop-color="#7a4a1c" stop-opacity="0"/><stop offset="1" stop-color="#7a4a1c" stop-opacity=".55"/></radialGradient>
+    </defs>
+    <path id="fdm-hoja" fill="url(#fdm-perg)" stroke="#5e3514" stroke-width="1.6" stroke-linejoin="round"/>
+    <path id="fdm-hoja2" fill="url(#fdm-quemado)"/>
+    <g fill="none" stroke="#7b5129" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round">
+      <!-- rosa de los vientos -->
+      <g transform="translate(54 44)"><circle r="13"/><path d="M0-18 3-3 18 0 3 3 0 18-3 3-18 0-3-3Z" fill="#7b5129" fill-opacity=".25"/><path d="M0-22v-4"/></g>
+      <!-- montañas -->
+      <path d="M150 52l8-12 8 12M162 52l7-10 7 10M186 128l7-11 7 11"/>
+      <!-- bosque -->
+      <path d="M98 132l4-8 4 8M106 134l4-8 4 8M114 131l4-8 4 8"/>
+      <!-- mar -->
+      <path d="M210 40q4-3 8 0t8 0M216 47q4-3 8 0t8 0M222 140q4-3 8 0t8 0"/>
+      <!-- pueblo de salida -->
+      <path d="M30 118v-9l7-6 7 6v9zM44 118v-6l5-4 5 4v6z" fill="#7b5129" fill-opacity=".3"/>
+    </g>
+    <g id="fdm-ruta" fill="#b3171f"></g>
+    <circle class="cabeza" id="fdm-cabeza" r="4.2" fill="#d42a2a" stroke="#5e1010" stroke-width="1"/>
+    <g transform="translate(296 58)"><g class="x"><path d="M-11-11 11 11M11-11-11 11" stroke="#3b0b0b" stroke-width="9" stroke-linecap="round"/><path d="M-11-11 11 11M11-11-11 11" stroke="#d61f26" stroke-width="5.5" stroke-linecap="round"/></g></g>
+    <path id="fdm-camino" d="M48 112C70 96 64 70 92 74S120 120 150 108 158 70 190 76 222 118 246 96 262 62 296 58" fill="none"/>
+  </svg>
+  <div class="estado">Cargando el mapa… 0 %</div>
+  <div class="chiste"></div>
+  <button class="falla" type="button">Reintentar</button>
+</div>
+<canvas id="juego"></canvas>
+<script>
+// Pantalla de carga. Va aquí, sin módulos, para que se vea desde el primer instante.
+// El motor avisa de cada archivo que llega (src/main.ts → fdmCarga.suma); el total sale de archivos.json, que escribe la build.
+(function () {
+  var raiz = document.getElementById('carga'), estado = raiz.querySelector('.estado'), chiste = raiz.querySelector('.chiste');
+  var idioma = 'es'; try { idioma = JSON.parse(localStorage.getItem('fdm.prefs') || '{}').idioma || 'es'; } catch (e) {}
+  var T = idioma === 'en'
+    ? { cargando: 'Loading the map…', listo: 'Ready!', error: 'The map got lost on the way.', reintentar: 'Try again', titulo: 'Off the Map',
+        chistes: ['Sharpening the quill…', 'Looking for north…', 'Crossing out “here be dragons”…', 'Folding the map (badly)…', 'Rolling the dice…', 'Asking for directions…', 'Inking the borders…'] }
+    : { cargando: 'Cargando el mapa…', listo: '¡Listo!', error: 'El mapa se ha perdido por el camino.', reintentar: 'Reintentar', titulo: 'Fuera del mapa',
+        chistes: ['Afilando la pluma…', 'Buscando el norte…', 'Tachando «aquí hay dragones»…', 'Doblando el mapa (mal)…', 'Tirando los dados…', 'Preguntando el camino…', 'Entintando las fronteras…'] };
+  document.documentElement.lang = idioma; raiz.querySelector('h1').textContent = T.titulo; raiz.querySelector('.falla').textContent = T.reintentar;
+  raiz.querySelector('.falla').onclick = function () { location.reload(); };
+
+  // Hoja de pergamino con bordes rotos (siempre la misma: azar con semilla). El borde derecho está roto: la X queda fuera del mapa.
+  var s = 7; function az() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+  function borde(x0, y0, x1, y1, n, amp) { var p = []; for (var i = 1; i <= n; i++) { var t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, d = (az() - .5) * amp; if (x0 === x1) x += d; else y += d; p.push(x.toFixed(1) + ' ' + y.toFixed(1)); } return p; }
+  var pts = ['14 16'].concat(borde(14, 16, 262, 12, 26, 4), borde(262, 12, 270, 160, 18, 16), borde(270, 160, 12, 156, 26, 4), borde(12, 156, 14, 16, 14, 4));
+  var d = 'M' + pts.join('L') + 'Z'; document.getElementById('fdm-hoja').setAttribute('d', d); document.getElementById('fdm-hoja2').setAttribute('d', d);
+
+  // Ruta de puntos rojos: se dibujan tantos como diga el progreso.
+  var camino = document.getElementById('fdm-camino'), largo = camino.getTotalLength(), g = document.getElementById('fdm-ruta'), cabeza = document.getElementById('fdm-cabeza');
+  var puntos = [], paso = 8.5; for (var l = 0; l < largo - 12; l += paso) { var q = camino.getPointAtLength(l), c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', q.x.toFixed(1)); c.setAttribute('cy', q.y.toFixed(1)); c.setAttribute('r', '2.6'); c.style.display = 'none'; g.appendChild(c); puntos.push({ c: c, l: l }); }
+
+  var total = 0, hecho = 0, visto = 0, objetivo = 0, acabado = false;
+  fetch('archivos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+    if (!a) return; var t = 0; for (var k in a.f) if (/^(arte|datos|fuentes)\//.test(k)) t += a.f[k][1]; total = t;
+  }).catch(function () {});
+  function pinta(f) {
+    var l = largo * f; for (var i = 0; i < puntos.length; i++) puntos[i].c.style.display = puntos[i].l <= l ? '' : 'none';
+    var q = camino.getPointAtLength(Math.min(l, largo - 12)); cabeza.setAttribute('cx', q.x); cabeza.setAttribute('cy', q.y); cabeza.style.display = acabado ? 'none' : '';
+    var pc = Math.floor(f * 100); estado.textContent = acabado ? T.listo : T.cargando + ' ' + pc + ' %'; raiz.setAttribute('aria-valuenow', pc);
+  }
+  function cuadro() {
+    if (!acabado) objetivo = Math.min(0.99, hecho / (total || 76e6));
+    visto += (objetivo - visto) * 0.12; if (objetivo - visto < 0.002) visto = objetivo; pinta(visto);
+    if (!raiz.classList.contains('fuera')) requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+  var ch = 0; function otroChiste() { if (acabado) return; chiste.style.opacity = 0; setTimeout(function () { chiste.textContent = T.chistes[ch++ % T.chistes.length]; chiste.style.opacity = 1; }, 350); }
+  otroChiste(); var reloj = setInterval(otroChiste, 2600);
+
+  window.fdmCarga = {
+    suma: function (u, n) { hecho += n; },
+    listo: function () {
+      acabado = true; objetivo = 1; clearInterval(reloj); chiste.style.opacity = 0; raiz.classList.add('lista');
+      setTimeout(function () { raiz.classList.add('fuera'); setTimeout(function () { raiz.remove(); }, 700); }, 650);
+    },
+    error: function () { clearInterval(reloj); raiz.classList.add('error'); estado.textContent = T.error; chiste.textContent = ''; }
+  };
+})();
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
 </html>

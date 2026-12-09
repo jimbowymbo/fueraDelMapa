@@ -1,6 +1,11 @@
 {
+  "id": "./",
   "name": "Fuera del mapa",
   "short_name": "Fuera del mapa",
+  "description": "Aventura gráfica de fantasía: un aprendiz de cartógrafo sale de su pueblo, se sale del mapa y acaba salvando el mundo.",
+  "categories": [
+    "games"
+  ],
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +14,23 @@
   "background_color": "#000000",
   "theme_color": "#052056",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

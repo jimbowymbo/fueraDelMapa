@@ -38,6 +38,10 @@ export class Juego {
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
   private resaltar = false; private verHasta = 0; private toque: { t: number; x: number; y: number; largo: boolean; arrastre: boolean } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private finVisto = false;
 
+  /** Pantalla de carga (index.html): avisa de cada archivo que llega mientras arranca, con sus bytes. */
+  alTraer: ((u: string, bytes: number) => void) | null = null;
+  /** Opciones que se añaden al final del menú del título (p. ej. «Instalar el juego», ver src/instala.ts). */
+  opcionesTitulo: (() => { k: string; f: () => void }[]) | null = null;
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
 
@@ -45,7 +49,8 @@ export class Juego {
     // Versión publicada: arte y datos van juntos en paq-N.png (los bytes de cada archivo son píxeles) con su índice paq.json.
     const idx: Record<string, [number, number, number]> | null = await fetch('paq.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const paq = new Map<number, Promise<Uint8Array>>();
-    const trae = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
+    const trae0 = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
+    const trae = async (u: string) => { const b = await trae0(u); if (this.modo === 'carga') this.alTraer?.(u, b.byteLength); return b; };
     const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u))); this.json = json;
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
     this.datosFx = await json('datos/efectos.json').catch(() => ({}));
@@ -368,7 +373,7 @@ export class Juego {
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
     const imagen = { k: this.r.modoImagen === 'llenar' ? 'ui.imagen_llena' : 'ui.imagen_prop', f: () => { this.r.modoImagen = this.r.modoImagen === 'llenar' ? 'proporcion' : 'llenar'; this.r.ajusta(); this.prefs(); } };
     const completa = { k: document.fullscreenElement ? 'ui.completa_si' : 'ui.completa_no', f: () => this.pantallaCompleta() };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen, ...(this.opcionesTitulo?.() ?? [])];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, completa, imagen, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
