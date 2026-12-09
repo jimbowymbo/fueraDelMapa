@@ -25,7 +25,7 @@
  "actores": [
   {
    "id": "guardia",
-   "arte": "pnj_guardia",
+   "arte": "pnj_guardia_mojon",
    "x": 105,
    "y": 152,
    "color": 251

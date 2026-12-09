@@ -43,7 +43,7 @@
  "actores": [
   {
    "id": "cochero",
-   "arte": "pnj_cochero",
+   "arte": "pnj_cochero_patio",
    "x": 212,
    "y": 162,
    "color": 251

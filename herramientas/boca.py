@@ -23,7 +23,7 @@ for i in ids:
             if e < best[0]: best = (e, dy, dx)
     _, dy, dx = best; b = np.roll(np.roll(b, dy, 0), dx, 1)
     # boca: donde más cambia dentro de la mitad inferior de la cabeza
-    c0, c1 = y0 + int(alto * 0.06), y0 + int(alto * 0.2); d = np.abs(a[c0:c1, :, :3] - b[c0:c1, :, :3]).mean(2) * m[c0:c1]
+    c0, c1 = y0 + int(alto * 0.06), y0 + int(alto * float(os.environ.get("BOCA_HASTA", "0.2"))); d = np.abs(a[c0:c1, :, :3] - b[c0:c1, :, :3]).mean(2) * m[c0:c1]
     if d.max() < 20: continue
     yy, xx = np.nonzero(d > d.max() * 0.5); cy, cx = int(np.median(yy)) + c0, int(np.median(xx))
     ry, rx = max(4, int(alto * 0.035)), max(5, int(alto * 0.05))

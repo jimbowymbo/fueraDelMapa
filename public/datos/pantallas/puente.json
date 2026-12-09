@@ -38,7 +38,7 @@
  "actores": [
   {
    "id": "trol",
-   "arte": "pnj_trol",
+   "arte": "pnj_trol_puente",
    "x": 170,
    "y": 165,
    "color": 252

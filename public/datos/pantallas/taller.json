@@ -30,7 +30,7 @@
  "actores": [
   {
    "id": "orsolo",
-   "arte": "pnj_orsolo",
+   "arte": "pnj_orsolo_taller",
    "x": 150,
    "y": 172,
    "color": 250

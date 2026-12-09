@@ -24,7 +24,7 @@
  "actores": [
   {
    "id": "alcalde",
-   "arte": "pnj_alcalde",
+   "arte": "pnj_alcalde_alcalde",
    "x": 262,
    "y": 162,
    "color": 254
@@ -49,7 +49,7 @@
     78
    ],
    "ir": [
-    297,
+    244,
     162
    ],
    "cursor": "hablar",
@@ -137,7 +137,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "tampon",

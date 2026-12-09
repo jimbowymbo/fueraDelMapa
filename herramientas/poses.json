@@ -1,0 +1,89 @@
+{
+ "orsolo_taller": {
+  "pnj": "orsolo",
+  "pantalla": "taller",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The old man leans his weight on his wooden crutch with both hands on top of it, the leg in the white plaster cast lifted slightly off the ground, head tilted, wry patient look."
+ },
+ "ramona_taberna": {
+  "pnj": "ramona",
+  "pantalla": "taberna",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's right. The innkeeper is drying a tin mug with the white cloth, both hands busy, looking over her shoulder towards the viewer's right with a sceptical raised eyebrow."
+ },
+ "parroquiano_taberna": {
+  "pnj": "parroquiano",
+  "pantalla": "taberna",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. He sits on a small old wooden barrel standing upright (an oak barrel with iron hoops, medieval tavern style), knees bent, boots flat on the ground, back slouched, holding the tin mug on his knee, sleepy half-closed droopy eyes, lazy contented smile.",
+  "escala": 0.8
+ },
+ "molinero_molino": {
+  "pnj": "molinero",
+  "pantalla": "molino",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The miller carries a full cloth flour sack on one shoulder, holding it with one hand, the other hand on his hip, slightly bent under the weight, cheerful."
+ },
+ "alcalde_alcalde": {
+  "pnj": "alcalde",
+  "pantalla": "alcalde",
+  "semilla": 1209,
+  "espejo": true,
+  "pose": "Three-quarter view facing the viewer's right. The pompous mayor puffs out his chest, one thumb hooked behind his sash, the other hand raised with an index finger lifted as if making a grand speech, chin up.",
+  "escala": 0.95
+ },
+ "guardia_mojon": {
+  "pnj": "guardia",
+  "pantalla": "mojon",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The bored guard leans on his weapon planted upright on the ground, both hands resting on it, one leg crossed in front of the other, sleepy unimpressed face."
+ },
+ "trol_puente": {
+  "pnj": "trol",
+  "pantalla": "puente",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The troll holds out one big open palm towards the viewer's left demanding a toll payment, the other fist on his hip, smug bureaucratic expression.",
+  "escala": 1.1
+ },
+ "fulgencio_humano_campamento": {
+  "pnj": "fulgencio_humano",
+  "pantalla": "campamento",
+  "semilla": 4242,
+  "espejo": true,
+  "pose": "Three-quarter view facing the viewer's left. The knight strikes a vain heroic pose: one fist on his hip, the other hand smoothing his perfect hair, chest out, chin up, cape flowing behind."
+ },
+ "escudero_campamento": {
+  "pnj": "escudero",
+  "pantalla": "campamento",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The squire is bent forward under the enormous backpack, hands gripping the shoulder straps, tired weary face, knees slightly bent."
+ },
+ "cochero_patio": {
+  "pnj": "cochero",
+  "pantalla": "patio",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The coachman checks a pocket watch held in one hand, the other hand holding a coiled whip by his side, impatient frown."
+ },
+ "vera_salon": {
+  "pnj": "vera",
+  "pantalla": "salon",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed over her chest, weight on one leg, hip cocked, confident amused smirk, her sword still at her belt."
+ },
+ "posadero_salon": {
+  "pnj": "posadero",
+  "pantalla": "salon",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The innkeeper dries a wooden bowl with a cloth, belly forward, friendly gossiping look towards the viewer's left."
+ }
+}

@@ -23,14 +23,14 @@
  "actores": [
   {
    "id": "ramona",
-   "arte": "pnj_ramona",
+   "arte": "pnj_ramona_taberna",
    "x": 240,
    "y": 152,
    "color": 253
   },
   {
    "id": "parroquiano",
-   "arte": "pnj_parroquiano",
+   "arte": "pnj_parroquiano_taberna",
    "x": 298,
    "y": 176,
    "color": 252

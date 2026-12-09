@@ -20,7 +20,7 @@
  "actores": [
   {
    "id": "molinero",
-   "arte": "pnj_molinero",
+   "arte": "pnj_molinero_molino",
    "x": 222,
    "y": 146,
    "color": 251

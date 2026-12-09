@@ -38,14 +38,14 @@
  "actores": [
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_salon",
    "x": 82,
    "y": 146,
    "color": 253
   },
   {
    "id": "posadero",
-   "arte": "pnj_posadero",
+   "arte": "pnj_posadero_salon",
    "x": 268,
    "y": 166,
    "color": 254
