@@ -6,9 +6,9 @@
  "musica": "mesa",
  "escala": {
   "y0": 150,
-  "e0": 0.708,
+  "e0": 0.6,
   "y1": 198,
-  "e1": 1.208
+  "e1": 0.9
  },
  "entradas": {
   "balcon_mundo": {
@@ -17,13 +17,13 @@
    "dir": "izq"
   },
   "bajo_mesa": {
-   "x": 86,
-   "y": 186,
-   "dir": "der"
+   "x": 162,
+   "y": 172,
+   "dir": "abajo"
   },
   "cubilete": {
    "x": 290,
-   "y": 150,
+   "y": 158,
    "dir": "abajo"
   }
  },
@@ -174,14 +174,14 @@
    "id": "bajo",
    "nombre": "mesa.bajo.nombre",
    "rect": [
-    60,
-    120,
+    138,
+    140,
     50,
-    70
+    32
    ],
    "ir": [
-    86,
-    194
+    162,
+    170
    ],
    "cursor": "salir",
    "mirar": [
@@ -194,7 +194,7 @@
      "ir": "bajo_mesa"
     }
    ],
-   "dir": "izq",
+   "dir": "arriba",
    "flecha": "abajo"
   },
   {
@@ -208,7 +208,7 @@
    ],
    "ir": [
     290,
-    150
+    158
    ],
    "cursor": "salir",
    "mirar": [
@@ -268,8 +268,5 @@
   0.886,
   0.871
  ],
- "capas": [
-  "capa_mesa_o0",
-  "capa_mesa_o1"
- ]
+ "capas": []
 }

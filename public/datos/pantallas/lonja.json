@@ -6,9 +6,9 @@
  "musica": "puertoluengo",
  "escala": {
   "y0": 138,
-  "e0": 1.067,
+  "e0": 1.44,
   "y1": 198,
-  "e1": 1.547
+  "e1": 2.011
  },
  "entradas": {
   "muelle": {
@@ -22,13 +22,13 @@
    "id": "lonjista",
    "nombre": "lonja.lonjista.nombre",
    "rect": [
-    246,
-    125,
-    18,
-    37
+    234,
+    79,
+    41,
+    83
    ],
    "ir": [
-    234,
+    226,
     162
    ],
    "cursor": "hablar",

@@ -6,9 +6,9 @@
  "musica": "templo",
  "escala": {
   "y0": 142,
-  "e0": 0.802,
+  "e0": 1.002,
   "y1": 198,
-  "e1": 1.163
+  "e1": 1.279
  },
  "entradas": {
   "plaza_gremio": {

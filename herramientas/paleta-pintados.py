@@ -11,6 +11,13 @@ ims = {f: np.array(Image.open(os.path.join(src, f)).convert('RGBA')) for f in so
 px = np.concatenate([np.repeat(a[a[..., 3] > 127][:, :3], 6 if f in ('elio.png', 'iconos.png') else 1, axis=0) for f, a in ims.items()])
 lado = int(np.ceil(np.sqrt(len(px)))); mos = np.zeros((lado * lado, 3), np.uint8); mos[:len(px)] = px; mos[len(px):] = px[:lado * lado - len(px)]
 pal = Image.fromarray(mos.reshape(lado, lado, 3)).quantize(N, method=Image.MEDIANCUT, dither=Image.NONE)
+# colores que no pueden perderse aunque ocupen poco (p. ej. el rosa de las copias del Gremio): sustituyen a los más repetidos de la paleta
+FORZADOS = [(244, 196, 212), (230, 150, 180), (186, 100, 132)]
+cs = np.array(pal.getpalette()[:N * 3], float).reshape(N, 3)
+for fz in FORZADOS:
+    if np.sqrt(((cs - fz) ** 2).sum(1)).min() < 24: continue
+    d = np.sqrt(((cs[:, None] - cs[None]) ** 2).sum(2)); np.fill_diagonal(d, 1e9); cs[d.min(1).argmin()] = fz
+pal = Image.new('P', (1, 1)); pal.putpalette([int(v) for v in cs.flatten()] + [0] * (768 - N * 3))
 for f, a in ims.items():
     q = np.array(Image.fromarray(a[..., :3]).quantize(palette=pal, dither=Image.NONE).convert('RGB')); out = np.dstack([q, np.where(a[..., 3] > 127, 255, 0).astype(np.uint8)])
     Image.fromarray(out).save(os.path.join(dst, f)); shutil.copy(os.path.join(src, f[:-4] + '.json'), os.path.join(dst, f[:-4] + '.json'))

@@ -236,5 +236,14 @@
   1.05,
   0.986,
   0.917
+ ],
+ "decorado": [
+  {
+   "arte": "capa_campanario_con_badajo",
+   "x": 137,
+   "y": 63,
+   "si": "badajo_colgado",
+   "base": 0
+  }
  ]
 }
