@@ -12,18 +12,18 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 160,
+   "x": 162,
    "y": 194,
    "dir": "arriba"
   },
   "retratos": {
-   "x": 302,
-   "y": 158,
+   "x": 286,
+   "y": 162,
    "dir": "izq"
   },
   "cuarto_mapas": {
-   "x": 46,
-   "y": 154,
+   "x": 50,
+   "y": 150,
    "dir": "der"
   }
  },
@@ -32,13 +32,13 @@
    "id": "taquilla",
    "nombre": "cuartel.taquilla.nombre",
    "rect": [
-    110,
-    85,
-    30,
-    55
+    86,
+    80,
+    62,
+    58
    ],
    "ir": [
-    126,
+    118,
     142
    ],
    "cursor": "usar",
@@ -99,8 +99,8 @@
    "rect": [
     180,
     25,
-    40,
-    50
+    26,
+    48
    ],
    "ir": [
     166,
@@ -119,13 +119,13 @@
    "nombre": "cuartel.literas.nombre",
    "rect": [
     165,
-    75,
-    130,
-    75
+    78,
+    68,
+    62
    ],
    "ir": [
-    230,
-    154
+    198,
+    142
    ],
    "cursor": "mirar",
    "mirar": [
@@ -139,13 +139,13 @@
    "id": "mapas",
    "nombre": "cuartel.mapas.nombre",
    "rect": [
-    28,
-    65,
-    25,
+    30,
+    66,
+    20,
     80
    ],
    "ir": [
-    46,
+    48,
     150
    ],
    "cursor": "salir",
@@ -178,14 +178,14 @@
    "id": "retratos",
    "nombre": "cuartel.retratos.nombre",
    "rect": [
-    300,
-    60,
-    20,
-    90
+    255,
+    45,
+    42,
+    115
    ],
    "ir": [
-    302,
-    158
+    284,
+    163
    ],
    "cursor": "salir",
    "mirar": [
@@ -245,7 +245,5 @@
   0.771,
   0.747
  ],
- "capas": [
-  "capa_cuartel_o0"
- ]
+ "capas": []
 }
