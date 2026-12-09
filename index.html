@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="carga/fondo.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fuentes/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#052056">
 <meta name="description" content="Aventura gráfica de fantasía: un aprendiz de cartógrafo sale de su pueblo, se sale del mapa y acaba salvando el mundo.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,24 +20,39 @@
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixelated}
-@font-face{font-family:'FdmTitulo';src:url('fuentes/luckiest-guy.woff2') format('woff2');font-display:swap}
-/* Pantalla de carga: se pinta al instante, antes de que llegue el código del juego; la quita src/main.ts al llegar al título. */
-#carga{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vmin;
-  background:radial-gradient(ellipse at 50% 45%,#0b2c74 0%,#052056 55%,#020c26 100%);color:#f3dfa8;font-family:'FdmTitulo',Georgia,serif;
-  transition:opacity .6s ease;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+@font-face{font-family:'FdmTitulo';src:url('fuentes/luckiest-guy.woff2') format('woff2');font-display:block}
+/* Pantalla de carga: se pinta al instante, antes de que llegue el código del juego, y la quita src/main.ts al llegar al título.
+   Es el propio título (misma ilustración y mismo pergamino del menú, en el mismo sitio): al terminar se funde y debajo aparece el menú.
+   Las medidas van en píxeles de la ilustración (1280×800) multiplicados por --u, que pone el script según el tamaño de la ventana. */
+#carga{position:fixed;inset:0;z-index:10;background:#000;transition:opacity .7s ease;user-select:none;-webkit-user-select:none;font-family:'FdmTitulo',Georgia,serif;--u:1px}
 #carga.fuera{opacity:0;pointer-events:none}
-#carga h1{margin:0;font-weight:normal;font-size:min(11vmin,9vw);letter-spacing:.04em;color:#f8c22e;text-transform:uppercase;line-height:1;
-  text-shadow:0 .06em 0 #b0560f,.05em .05em 0 #4a2208,-.05em .05em 0 #4a2208,.05em -.03em 0 #4a2208,-.05em -.03em 0 #4a2208,0 .14em .12em rgba(0,0,0,.55)}
-#carga svg{width:min(86vw,150vmin*1.4,1100px);max-height:58vh;height:auto;overflow:visible}
-#carga .estado{font-size:min(4.6vmin,4.2vw);text-transform:uppercase;letter-spacing:.05em;color:#f3dfa8;text-shadow:0 .08em 0 #021033;min-height:1.2em;text-align:center}
-#carga .chiste{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:min(3.2vmin,3.4vw);color:#b8c4e6;min-height:1.3em;text-align:center;transition:opacity .35s}
-#carga .falla{display:none;margin-top:1vmin;font:inherit;font-size:min(4vmin,4vw);color:#3a1d08;background:#ecd39b;border:.35vmin solid #6b3f1d;border-radius:1vmin;padding:1.2vmin 3vmin;cursor:pointer}
-#carga.error .falla{display:block}
-@keyframes fdm-late{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-@keyframes fdm-sello{0%{transform:scale(2.4) rotate(-20deg);opacity:0}70%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#carga .escena{position:absolute;left:50%;top:50%;width:calc(1280*var(--u));height:calc(800*var(--u));transform:translate(-50%,-50%);overflow:hidden}
+#carga .fondo{position:absolute;inset:0;background:#0b0b10 url('carga/fondo.webp') center/100% 100% no-repeat;opacity:0;transition:opacity .9s ease}
+#carga.visto .fondo{opacity:1}
+#carga .luz{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 35%,rgba(255,214,140,.22),rgba(255,214,140,0) 60%);mix-blend-mode:screen;animation:fdm-luz 5s ease-in-out infinite;pointer-events:none}
+@keyframes fdm-luz{0%,100%{opacity:.55}50%{opacity:1}}
+#carga .mota{position:absolute;width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd166 35%,rgba(255,209,102,0) 70%);box-shadow:0 0 calc(8*var(--u)) rgba(255,200,90,.6);opacity:0;animation:fdm-mota linear infinite}
+@keyframes fdm-mota{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:.85}100%{transform:translate(calc(40*var(--u)),calc(-220*var(--u)));opacity:0}}
+#carga .panel{position:absolute;left:calc(644*var(--u));top:calc(120*var(--u));width:calc(600*var(--u));height:calc(568*var(--u));background:url('carga/panel.webp') center/100% 100% no-repeat;
+  clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.2,.8,.2,1) .25s;filter:drop-shadow(0 calc(6*var(--u)) calc(10*var(--u)) rgba(30,15,5,.45))}
+#carga.visto .panel{clip-path:inset(0 0 0 0)}
+#carga .dentro{position:absolute;inset:0;transition:opacity .35s}
+#carga.lista .dentro .tit,#carga.lista .dentro .pc{transition:none}
+#carga h1{position:absolute;left:0;right:0;top:calc(52*var(--u));margin:0;text-align:center;font-weight:normal;font-size:calc(46*var(--u));color:#5c3216;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+#carga svg{position:absolute;left:calc(30*var(--u));top:calc(110*var(--u));width:calc(540*var(--u));height:calc(270*var(--u));overflow:visible}
+#carga .pc{position:absolute;left:0;right:0;top:calc(392*var(--u));text-align:center;font-size:calc(76*var(--u));line-height:1;letter-spacing:.03em;
+  color:#ffd24a;background:linear-gradient(#ffe25a,#f08c14);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(calc(3*var(--u)) calc(3*var(--u)) 0 rgba(40,20,8,.75));-webkit-text-stroke:calc(4*var(--u)) #3a1e0c;paint-order:stroke fill}
+#carga .sub{position:absolute;left:calc(30*var(--u));right:calc(30*var(--u));top:calc(482*var(--u));text-align:center;font-size:calc(26*var(--u));color:#7a4a22;line-height:1.1;text-transform:uppercase;transition:opacity .35s;min-height:1.1em}
+#carga .pie{position:absolute;left:0;right:0;top:calc(726*var(--u));text-align:center;font-size:calc(26*var(--u));color:#faecc8;text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:calc(2*var(--u)) calc(2*var(--u)) 0 #3a1e0c,calc(-2*var(--u)) calc(2*var(--u)) 0 #3a1e0c,calc(2*var(--u)) calc(-2*var(--u)) 0 #3a1e0c,calc(-2*var(--u)) calc(-2*var(--u)) 0 #3a1e0c,calc(3*var(--u)) calc(4*var(--u)) 0 rgba(40,20,8,.6)}
+#carga .falla{display:none;position:absolute;left:50%;top:calc(470*var(--u));transform:translateX(-50%);font:inherit;font-size:calc(34*var(--u));color:#f3dfa8;background:#8a2a10;border:calc(3*var(--u)) solid #3a1d08;border-radius:calc(10*var(--u));padding:calc(8*var(--u)) calc(26*var(--u));cursor:pointer;text-transform:uppercase}
+#carga.error .falla{display:block}#carga.error .pc,#carga.error .sub{display:none}
+@keyframes fdm-late{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes fdm-sello{0%{transform:scale(2.6) rotate(-25deg);opacity:0}65%{transform:scale(.85) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 #carga .cabeza{transform-box:fill-box;transform-origin:center;animation:fdm-late .9s ease-in-out infinite}
-#carga .x{opacity:.22;transform-box:fill-box;transform-origin:center}
-#carga.lista .x{animation:fdm-sello .45s ease-out forwards}
+#carga .x{opacity:.25;transform-box:fill-box;transform-origin:center}
+#carga.lista .x{animation:fdm-sello .5s ease-out forwards}
 /* Instrucciones de instalación (src/instala.ts) */
 .fdm-velo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:auto;padding:12px;box-sizing:border-box;background:rgba(2,10,30,.72);cursor:auto}
 .fdm-carta{max-width:min(88vw,560px);background:linear-gradient(135deg,#f1dca6,#e2c385 60%,#cfa968);color:#3a1d08;border:3px solid #5e3514;border-radius:10px;
@@ -53,63 +70,63 @@ canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixela
 </style>
 </head>
 <body>
-<div id="carga" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-  <h1>Fuera del mapa</h1>
-  <svg viewBox="0 0 320 170" aria-hidden="true">
-    <defs>
-      <linearGradient id="fdm-perg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dca6"/><stop offset=".55" stop-color="#e5c88c"/><stop offset="1" stop-color="#cfa968"/></linearGradient>
-      <radialGradient id="fdm-quemado" cx=".5" cy=".5" r=".62"><stop offset=".62" stop-color="#7a4a1c" stop-opacity="0"/><stop offset="1" stop-color="#7a4a1c" stop-opacity=".55"/></radialGradient>
-    </defs>
-    <path id="fdm-hoja" fill="url(#fdm-perg)" stroke="#5e3514" stroke-width="1.6" stroke-linejoin="round"/>
-    <path id="fdm-hoja2" fill="url(#fdm-quemado)"/>
-    <g fill="none" stroke="#7b5129" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round">
-      <!-- rosa de los vientos -->
-      <g transform="translate(54 44)"><circle r="13"/><path d="M0-18 3-3 18 0 3 3 0 18-3 3-18 0-3-3Z" fill="#7b5129" fill-opacity=".25"/><path d="M0-22v-4"/></g>
-      <!-- montañas -->
-      <path d="M150 52l8-12 8 12M162 52l7-10 7 10M186 128l7-11 7 11"/>
-      <!-- bosque -->
-      <path d="M98 132l4-8 4 8M106 134l4-8 4 8M114 131l4-8 4 8"/>
-      <!-- mar -->
-      <path d="M210 40q4-3 8 0t8 0M216 47q4-3 8 0t8 0M222 140q4-3 8 0t8 0"/>
-      <!-- pueblo de salida -->
-      <path d="M30 118v-9l7-6 7 6v9zM44 118v-6l5-4 5 4v6z" fill="#7b5129" fill-opacity=".3"/>
-    </g>
-    <g id="fdm-ruta" fill="#b3171f"></g>
-    <circle class="cabeza" id="fdm-cabeza" r="4.2" fill="#d42a2a" stroke="#5e1010" stroke-width="1"/>
-    <g transform="translate(296 58)"><g class="x"><path d="M-11-11 11 11M11-11-11 11" stroke="#3b0b0b" stroke-width="9" stroke-linecap="round"/><path d="M-11-11 11 11M11-11-11 11" stroke="#d61f26" stroke-width="5.5" stroke-linecap="round"/></g></g>
-    <path id="fdm-camino" d="M48 112C70 96 64 70 92 74S120 120 150 108 158 70 190 76 222 118 246 96 262 62 296 58" fill="none"/>
-  </svg>
-  <div class="estado">Cargando el mapa… 0 %</div>
-  <div class="chiste"></div>
-  <button class="falla" type="button">Reintentar</button>
+<div id="carga" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Fuera del mapa">
+  <div class="escena">
+    <div class="fondo"></div><div class="luz"></div>
+    <div class="panel"><div class="dentro">
+      <h1 class="tit">Cargando el mapa</h1>
+      <svg viewBox="0 0 540 270" aria-hidden="true">
+        <g fill="none" stroke="#6b4320" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(52 50)"><circle r="24"/><circle r="3" fill="#6b4320"/><path d="M0-34 6-6 34 0 6 6 0 34-6 6-34 0-6-6Z" fill="#6b4320" fill-opacity=".28"/><path d="M-4-44h8M0-48v8" stroke-width="2"/></g>
+          <path d="M196 70l18-27 18 27M224 70l15-22 15 22M246 70l11-15 11 15"/>
+          <path d="M318 244l15-22 15 22M340 244l11-15 11 15"/>
+          <path d="M120 246l9-16 9 16M136 250l9-16 9 16M152 245l9-16 9 16M168 249l9-16 9 16"/>
+          <path d="M392 40q8-6 16 0t16 0t16 0M402 54q8-6 16 0t16 0"/>
+          <path d="M22 214v-20l16-14 16 14v20zM54 214v-14l11-10 11 10v14z" fill="#6b4320" fill-opacity=".3"/>
+        </g>
+        <path id="fdm-camino" d="M66 192C104 160 84 108 142 112S184 214 250 186 266 96 330 104 384 214 430 174 446 118 494 132" fill="none" stroke="#6b4320" stroke-opacity=".38" stroke-width="5" stroke-dasharray="11 10" stroke-linecap="round"/>
+        <g id="fdm-ruta" stroke="#a11a14" stroke-width="7" stroke-linecap="round"></g>
+        <circle class="cabeza" id="fdm-cabeza" r="9" fill="#d02a20" stroke="#4a0f0a" stroke-width="2.5"/>
+        <g transform="translate(494 132)"><g class="x"><path d="M-20-20 20 20M20-20-20 20" stroke="#3b0b0b" stroke-width="16" stroke-linecap="round"/><path d="M-20-20 20 20M20-20-20 20" stroke="#d61f26" stroke-width="10" stroke-linecap="round"/></g></g>
+      </svg>
+      <div class="pc">0 %</div>
+      <div class="sub"></div>
+      <button class="falla" type="button">Reintentar</button>
+    </div></div>
+    <div class="pie"></div>
+  </div>
 </div>
 <canvas id="juego"></canvas>
 <script>
 // Pantalla de carga. Va aquí, sin módulos, para que se vea desde el primer instante.
-// El motor avisa de cada archivo que llega (src/main.ts → fdmCarga.suma); el total sale de archivos.json, que escribe la build.
+// El motor avisa de lo que va a traer (fdmCarga.previstos) y de cada archivo que llega (fdmCarga.suma); los tamaños salen de archivos.json, que escribe la build.
 (function () {
-  var raiz = document.getElementById('carga'), estado = raiz.querySelector('.estado'), chiste = raiz.querySelector('.chiste');
+  var raiz = document.getElementById('carga'), escena = raiz.querySelector('.escena'), pc = raiz.querySelector('.pc'), tit = raiz.querySelector('.tit'), pie = raiz.querySelector('.pie'), sub = raiz.querySelector('.sub');
   var idioma = 'es'; try { idioma = JSON.parse(localStorage.getItem('fdm.prefs') || '{}').idioma || 'es'; } catch (e) {}
   var T = idioma === 'en'
-    ? { cargando: 'Loading the map…', listo: 'Ready!', error: 'The map got lost on the way.', reintentar: 'Try again', titulo: 'Off the Map',
+    ? { cargando: 'Loading the map', listo: 'Ready!', error: 'The map got lost', reintentar: 'Try again', sub: 'Unrolling the parchments…',
         chistes: ['Sharpening the quill…', 'Looking for north…', 'Crossing out “here be dragons”…', 'Folding the map (badly)…', 'Rolling the dice…', 'Asking for directions…', 'Inking the borders…'] }
-    : { cargando: 'Cargando el mapa…', listo: '¡Listo!', error: 'El mapa se ha perdido por el camino.', reintentar: 'Reintentar', titulo: 'Fuera del mapa',
+    : { cargando: 'Cargando el mapa', listo: '¡Listo!', error: 'Se ha perdido el mapa', reintentar: 'Reintentar', sub: 'Desenrollando pergaminos…',
         chistes: ['Afilando la pluma…', 'Buscando el norte…', 'Tachando «aquí hay dragones»…', 'Doblando el mapa (mal)…', 'Tirando los dados…', 'Preguntando el camino…', 'Entintando las fronteras…'] };
-  document.documentElement.lang = idioma; raiz.querySelector('h1').textContent = T.titulo; raiz.querySelector('.falla').textContent = T.reintentar;
+  document.documentElement.lang = idioma; tit.textContent = T.cargando; sub.textContent = T.sub; raiz.querySelector('.falla').textContent = T.reintentar;
   raiz.querySelector('.falla').onclick = function () { location.reload(); };
 
-  // Hoja de pergamino con bordes rotos (siempre la misma: azar con semilla). El borde derecho está roto: la X queda fuera del mapa.
-  var s = 7; function az() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-  function borde(x0, y0, x1, y1, n, amp) { var p = []; for (var i = 1; i <= n; i++) { var t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, d = (az() - .5) * amp; if (x0 === x1) x += d; else y += d; p.push(x.toFixed(1) + ' ' + y.toFixed(1)); } return p; }
-  var pts = ['14 16'].concat(borde(14, 16, 262, 12, 26, 4), borde(262, 12, 270, 160, 18, 16), borde(270, 160, 12, 156, 26, 4), borde(12, 156, 14, 16, 14, 4));
-  var d = 'M' + pts.join('L') + 'Z'; document.getElementById('fdm-hoja').setAttribute('d', d); document.getElementById('fdm-hoja2').setAttribute('d', d);
+  // Escala: la ilustración entera y centrada (como el título del juego), en unidades de 1/1280 de su ancho.
+  function ajusta() { var w = Math.min(innerWidth, innerHeight * 1.6); raiz.style.setProperty('--u', (w / 1280) + 'px'); }
+  ajusta(); addEventListener('resize', ajusta);
+  // Se muestra cuando ha llegado la ilustración (o al segundo y medio, por si tarda).
+  var img = new Image(), visto = function () { raiz.classList.add('visto'); }; img.onload = visto; img.src = 'carga/fondo.webp'; setTimeout(visto, 1500);
+  // Motas de luz que suben despacio.
+  for (var m = 0; m < 30; m++) { var d = document.createElement('i'); d.className = 'mota'; var a = (m * 9301 + 49297) % 233280 / 233280, b = (m * 4513 + 1231) % 1000 / 1000;
+    d.style.left = 'calc(' + Math.round(40 + a * 1180) + '*var(--u))'; d.style.top = 'calc(' + Math.round(260 + b * 520) + '*var(--u))';
+    d.style.animationDuration = (6 + (m % 5) * 1.7) + 's'; d.style.animationDelay = (-(m * 1.3) % 9) + 's'; escena.insertBefore(d, escena.querySelector('.panel')); }
 
-  // Ruta de puntos rojos: se dibujan tantos como diga el progreso.
+  // Ruta: trazos rojos sobre el camino punteado del mapa, tantos como diga el progreso.
   var camino = document.getElementById('fdm-camino'), largo = camino.getTotalLength(), g = document.getElementById('fdm-ruta'), cabeza = document.getElementById('fdm-cabeza');
-  var puntos = [], paso = 8.5; for (var l = 0; l < largo - 12; l += paso) { var q = camino.getPointAtLength(l), c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', q.x.toFixed(1)); c.setAttribute('cy', q.y.toFixed(1)); c.setAttribute('r', '2.6'); c.style.display = 'none'; g.appendChild(c); puntos.push({ c: c, l: l }); }
+  var trazos = []; for (var l = 0; l + 11 < largo - 22; l += 21) { var p0 = camino.getPointAtLength(l), p1 = camino.getPointAtLength(l + 11), t = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    t.setAttribute('x1', p0.x.toFixed(1)); t.setAttribute('y1', p0.y.toFixed(1)); t.setAttribute('x2', p1.x.toFixed(1)); t.setAttribute('y2', p1.y.toFixed(1)); t.style.display = 'none'; g.appendChild(t); trazos.push({ t: t, l: l }); }
 
-  // Total = lo que el motor dice que va a traer (fdmCarga.previstos) más los datos; tamaños de archivos.json.
-  var total = 0, hecho = 0, visto = 0, objetivo = 0, acabado = false, tamanos = null, previstos = null;
+  var total = 0, hecho = 0, visto2 = 0, objetivo = 0, acabado = false, tamanos = null, previstos = null;
   function calcula() {
     if (!tamanos) return; var t = 0, k;
     for (k in tamanos) if (/^(datos|fuentes)\//.test(k) || (!previstos && /^arte\//.test(k))) t += tamanos[k][1];
@@ -117,28 +134,31 @@ canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixela
     total = t;
   }
   fetch('archivos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (a) { tamanos = a.f; calcula(); } }).catch(function () {});
+  var ultimo = -1, mb = function (b) { return (b / 1e6).toFixed(1).replace('.', idioma === 'en' ? '.' : ','); };
   function pinta(f) {
-    var l = largo * f; for (var i = 0; i < puntos.length; i++) puntos[i].c.style.display = puntos[i].l <= l ? '' : 'none';
-    var q = camino.getPointAtLength(Math.min(l, largo - 12)); cabeza.setAttribute('cx', q.x); cabeza.setAttribute('cy', q.y); cabeza.style.display = acabado ? 'none' : '';
-    var pc = Math.floor(f * 100); estado.textContent = acabado ? T.listo : T.cargando + ' ' + pc + ' %'; raiz.setAttribute('aria-valuenow', pc);
+    var l = largo * f; for (var i = 0; i < trazos.length; i++) trazos[i].t.style.display = trazos[i].l + 11 <= l ? '' : 'none';
+    var q = camino.getPointAtLength(Math.min(l, largo - 22)); cabeza.setAttribute('cx', q.x); cabeza.setAttribute('cy', q.y); cabeza.style.display = acabado ? 'none' : '';
+    var n = Math.floor(f * 100); if (n !== ultimo) { ultimo = n; pc.textContent = n + ' %'; raiz.setAttribute('aria-valuenow', n); if (total && !acabado) sub.textContent = mb(Math.min(hecho, total)) + ' / ' + mb(total) + ' MB'; }
   }
   function cuadro() {
     if (!acabado) objetivo = Math.min(0.99, hecho / (total || 15e6));
-    visto += (objetivo - visto) * 0.12; if (objetivo - visto < 0.002) visto = objetivo; pinta(visto);
+    visto2 += (objetivo - visto2) * 0.12; if (objetivo - visto2 < 0.002) visto2 = objetivo; pinta(visto2);
     if (!raiz.classList.contains('fuera')) requestAnimationFrame(cuadro);
   }
   requestAnimationFrame(cuadro);
-  var ch = 0; function otroChiste() { if (acabado) return; chiste.style.opacity = 0; setTimeout(function () { chiste.textContent = T.chistes[ch++ % T.chistes.length]; chiste.style.opacity = 1; }, 350); }
-  otroChiste(); var reloj = setInterval(otroChiste, 2600);
+  var ch = 0; function otroChiste() { if (acabado) return; pie.style.transition = 'opacity .35s'; pie.style.opacity = 0; setTimeout(function () { pie.textContent = T.chistes[ch++ % T.chistes.length]; pie.style.opacity = 1; }, 350); }
+  otroChiste(); var reloj = setInterval(otroChiste, 2800);
 
   window.fdmCarga = {
     previstos: function (u) { previstos = u; calcula(); },
     suma: function (u, n) { hecho += n; },
     listo: function () {
-      acabado = true; objetivo = 1; clearInterval(reloj); chiste.style.opacity = 0; raiz.classList.add('lista');
-      setTimeout(function () { raiz.classList.add('fuera'); setTimeout(function () { raiz.remove(); }, 700); }, 650);
+      acabado = true; objetivo = visto2 = 1; pinta(1); clearInterval(reloj); raiz.classList.add('lista'); tit.textContent = T.listo; sub.style.opacity = 0; pie.style.opacity = 0;
+      // la X se estampa, el contenido del pergamino se apaga y todo se funde con el título, que está debajo en el mismo sitio
+      setTimeout(function () { raiz.querySelector('.dentro').style.opacity = 0; }, 700);
+      setTimeout(function () { raiz.classList.add('fuera'); setTimeout(function () { raiz.remove(); }, 800); }, 950);
     },
-    error: function () { clearInterval(reloj); raiz.classList.add('error'); estado.textContent = T.error; chiste.textContent = ''; }
+    error: function () { clearInterval(reloj); raiz.classList.add('error'); tit.textContent = T.error; pie.textContent = ''; }
   };
 })();
 </script>
