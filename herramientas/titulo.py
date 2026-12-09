@@ -13,11 +13,14 @@ TINTA, PERG = (74, 40, 18), (233, 208, 158)
 rng = np.random.default_rng(7)
 
 # 1) fondo con el logo
-bg = Image.open(os.path.join(F, 'inicio_dia.png')).convert('RGB').resize((1280, 800), Image.LANCZOS)
-lg = Image.open(os.path.join(F, 'logo_a.png')).convert('RGB'); a = np.array(lg).astype(int)
-alfa = Image.fromarray(((np.minimum(a[..., 0], a[..., 2]) - a[..., 1] < 60) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
-logo = lg.convert('RGBA'); logo.putalpha(alfa); logo = logo.crop(alfa.getbbox()); w = 560; logo = logo.resize((w, round(logo.height * w / logo.width)), Image.LANCZOS)
-al = np.array(logo)[..., 3]; logo.putalpha(Image.fromarray(((al > 200) * 255).astype(np.uint8))); bg.paste(logo, (36, 18), logo)
+# FONDO = ilustración con el título ya pintado dentro (sin pegar logo aparte)
+FONDO = os.environ.get('FONDO') or os.path.join(F, 'titulo.png')
+bg = Image.open(FONDO if os.path.exists(FONDO) else os.path.join(F, 'inicio_dia.png')).convert('RGB').resize((1280, 800), Image.LANCZOS)
+if not os.path.exists(FONDO):
+  lg = Image.open(os.path.join(F, 'logo_a.png')).convert('RGB'); a = np.array(lg).astype(int)
+  alfa = Image.fromarray(((np.minimum(a[..., 0], a[..., 2]) - a[..., 1] < 60) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
+  logo = lg.convert('RGBA'); logo.putalpha(alfa); logo = logo.crop(alfa.getbbox()); w = 560; logo = logo.resize((w, round(logo.height * w / logo.width)), Image.LANCZOS)
+  al = np.array(logo)[..., 3]; logo.putalpha(Image.fromarray(((al > 200) * 255).astype(np.uint8))); bg.paste(logo, (36, 18), logo)
 
 # 2) pergamino del menú (se dibuja en dos trozos para cualquier alto: cuerpo de arriba y borde de abajo)
 def ruido(h, w, escalas=((2, .25), (8, .35), (32, .25), (96, .15))):
