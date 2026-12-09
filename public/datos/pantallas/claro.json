@@ -41,8 +41,8 @@
  "decorado": [
   {
    "arte": "e_estatua",
-   "x": 148,
-   "y": 79,
+   "x": 138,
+   "y": 66,
    "si": "!fulgencio_reducido",
    "base": 150
   }
@@ -52,10 +52,10 @@
    "id": "estatua",
    "nombre": "claro.estatua.nombre",
    "rect": [
-    148,
-    79,
-    30,
-    49
+    138,
+    66,
+    50,
+    62
    ],
    "ir": [
     166,
@@ -209,10 +209,10 @@
    "id": "compania",
    "nombre": "claro.compania.nombre",
    "rect": [
-    195,
+    178,
+    52,
     62,
-    35,
-    72
+    95
    ],
    "ir": [
     202,
