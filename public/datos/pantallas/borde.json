@@ -5,15 +5,15 @@
  "mascara": "mascara_borde",
  "musica": "cienaga",
  "escala": {
-  "y0": 120,
-  "e0": 0.4,
+  "y0": 130,
+  "e0": 1.4,
   "y1": 198,
-  "e1": 1.271
+  "e1": 2.0
  },
  "entradas": {
   "embarcadero": {
-   "x": 30,
-   "y": 178,
+   "x": 66,
+   "y": 176,
    "dir": "der"
   },
   "pasarelas": {

@@ -6,9 +6,9 @@
  "musica": "hondaforja",
  "escala": {
   "y0": 130,
-  "e0": 1.184,
+  "e0": 1.658,
   "y1": 198,
-  "e1": 1.716
+  "e1": 1.888
  },
  "entradas": {
   "gran_escalera": {
@@ -29,7 +29,7 @@
    ],
    "ir": [
     160,
-    162
+    174
    ],
    "cursor": "usar",
    "mirar": [
@@ -133,7 +133,7 @@
    ],
    "ir": [
     157,
-    162
+    174
    ],
    "cursor": "hablar",
    "mirar": [

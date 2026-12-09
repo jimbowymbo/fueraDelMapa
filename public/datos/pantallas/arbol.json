@@ -6,9 +6,9 @@
  "musica": "cienaga",
  "escala": {
   "y0": 137,
-  "e0": 0.583,
+  "e0": 1.4,
   "y1": 198,
-  "e1": 1.271
+  "e1": 1.8
  },
  "entradas": {
   "islote": {

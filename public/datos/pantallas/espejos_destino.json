@@ -6,9 +6,9 @@
  "musica": "ciudadela",
  "escala": {
   "y0": 160,
-  "e0": 0.792,
+  "e0": 1.03,
   "y1": 198,
-  "e1": 1.208
+  "e1": 1.329
  },
  "entradas": {
   "ascensor": {

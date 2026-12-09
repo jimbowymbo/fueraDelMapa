@@ -6,9 +6,9 @@
  "musica": "mesa",
  "escala": {
   "y0": 95,
-  "e0": 0.5,
+  "e0": 1.031,
   "y1": 198,
-  "e1": 1.562
+  "e1": 1.718
  },
  "entradas": {
   "casilla_salida": {

@@ -6,9 +6,9 @@
  "musica": "puertoluengo",
  "escala": {
   "y0": 142,
-  "e0": 0.875,
+  "e0": 1.137,
   "y1": 185,
-  "e1": 1.271
+  "e1": 1.398
  },
  "entradas": {
   "puerta_ciudad": {

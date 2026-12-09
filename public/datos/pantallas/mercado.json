@@ -6,9 +6,9 @@
  "musica": "puertoluengo",
  "escala": {
   "y0": 135,
-  "e0": 0.725,
+  "e0": 1.073,
   "y1": 198,
-  "e1": 1.625
+  "e1": 1.788
  },
  "entradas": {
   "plaza_gremio": {

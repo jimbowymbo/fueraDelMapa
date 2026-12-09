@@ -6,9 +6,9 @@
  "musica": "olvidanza",
  "escala": {
   "y0": 132,
-  "e0": 1.292,
+  "e0": 1.65,
   "y1": 198,
-  "e1": 1.667
+  "e1": 1.834
  },
  "entradas": {
   "puente_luz": {

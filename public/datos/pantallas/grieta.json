@@ -6,9 +6,9 @@
  "musica": "ciudadela",
  "escala": {
   "y0": 145,
-  "e0": 0.604,
+  "e0": 1.25,
   "y1": 198,
-  "e1": 1.146
+  "e1": 1.6
  },
  "entradas": {
   "cruce3": {
@@ -17,9 +17,9 @@
    "dir": "abajo"
   },
   "lago_negro": {
-   "x": 302,
-   "y": 194,
-   "dir": "izq"
+   "x": 196,
+   "y": 152,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -205,14 +205,14 @@
    "id": "descenso",
    "nombre": "grieta.descenso.nombre",
    "rect": [
-    285,
-    130,
-    35,
-    70
+    160,
+    112,
+    70,
+    34
    ],
    "ir": [
-    302,
-    198
+    196,
+    152
    ],
    "cursor": "salir",
    "mirar": [
@@ -235,7 +235,7 @@
      ]
     }
    ],
-   "dir": "der",
+   "dir": "arriba",
    "flecha": "abajo"
   }
  ],

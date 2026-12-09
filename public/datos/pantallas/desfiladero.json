@@ -6,9 +6,9 @@
  "musica": "peligro",
  "escala": {
   "y0": 158,
-  "e0": 0.833,
+  "e0": 1.083,
   "y1": 198,
-  "e1": 1.271
+  "e1": 1.398
  },
  "entradas": {
   "campamento": {

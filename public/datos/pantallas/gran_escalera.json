@@ -6,9 +6,9 @@
  "musica": "hondaforja",
  "escala": {
   "y0": 162,
-  "e0": 1.006,
+  "e0": 0.85,
   "y1": 198,
-  "e1": 1.271
+  "e1": 1.05
  },
  "entradas": {
   "puerta_honda": {

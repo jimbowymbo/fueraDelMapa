@@ -6,9 +6,9 @@
  "musica": "posada",
  "escala": {
   "y0": 140,
-  "e0": 1.0,
+  "e0": 1.4,
   "y1": 198,
-  "e1": 1.45
+  "e1": 1.595
  },
  "entradas": {
   "salon": {

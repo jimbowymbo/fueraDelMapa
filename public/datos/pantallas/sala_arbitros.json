@@ -6,7 +6,7 @@
  "musica": "mesa",
  "escala": {
   "y0": 140,
-  "e0": 1.7,
+  "e0": 2.07,
   "y1": 198,
   "e1": 2.3
  },
@@ -103,13 +103,13 @@
    "id": "albur",
    "nombre": "sala_arbitros.albur.nombre",
    "rect": [
-    168,
-    121,
-    24,
-    49
+    152,
+    57,
+    56,
+    113
    ],
    "ir": [
-    152,
+    142,
     170
    ],
    "cursor": "hablar",

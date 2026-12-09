@@ -6,9 +6,9 @@
  "musica": "olvidanza",
  "escala": {
   "y0": 125,
-  "e0": 0.458,
+  "e0": 1.3,
   "y1": 198,
-  "e1": 1.271
+  "e1": 1.6
  },
  "entradas": {
   "avenida": {

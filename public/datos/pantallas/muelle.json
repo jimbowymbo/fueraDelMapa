@@ -6,9 +6,9 @@
  "musica": "puertoluengo",
  "escala": {
   "y0": 138,
-  "e0": 0.894,
+  "e0": 1.162,
   "y1": 198,
-  "e1": 1.458
+  "e1": 1.604
  },
  "entradas": {
   "plaza_gremio": {
@@ -32,14 +32,14 @@
    "id": "picaro",
    "nombre": "muelle.picaro.nombre",
    "rect": [
-    215,
-    112,
-    22,
-    44
+    187,
+    106,
+    36,
+    72
    ],
    "ir": [
-    206,
-    156
+    178,
+    178
    ],
    "cursor": "hablar",
    "mirar": [
@@ -220,8 +220,8 @@
   {
    "id": "picaro",
    "arte": "pnj_picaro",
-   "x": 222,
-   "y": 156,
+   "x": 205,
+   "y": 178,
    "color": 252
   }
  ],

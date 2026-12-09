@@ -6,9 +6,9 @@
  "musica": "durmiente",
  "escala": {
   "y0": 118,
-  "e0": 0.4,
+  "e0": 1.02,
   "y1": 198,
-  "e1": 1.375
+  "e1": 1.7
  },
  "entradas": {
   "antecamara": {

@@ -5,10 +5,10 @@
  "mascara": "mascara_puente_luz",
  "musica": "olvidanza",
  "escala": {
-  "y0": 72,
-  "e0": 0.4,
+  "y0": 100,
+  "e0": 0.95,
   "y1": 198,
-  "e1": 1.271
+  "e1": 1.5
  },
  "entradas": {
   "torre_lirio": {
@@ -17,9 +17,9 @@
    "dir": "abajo"
   },
   "espejos": {
-   "x": 240,
-   "y": 78,
-   "dir": "izq"
+   "x": 160,
+   "y": 112,
+   "dir": "abajo"
   }
  },
  "puntos": [
@@ -133,8 +133,8 @@
     50
    ],
    "ir": [
-    190,
-    82
+    174,
+    90
    ],
    "cursor": "mirar",
    "mirar": [
@@ -164,8 +164,8 @@
     60
    ],
    "ir": [
-    247,
-    76
+    164,
+    108
    ],
    "cursor": "salir",
    "mirar": [

@@ -6,14 +6,14 @@
  "musica": "ciudadela",
  "escala": {
   "y0": 115,
-  "e0": 0.417,
+  "e0": 1.045,
   "y1": 198,
-  "e1": 1.583
+  "e1": 1.741
  },
  "entradas": {
   "grieta": {
-   "x": 38,
-   "y": 158,
+   "x": 66,
+   "y": 172,
    "dir": "der"
   },
   "puerta_ciudadela": {
@@ -212,8 +212,8 @@
     45
    ],
    "ir": [
-    38,
-    158
+    66,
+    172
    ],
    "cursor": "salir",
    "mirar": [

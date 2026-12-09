@@ -6,9 +6,9 @@
  "musica": "ciudadela",
  "escala": {
   "y0": 155,
-  "e0": 0.771,
+  "e0": 1.002,
   "y1": 198,
-  "e1": 1.25
+  "e1": 1.375
  },
  "entradas": {
   "puerta_ciudadela": {

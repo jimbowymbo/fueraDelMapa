@@ -6,9 +6,9 @@
  "musica": "durmiente",
  "escala": {
   "y0": 145,
-  "e0": 0.854,
+  "e0": 1.11,
   "y1": 198,
-  "e1": 1.583
+  "e1": 1.741
  },
  "entradas": {
   "espejos_destino": {
