@@ -12,9 +12,9 @@
  },
  "entradas": {
   "tronera": {
-   "x": 128,
-   "y": 152,
-   "dir": "izq"
+   "x": 62,
+   "y": 130,
+   "dir": "der"
   },
   "casilla_salida": {
    "x": 166,
@@ -86,8 +86,8 @@
     15
    ],
    "ir": [
-    98,
-    122
+    90,
+    126
    ],
    "cursor": "coger",
    "mirar": [
@@ -183,13 +183,13 @@
    "nombre": "umbral.bajar.nombre",
    "rect": [
     0,
-    120,
-    25,
+    90,
+    52,
     50
    ],
    "ir": [
-    128,
-    152
+    52,
+    126
    ],
    "cursor": "salir",
    "mirar": [
