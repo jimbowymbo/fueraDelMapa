@@ -6,14 +6,14 @@
  "musica": "cruce",
  "escala": {
   "y0": 162,
-  "e0": 0.875,
+  "e0": 1.137,
   "y1": 198,
-  "e1": 1.271
+  "e1": 1.398
  },
  "entradas": {
   "puerta_ciudad": {
-   "x": 12,
-   "y": 160,
+   "x": 60,
+   "y": 186,
    "dir": "abajo"
   },
   "embarcadero": {
@@ -22,8 +22,8 @@
    "dir": "abajo"
   },
   "mirador": {
-   "x": 44,
-   "y": 160,
+   "x": 100,
+   "y": 164,
    "dir": "abajo"
   },
   "puerta_honda": {
@@ -81,8 +81,8 @@
     50
    ],
    "ir": [
-    0,
-    160
+    50,
+    188
    ],
    "cursor": "salir",
    "mirar": [
@@ -133,8 +133,8 @@
     40
    ],
    "ir": [
-    44,
-    160
+    100,
+    164
    ],
    "cursor": "salir",
    "mirar": [

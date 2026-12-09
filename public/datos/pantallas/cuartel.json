@@ -6,15 +6,15 @@
  "musica": "ciudadela",
  "escala": {
   "y0": 140,
-  "e0": 1.057,
+  "e0": 1.374,
   "y1": 198,
-  "e1": 2.169
+  "e1": 2.2
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 12,
+   "x": 160,
    "y": 194,
-   "dir": "der"
+   "dir": "arriba"
   },
   "retratos": {
    "x": 302,
@@ -204,13 +204,13 @@
    "id": "plaza",
    "nombre": "cuartel.plaza.nombre",
    "rect": [
-    0,
-    140,
-    20,
-    58
+    110,
+    186,
+    100,
+    14
    ],
    "ir": [
-    10,
+    160,
     198
    ],
    "cursor": "salir",

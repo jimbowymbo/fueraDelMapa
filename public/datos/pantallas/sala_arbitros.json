@@ -6,7 +6,7 @@
  "musica": "mesa",
  "escala": {
   "y0": 140,
-  "e0": 1.7,
+  "e0": 2.07,
   "y1": 198,
   "e1": 2.3
  },
@@ -22,13 +22,13 @@
    "id": "tanteo",
    "nombre": "sala_arbitros.tanteo.nombre",
    "rect": [
-    245,
-    81,
-    30,
-    89
+    248,
+    121,
+    24,
+    49
    ],
    "ir": [
-    226,
+    232,
     170
    ],
    "cursor": "hablar",
@@ -103,13 +103,13 @@
    "id": "albur",
    "nombre": "sala_arbitros.albur.nombre",
    "rect": [
-    157,
-    76,
-    45,
-    94
+    152,
+    57,
+    56,
+    113
    ],
    "ir": [
-    146,
+    142,
     170
    ],
    "cursor": "hablar",

@@ -6,7 +6,7 @@
  "musica": "gremio",
  "escala": {
   "y0": 125,
-  "e0": 1.578,
+  "e0": 2.059,
   "y1": 198,
   "e1": 2.288
  },
@@ -23,9 +23,9 @@
    "nombre": "despacho.colegiado.nombre",
    "rect": [
     273,
-    67,
-    33,
-    93
+    91,
+    34,
+    69
    ],
    "ir": [
     257,
@@ -160,14 +160,14 @@
    "id": "vera",
    "nombre": "despacho.vera.nombre",
    "rect": [
-    118,
-    64,
-    23,
-    88
+    103,
+    45,
+    53,
+    107
    ],
    "ir": [
-    99,
-    152
+    166,
+    154
    ],
    "cursor": "hablar",
    "mirar": [
@@ -181,7 +181,7 @@
      "quien": "vera"
     }
    ],
-   "dir": "der",
+   "dir": "izq",
    "si": "impugnado&!licenciado"
   },
   {

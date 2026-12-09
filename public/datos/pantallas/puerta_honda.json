@@ -6,15 +6,15 @@
  "musica": "hondaforja",
  "escala": {
   "y0": 152,
-  "e0": 0.792,
+  "e0": 1.35,
   "y1": 198,
-  "e1": 1.148
+  "e1": 1.65
  },
  "entradas": {
   "cruce3": {
-   "x": 55,
-   "y": 167,
-   "dir": "abajo"
+   "x": 94,
+   "y": 160,
+   "dir": "der"
   },
   "gran_escalera": {
    "x": 185,
@@ -27,14 +27,14 @@
    "id": "portero",
    "nombre": "puerta_honda.portero.nombre",
    "rect": [
-    209,
-    128,
-    17,
-    34
+    190,
+    119,
+    30,
+    61
    ],
    "ir": [
-    203,
-    162
+    182,
+    182
    ],
    "cursor": "hablar",
    "mirar": [
@@ -167,8 +167,8 @@
     70
    ],
    "ir": [
-    55,
-    167
+    92,
+    158
    ],
    "cursor": "salir",
    "mirar": [
@@ -189,8 +189,8 @@
   {
    "id": "portero",
    "arte": "pnj_portero_puerta_honda",
-   "x": 218,
-   "y": 162,
+   "x": 205,
+   "y": 180,
    "color": 254
   }
  ],

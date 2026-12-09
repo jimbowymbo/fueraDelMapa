@@ -6,9 +6,9 @@
  "musica": "camino",
  "escala": {
   "y0": 118,
-  "e0": 0.48,
+  "e0": 1.006,
   "y1": 198,
-  "e1": 1.525
+  "e1": 1.677
  },
  "entradas": {
   "encrucijada": {

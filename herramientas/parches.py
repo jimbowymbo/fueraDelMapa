@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
 origen = sys.argv[1]
-PEDIDO = sys.argv[2:] or ['desvan:caja', 'taberna:atizador', 'taberna:vinagre', 'taberna:pan', 'taller:tintero', 'taller:mapas', 'cripta:tope', 'examenes:tiza', 'laboratorio:frasco', 'registro:tinta_oficial']
+PEDIDO = sys.argv[2:] or ['desvan:caja', 'taberna:atizador', 'taberna:vinagre', 'taberna:pan', 'taller:tintero', 'taller:mapas', 'examenes:tiza', 'laboratorio:frasco', 'registro:tinta_oficial']
 def contrario(c): return '&'.join(t[1:] if t.startswith('!') else '!' + t for t in c.split('&')) if '&' not in c else None
 for pq in PEDIDO:
     a, q = pq.split(':'); f = f'{raiz}/public/datos/pantallas/{a}.json'; p = json.load(open(f)); pt = next(x for x in p['puntos'] if x['id'] == q)

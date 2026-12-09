@@ -6,14 +6,14 @@
  "musica": "cofradia",
  "escala": {
   "y0": 122,
-  "e0": 1.083,
+  "e0": 1.516,
   "y1": 150,
-  "e1": 1.571
+  "e1": 1.728
  },
  "entradas": {
   "merceria": {
-   "x": 42,
-   "y": 127,
+   "x": 74,
+   "y": 138,
    "dir": "abajo"
   },
   "cofradia": {
@@ -251,8 +251,8 @@
     95
    ],
    "ir": [
-    42,
-    127
+    74,
+    136
    ],
    "cursor": "salir",
    "mirar": [

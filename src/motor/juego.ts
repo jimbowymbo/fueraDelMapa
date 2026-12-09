@@ -542,12 +542,12 @@ export class Juego {
     if (!this.ocupado && !this.estado.dlg) {
       arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % POR_FILA) * 18, 3 + Math.floor(i / POR_FILA) * 18); }); }
       c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2); centro();
-      if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (tres rayas)
+      if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (pergamino)
         const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu, [px, py] = B.pista;
         if (this.conFulgencio()) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.fulgencio.icono] * 16, 0, 16, 16, px + 1, py + 1);
-        else { c.rect(px + 3, py + 2, 12, 14, u.negro); c.centrado('?', px + 9, py + 4, u.amarillo); }
+        else c.copia(this.img('botones_ui'), this.man.botones_ui.indice.pista * 16, 0, 16, 16, px + 1, py + 1);
         c.copia(this.img('cursores'), this.man.cursores.indice.mirar * 16, 0, 16, 16, vx + 1, vy + 1);
-        for (const k of [0, 1, 2]) { c.rect(mx + 2, my + 3 + k * 5, 14, 3, u.negro); c.rect(mx + 3, my + 3.5 + k * 5, 12, 2, u.amarillo); }
+        c.copia(this.img('botones_ui'), this.man.botones_ui.indice.menu * 16, 0, 16, 16, mx + 1, my + 1);
       }
     }
     if (this.resaltar && this.verHasta && this.ahora > this.verHasta) { this.resaltar = false; this.verHasta = 0; }
