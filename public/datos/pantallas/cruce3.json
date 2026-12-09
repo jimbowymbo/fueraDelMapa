@@ -17,8 +17,8 @@
    "dir": "abajo"
   },
   "embarcadero": {
-   "x": 227,
-   "y": 162,
+   "x": 232,
+   "y": 172,
    "dir": "abajo"
   },
   "mirador": {
@@ -107,8 +107,8 @@
     35
    ],
    "ir": [
-    227,
-    162
+    232,
+    172
    ],
    "cursor": "salir",
    "mirar": [

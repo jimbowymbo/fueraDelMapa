@@ -12,9 +12,9 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 42,
+   "x": 290,
    "y": 166,
-   "dir": "der"
+   "dir": "izq"
   },
   "fundicion": {
    "x": 50,
@@ -157,14 +157,14 @@
    "id": "plaza",
    "nombre": "acueducto.plaza.nombre",
    "rect": [
-    0,
-    150,
-    30,
+    296,
+    140,
+    24,
     48
    ],
    "ir": [
-    38,
-    174
+    290,
+    166
    ],
    "cursor": "salir",
    "mirar": [

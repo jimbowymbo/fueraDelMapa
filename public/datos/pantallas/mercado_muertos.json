@@ -12,8 +12,8 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 12,
-   "y": 194,
+   "x": 26,
+   "y": 188,
    "dir": "der"
   },
   "ascensor": {
@@ -168,8 +168,8 @@
     48
    ],
    "ir": [
-    10,
-    198
+    26,
+    188
    ],
    "cursor": "salir",
    "mirar": [

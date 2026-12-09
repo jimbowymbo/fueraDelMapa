@@ -18,7 +18,8 @@
     "verifica:acto5": "ETAPA=4 tsx herramientas/verifica.ts",
     "test:pnj": "tsx herramientas/prueba-pnj.ts",
     "test:tactil": "tsx herramientas/prueba-tactil.ts",
-    "test:pistas": "tsx herramientas/prueba-pistas.ts"
+    "test:pistas": "tsx herramientas/prueba-pistas.ts",
+    "test:partida-tactil": "tsx herramientas/partida-tactil.ts"
   },
   "dependencies": {
     "three": "0.187.0"

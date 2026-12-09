@@ -5,8 +5,8 @@
  "mascara": "mascara_alcantarillas",
  "musica": "cofradia",
  "escala": {
-  "y0": 122,
-  "e0": 1.516,
+  "y0": 120,
+  "e0": 1.0,
   "y1": 150,
   "e1": 1.728
  },
