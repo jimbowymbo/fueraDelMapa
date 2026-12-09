@@ -37,13 +37,13 @@
    "id": "benigno",
    "nombre": "nave.benigno.nombre",
    "rect": [
-    148,
-    112,
-    24,
-    48
+    147,
+    106,
+    25,
+    54
    ],
    "ir": [
-    144,
+    141,
     160
    ],
    "cursor": "hablar",
@@ -367,7 +367,7 @@
  "actores": [
   {
    "id": "benigno",
-   "arte": "pnj_benigno",
+   "arte": "pnj_benigno_nave",
    "x": 160,
    "y": 160,
    "color": 254

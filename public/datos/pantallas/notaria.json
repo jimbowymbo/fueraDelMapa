@@ -27,10 +27,10 @@
    "id": "liche",
    "nombre": "notaria.liche.nombre",
    "rect": [
-    163,
-    92,
-    23,
-    46
+    160,
+    65,
+    30,
+    73
    ],
    "ir": [
     151,
@@ -203,7 +203,7 @@
  "actores": [
   {
    "id": "liche",
-   "arte": "pnj_liche",
+   "arte": "pnj_liche_notaria",
    "x": 175,
    "y": 138,
    "color": 254

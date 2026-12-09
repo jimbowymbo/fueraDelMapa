@@ -27,10 +27,10 @@
    "id": "esqueleto",
    "nombre": "lago_negro.esqueleto.nombre",
    "rect": [
-    196,
-    103,
-    17,
-    35
+    197,
+    101,
+    16,
+    37
    ],
    "ir": [
     191,
@@ -232,7 +232,7 @@
  "actores": [
   {
    "id": "esqueleto",
-   "arte": "pnj_esqueleto",
+   "arte": "pnj_esqueleto_lago_negro",
    "x": 205,
    "y": 138,
    "color": 252

@@ -41,9 +41,9 @@
    "id": "ramona",
    "nombre": "taberna.ramona.nombre",
    "rect": [
-    222,
+    224,
     81,
-    35,
+    32,
     71
    ],
    "ir": [
@@ -75,10 +75,10 @@
    "id": "parroquiano",
    "nombre": "taberna.parroquiano.nombre",
    "rect": [
-    287,
-    120,
-    24,
-    58
+    280,
+    110,
+    35,
+    66
    ],
    "ir": [
     269,

@@ -103,13 +103,13 @@
    "id": "vera",
    "nombre": "plaza_gremio.vera.nombre",
    "rect": [
-    195,
-    112,
-    22,
-    46
+    196,
+    110,
+    18,
+    50
    ],
    "ir": [
-    189,
+    187,
     160
    ],
    "cursor": "hablar",
@@ -344,7 +344,7 @@
  "actores": [
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_plaza_gremio",
    "x": 205,
    "y": 160,
    "color": 253,

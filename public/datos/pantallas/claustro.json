@@ -22,13 +22,13 @@
    "id": "sacristan",
    "nombre": "claustro.sacristan.nombre",
    "rect": [
-    200,
-    95,
-    24,
-    44
+    199,
+    83,
+    25,
+    57
    ],
    "ir": [
-    196,
+    192,
     140
    ],
    "cursor": "hablar",
@@ -209,7 +209,7 @@
  "actores": [
   {
    "id": "sacristan",
-   "arte": "pnj_sacristan",
+   "arte": "pnj_sacristan_claustro",
    "x": 212,
    "y": 140,
    "color": 251

@@ -32,10 +32,10 @@
    "id": "sisa",
    "nombre": "cofradia.sisa.nombre",
    "rect": [
-    150,
-    100,
-    24,
-    46
+    154,
+    104,
+    22,
+    61
    ],
    "ir": [
     144,
@@ -231,7 +231,7 @@
  "actores": [
   {
    "id": "sisa",
-   "arte": "pnj_sisa",
+   "arte": "pnj_sisa_cofradia",
    "x": 165,
    "y": 165,
    "color": 250

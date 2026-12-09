@@ -27,10 +27,10 @@
    "id": "barquero",
    "nombre": "embarcadero.barquero.nombre",
    "rect": [
-    190,
-    85,
-    25,
-    45
+    191,
+    88,
+    19,
+    40
    ],
    "ir": [
     186,
@@ -203,7 +203,7 @@
  "actores": [
   {
    "id": "barquero",
-   "arte": "pnj_barquero",
+   "arte": "pnj_barquero_embarcadero",
    "x": 200,
    "y": 128,
    "color": 252

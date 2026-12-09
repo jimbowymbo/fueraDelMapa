@@ -22,10 +22,10 @@
    "id": "bruja",
    "nombre": "choza.bruja.nombre",
    "rect": [
-    100,
-    108,
-    22,
-    46
+    98,
+    112,
+    23,
+    44
    ],
    "ir": [
     94,
@@ -161,7 +161,7 @@
  "actores": [
   {
    "id": "bruja",
-   "arte": "pnj_bruja",
+   "arte": "pnj_bruja_choza",
    "x": 110,
    "y": 156,
    "color": 252

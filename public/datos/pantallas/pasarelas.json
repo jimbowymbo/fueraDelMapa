@@ -170,10 +170,10 @@
    "id": "vera",
    "nombre": "pasarelas.vera.nombre",
    "rect": [
-    155,
-    90,
-    22,
-    46
+    153,
+    89,
+    23,
+    47
    ],
    "ir": [
     148,
@@ -388,7 +388,7 @@
  "actores": [
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_pasarelas",
    "x": 165,
    "y": 136,
    "color": 253,

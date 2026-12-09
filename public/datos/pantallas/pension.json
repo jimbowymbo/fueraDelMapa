@@ -22,13 +22,13 @@
    "id": "casera",
    "nombre": "pension.casera.nombre",
    "rect": [
-    185,
-    95,
-    26,
-    46
+    180,
+    69,
+    35,
+    81
    ],
    "ir": [
-    174,
+    169,
     150
    ],
    "cursor": "hablar",
@@ -162,7 +162,7 @@
  "actores": [
   {
    "id": "casera",
-   "arte": "pnj_casera",
+   "arte": "pnj_casera_pension",
    "x": 198,
    "y": 150,
    "color": 254

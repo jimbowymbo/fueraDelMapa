@@ -22,10 +22,10 @@
    "id": "registrador",
    "nombre": "registro.registrador.nombre",
    "rect": [
-    75,
-    100,
-    24,
-    44
+    80,
+    87,
+    30,
+    75
    ],
    "ir": [
     68,
@@ -263,7 +263,7 @@
  "actores": [
   {
    "id": "registrador",
-   "arte": "pnj_registrador",
+   "arte": "pnj_registrador_registro",
    "x": 95,
    "y": 162,
    "color": 254

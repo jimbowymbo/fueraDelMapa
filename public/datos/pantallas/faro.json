@@ -22,10 +22,10 @@
    "id": "farero",
    "nombre": "faro.farero.nombre",
    "rect": [
-    105,
-    105,
-    24,
-    46
+    103,
+    87,
+    33,
+    78
    ],
    "ir": [
     92,
@@ -169,7 +169,7 @@
  "actores": [
   {
    "id": "farero",
-   "arte": "pnj_farero",
+   "arte": "pnj_farero_faro",
    "x": 120,
    "y": 165,
    "color": 251

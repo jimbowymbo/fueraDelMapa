@@ -27,10 +27,10 @@
    "id": "lirio",
    "nombre": "torre_lirio.lirio.nombre",
    "rect": [
-    205,
-    115,
-    24,
-    46
+    204,
+    88,
+    27,
+    74
    ],
    "ir": [
     244,
@@ -157,7 +157,7 @@
  "actores": [
   {
    "id": "lirio",
-   "arte": "pnj_lirio",
+   "arte": "pnj_lirio_torre_lirio",
    "x": 218,
    "y": 162,
    "color": 251

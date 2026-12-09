@@ -22,10 +22,10 @@
    "id": "examinador",
    "nombre": "examenes.examinador.nombre",
    "rect": [
-    195,
-    95,
-    24,
-    48
+    194,
+    66,
+    36,
+    84
    ],
    "ir": [
     241,
@@ -162,7 +162,7 @@
  "actores": [
   {
    "id": "examinador",
-   "arte": "pnj_examinador",
+   "arte": "pnj_examinador_examenes",
    "x": 212,
    "y": 150,
    "color": 252

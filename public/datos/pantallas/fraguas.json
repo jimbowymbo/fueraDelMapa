@@ -29,7 +29,7 @@
    "rect": [
     204,
     118,
-    22,
+    21,
     44
    ],
    "ir": [
@@ -183,7 +183,7 @@
  "actores": [
   {
    "id": "herrera",
-   "arte": "pnj_herrera",
+   "arte": "pnj_herrera_fraguas",
    "x": 215,
    "y": 162,
    "color": 253

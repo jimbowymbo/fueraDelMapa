@@ -56,10 +56,10 @@
    "id": "vera",
    "nombre": "salon.vera.nombre",
    "rect": [
-    72,
-    95,
-    22,
-    48
+    71,
+    76,
+    21,
+    70
    ],
    "ir": [
     57,
@@ -105,10 +105,10 @@
    "id": "posadero",
    "nombre": "salon.posadero.nombre",
    "rect": [
-    248,
-    85,
-    40,
-    81
+    251,
+    88,
+    33,
+    78
    ],
    "ir": [
     240,

@@ -85,5 +85,286 @@
   "semilla": 1209,
   "espejo": false,
   "pose": "Three-quarter view facing the viewer's left. The innkeeper dries a wooden bowl with a cloth, belly forward, friendly gossiping look towards the viewer's left."
+ },
+ "aduanero_puerta_ciudad": {
+  "pnj": "aduanero",
+  "pantalla": "puerta_ciudad",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The customs officer stamps a document held on a small wooden clipboard, rubber stamp raised, officious frown."
+ },
+ "vera_plaza_gremio": {
+  "pnj": "vera",
+  "pantalla": "plaza_gremio",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She stands with both hands on her hips, weight on one leg, looking around the square with curious bright eyes."
+ },
+ "picaro_muelle": {
+  "pnj": "picaro",
+  "pantalla": "muelle",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The rogue flips a coin with his thumb, one hand in his pocket, relaxed slouch, sly grin."
+ },
+ "vendedor_mercado": {
+  "pnj": "vendedor",
+  "pantalla": "mercado",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's right. The merchant polishes a metal helmet with a rag, proud salesman grin."
+ },
+ "agente_callejon": {
+  "pnj": "agente",
+  "pantalla": "callejon",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The agent holds an open ledger in one hand and a quill in the other, leaning forward slightly, pitching a deal with a fake smile."
+ },
+ "aprendiz_septima": {
+  "pnj": "aprendiz",
+  "pantalla": "septima",
+  "semilla": 4242,
+  "espejo": true,
+  "pose": "Three-quarter view facing the viewer's left. The apprentice reads from a small open spellbook held in both hands, nervously biting the lip."
+ },
+ "vera_septima": {
+  "pnj": "vera",
+  "pantalla": "septima",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She sits on a tall simple wooden bar stool (the stool is visible, medieval wooden stool), one boot on the stool rung, holding a tin tankard on her knee, relaxed smile."
+ },
+ "lonjista_lonja": {
+  "pnj": "lonjista",
+  "pantalla": "lonja",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The merchant unrolls a long parchment map held in both hands and inspects it, eyebrows raised."
+ },
+ "farero_faro": {
+  "pnj": "farero",
+  "pantalla": "faro",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The lighthouse keeper holds a brass spyglass under one arm and strokes his beard with the other hand, weathered squint."
+ },
+ "casera_pension": {
+  "pnj": "casera",
+  "pantalla": "pension",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The landlady dangles a big iron ring of keys from one raised hand, the other fist on her hip, suspicious stare."
+ },
+ "registrador_registro": {
+  "pnj": "registrador",
+  "pantalla": "registro",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The old clerk carries a tall stack of papers in both arms, peering over the top through his spectacles."
+ },
+ "examinador_examenes": {
+  "pnj": "examinador",
+  "pantalla": "examenes",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's right. The examiner stands rigidly holding a long wooden pointer stick in both hands across his body, stern frown."
+ },
+ "colegiado_despacho": {
+  "pnj": "colegiado",
+  "pantalla": "despacho",
+  "semilla": 4242,
+  "espejo": true,
+  "pose": "Three-quarter view facing the viewer's left. The official stands with hands clasped behind his back, chest out, chin raised, pompous."
+ },
+ "vera_despacho": {
+  "pnj": "vera",
+  "pantalla": "despacho",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She rests one hand on her sword hilt and taps one boot impatiently, eyebrow raised."
+ },
+ "custodia_observatorio": {
+  "pnj": "custodia",
+  "pantalla": "observatorio",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The astronomer holds a rolled star chart under one arm and points up at the sky with the other hand, serene."
+ },
+ "profeta_atrio": {
+  "pnj": "profeta",
+  "pantalla": "atrio",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The prophet raises both arms dramatically as if preaching to a crowd, eyes wide open."
+ },
+ "benigno_nave": {
+  "pnj": "benigno",
+  "pantalla": "nave",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The priest reads from an open prayer book held in both hands, calm and kindly."
+ },
+ "sacristan_claustro": {
+  "pnj": "sacristan",
+  "pantalla": "claustro",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The sacristan sweeps the ground with an old straw broom (the broom is visible), slightly hunched."
+ },
+ "mercera_merceria": {
+  "pnj": "mercera",
+  "pantalla": "merceria",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The old seamstress holds up a needle and thread close to her eyes, squinting to thread it."
+ },
+ "sisa_cofradia": {
+  "pnj": "sisa",
+  "pantalla": "cofradia",
+  "semilla": 1209,
+  "espejo": true,
+  "pose": "Three-quarter view facing the viewer's left. She leans back with arms loosely crossed, twirling a small dagger between her fingers, sly smile."
+ },
+ "barquero_embarcadero": {
+  "pnj": "barquero",
+  "pantalla": "embarcadero",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The ferryman leans on a long wooden punting pole planted upright on the ground, both hands resting on it, gloomy."
+ },
+ "vera_mirador": {
+  "pnj": "vera",
+  "pantalla": "mirador",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She shades her eyes with one hand, looking far into the distance, the other hand on her hip."
+ },
+ "vera_pasarelas": {
+  "pnj": "vera",
+  "pantalla": "pasarelas",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She steps carefully, arms slightly out for balance, cautious focused expression."
+ },
+ "bruja_choza": {
+  "pnj": "bruja",
+  "pantalla": "choza",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The old woman is hunched, leaning on a gnarled wooden walking stick with both hands, smiling slyly."
+ },
+ "portero_puerta_honda": {
+  "pnj": "portero",
+  "pantalla": "puerta_honda",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The dwarf doorkeeper stands with arms firmly crossed, feet planted wide, blocking the way, stern."
+ },
+ "brocal_trono": {
+  "pnj": "brocal",
+  "pantalla": "trono",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The dwarf king counts gold coins in one open palm with the other hand, greedy squint."
+ },
+ "dragona_tesoro": {
+  "pnj": "dragona",
+  "pantalla": "tesoro",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The small dragon sits back on her haunches with her tail curled around her feet, holding up a gold coin in one claw to inspect it."
+ },
+ "cerrajero_cerrajeria": {
+  "pnj": "cerrajero",
+  "pantalla": "cerrajeria",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The dwarf locksmith inspects a large ornate key held up close to one eye, totally absorbed."
+ },
+ "fantasma_teatro": {
+  "pnj": "fantasma",
+  "pantalla": "teatro",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's right. The ghost strikes a dramatic theatrical pose, the back of one hand on the forehead as if reciting a tragedy."
+ },
+ "lirio_torre_lirio": {
+  "pnj": "lirio",
+  "pantalla": "torre_lirio",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's right. The elf scholar reads an open book held in one hand, the other hand raised with an index finger lifted as if lecturing."
+ },
+ "esqueleto_lago_negro": {
+  "pnj": "esqueleto",
+  "pantalla": "lago_negro",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The skeleton ferryman leans on a long wooden oar planted upright on the ground, both bony hands on top of it."
+ },
+ "liche_notaria": {
+  "pnj": "liche",
+  "pantalla": "notaria",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The lich holds up an unrolled scroll in one hand and points at it with a bony finger of the other hand, smug."
+ },
+ "orsolo_cuarto_mapas": {
+  "pnj": "orsolo",
+  "pantalla": "cuarto_mapas",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The old man leans on his wooden crutch with one hand and holds a rolled map in the other hand, thoughtful."
+ },
+ "vera_calabozos": {
+  "pnj": "vera",
+  "pantalla": "calabozos",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed, annoyed, looking sideways with a frown."
+ },
+ "norma_pasillo_reglas": {
+  "pnj": "norma",
+  "pantalla": "pasillo_reglas",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She holds a thick rulebook against her chest with one arm and raises the other index finger, strict."
+ },
+ "albur_sala_arbitros": {
+  "pnj": "albur",
+  "pantalla": "sala_arbitros",
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The referee tosses a die up from one hand, belly out, cheeky grin.",
+  "escala": 0.92
+ },
+ "tanteo_sala_arbitros": {
+  "pnj": "tanteo",
+  "pantalla": "sala_arbitros",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The referee holds a coffee cup in one hand and a clipboard in the other, tired and grumpy."
+ },
+ "orsolo_balcon_mundo": {
+  "pnj": "orsolo",
+  "pantalla": "balcon_mundo",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The old man leans with both hands on top of his wooden crutch, gazing into the distance with a nostalgic smile."
+ },
+ "vera_balcon_mundo": {
+  "pnj": "vera",
+  "pantalla": "balcon_mundo",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's right. She has one hand on her chest, gazing into the distance, moved, with a soft smile."
+ },
+ "herrera_fraguas": {
+  "pnj": "herrera",
+  "pantalla": "fraguas",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view turned towards the viewer's left, as if looking at an anvil to her left. She rests a heavy blacksmith hammer on her shoulder with one hand, the other hand on her hip, weight on one leg, relaxed confident stance."
  }
 }

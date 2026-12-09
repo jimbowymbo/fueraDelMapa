@@ -32,13 +32,13 @@
    "id": "picaro",
    "nombre": "muelle.picaro.nombre",
    "rect": [
-    215,
-    112,
-    22,
-    44
+    210,
+    105,
+    23,
+    51
    ],
    "ir": [
-    206,
+    204,
     156
    ],
    "cursor": "hablar",
@@ -219,7 +219,7 @@
  "actores": [
   {
    "id": "picaro",
-   "arte": "pnj_picaro",
+   "arte": "pnj_picaro_muelle",
    "x": 222,
    "y": 156,
    "color": 252

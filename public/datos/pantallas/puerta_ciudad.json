@@ -32,13 +32,13 @@
    "id": "aduanero",
    "nombre": "puerta_ciudad.aduanero.nombre",
    "rect": [
-    184,
-    101,
-    22,
-    45
+    185,
+    94,
+    20,
+    52
    ],
    "ir": [
-    179,
+    176,
     146
    ],
    "cursor": "hablar",
@@ -266,7 +266,7 @@
  "actores": [
   {
    "id": "aduanero",
-   "arte": "pnj_aduanero",
+   "arte": "pnj_aduanero_puerta_ciudad",
    "x": 195,
    "y": 146,
    "color": 251

@@ -27,10 +27,10 @@
    "id": "ascua",
    "nombre": "tesoro.ascua.nombre",
    "rect": [
-    89,
     90,
-    22,
-    44
+    92,
+    20,
+    42
    ],
    "ir": [
     82,
@@ -216,7 +216,7 @@
  "actores": [
   {
    "id": "ascua",
-   "arte": "pnj_dragona",
+   "arte": "pnj_dragona_tesoro",
    "x": 100,
    "y": 134,
    "color": 254

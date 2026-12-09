@@ -22,13 +22,13 @@
    "id": "lonjista",
    "nombre": "lonja.lonjista.nombre",
    "rect": [
-    234,
-    79,
-    41,
-    83
+    237,
+    80,
+    36,
+    82
    ],
    "ir": [
-    226,
+    227,
     162
    ],
    "cursor": "hablar",
@@ -148,7 +148,7 @@
  "actores": [
   {
    "id": "lonjista",
-   "arte": "pnj_lonjista",
+   "arte": "pnj_lonjista_lonja",
    "x": 255,
    "y": 162,
    "color": 254

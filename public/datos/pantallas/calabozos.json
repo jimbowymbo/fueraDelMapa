@@ -22,9 +22,9 @@
    "id": "vera",
    "nombre": "calabozos.vera.nombre",
    "rect": [
-    149,
+    152,
     104,
-    22,
+    16,
     44
    ],
    "ir": [
@@ -183,7 +183,7 @@
  "actores": [
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_calabozos",
    "x": 160,
    "y": 148,
    "color": 253,

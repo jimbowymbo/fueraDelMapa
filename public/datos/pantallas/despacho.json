@@ -23,9 +23,9 @@
    "nombre": "despacho.colegiado.nombre",
    "rect": [
     273,
-    91,
-    34,
-    69
+    67,
+    33,
+    93
    ],
    "ir": [
     257,
@@ -160,10 +160,10 @@
    "id": "vera",
    "nombre": "despacho.vera.nombre",
    "rect": [
-    120,
-    105,
-    22,
-    46
+    118,
+    64,
+    23,
+    88
    ],
    "ir": [
     99,
@@ -256,14 +256,14 @@
  "actores": [
   {
    "id": "colegiado",
-   "arte": "pnj_colegiado",
+   "arte": "pnj_colegiado_despacho",
    "x": 290,
    "y": 160,
    "color": 250
   },
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_despacho",
    "x": 130,
    "y": 152,
    "color": 253,

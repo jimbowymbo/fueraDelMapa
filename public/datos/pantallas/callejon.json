@@ -27,10 +27,10 @@
    "id": "agente",
    "nombre": "callejon.agente.nombre",
    "rect": [
-    170,
+    167,
     98,
-    22,
-    46
+    25,
+    50
    ],
    "ir": [
     162,
@@ -168,7 +168,7 @@
  "actores": [
   {
    "id": "agente",
-   "arte": "pnj_agente",
+   "arte": "pnj_agente_callejon",
    "x": 180,
    "y": 148,
    "color": 251

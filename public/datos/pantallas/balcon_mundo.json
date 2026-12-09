@@ -27,10 +27,10 @@
    "id": "orsolo",
    "nombre": "balcon_mundo.orsolo.nombre",
    "rect": [
-    118,
-    113,
-    23,
-    47
+    114,
+    85,
+    31,
+    75
    ],
    "ir": [
     103,
@@ -53,10 +53,10 @@
    "id": "vera",
    "nombre": "balcon_mundo.vera.nombre",
    "rect": [
-    188,
-    112,
-    23,
-    46
+    190,
+    84,
+    20,
+    74
    ],
    "ir": [
     226,
@@ -165,14 +165,14 @@
  "actores": [
   {
    "id": "orsolo",
-   "arte": "pnj_orsolo",
+   "arte": "pnj_orsolo_balcon_mundo",
    "x": 130,
    "y": 160,
    "color": 250
   },
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_balcon_mundo",
    "x": 200,
    "y": 158,
    "color": 253

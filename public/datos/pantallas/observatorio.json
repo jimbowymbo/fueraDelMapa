@@ -22,13 +22,13 @@
    "id": "custodia",
    "nombre": "observatorio.custodia.nombre",
    "rect": [
-    248,
-    112,
-    24,
-    46
+    242,
+    100,
+    26,
+    70
    ],
    "ir": [
-    233,
+    231,
     170
    ],
    "cursor": "hablar",
@@ -200,7 +200,7 @@
  "actores": [
   {
    "id": "custodia",
-   "arte": "pnj_custodia",
+   "arte": "pnj_custodia_observatorio",
    "x": 255,
    "y": 170,
    "color": 253

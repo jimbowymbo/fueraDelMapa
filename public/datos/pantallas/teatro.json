@@ -123,7 +123,7 @@
  "actores": [
   {
    "id": "fantasma",
-   "arte": "pnj_fantasma",
+   "arte": "pnj_fantasma_teatro",
    "x": 230,
    "y": 134,
    "color": 251

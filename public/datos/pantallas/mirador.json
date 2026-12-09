@@ -22,9 +22,9 @@
    "id": "vera",
    "nombre": "mirador.vera.nombre",
    "rect": [
-    150,
+    151,
     120,
-    22,
+    18,
     46
    ],
    "ir": [
@@ -201,7 +201,7 @@
  "actores": [
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_mirador",
    "x": 160,
    "y": 166,
    "color": 253,

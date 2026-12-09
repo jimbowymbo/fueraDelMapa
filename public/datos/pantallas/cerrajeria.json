@@ -22,10 +22,10 @@
    "id": "cerrajero",
    "nombre": "cerrajeria.cerrajero.nombre",
    "rect": [
-    140,
-    112,
-    24,
-    42
+    139,
+    122,
+    22,
+    48
    ],
    "ir": [
     129,
@@ -174,7 +174,7 @@
  "actores": [
   {
    "id": "cerrajero",
-   "arte": "pnj_cerrajero",
+   "arte": "pnj_cerrajero_cerrajeria",
    "x": 150,
    "y": 170,
    "color": 252

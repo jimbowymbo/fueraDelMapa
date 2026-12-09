@@ -32,10 +32,10 @@
    "id": "norma",
    "nombre": "pasillo_reglas.norma.nombre",
    "rect": [
-    213,
-    120,
-    24,
-    48
+    214,
+    108,
+    21,
+    60
    ],
    "ir": [
     204,
@@ -194,7 +194,7 @@
  "actores": [
   {
    "id": "norma",
-   "arte": "pnj_norma",
+   "arte": "pnj_norma_pasillo_reglas",
    "x": 225,
    "y": 168,
    "color": 253

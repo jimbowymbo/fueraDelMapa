@@ -27,13 +27,13 @@
    "id": "profeta",
    "nombre": "atrio.profeta.nombre",
    "rect": [
-    95,
-    105,
-    24,
-    46
+    98,
+    107,
+    23,
+    53
    ],
    "ir": [
-    94,
+    91,
     160
    ],
    "cursor": "hablar",
@@ -199,7 +199,7 @@
  "actores": [
   {
    "id": "profeta",
-   "arte": "pnj_profeta",
+   "arte": "pnj_profeta_atrio",
    "x": 110,
    "y": 160,
    "color": 252

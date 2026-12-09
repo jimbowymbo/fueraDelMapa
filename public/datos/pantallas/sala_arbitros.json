@@ -22,13 +22,13 @@
    "id": "tanteo",
    "nombre": "sala_arbitros.tanteo.nombre",
    "rect": [
-    248,
-    121,
-    24,
-    49
+    245,
+    81,
+    30,
+    89
    ],
    "ir": [
-    232,
+    226,
     170
    ],
    "cursor": "hablar",
@@ -103,13 +103,13 @@
    "id": "albur",
    "nombre": "sala_arbitros.albur.nombre",
    "rect": [
-    168,
-    121,
-    24,
-    49
+    157,
+    76,
+    45,
+    94
    ],
    "ir": [
-    152,
+    146,
     170
    ],
    "cursor": "hablar",
@@ -197,7 +197,7 @@
  "actores": [
   {
    "id": "albur",
-   "arte": "pnj_albur",
+   "arte": "pnj_albur_sala_arbitros",
    "x": 180,
    "y": 170,
    "color": 252,
@@ -205,7 +205,7 @@
   },
   {
    "id": "tanteo",
-   "arte": "pnj_tanteo",
+   "arte": "pnj_tanteo_sala_arbitros",
    "x": 260,
    "y": 170,
    "color": 251,

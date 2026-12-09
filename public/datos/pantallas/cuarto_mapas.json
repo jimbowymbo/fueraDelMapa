@@ -22,10 +22,10 @@
    "id": "orsolo",
    "nombre": "cuarto_mapas.orsolo.nombre",
    "rect": [
-    102,
-    118,
-    26,
-    52
+    100,
+    87,
+    29,
+    83
    ],
    "ir": [
     85,
@@ -129,7 +129,7 @@
  "actores": [
   {
    "id": "orsolo",
-   "arte": "pnj_orsolo",
+   "arte": "pnj_orsolo_cuarto_mapas",
    "x": 115,
    "y": 170,
    "color": 250

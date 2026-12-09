@@ -22,10 +22,10 @@
    "id": "aprendiz",
    "nombre": "septima.aprendiz.nombre",
    "rect": [
-    118,
-    95,
-    22,
-    44
+    111,
+    70,
+    27,
+    72
    ],
    "ir": [
     100,
@@ -86,10 +86,10 @@
    "id": "vera",
    "nombre": "septima.vera.nombre",
    "rect": [
-    218,
-    115,
-    22,
-    46
+    205,
+    84,
+    40,
+    81
    ],
    "ir": [
     197,
@@ -249,14 +249,14 @@
  "actores": [
   {
    "id": "aprendiz",
-   "arte": "pnj_aprendiz",
+   "arte": "pnj_aprendiz_septima",
    "x": 125,
    "y": 142,
    "color": 252
   },
   {
    "id": "vera",
-   "arte": "pnj_vera",
+   "arte": "pnj_vera_septima",
    "x": 225,
    "y": 165,
    "color": 253

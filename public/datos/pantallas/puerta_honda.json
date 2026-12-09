@@ -27,10 +27,10 @@
    "id": "portero",
    "nombre": "puerta_honda.portero.nombre",
    "rect": [
-    205,
-    112,
-    22,
-    44
+    209,
+    128,
+    17,
+    34
    ],
    "ir": [
     203,
@@ -188,7 +188,7 @@
  "actores": [
   {
    "id": "portero",
-   "arte": "pnj_portero",
+   "arte": "pnj_portero_puerta_honda",
    "x": 218,
    "y": 162,
    "color": 254
