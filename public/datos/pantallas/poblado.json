@@ -105,10 +105,10 @@
    "id": "coro",
    "nombre": "poblado.coro.nombre",
    "rect": [
-    40,
-    118,
-    45,
-    38
+    30,
+    110,
+    75,
+    40
    ],
    "ir": [
     101,
