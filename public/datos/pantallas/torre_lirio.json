@@ -12,14 +12,14 @@
  },
  "entradas": {
   "biblio_rota": {
-   "x": 65,
-   "y": 190,
-   "dir": "abajo"
+   "x": 82,
+   "y": 186,
+   "dir": "der"
   },
   "puente_luz": {
    "x": 258,
-   "y": 145,
-   "dir": "abajo"
+   "y": 174,
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -27,14 +27,14 @@
    "id": "lirio",
    "nombre": "torre_lirio.lirio.nombre",
    "rect": [
-    201,
-    69,
-    34,
-    93
+    176,
+    74,
+    47,
+    94
    ],
    "ir": [
-    200,
-    168
+    166,
+    170
    ],
    "cursor": "hablar",
    "mirar": [
@@ -79,8 +79,8 @@
     80
    ],
    "ir": [
-    202,
-    138
+    130,
+    146
    ],
    "cursor": "mirar",
    "mirar": [
@@ -94,14 +94,14 @@
    "id": "puente",
    "nombre": "torre_lirio.puente.nombre",
    "rect": [
-    250,
-    20,
-    60,
-    100
+    232,
+    10,
+    72,
+    125
    ],
    "ir": [
-    258,
-    145
+    260,
+    170
    ],
    "cursor": "salir",
    "mirar": [
@@ -137,7 +137,7 @@
     150
    ],
    "ir": [
-    65,
+    66,
     190
    ],
    "cursor": "salir",
@@ -158,15 +158,15 @@
   {
    "id": "lirio",
    "arte": "pnj_lirio_torre_lirio",
-   "x": 218,
-   "y": 162,
+   "x": 200,
+   "y": 168,
    "color": 251
   }
  ],
  "luz": [
-  1.0,
-  0.898,
-  0.824
+  1.05,
+  0.998,
+  0.925
  ],
  "capas": [
   "capa_torre_lirio_x_mesa"
