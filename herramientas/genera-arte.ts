@@ -89,6 +89,7 @@ const provisionales: string[] = [];
 for (const f of readdirSync(manual).filter((n) => n.startsWith('capa_') && n.endsWith('.json'))) { const id = f.slice(0, -5), m = JSON.parse(readFileSync(join(manual, f), 'utf8')); const png = PNG.sync.read(readFileSync(join(manual, id + '.png'))); guarda(id, new Lienzo(Math.ceil(png.width / 4), Math.ceil(png.height / 4)), m); } // capas delanteras de muebles (herramientas/capas.py)
 for (const f of ['heroico', 'rebelde', 'tercera', 'comico']) if (existsSync(join(manual, `fondo_final_${f}.png`))) guarda(`fondo_final_${f}`, new Lienzo(320, 200)); // ilustraciones de los finales
 for (let i = 1; existsSync(join(manual, `fondo_intro_${i}.png`)); i++) guarda(`fondo_intro_${i}`, new Lienzo(320, 200)); // intro cinemática (herramientas/intro: FLUX)
+for (const f of readdirSync(manual).filter((n) => /^fondo_.*_en\.png$/.test(n))) guarda(f.slice(0, -4), new Lienzo(320, 200)); // fondos con los rótulos en inglés (herramientas/rotulos.py)
 if (existsSync(join(manual, 'fondo_inicio.png'))) guarda('fondo_inicio', new Lienzo(320, 200)); // pantalla de título (ilustración con el logo ya compuesto)
 if (existsSync(join(manual, 'titulo_ui.json'))) { const m = JSON.parse(readFileSync(join(manual, 'titulo_ui.json'), 'utf8')); guarda('titulo_ui', new Lienzo(m.w / 4, m.h / 4), { indice: m.indice, tinta: m.tinta, oro: m.oro }); } // menú del título (herramientas/titulo.py)
 { const dd = join(raiz, 'public', 'datos'), objetos = JSON.parse(readFileSync(join(dd, 'objetos.json'), 'utf8'));

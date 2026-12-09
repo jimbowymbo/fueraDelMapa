@@ -9,6 +9,7 @@ import { Audio, type DatosAudio } from './audio';
 import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
 
+import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
 interface Actor { an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
@@ -27,6 +28,8 @@ export class Juego {
   private hablantes: Record<string, number> = {}; private ui: Record<string, number> = {};
   idioma = 'es'; estado!: Estado; private vista = { inv: [] as string[], vars: {} as Record<string, boolean> };
   modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' = 'carga'; ocupado = false; rapido = false;
+  /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
+  sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
   private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
@@ -43,9 +46,10 @@ export class Juego {
     const idx: Record<string, [number, number, number]> | null = await fetch('paq.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const paq = new Map<number, Promise<Uint8Array>>();
     const trae = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
-    const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u)));
+    const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u))); this.json = json;
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
     this.datosFx = await json('datos/efectos.json').catch(() => ({}));
+    this.pistasPropias = await json('datos/pistas.json').catch(() => ({}));
     this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui;
     this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
     await Promise.all([
@@ -82,8 +86,9 @@ export class Juego {
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara));
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; s.pon(x, y, orden); this.escena.push(s); return s; };
-    this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(p.fondo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
-    for (const c of p.capas ?? []) { const m = this.man[c]; pon(c, m.x, m.y, m.base); }
+    const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
+    this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
+    for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) { const ac = this.creaActor(a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
@@ -110,12 +115,26 @@ export class Juego {
   /** Caja visible de un personaje en pantalla (lógicos): x0, y0 (cabeza), x1, y1 (pies). */
   private cajaActor(a: Actor): [number, number, number, number] {
     const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y));
-    const w = (a.pintado ? a.sp.fw * 0.55 : 24) * e, h = (a.pintado ? a.sp.fh * 0.92 : 46) * e; return [a.x - w / 2, a.y - h, a.x + w / 2, a.y];
+    if (a.pintado) { const m = this.marco(a), fw = a.sp.fw * e, fh = a.sp.fh * e, mw = Math.max(Math.abs(m.l - 0.5), Math.abs(m.r - 0.5)) * fw; return [a.x - mw, a.y - fh * (1 - m.t), a.x + mw, a.y]; }
+    const w = 24 * e, h = 46 * e; return [a.x - w / 2, a.y - h, a.x + w / 2, a.y];
+  }
+  /** Márgenes transparentes de la figura en reposo (fracciones de la celda): arriba, izquierda y derecha. Así la caja es la del dibujo y no la de la celda. */
+  private marcos = new Map<string, { t: number; l: number; r: number }>();
+  private marco(a: Actor) {
+    const arte = a === this.elio ? 'elio' : this.pantalla.actores?.find((x) => x.id === a.id)?.arte ?? ''; let m = this.marcos.get(arte); if (m) return m;
+    m = { t: 0.08, l: 0.22, r: 0.78 }; const img = this.imgs.get(arte), man = this.man[arte];
+    if (img && man) {
+      const an = man.anims ?? {}, q = an.quieto ?? an.quieto_abajo ?? Object.values(an)[0] ?? { col: 0, fila: 0 }, cw = man.fw * K, ch = man.fh * K, x0 = (q.col ?? 0) * cw, y0 = (q.fila ?? 0) * ch;
+      let t = ch, l = cw, r = 0;
+      for (let y = 0; y < ch; y += 2) for (let x = 0; x < cw; x += 2) if (img.d[(y0 + y) * img.w + x0 + x] > 0) { if (y < t) t = y; if (x < l) l = x; if (x > r) r = x; }
+      if (r > l) m = { t: t / ch, l: l / cw, r: r / cw };
+    }
+    this.marcos.set(arte, m); return m;
   }
   /** Dónde va el texto de un diálogo: encima de la cabeza de quien habla, sin tapar la cara de nadie; si no cabe encima, al lado libre. */
-  private sitioTexto(ac: Actor | undefined, an: number, alto: number): [number, number] {
-    const m = this.r.margen, x0 = 4 + m.x + an / 2, x1 = ANCHO - 4 - m.x - an / 2, ymin = 24 + m.y, ymax = ALTO - 14 - m.y - alto;
-    if (!ac) return [160, Math.max(ymin, 40 - alto)];
+  private sitioTexto(ac: Actor | undefined, an: number, alto: number): [number, number, boolean] {
+    const m = this.r.margen, x0 = 4 + m.x + an / 2, x1 = ANCHO - 4 - m.x - an / 2, ymin = 4 + m.y, ymax = ALTO - 14 - m.y - alto;
+    if (!ac) return [160, Math.max(ymin, 40 - alto), false];
     const caja = this.cajaActor(ac), cabezas = [...this.actores.values()].filter((o) => o.sp.malla.visible).map((o) => { const c = this.cajaActor(o); return [c[0], c[1] - 2, c[2], c[1] + (c[3] - c[1]) * 0.3] as const; });
     const tapa = (x: number, y: number) => cabezas.some((c) => x - an / 2 < c[2] && x + an / 2 > c[0] && y < c[3] && y + alto > c[1]);
     const lim = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -125,7 +144,12 @@ export class Juego {
     for (let y = yArriba - 11; y >= ymin; y -= 11) cands.push([lim(ac.x, x0, x1), y]);
     const ancho = caja[2] - caja[0], yLado = lim(caja[1], ymin, ymax);
     cands.push([lim(caja[0] - 4 - an / 2, x0, x1), yLado], [lim(caja[2] + 4 + an / 2, x0, x1), yLado], [lim(ac.x - ancho - an / 2, x0, x1), yLado + 22]);
-    return cands.find(([x, y]) => !tapa(x, y)) ?? cands[0];
+    let ok = cands.find(([x, y]) => !tapa(x, y));
+    if (!ok) { // escena llena (cabezas casi en el techo): el sitio libre más cercano a la cabeza de quien habla, también por debajo de los personajes
+      let mejor = Infinity; const cx = ac.x, cy = caja[1];
+      for (let y = ymin; y <= ymax; y += 4) for (let x = x0; x <= x1; x += 6) if (!tapa(x, y)) { const d = Math.hypot(x - cx, (y + alto / 2 - cy) * 1.5); if (d < mejor) { mejor = d; ok = [x, y]; } }
+    }
+    return ok ? [ok[0], ok[1], false] : [cands[0][0], cands[0][1], true];
   }
   private async di(quien: string, clave: string) {
     const ac = this.actores.get(quien), t = this.T(clave), lineas = this.capa.parte(t, 190);
@@ -133,6 +157,7 @@ export class Juego {
     const pos = this.sitioTexto(ac, an, alto);
     this.bocadillo = { lineas, x: pos[0], y: pos[1], color: this.hablantes[quien] ?? this.ui.blanco };
     if (ac) ac.hablando = true;
+    if (this.sonda) await this.sonda('decir', { quien, clave, texto: t, caja: [pos[0] - an / 2, pos[1], an, alto], tapa: pos[2], caras: [...this.actores.values()].filter((o) => o.sp.malla.visible).map((o) => ({ id: o.id, caja: this.cajaActor(o) })) });
     await this.espera(Math.max(1400, t.length * 65));
     if (ac) ac.hablando = false; this.bocadillo = null;
   }
@@ -141,7 +166,7 @@ export class Juego {
       if (e.t === 'decir') await this.di(e.quien, e.clave);
       else if (e.t === 'inv') this.vista.inv = e.inv;
       else if (e.t === 'refrescar') { this.vista.vars = e.vars; this.refresca(); }
-      else if (e.t === 'ir') { await this.funde(0); this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); }
+      else if (e.t === 'ir') { await this.funde(0); this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim') { const el = this.elio, an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = 'coger'; el.t = 0; await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
@@ -200,22 +225,115 @@ export class Juego {
   private andar(x: number, y: number, instantaneo = false): Promise<boolean> {
     this.finRuta?.(false); this.finRuta = null;
     const destino = this.cam.cercano(x, y);
+    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { id: o.id, x: o.x, y: o.y, rx: 11 * e, ry: 4 * e }; });
+    const ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
+    if (this.sonda) this.sonda('ruta', { desde: [this.elio.x, this.elio.y], pedido: [x, y], destino, ruta, ...this.cam.revisa([this.elio.x, this.elio.y], ruta) });
     if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
-    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { x: o.x, y: o.y, rx: 11 * e, ry: 4 * e }; });
-    this.ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
+    this.ruta = ruta;
     if (!this.ruta.length) return Promise.resolve(Math.hypot(this.elio.x - destino[0], this.elio.y - destino[1]) < 6);
     return new Promise((res) => (this.finRuta = res));
   }
   /** Camina hasta un punto activo y actúa sobre él. */
   private async sobrePunto(p: Punto, a: Accion, instantaneo = false) {
     const ficha = ++this.ficha;
-    if (!(await this.andar(p.ir[0], p.ir[1], instantaneo)) || ficha !== this.ficha) return;
+    if (!(await this.andar(p.ir[0], p.ir[1], instantaneo)) || ficha !== this.ficha) { this.sonda?.('no_llega', { punto: p.id, ir: p.ir }); return; }
     const pnj = this.actores.get(p.id);
     if (pnj && pnj !== this.elio && pnj.sp.malla.visible && Math.abs(pnj.x - this.elio.x) > 2) this.elio.dir = pnj.x > this.elio.x ? 'der' : 'izq'; // a quien le habla, se le mira
     else if (p.dir) this.elio.dir = p.dir;
     else { const dx = p.rect[0] + p.rect[2] / 2 - this.elio.x, dy = p.rect[1] + p.rect[3] - this.elio.y; this.elio.dir = Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 0.6 ? (dx > 0 ? 'der' : 'izq') : dy < 0 ? 'arriba' : 'abajo'; } // mira hacia lo que toca
     await this.ejecuta(a);
   }
+  /** Para el recorrido de revisión: dónde está cada personaje, su caja en pantalla y si pisa suelo. */
+  foto() {
+    const act = [...this.actores.values()].filter((o) => o.sp.malla.visible).map((o) => ({ id: o.id, arte: this.actorArte(o), x: o.x, y: o.y, dir: o.dir, caja: this.cajaActor(o), pisa: this.cam.pisable(o.x, o.y), fijo: o.fijo }));
+    return { pantalla: this.pantalla.id, escala: this.pantalla.escala, act, puntos: this.puntos().map((p) => ({ id: p.id, rect: p.rect, ir: p.ir, cursor: p.cursor, flecha: p.cursor === 'salir' ? flechaSalida(p) : null, pisa: this.cam.pisable(p.ir[0], p.ir[1]) })) };
+  }
+  private actorArte(o: Actor) { return this.pantalla.actores?.find((a) => a.id === o.id)?.arte ?? (o === this.elio ? 'elio' : ''); }
+  // ------------------------------------------------------------ menú de depuración (oculto)
+  /** Estados de la partida resuelta: el de la llegada a cada pantalla (primera vez) y el de antes de cada paso. */
+  private sol: { pasos: Accion[]; antes: { estado: Estado; desde: string | null }[]; llegada: Record<string, number> } | null = null;
+  private async preparaSolucion() {
+    if (this.sol) return this.sol;
+    const pasos = (await this.json('datos/solucion.json')) as Accion[];
+    let e = estadoInicial(this.datos), desde: string | null = null; const antes: { estado: Estado; desde: string | null }[] = [], llegada: Record<string, number> = { [e.pantalla]: 0 };
+    for (let i = 0; i < pasos.length; i++) {
+      antes.push({ estado: e, desde });
+      const r = aplicar(this.datos, e, pasos[i]); for (const ev of r.eventos) if (ev.t === 'ir') desde = ev.desde;
+      if (r.estado.pantalla !== e.pantalla && !(r.estado.pantalla in llegada)) llegada[r.estado.pantalla] = i + 1;
+      e = r.estado;
+    }
+    antes.push({ estado: e, desde });
+    return (this.sol = { pasos, antes, llegada });
+  }
+  private json: (u: string) => Promise<any> = async () => null;
+  /** Salta a un paso de la partida resuelta (estado y bolsa exactos de ese momento), o a una pantalla que la solución no visita, desde una vecina. */
+  async saltaA(paso: number, pantalla?: string) {
+    const s = await this.preparaSolucion(); paso = Math.max(0, Math.min(s.pasos.length, paso));
+    let { estado, desde } = s.antes[paso];
+    if (pantalla && pantalla !== estado.pantalla) { desde = estado.pantalla; estado = { ...estado, pantalla }; }
+    this.ficha++; this.estado = { ...estado, dlg: null }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null; this.cartel = null;
+    this.montaPantalla(this.estado.pantalla, desde && this.datos.pantallas[this.estado.pantalla].entradas[desde] ? desde : null); this.sincronizaVista();
+  }
+  /** Panel HTML (sirve con ratón y con el dedo): pantallas en el orden de la partida y salto a un paso concreto. Se abre con Ctrl+Mayús+D o con cinco toques seguidos en la esquina de arriba a la izquierda. */
+  private async panelDepura() {
+    if (document.getElementById('depura')) return;
+    const s = await this.preparaSolucion(), es = (k: string) => this.T(k);
+    const visitadas = Object.entries(s.llegada).sort((a, b) => a[1] - b[1]);
+    const resto = Object.keys(this.datos.pantallas).filter((id) => !(id in s.llegada)).map((id) => {
+      const busca = `"ir":"${id}"`; let paso = -1;
+      for (let i = s.antes.length - 1; i >= 0 && paso < 0; i--) { const p = this.datos.pantallas[s.antes[i].estado.pantalla]; if (JSON.stringify(p.puntos).includes(busca)) paso = i; }
+      return [id, paso] as const;
+    }).filter((x) => x[1] >= 0);
+    const d = document.createElement('div'); d.id = 'depura';
+    d.style.cssText = 'position:fixed;inset:5% 10%;background:#1d1a14ee;color:#f3e3b5;font:15px system-ui,sans-serif;padding:16px;overflow:auto;z-index:9;border:2px solid #c9a44c;border-radius:8px;cursor:auto';
+    const opt = (id: string, paso: number, extra = '') => `<option value="${paso}|${extra}">${String(paso).padStart(3, ' ')} · ${es(this.datos.pantallas[id].nombre)} (${id})${extra ? ' · opcional' : ''}</option>`;
+    d.innerHTML = `<b>Depuración: saltar a un punto de la partida</b><p style="margin:6px 0 12px">Llevas la bolsa y el estado exactos de la partida resuelta en ese momento. El número es el paso de la solución (${s.pasos.length} en total).</p>
+      <label>Pantalla <select id="dp-p" style="font-size:15px;max-width:100%">${visitadas.map(([id, p]) => opt(id, p)).join('')}${resto.map(([id, p]) => opt(id, p, id)).join('')}</select></label>
+      <button id="dp-ir" style="font-size:15px;margin-left:8px">Ir</button>
+      <p><label>o paso <input id="dp-n" type="number" min="0" max="${s.pasos.length}" value="0" style="width:5em;font-size:15px"></label> <button id="dp-paso" style="font-size:15px">Ir al paso</button></p>
+      <p style="opacity:.8">Ahora: paso ${this.pasoActual(s)} · ${this.estado.pantalla} · bolsa: ${this.estado.inv.map((o) => es(this.datos.objetos[o]?.nombre ?? o)).join(', ') || '(vacía)'}</p>
+      <button id="dp-x" style="font-size:15px">Cerrar</button>`;
+    document.body.appendChild(d); document.querySelector('canvas')!.style.cursor = 'auto';
+    const cierra = () => { d.remove(); document.querySelector('canvas')!.style.cursor = 'none'; };
+    for (const ev of ['mousedown', 'mouseup', 'touchstart', 'touchend', 'touchmove', 'keydown', 'dblclick'] as const) d.addEventListener(ev, (e) => e.stopPropagation());
+    (d.querySelector('#dp-x') as HTMLElement).onclick = cierra;
+    (d.querySelector('#dp-ir') as HTMLElement).onclick = () => { const [n, pant] = (d.querySelector('#dp-p') as HTMLSelectElement).value.split('|'); cierra(); void this.saltaA(+n, pant || undefined); };
+    (d.querySelector('#dp-paso') as HTMLElement).onclick = () => { const n = +(d.querySelector('#dp-n') as HTMLInputElement).value; cierra(); void this.saltaA(n); };
+  }
+  private pasoActual(s: NonNullable<Juego['sol']>) { const k = JSON.stringify(this.estado.vars); let m = 0; s.antes.forEach((a, i) => { if (JSON.stringify(a.estado.vars) === k) m = i; }); return m; }
+  private toquesEsquina: number[] = [];
+
+  // ------------------------------------------------------------ pistas
+  private metas: Meta[] | null = null; private pistaNivel: Record<string, number> = {};
+  /** Fulgencio da las pistas cuando va en la bolsa y ya habla; antes (y mientras lo tiene otro) Elio piensa en voz alta. */
+  private conFulgencio() { return this.estado.inv.includes('fulgencio') && !!this.estado.vars.fulgencio_habla; }
+  /** Botón de pista (o tecla H): primero una pista vaga sobre el siguiente paso que falta; si se vuelve a pedir, la concreta. */
+  async pista() {
+    if (this.modo !== 'juego' || this.ocupado || this.estado.dlg) return;
+    this.ocupado = true; this.bolsa = false; this.llevando = null;
+    try { const s = await this.preparaSolucion(); this.metas ??= analiza(this.datos, s.pasos); await this.di(this.conFulgencio() ? 'fulgencio' : 'elio', this.textoPista(objetivo(this.metas, this.estado))); }
+    finally { this.ocupado = false; }
+  }
+  /** Texto de la pista para un objetivo. Hay texto propio en datos/pistas.json (clave del objetivo → {es: [vaga, concreta], en: [...]}); si no, se compone. */
+  textoPista(m: Meta | null): string {
+    if (!m) return this.T('pista.fin');
+    const k = claveMeta(m), nivel = (this.pistaNivel[k] = (this.pistaNivel[k] ?? 0) + 1), a = m.a, d = this.datos;
+    const propio = this.pistasPropias[k]?.[this.idioma]; if (propio?.[Math.min(nivel, propio.length) - 1]) return propio[Math.min(nivel, propio.length) - 1];
+    const punto = (pant: string, id: string) => d.pantallas[pant].puntos.find((p) => p.id === id), np = (pant: string, id: string) => { const p = punto(pant, id); return p ? this.T(p.nombre) : id; };
+    const no = (o: string) => this.T(d.objetos[o]?.nombre ?? o), lugar = this.T(d.pantallas[m.pant].nombre);
+    let tipo: string, n: string[];
+    if (a.t === 'punto') { tipo = a.modo === 'mirar' ? 'mirar' : punto(m.pant, a.id)?.cursor ?? 'usar'; n = [np(m.pant, a.id)]; }
+    else if (a.t === 'con') { tipo = 'con'; n = [no(a.obj), np(m.pant, a.punto)]; }
+    else if (a.t === 'combinar') { tipo = 'combinar'; n = [no(a.a), no(a.b)]; }
+    else if (a.t === 'mirarObj') { tipo = 'mirarObj'; n = [no(a.obj)]; }
+    else { const ab = m.abre; tipo = ab?.a.t === 'con' ? 'opcion_con' : 'opcion'; n = ab?.a.t === 'con' ? [no(ab.a.obj), np(ab.pant, ab.punto), this.T(m.opcion ?? '').replace(/^[«"“]+|[»"”]+$/g, '').replace(/\.$/, '')] : [ab ? np(ab.pant, ab.punto) : '?', this.T(m.opcion ?? '').replace(/^[«"“]+|[»"”]+$/g, '').replace(/\.$/, '')]; }
+    const aqui = m.pant === this.estado.pantalla || tipo === 'combinar' || tipo === 'mirarObj';
+    const may = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+    if (nivel === 1) return aqui ? may(this.T('pista.v.' + tipo, ...n)) : this.T('pista.v.lejos', lugar);
+    const acc = this.T('pista.acc.' + tipo, ...n);
+    return aqui ? this.T('pista.c', acc) : this.T('pista.c_lejos', lugar, acc);
+  }
+  private pistasPropias: Record<string, Record<string, string[]>> = {};
   /** Para el jugador automático y las pruebas: ejecuta una acción por la misma vía que un clic. */
   async accionAuto(a: Accion) {
     if (a.t === 'punto' || a.t === 'con') { const p = this.puntos().find((q) => q.id === (a.t === 'punto' ? a.id : a.punto)); if (!p) throw new Error('punto no visible: ' + JSON.stringify(a)); await this.sobrePunto(p, a); }
@@ -246,7 +364,7 @@ export class Juego {
       for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else this.cargaPartida(n); } }); }
       items.push({ k: 'ui.atras', f: () => (this.sub = null) }); return items;
     }
-    const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); } };
+    const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); if (this.modo === 'menu') this.montaPantalla(this.estado.pantalla, null, { x: this.elio.x, y: this.elio.y, dir: this.elio.dir }), this.sincronizaVista(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
     const imagen = { k: this.r.modoImagen === 'llenar' ? 'ui.imagen_llena' : 'ui.imagen_prop', f: () => { this.r.modoImagen = this.r.modoImagen === 'llenar' ? 'proporcion' : 'llenar'; this.r.ajusta(); this.prefs(); } };
     const completa = { k: document.fullscreenElement ? 'ui.completa_si' : 'ui.completa_no', f: () => this.pantallaCompleta() };
@@ -275,7 +393,7 @@ export class Juego {
   /** Ratón en coordenadas de la interfaz de arriba (la bolsa se aparta del borde recortado en modo «llenar»). */
   private ui0() { return { x: this.raton.x - this.r.margen.x, y: this.raton.y - this.r.margen.y }; }
   /** Botones táctiles arriba a la derecha (menú y ver puntos activos): rectángulos lógicos ya desplazados por el recorte. */
-  private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
+  private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18], pista: [ANCHO - 60 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
   private enBoton(b: string) { const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
   private enSaltar() { const t = this.T('intro.saltar'), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
@@ -295,7 +413,9 @@ export class Juego {
       else if (this.modo === 'intro' && (e.code === 'Escape' || e.code === 'Enter')) { this.saltarIntro = true; this.salta(); }
       else if (e.code === 'Escape') { if (this.modo === 'juego' && !this.ocupado) this.modo = 'menu'; else if (this.modo === 'menu') { this.modo = 'juego'; this.sub = null; } else if (this.ocupado) this.salta(); }
       else if (e.code === 'Period' && (this.ocupado || this.modo === 'intro')) this.salta();
+      else if (e.code === 'KeyD' && e.ctrlKey && e.shiftKey) { e.preventDefault(); void this.panelDepura(); }
       else if (e.code === 'KeyF' && !e.repeat) this.pantallaCompleta();
+      else if (e.code === 'KeyH' && !e.repeat && this.modo === 'juego') void this.pista();
     });
     addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
     // Pantallas táctiles: toque = clic izquierdo; mantener pulsado medio segundo sin mover = clic derecho (examinar);
@@ -316,11 +436,13 @@ export class Juego {
     }, { passive: false });
   }
   private izquierdo() {
+    if (this.raton.x < 16 + this.r.margen.x && this.raton.y < 16 + this.r.margen.y && this.modo !== 'juego') { const t = performance.now(); this.toquesEsquina = [...this.toquesEsquina.filter((v) => t - v < 3000), t]; if (this.toquesEsquina.length >= 5) { this.toquesEsquina = []; void this.panelDepura(); return; } }
     if (this.modo === 'intro') { if (this.enSaltar()) this.saltarIntro = true; this.salta(); return; }
     if (this.modo === 'titulo' || this.modo === 'menu') { const i = this.enMenu(); if (i >= 0) this.menu()[i].f(); return; }
     if (this.modo !== 'juego') return;
     if (this.ocupado) { this.salta(); return; }
     if (!this.estado.dlg && !this.llevando && this.enBoton('menu')) { this.modo = 'menu'; return; }
+    if (!this.estado.dlg && !this.llevando && this.enBoton('pista')) { void this.pista(); return; }
     if (!this.estado.dlg && !this.llevando && this.enBoton('ver')) { this.resaltar = true; this.verHasta = this.ahora + 2.5; return; }
     if (this.estado.dlg) { const i = this.opcionBajoRaton(); if (i >= 0) void this.ejecuta({ t: 'opcion', i }); return; }
     if (this.enBolsa()) { this.bolsa = !this.bolsa; return; }
@@ -386,7 +508,8 @@ export class Juego {
     }
     if (this.intro_) { const it = this.intro_; it.t += dt; it.sp.pon(0, 0, -1, 1); } // intro fija: un zoom lento cuantizado a la rejilla de 1280x800 hacía temblar los píxeles
     this.dibujaInterfaz();
-    this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true; this.r.pinta();
+    this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true;
+    if (this.sinActores) { const vis = [...this.actores.values()].map((a) => [a, a.sp.visible] as const); for (const [a] of vis) a.sp.visible = false; this.r.pinta(); for (const [a, v] of vis) a.sp.visible = v; } else this.r.pinta();
   }
   private dibujaInterfaz() {
     const c = this.capa, u = this.ui; c.limpia(); const mg = this.r.margen, arriba = () => { c.dx = mg.x * K; c.dy = mg.y * K; }, abajo = () => { c.dx = 0; c.dy = -mg.y * K; }, centro = () => { c.dx = c.dy = 0; }; if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
@@ -420,7 +543,9 @@ export class Juego {
       arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % POR_FILA) * 18, 3 + Math.floor(i / POR_FILA) * 18); }); }
       c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2); centro();
       if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (tres rayas)
-        const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu;
+        const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu, [px, py] = B.pista;
+        if (this.conFulgencio()) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.fulgencio.icono] * 16, 0, 16, 16, px + 1, py + 1);
+        else { c.rect(px + 3, py + 2, 12, 14, u.negro); c.centrado('?', px + 9, py + 4, u.amarillo); }
         c.copia(this.img('cursores'), this.man.cursores.indice.mirar * 16, 0, 16, 16, vx + 1, vy + 1);
         for (const k of [0, 1, 2]) { c.rect(mx + 2, my + 3 + k * 5, 14, 3, u.negro); c.rect(mx + 3, my + 3.5 + k * 5, 12, 2, u.amarillo); }
       }
@@ -442,6 +567,7 @@ export class Juego {
     } else if (o) { rotulo = this.T(this.datos.objetos[o].nombre); cursor('coger'); }
     else if (this.enBolsa()) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('menu')) { rotulo = this.T('ui.menu'); cursor('usar'); }
+    else if (!this.estado.dlg && this.enBoton('pista')) { rotulo = this.T('ui.pista'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
     else cursor('andar');

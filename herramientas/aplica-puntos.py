@@ -55,6 +55,7 @@ for i in ids:
         fk = ESC['factor'].get(i, 1.0); e0 = max(0.4, e['alto0'] / 48) * fk; e1 = e['alto1'] / 48 * fk
         if i not in ESC['profundas']: e1 = min(e1, e0 * 1.45)
         p['escala'] = {'y0': e['y0'], 'e0': round(min(1.9, e0), 3), 'y1': e['y1'], 'e1': round(min(1.9, max(e0, e1)), 3)}
+    if i in ESC.get('manual', {}): p['escala'] = ESC['manual'][i]  # medida a mano: manda sobre la estimada
     # el punto de un PNJ (mismo id, o el id del actor empieza por el del punto) cubre su figura y Elio se pone a su lado
     es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
     for a in p.get('actores', []):

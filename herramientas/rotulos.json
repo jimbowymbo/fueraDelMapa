@@ -21,6 +21,10 @@
    "lineas": [
     "Nadaquever",
     "(dicen)"
+   ],
+   "en": [
+    "Nowt-to-See",
+    "(they say)"
    ]
   },
   {
@@ -33,7 +37,10 @@
    "lineas": [
     "Puertoluengo"
    ],
-   "giro": 2
+   "giro": 2,
+   "en": [
+    "Longhaven"
+   ]
   },
   {
    "caja": [
@@ -47,6 +54,9 @@
    ],
    "tachar": [
     0
+   ],
+   "en": [
+    "Calm Sea"
    ]
   }
  ],
@@ -63,7 +73,12 @@
     "EN MAL ESTADO",
     "La de la cruz NO"
    ],
-   "giro": -3
+   "giro": -3,
+   "en": [
+    "WALKWAYS",
+    "IN POOR REPAIR",
+    "Not the one with the X"
+   ]
   }
  ],
  "embarcadero": [
@@ -78,6 +93,11 @@
     "Travesías a la Ciénaga",
     "Horario: cuando",
     "haya pértiga"
+   ],
+   "en": [
+    "Crossings to the Marsh",
+    "Timetable: whenever",
+    "there's a pole"
    ]
   }
  ],
@@ -94,6 +114,12 @@
     "40 monedas",
     "Niños: la mitad",
     "Héroes: y media"
+   ],
+   "en": [
+    "UNION TOLL",
+    "40 coins",
+    "Children: half",
+    "Heroes: and a half"
    ]
   }
  ],
@@ -111,7 +137,13 @@
     "Mago: 3",
     "Bardo: 5"
    ],
-   "giro": -2
+   "giro": -2,
+   "en": [
+    "FEES",
+    "Warrior: 2",
+    "Wizard: 3",
+    "Bard: 5"
+   ]
   }
  ],
  "patio": [
@@ -126,7 +158,11 @@
     "El Jabalí",
     "Indeciso"
    ],
-   "giro": -3
+   "giro": -3,
+   "en": [
+    "The Undecided",
+    "Boar"
+   ]
   }
  ],
  "callejon": [
@@ -142,7 +178,12 @@
     "Último",
     "Aliento"
    ],
-   "tinta": "clara"
+   "tinta": "clara",
+   "en": [
+    "Last",
+    "Breath",
+    "Insurance"
+   ]
   }
  ],
  "cruce3": [
@@ -156,7 +197,10 @@
    "lineas": [
     "Hondaforja: arriba"
    ],
-   "giro": -14
+   "giro": -14,
+   "en": [
+    "Deepforge: up"
+   ]
   },
   {
    "caja": [
@@ -168,7 +212,10 @@
    "lineas": [
     "Ciénaga: abajo"
    ],
-   "giro": 4
+   "giro": 4,
+   "en": [
+    "Marsh: down"
+   ]
   }
  ]
 }

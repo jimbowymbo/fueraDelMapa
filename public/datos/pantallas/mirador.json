@@ -215,5 +215,14 @@
  ],
  "capas": [
   "capa_mirador_o0"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_mirador_sin_asta",
+   "x": 106.0,
+   "y": 9.0,
+   "si": "asta_cogida",
+   "base": 0
+  }
  ]
 }

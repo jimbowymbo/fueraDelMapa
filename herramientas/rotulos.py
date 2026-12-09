@@ -25,8 +25,8 @@ def texto(c):
         y += b[3] - b[1] + t * 0.15
     if c.get('giro'): im = im.rotate(c['giro'], resample=Image.BICUBIC, expand=False)
     return im, (int(x0), int(y0))
-for i in ids:
-    p = json.load(open(os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json'))); fo = p['fondo']
+def pinta(i, idioma):
+    p = json.load(open(os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json'))); fo = p['fondo']; suf = '' if idioma == 'es' else '_' + idioma
     lim = os.path.join(raiz, 'arte-manual', 'limpios'); os.makedirs(lim, exist_ok=True)
     if not os.path.exists(os.path.join(lim, fo + '.png')): shutil.copy(os.path.join(raiz, 'arte-manual', fo + '.png'), lim)
     idx = np.array(Image.open(os.path.join(lim, fo + '.png'))); pal = np.array(json.load(open(os.path.join(raiz, 'arte-manual', fo + '.pal.json'))), float)
@@ -36,7 +36,7 @@ for i in ids:
         if 'imagen' in c:
             x0, y0, x1, y1 = [v * K for v in c['caja']]; ob = recorta(c['imagen']); k = min((x1 - x0) / ob.width, (y1 - y0) / ob.height)
             ob = ob.resize((round(ob.width * k), round(ob.height * k)), Image.LANCZOS); pos = (int(x0 + (x1 - x0 - ob.width) / 2), int(y0 + (y1 - y0 - ob.height) / 2))
-        else: ob, pos = texto(c)
+        else: ob, pos = texto(dict(c, lineas=c.get(idioma, c['lineas'])))
         a = np.array(ob).astype(float); al = a[..., 3:] / 255; ys, xs = pos[1], pos[0]; h, w = a.shape[:2]
         rgb[ys:ys + h, xs:xs + w] = rgb[ys:ys + h, xs:xs + w] * (1 - al) + a[..., :3] * al
     # vuelve a los índices de la pantalla: el color de paleta más cercano, solo donde ha cambiado algo
@@ -44,9 +44,17 @@ for i in ids:
     for c in R[i]:
         x0, y0, x1, y1 = [int(v * K) for v in c['caja']]; cam[max(0, y0 - 8):y1 + 8, max(0, x0 - 8):x1 + 8] = True
     sel = cam & ok; px = rgb[sel]; d2 = ((px[:, None, :] - pal[None, :, :]) ** 2).sum(2); nuevo[sel] = d2.argmin(1) + 1
-    Image.fromarray(nuevo.astype(np.uint8), 'L').save(os.path.join(raiz, 'arte-manual', fo + '.png')); print(i, len(R[i]), 'rótulos')
+    Image.fromarray(nuevo.astype(np.uint8), 'L').save(os.path.join(raiz, 'arte-manual', fo + suf + '.png'))
+    if suf: shutil.copy(os.path.join(raiz, 'arte-manual', fo + '.pal.json'), os.path.join(raiz, 'arte-manual', fo + suf + '.pal.json'))
+    print(i, idioma, len(R[i]), 'rótulos')
     # las capas delanteras son recortes del fondo: se rehacen desde el fondo nuevo para que no tapen los rótulos
     for c in p.get('capas', []):
+        if c.endswith('_en'): continue
         j = json.load(open(os.path.join(raiz, 'arte-manual', c + '.json'))); cp = np.array(Image.open(os.path.join(raiz, 'arte-manual', c + '.png')))
         x, y = j['x'] * K, j['y'] * K; reg = nuevo[y:y + cp.shape[0], x:x + cp.shape[1]]
-        Image.fromarray(np.where(cp > 0, reg, 0).astype(np.uint8), 'L').save(os.path.join(raiz, 'arte-manual', c + '.png'))
+        Image.fromarray(np.where(cp > 0, reg, 0).astype(np.uint8), 'L').save(os.path.join(raiz, 'arte-manual', c + suf + '.png'))
+        if suf: json.dump(j, open(os.path.join(raiz, 'arte-manual', c + suf + '.json'), 'w'))
+# Cada idioma con rótulos traducidos (campo "en" de un rótulo) tiene su fondo aparte: fondo_<id>_en.png; el motor lo elige si el juego está en ese idioma.
+for i in ids:
+    pinta(i, 'es')
+    if any('en' in c for c in R[i]): pinta(i, 'en')

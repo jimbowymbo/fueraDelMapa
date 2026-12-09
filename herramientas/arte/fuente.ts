@@ -46,6 +46,7 @@ export const GLIFOS: Record<string, { filas: string[]; sube: number }> = {};
 for (const [k, v] of Object.entries(G)) if (k !== 'ı') GLIFOS[k] = { filas: v.split('/'), sube: 0 };
 for (const [c, b] of [['á', 'a'], ['é', 'e'], ['í', 'i'], ['ó', 'o'], ['ú', 'u']]) GLIFOS[c] = compone(b, AGUDO, false);
 for (const [c, b] of [['Á', 'A'], ['É', 'E'], ['Í', 'I'], ['Ó', 'O'], ['Ú', 'U']]) GLIFOS[c] = compone(b, AGUDO, true);
+GLIFOS['í'] = { filas: ['.#', '#.', '#.', '#.', '#.', '#.', '#.'], sube: 0 }; // estrecha como la i: con la tilde en una celda de 5 dejaba hueco a los lados («lí nea»)
 GLIFOS['ü'] = compone('u', DIER, false); GLIFOS['Ü'] = compone('U', DIER, true);
 GLIFOS['ñ'] = compone('n', [TILDE[0], '.....'], false); GLIFOS['Ñ'] = compone('N', [TILDE[0], '.....'], true);
 export const CELDA = { w: 8, h: 11, cols: 16, base: 2 };

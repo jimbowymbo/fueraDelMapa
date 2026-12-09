@@ -127,5 +127,26 @@
   "bajo_mesa",
   "cubilete"
  ],
- "nota": "Corrección a ojo del tamaño de los personajes por pantalla: factor sobre la escala estimada; en las no profundas el primer plano no pasa de 1,45 veces el fondo."
+ "nota": "Corrección a ojo del tamaño de los personajes por pantalla: factor sobre la escala estimada; en las no profundas el primer plano no pasa de 1,45 veces el fondo.",
+ "manual": {
+  "sala_espera": {
+   "y0": 125,
+   "e0": 1.3,
+   "y1": 198,
+   "e1": 1.9
+  },
+  "sala_arbitros": {
+   "y0": 140,
+   "e0": 1.7,
+   "y1": 198,
+   "e1": 2.3
+  },
+  "campamento": {
+   "y0": 112,
+   "e0": 1.2,
+   "y1": 198,
+   "e1": 2.64
+  }
+ },
+ "nota_manual": "Escalas puestas a mano tras medir a Elio contra puertas y muebles de altura conocida (herramientas/recorrido.ts). aplica-puntos las respeta tal cual."
 }
