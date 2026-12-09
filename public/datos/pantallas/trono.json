@@ -14,7 +14,7 @@
   "gran_escalera": {
    "x": 45,
    "y": 162,
-   "dir": "arriba"
+   "dir": "abajo"
   },
   "tesoro": {
    "x": 275,

@@ -120,6 +120,7 @@ export class Juego {
     this.r.paletaFondo(this.man.fondo_inicio.pal); const s = this.r.sprite(this.img('fondo_inicio')); s.pon(0, 0, -1); this.escena.push(s);
   }
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
+    this.subida = null; this.tramoEsc = null;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; s.pon(x, y, orden); this.escena.push(s); return s; };
@@ -199,6 +200,26 @@ export class Juego {
     await this.espera(Math.max(1400, t.length * 65));
     if (ac) ac.hablando = false; this.bocadillo = null;
   }
+  /** Subidas por escaleras dibujadas: Elio recorre los puntos (x, y, escala total) fuera del suelo pisable y se hace pequeño arriba. */
+  private subida: [number, number, number][] | null = null; private tramoEsc: { a: [number, number, number]; b: [number, number, number] } | null = null;
+  private async recorre(pts: [number, number, number][]) {
+    const el = this.elio;
+    for (let i = 1; i < pts.length; i++) {
+      this.tramoEsc = { a: pts[i - 1], b: pts[i] }; this.ruta = [[pts[i][0], pts[i][1]]];
+      await new Promise<boolean>((res) => { this.finRuta = res; });
+    }
+    this.tramoEsc = null; el.anim = 'quieto';
+  }
+  private async sube(pts: [number, number, number][]) {
+    const el = this.elio, ini: [number, number, number] = [el.x, el.y, this.escalaEn(el.y) * (el.escala ?? 1)];
+    this.subida = [ini, ...pts]; if (this.rapido) return;
+    await this.recorre(this.subida);
+  }
+  private async baja() {
+    const s = this.subida; this.subida = null; if (!s) return;
+    if (!this.rapido) await this.recorre([...s].reverse());
+    const el = this.elio; el.x = s[0][0]; el.y = s[0][1]; el.escala = undefined; el.dir = 'abajo';
+  }
   private async representa(ev: Evento[]) {
     for (const e of ev) {
       if (e.t === 'decir') await this.di(e.quien, e.clave);
@@ -208,6 +229,8 @@ export class Juego {
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim') { const el = this.elio, an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = 'coger'; el.t = 0; await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
+      else if (e.t === 'sube') await this.sube(e.pts);
+      else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null); }
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
@@ -603,6 +626,7 @@ export class Juego {
       if (d <= paso) { el.x = tx; el.y = ty; recorrido = d; this.ruta.shift(); if (!this.ruta.length) { const f = this.finRuta; this.finRuta = null; f?.(true); } }
       else { const dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx > 0 ? 'der' : 'izq') : dy > 0 ? 'abajo' : 'arriba'; if (dir !== el.dir && el.anim === 'andar') el.an.vEst -= 0.3; el.x += (dx / d) * paso; el.y += (dy / d) * paso; recorrido = paso; el.dir = dir; }
       if (el.anim !== 'coger') { if (el.anim !== 'andar') el.an.fase = 0.2; el.anim = this.ruta.length ? 'andar' : 'quieto'; }
+      if (this.tramoEsc) { const { a, b } = this.tramoEsc, tot = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, f = Math.max(0, Math.min(1, 1 - Math.hypot(b[0] - el.x, b[1] - el.y) / tot)); el.escala = (a[2] + (b[2] - a[2]) * f) / this.escalaEn(el.y); }
     } else if (el.anim === 'andar') el.anim = 'quieto';
     if (el.anim !== 'andar') { if (velAntes > 0.3) el.an.vEst -= 0.45; el.an.vel = 0; }
     if (el.anim === 'coger') { const an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; if (an?.una && el.t > an.n / (an.fps ?? 12)) el.anim = 'quieto'; }
@@ -616,7 +640,7 @@ export class Juego {
       if (a === el && an.ciclo) a.an.fase += recorrido / (an.ciclo * e);
       const cuadro = fotograma(a.an, an, nombre, a.t, dt, a.hablando);
       a.sp.cuadro((an.col ?? 0) + cuadro, an.fila);
-      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a.base ?? a.y, e, espejo); }
+      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a === el && this.subida ? this.subida[0][1] : a.base ?? a.y, e, espejo); }
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
     }

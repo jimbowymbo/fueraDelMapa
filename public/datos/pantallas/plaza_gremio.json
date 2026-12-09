@@ -5,8 +5,8 @@
  "mascara": "mascara_plaza_gremio",
  "musica": "puertoluengo",
  "escala": {
-  "y0": 142,
-  "e0": 0.7,
+  "y0": 140,
+  "e0": 0.4,
   "y1": 185,
   "e1": 1.398
  },
@@ -42,7 +42,7 @@
    "dir": "abajo"
   },
   "porteria": {
-   "x": 58,
+   "x": 80,
    "y": 142,
    "dir": "abajo"
   },
@@ -165,7 +165,7 @@
     125
    ],
    "ir": [
-    58,
+    80,
     142
    ],
    "cursor": "salir",

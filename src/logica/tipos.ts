@@ -12,6 +12,8 @@ export type Cmd =
   | { primerplano: string }
   | { muerte: string }
   | { anim: string }
+  | { sube: [number, number, number][] } // Elio sube por puntos (x, y, escala total) sin mirar el suelo pisable
+  | { baja: true } // deshace la última subida
   | { esperar: number }
   | { cartel: string }
   | { fin: true | string };
@@ -47,7 +49,7 @@ export type Evento =
   | { t: 'inv'; inv: string[] } | { t: 'refrescar'; vars: Record<string, boolean> }
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
-  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'esperar'; ms: number }
+  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: [number, number, number][] } | { t: 'baja' } | { t: 'esperar'; ms: number }
   | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }

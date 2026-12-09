@@ -14,7 +14,7 @@
   "plaza_gremio": {
    "x": 55,
    "y": 150,
-   "dir": "arriba"
+   "dir": "abajo"
   },
   "escalera": {
    "x": 161,

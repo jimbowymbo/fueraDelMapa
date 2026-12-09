@@ -15,6 +15,7 @@ for i in ids:
     for c in p.get('capas', []):
         j = json.load(open(f'{raiz}/arte-manual/{c}.json')); cm = np.array(Image.open(f'{raiz}/arte-manual/{c}.png')) > 0
         x0, y0, b = j['x'] * K, j['y'] * K, j['base'] * K; h, w = cm.shape
+        if j.get('detras'): continue  # se pasa por detrás a propósito (hoja de verja, espejo de pie)
         # huella: columnas donde el mueble llega al suelo (opaco en sus últimas filas), entre base-30 y base
         cols = cm[max(0, h - 6 * K):].any(0)
         if not cols.any(): continue

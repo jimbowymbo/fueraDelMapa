@@ -6,6 +6,7 @@
   3. salidas: cada salida debe tener su entrada de vuelta en la pantalla vecina, cerca de la salida que lleva de vuelta,
      dentro del suelo; y una salida por un borde lateral debe corresponderse con el borde contrario en la vecina.
   4. capas: suelo pisable delante de una capa (pies por debajo de su base) dentro de lo que la capa tapa = Elio subido al mueble.
+  5. entradas: Elio nunca aparece de espaldas (dir 'arriba').
 Escribe <salida>/informe.json, <salida>/index.html y una imagen por pantalla con avisos.
 Uso: python3 herramientas/revisa-suelo.py <salida> [ids...]"""
 import sys, os, json, html
@@ -92,6 +93,7 @@ for i in ids:
             if b1 in ('izq', 'der') and b2 == b1: av.append({'tipo': 'vecina', 'texto': f'se sale por el borde {b1} hacia {d} y en {d} la vuelta también está en el borde {b2}', 'rect': q['rect']})
     for k, e in p.get('entradas', {}).items():
         x, y = int(e['x'] * K), int(e['y'] * K)
+        if e.get('dir', 'arriba') == 'arriba': av.append({'tipo': 'entrada', 'texto': f'la entrada desde {k} ({e["x"]},{e["y"]}) deja a Elio de espaldas: regla de Jimbo, de frente o de lado', 'rect': [e['x'] - 4, e['y'] - 4, 8, 8]})
         if not m[min(799, y), min(1279, x)]: av.append({'tipo': 'entrada', 'texto': f'la entrada desde {k} ({e["x"]},{e["y"]}) está fuera del suelo', 'rect': [e['x'] - 4, e['y'] - 4, 8, 8]})
     # 4. capas: suelo delante de la base dentro de lo que tapa la capa
     for c in p.get('capas', []):

@@ -17,8 +17,8 @@
    "dir": "der"
   },
   "cerradura3": {
-   "x": 150,
-   "y": 132,
+   "x": 190,
+   "y": 136,
    "dir": "abajo"
   }
  },
@@ -166,7 +166,7 @@
    ],
    "ir": [
     161,
-    152
+    157
    ],
    "cursor": "usar",
    "mirar": [
@@ -253,6 +253,7 @@
   0.934
  ],
  "capas": [
+  "capa_espejos_centro",
   "capa_espejos_o0",
   "capa_espejos_o1",
   "capa_espejos_o2",
