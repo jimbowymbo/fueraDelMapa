@@ -81,9 +81,54 @@
    "mirar": [
     {
      "decir": "casilla_salida.5"
+    },
+    {
+     "si": "!vale_cobrado",
+     "entonces": [
+      {
+       "decir": "casilla_salida.cobro1"
+      }
+     ]
     }
    ],
-   "dir": "abajo"
+   "dir": "abajo",
+   "con": {
+    "cuaderno": [
+     {
+      "si": "vale_cobrado",
+      "entonces": [
+       {
+        "decir": "casilla_salida.cobro6"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "casilla_salida.cobro2"
+       },
+       {
+        "decir": "casilla_salida.cobro3"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "dar": "vale_cafe"
+       },
+       {
+        "set": "vale_cobrado"
+       },
+       {
+        "decir": "casilla_salida.cobro4"
+       }
+      ]
+     }
+    ],
+    "dado": [
+     {
+      "decir": "casilla_salida.cobro5"
+     }
+    ]
+   }
   },
   {
    "id": "espera",

@@ -63,6 +63,36 @@
     "si": "vista_cruce3&!acto4"
    },
    {
+    "texto": "viaje.op.honda",
+    "hacer": [
+     {
+      "ir": "gran_escalera"
+     }
+    ],
+    "ir": "fin",
+    "si": "vista_gran_escalera&!acto4"
+   },
+   {
+    "texto": "viaje.op.cienaga",
+    "hacer": [
+     {
+      "ir": "pasarelas"
+     }
+    ],
+    "ir": "fin",
+    "si": "paso_pasarelas&!acto4"
+   },
+   {
+    "texto": "viaje.op.olvidanza",
+    "hacer": [
+     {
+      "ir": "avenida"
+     }
+    ],
+    "ir": "fin",
+    "si": "vista_linde&!acto4"
+   },
+   {
     "texto": "viaje.op.relojes",
     "hacer": [
      {

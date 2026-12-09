@@ -23,6 +23,7 @@
  ["con", "cuaderno", "escalera"], ["usa", "escalera"],
  ["usa", "dispensador"], ["comb", "sello", "tinta"], ["comb", "turno_mesa", "sello_entintado"], ["con", "turno_mesa_9", "peon"], ["usa", "cartas"],
  ["ve", "sala_espera"], ["usa", "atril"], ["ve", "almacen_tiradas"], ["con", "ficha", "mostrador"],
+ ["ve", "casilla_salida"], ["con", "cuaderno", "flecha"], ["comb", "sello", "tinta"], ["comb", "vale_cafe", "sello_entintado"],
  ["ve", "pasillo_reglas"], ["con", "lupa", "regla"], ["usa", "norma"], ["op", "ceder"], ["op", "Adiós"],
  ["usa", "arbitros"], ["con", "ficha", "tanteo"],
  ["ve", "balcon_mundo"], ["usa", "orsolo"], ["op", "no está en el tablero"], ["op", "Luego"],

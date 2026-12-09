@@ -77,3 +77,4 @@
 | O74 | Tirada pendiente | 99 | P503 | |
 | O75 | Dado preparado | 103 | P507 | Dado trucado con aspecto de dado de los Árbitros |
 | O76 | Impreso de cesión de Marca | 100 | P504 | Por triplicado, cómo no |
+| O77 | Vale por un café | 97 | P509 | Se cobra al pasar por la Salida |

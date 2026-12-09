@@ -94,8 +94,10 @@
 | P502 | La ficha en blanco | 98 | P501 | O73 | Reclamar la ficha propia: está vacía |
 | P503 | El comprobante sin reclamar | 99 | P502, O31 | O74 | La profecía de saldo es el resguardo de una tirada que nadie cobró |
 | P504 | La regla cero | 100 | P501, O11 | O76 | Leer con lupa «la casa siempre gana» y coger el impreso de cesión |
-| P505 | La cuenta que no cuadra | 101 | P504, O73 | | Enseñar a Tanteo una ficha que no figura en su cuenta: los Árbitros dejan la Mesa |
+| P505 | La cuenta que no cuadra | 101 | P504, P510, O73 | | Enseñar a Tanteo una ficha que no figura en su cuenta: los Árbitros dejan la Mesa |
 | P506 | El secreto de Orsolo | 102 | P504 | | Orsolo confiesa o Elio lo deduce del mapa: Nadaquever está fuera de los dados |
+| P509 | Cobre al pasar | 97 | P501, O01 | O77 | La Salida paga a quien ha dado la vuelta al tablero: el cuaderno lo prueba y sale un vale por un café |
+| P510 | Un cortado para los Árbitros | 100 | P509, O77, O20, O08 | | «Prohibido pasar salvo con café», pero en la pausa solo toman café reducido: el sello lo deja en cortado y Norma deja pasar |
 | P507 | Preparar el dado | 103 | O14, O42, O71 | O75 | Viruta sobre el dado trucado y puntos con tinta oficial |
 | F1 | Final heroico | 104 | P505, O52, O57, O60, O74, ORSOLO>=1 | | Tres pasadores bajo la Mesa y la tirada pendiente vuelven a sellar al Durmiente |
 | F2 | Final rebelde | 103 | P505, P418, O61, O62, O65, O67, O69, ORSOLO<=1 | | Con los cuatro testimonios, despertar al Durmiente y sujetar el cubilete mientras él toma los dados |

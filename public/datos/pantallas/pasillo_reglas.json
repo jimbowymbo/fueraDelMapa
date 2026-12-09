@@ -130,13 +130,77 @@
    ],
    "usar": [
     {
-     "sonido": "puerta"
-    },
-    {
-     "ir": "sala_arbitros"
+     "si": "cafe_servido",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "ir": "sala_arbitros"
+      }
+     ],
+     "sino": [
+      {
+       "si": "tiene:vale_cortado",
+       "entonces": [
+        {
+         "quitar": "vale_cortado"
+        },
+        {
+         "set": "cafe_servido"
+        },
+        {
+         "decir": "pasillo_reglas.cafe4"
+        },
+        {
+         "decir": "pasillo_reglas.cafe5",
+         "quien": "norma"
+        },
+        {
+         "sonido": "puerta"
+        },
+        {
+         "ir": "sala_arbitros"
+        }
+       ],
+       "sino": [
+        {
+         "si": "tiene:vale_cafe",
+         "entonces": [
+          {
+           "decir": "pasillo_reglas.cafe2",
+           "quien": "norma"
+          },
+          {
+           "decir": "pasillo_reglas.cafe3",
+           "quien": "norma"
+          }
+         ],
+         "sino": [
+          {
+           "decir": "pasillo_reglas.cafe1",
+           "quien": "norma"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
-   "dir": "arriba"
+   "dir": "arriba",
+   "con": {
+    "vale_cafe": [
+     {
+      "decir": "pasillo_reglas.cafe2",
+      "quien": "norma"
+     },
+     {
+      "decir": "pasillo_reglas.cafe3",
+      "quien": "norma"
+     }
+    ]
+   }
   },
   {
    "id": "balcon",

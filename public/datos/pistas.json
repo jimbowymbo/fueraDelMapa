@@ -1382,5 +1382,37 @@
   "en": [
    "The stairs go up to the Table. Nobody is watching now."
   ]
+ },
+ "casilla_salida|cuaderno>flecha": {
+  "es": [
+   "«Cobre al pasar.» Cobra quien ha dado la vuelta entera al tablero. Tú la has dado, a pie, y lo tienes todo dibujado."
+  ],
+  "en": [
+   "\"Collect on passing.\" Whoever has gone all the way round the board gets paid. You have, on foot, and you drew all of it."
+  ]
+ },
+ "casilla_salida|sello+tinta": {
+  "es": [
+   "A los Árbitros hay que llevarles el café reducido. Tu sello reduce, pero está seco."
+  ],
+  "en": [
+   "The Referees want their coffee reduced. Your stamp reduces things, but it is dry."
+  ]
+ },
+ "casilla_salida|vale_cafe+sello_entintado": {
+  "es": [
+   "Doña Norma lo dijo: el café del árbitro será reducido. ¿Qué es un café en copia reducida?"
+  ],
+  "en": [
+   "Lady Norma said it: the referee's coffee shall be reduced. What is a coffee as a reduced copy?"
+  ]
+ },
+ "pasillo_reglas|arbitros": {
+  "es": [
+   "«Prohibido pasar. Salvo con café.» Y a la hora de la pausa, no vale cualquier café."
+  ],
+  "en": [
+   "\"No entry. Except with coffee.\" And on their break, not just any coffee will do."
+  ]
  }
 }

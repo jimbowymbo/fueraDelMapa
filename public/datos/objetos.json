@@ -1563,5 +1563,53 @@
     "decir": "objJ.12"
    }
   ]
+ },
+ "vale_cafe": {
+  "nombre": "obj.vale_cafe.nombre",
+  "icono": "turno",
+  "mirar": [
+   {
+    "decir": "objJ.vale1"
+   }
+  ],
+  "con": {
+   "sello_entintado": [
+    {
+     "quitar": "vale_cafe"
+    },
+    {
+     "quitar": "sello_entintado"
+    },
+    {
+     "dar": "sello"
+    },
+    {
+     "dar": "vale_cortado"
+    },
+    {
+     "sonido": "sello"
+    },
+    {
+     "decir": "objJ.vale2"
+    },
+    {
+     "decir": "objJ.vale3"
+    }
+   ],
+   "sello": [
+    {
+     "decir": "objJ.vale4"
+    }
+   ]
+  }
+ },
+ "vale_cortado": {
+  "nombre": "obj.vale_cortado.nombre",
+  "icono": "turno_9",
+  "mirar": [
+   {
+    "decir": "objJ.vale5"
+   }
+  ]
  }
 }
