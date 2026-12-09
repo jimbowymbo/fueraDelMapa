@@ -19,6 +19,7 @@ try {
   const libre = async () => { for (let k = 0; k < 40 && await ev('window.__fdm.ocupado'); k++) await toca(160, 100); await p.waitForTimeout(300); };
   // título: tocar «Nueva partida» abre la intro; tocar «Saltar» la salta entera
   const [mx, my] = await ev('[window.__fdm.xMenu(), window.__fdm.yMenu(0) + 6]') as number[]; await toca(mx, my);
+  for (let k = 0; k < 25 && await ev('window.__fdm.modo') !== 'intro'; k++) await p.waitForTimeout(200); // la intro funde y carga la primera foto antes de empezar
   ok(await ev('window.__fdm.modo') === 'intro', 'tocar «Nueva partida» abre la intro');
   await toca(300, 6); await p.waitForTimeout(1500); ok(await ev('window.__fdm.modo') === 'juego', 'tocar «Saltar intro» lleva al juego');
   await ev('(() => { const j = window.__fdm; j.rapido = true; j.nueva("taller"); j.rapido = false; })()'); await p.waitForTimeout(600); await libre();

@@ -32,7 +32,7 @@ try {
     const cx = x + w / 2, cy = y + h / 2, cand = []; for (let dy = 0; dy < h; dy += 2) for (let dx = 0; dx < w; dx += 2) cand.push([x + dx, y + dy]); cand.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
     let res = null; for (const [a, b] of cand) { j.raton = { x: a, y: b }; if (b > (j.bolsa ? j.altoBolsa() + 1 : 22) && !j.enBolsa() && !['menu', 'pista', 'ver'].some((k) => j.enBoton(k)) && j.bajoRaton()?.id === q.id) { res = [a, b]; break; } } j.raton = r0; return res; })()`);
   const abreBolsa = async () => { if (!(await ev('window.__fdm.bolsa'))) await toca(8, 8); };
-  const enObjeto = (o: string) => ev<number[]>(`(() => { const j = window.__fdm, i = j.vista.inv.indexOf(${JSON.stringify(o)}); return i < 0 ? null : [22 + (i % 16) * 18 + 8 + j.r.margen.x, 3 + Math.floor(i / 16) * 18 + 8 + j.r.margen.y]; })()`);
+  const enObjeto = (o: string) => ev<number[]>(`(() => { const j = window.__fdm, i = j.vista.inv.indexOf(${JSON.stringify(o)}); return i < 0 ? null : [22 + (i % j.porFila()) * 18 + 8 + j.r.margen.x, 3 + Math.floor(i / j.porFila()) * 18 + 8 + j.r.margen.y]; })()`);
   const eligeCtx = async (i: number) => { const cj = await ev<number[][]>('window.__fdm.ctxCajas()'); if (!cj.length) return false; await toca(cj[i][0] + 12, cj[i][1] + 12); return true; };
   const tocaObjeto = async (o: string) => { await abreBolsa(); const q = await enObjeto(o); if (!q) { fallo(`no está en la bolsa: ${o}`); return false; } await toca(q[0], q[1]); return true; };
   const tocaPunto = async (id: string) => { const q = await enPunto(id); if (!q) { fallo(`no se puede tocar el punto ${id} en ${await ev('window.__fdm.estado.pantalla')}`); return false; } await toca(q[0], q[1]); return true; };
