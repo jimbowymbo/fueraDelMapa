@@ -175,7 +175,7 @@
   "pnj": "colegiado",
   "pantalla": "despacho",
   "semilla": 4242,
-  "espejo": true,
+  "espejo": false,
   "pose": "Three-quarter view facing the viewer's left. The official stands with hands clasped behind his back, chest out, chin raised, pompous."
  },
  "vera_despacho": {
@@ -353,13 +353,6 @@
   "semilla": 1209,
   "espejo": false,
   "pose": "Three-quarter view facing the viewer's left. The old man leans with both hands on top of his wooden crutch, gazing into the distance with a nostalgic smile."
- },
- "vera_balcon_mundo": {
-  "pnj": "vera",
-  "pantalla": "balcon_mundo",
-  "semilla": 1209,
-  "espejo": false,
-  "pose": "Three-quarter view facing the viewer's right. She has one hand on her chest, gazing into the distance, moved, with a soft smile."
  },
  "herrera_fraguas": {
   "pnj": "herrera",
