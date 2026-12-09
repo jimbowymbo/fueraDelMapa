@@ -12,8 +12,8 @@
  },
  "entradas": {
   "camara_durmiente": {
-   "x": 14,
-   "y": 170,
+   "x": 26,
+   "y": 166,
    "dir": "der"
   },
   "umbral": {
@@ -149,8 +149,8 @@
     55
    ],
    "ir": [
-    14,
-    162
+    26,
+    166
    ],
    "cursor": "salir",
    "mirar": [

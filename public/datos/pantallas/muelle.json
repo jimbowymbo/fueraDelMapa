@@ -5,8 +5,8 @@
  "mascara": "mascara_puerto",
  "musica": "puertoluengo",
  "escala": {
-  "y0": 138,
-  "e0": 1.162,
+  "y0": 132,
+  "e0": 0.562,
   "y1": 198,
   "e1": 1.604
  },

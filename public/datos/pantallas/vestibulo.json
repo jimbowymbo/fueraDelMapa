@@ -5,15 +5,15 @@
  "mascara": "mascara_vestibulo",
  "musica": "gremio",
  "escala": {
-  "y0": 145,
-  "e0": 1.959,
+  "y0": 140,
+  "e0": 1.25,
   "y1": 198,
   "e1": 2.177
  },
  "entradas": {
   "plaza_gremio": {
-   "x": 12,
-   "y": 165,
+   "x": 24,
+   "y": 168,
    "dir": "arriba"
   },
   "registro": {
@@ -423,8 +423,8 @@
     70
    ],
    "ir": [
-    7,
-    172
+    24,
+    168
    ],
    "cursor": "salir",
    "mirar": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Aplica a los datos del juego la recolocación hecha sobre un fondo pintado.
-Lee <carpeta>/<id>.json: {"puntos": {id: [x,y,w,h]}, "pisable": [[[x,y],...], ...], "entradas": {origen: [x,y]}, "actores": {id: [x,y]}}
+Lee <carpeta>/<id>.json: {"puntos": {id: [x,y,w,h]}, "pisable": [[[x,y],...], ...], "entradas": {origen: [x,y]}, "ir": {punto: [x,y]} (opcional, a mano), "actores": {id: [x,y]}}
 (coordenadas lógicas 320x200) y actualiza public/datos/pantallas/<id>.json y arte-manual/<mascara>.png.
 Uso: python3 herramientas/aplica-puntos.py <carpeta> [id ...]"""
 import sys, os, json
@@ -37,6 +37,7 @@ for i in ids:
         else: avisos.append('punto sin recolocar: ' + q['id'])
         if q['id'] in ptos and 'sprite' in q: q['sprite']['x'], q['sprite']['y'] = q['rect'][0], q['rect'][1]  # el objeto pintado por código sigue a su punto
         if r.get('pisable'): x, y, w, h = q['rect']; q['ir'] = [int(v) for v in cerca(x + w // 2, min(199, y + h + 2))]  # dónde se coloca Elio para actuar
+        if q['id'] in r.get('ir', {}): q['ir'] = [int(v) for v in r['ir'][q['id']]]  # puesto a mano: manda
     for o, e in p.get('entradas', {}).items():
         if o in r.get('entradas', {}): e['x'], e['y'] = [int(v) for v in cerca(*r['entradas'][o])]
         elif r.get('pisable'): e['x'], e['y'] = [int(v) for v in cerca(e['x'], e['y'])]; avisos.append('entrada sin recolocar: ' + o)

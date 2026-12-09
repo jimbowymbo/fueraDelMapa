@@ -12,8 +12,8 @@
  },
  "entradas": {
   "lago_negro": {
-   "x": 66,
-   "y": 166,
+   "x": 80,
+   "y": 172,
    "dir": "abajo"
   },
   "plaza_relojes": {
@@ -119,8 +119,8 @@
     50
    ],
    "ir": [
-    66,
-    166
+    80,
+    172
    ],
    "cursor": "salir",
    "mirar": [
