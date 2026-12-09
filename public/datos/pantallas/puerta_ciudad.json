@@ -280,6 +280,9 @@
      "set": "vista_puerta_ciudad"
     },
     {
+     "cartel": "acto2"
+    },
+    {
      "decir": "puerta_ciudad.20"
     },
     {

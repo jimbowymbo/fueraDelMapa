@@ -33,6 +33,7 @@ export class Juego {
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
   private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
+  private acto: { num: string; nombre: string } | null = null;
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
@@ -233,6 +234,7 @@ export class Juego {
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null); }
+      else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`) }; this.audio.toca('campana'); await this.espera(6000); this.acto = null; } // pantalla de acto: se pasa con un clic o un toque
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
       else if (e.t === 'fin' && e.final) { await this.final(e.final); return; }
       else if (e.t === 'fin' && !this.finVisto) { this.finVisto = true; await this.espera(300, false); this.cartel = [this.T('ui.fin1'), '', this.T('ui.fin2'), this.T('ui.fin3')]; await this.clic(); this.cartel = null; }
@@ -240,7 +242,7 @@ export class Juego {
     this.sincronizaVista();
   }
   /** Líneas `<clave>.1`, `<clave>.2`... que existan en los textos. */
-  private lineasCartel(clave: string) { const r: string[] = []; for (let i = 1; this.T(`${clave}.${i}`) !== `${clave}.${i}`; i++) r.push(...(i === 1 ? [this.T(`${clave}.${i}`)] : ['', ...this.capa.parte(this.T(`${clave}.${i}`), 240)])); return r; }
+  private lineasCartel(clave: string) { if (this.T(`cartel.${clave}.1`) !== `cartel.${clave}.1`) clave = `cartel.${clave}`; const r: string[] = []; for (let i = 1; this.T(`${clave}.${i}`) !== `${clave}.${i}`; i++) r.push(...(i === 1 ? [this.T(`${clave}.${i}`)] : ['', ...this.capa.parte(this.T(`${clave}.${i}`), 240)])); return r; }
   /** Final con nombre: música propia, páginas del final, créditos y vuelta al título. */
   ultimoFinal: string | null = null; private cartelAbajo = false;
   private async final(id: string) {
@@ -490,6 +492,8 @@ export class Juego {
     if (document.fonts.check('16px Titulo')) c.ttf(t.toUpperCase(), 160, y, u.blanco, 17, u.negro);
     else this.capa.parte(t, 310).slice(0, 2).forEach((l, i) => c.centrado(l, 160, y - 10 + i * 9, u.blanco));
   }
+  /** Parte un texto en líneas que quepan en «ancho» píxeles de pantalla con la letra del título. */
+  private partePx(t: string, px: number, ancho: number) { const g = new OffscreenCanvas(8, 8).getContext('2d')!; g.font = `${px}px Titulo`; const r: string[] = []; let l = ''; for (const w of t.split(' ')) { const p = l ? l + ' ' + w : w; if (l && g.measureText(p).width > ancho) { r.push(l); l = w; } else l = p; } if (l) r.push(l); return r; }
   private tituloPintado() { return this.modo === 'titulo' && !!this.man.titulo_ui; }
   private filaMenu() { return this.modo === 'menu' || (this.modo === 'titulo' && !this.sub) ? 18 : 16; }
   private topeMenu() { const pg = this.pergamino(); return Math.round((pg?.fondo ?? 172) - (this.menu().length * this.filaMenu() + 16)); }
@@ -671,6 +675,17 @@ export class Juego {
       arriba(); c.dx = -mg.x * K; const sa = this.T('creditos.saltar'); c.texto(sa, ANCHO - 4 - this.capa.ancho(sa), 4, u.gris, 1, false);
       if (cr && !cr.listo && cr.s < 120) c.texto(this.T('creditos.acelera'), 4, 4, u.gris, 1, false);
       centro(); cursor('usar'); return;
+    }
+    if (this.acto) { // pantalla de acto: negro, pergamino del menú, número grande y nombre con la letra del título
+      centro(); c.rect(-mg.x, -mg.y, ANCHO + 2 * mg.x, ALTO + 2 * mg.y, u.negro);
+      const tu = this.man.menu_ui, im = this.img('menu_ui'), ix = tu.indice as Record<string, number[]>, P = ix['panel:106'], top = 47;
+      const color = (k: string) => (typeof tu[k] === 'number' ? tu[k] : ix[k] ? im.d[(ix[k][1] * K + 1) * im.w + ix[k][0] * K + 1] : u.blanco); const tinta = color('tinta'), oro = color('oro');
+      c.copia(im, P[0], P[1], P[2], P[3], 160 - P[2] / 2, top);
+      if (document.fonts.check('32px Titulo')) {
+        c.ttf(this.acto.num.toUpperCase(), 160, top + 22, oro, 72, tinta);
+        const ls = this.partePx(this.acto.nombre.toUpperCase(), 36, 126 * K); ls.forEach((l, i) => c.ttf(l, 160, top + 64 + i * 12 - (ls.length - 1) * 6, tinta, 36));
+      } else { c.centrado(this.acto.num, 160, top + 26, oro, 2); this.capa.parte(this.acto.nombre, 120).forEach((l, i) => c.centrado(l, 160, top + 56 + i * 11, tinta)); }
+      return;
     }
     if (this.cartelAbajo) { abajo(); if (this.cartel) { const h = this.cartel.length * 13 + 16, y = 196 - h; c.rect(10, y, 300, h, u.negro); c.marco(10, y, 300, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, y + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); } return; }
     if (this.modo === 'titulo' || this.modo === 'menu') {
