@@ -828,6 +828,7 @@
  "callejon.6": "\"The Hero's Rest. Beds by the hour, by the deed or out of pity.\"",
  "callejon.pension.nombre": "The Hero's Rest boarding house",
  "callejon.7": "Back to Guild Square that way.",
+ "callejon.noche1": "Hang on. It was midday in the square. I have taken ten steps and here it is pitch-dark.",
  "callejon.plaza.nombre": "back to the square",
  "callejon.nombre": "Policy Alley",
  "ageD.1": "To insure a hero I need to see the licence application. Form H-3.",
@@ -3222,5 +3223,8 @@
  "pasillo_reglas.cafe2": "A whole coffee? On their break they only take a cortado. Whole coffee spoils their nap and then they give penalties out of spite.",
  "pasillo_reglas.cafe3": "Break regulations, article 2: \"the referee's coffee shall be reduced\". Reduced, not whole.",
  "pasillo_reglas.cafe4": "I hand Lady Norma the voucher for a cortado.",
- "pasillo_reglas.cafe5": "...A cortado. Regulation. Go in, and do not rattle the cup."
+ "pasillo_reglas.cafe5": "...A cortado. Regulation. Go in, and do not rattle the cup.",
+ "callejon.noche2": "It is always night in Policy Alley, young man. In daylight, people read the small print.",
+ "callejon.noche3": "And the moon?",
+ "callejon.noche4": "Fully comprehensive. In case it falls."
 }

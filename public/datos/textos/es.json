@@ -828,6 +828,7 @@
  "callejon.6": "«El Descanso del Héroe. Camas por horas, por gestas o por lástima.»",
  "callejon.pension.nombre": "pensión «El Descanso del Héroe»",
  "callejon.7": "Por ahí se vuelve a la Plaza Mayor.",
+ "callejon.noche1": "Un momento. En la plaza era mediodía. He dado diez pasos y aquí es de noche cerrada.",
  "callejon.plaza.nombre": "vuelta a la plaza",
  "callejon.nombre": "Callejón de las Pólizas",
  "ageD.1": "Para asegurar a un héroe necesito ver su solicitud de licencia. El formulario H-3.",
@@ -3222,5 +3223,8 @@
  "pasillo_reglas.cafe2": "¿Un café entero? En la pausa solo toman cortado. El café entero les quita la siesta y luego pitan penaltis por despecho.",
  "pasillo_reglas.cafe3": "Reglamento de pausas, artículo 2: «el café del árbitro será reducido». Reducido, no entero.",
  "pasillo_reglas.cafe4": "Le entrego a Doña Norma el vale por un cortado.",
- "pasillo_reglas.cafe5": "...Cortado. Reglamentario. Pase, y no haga ruido con la taza."
+ "pasillo_reglas.cafe5": "...Cortado. Reglamentario. Pase, y no haga ruido con la taza.",
+ "callejon.noche2": "En el Callejón de las Pólizas siempre es de noche, joven. Con luz, la gente lee la letra pequeña.",
+ "callejon.noche3": "¿Y la luna?",
+ "callejon.noche4": "Asegurada a todo riesgo. Por si se cae."
 }

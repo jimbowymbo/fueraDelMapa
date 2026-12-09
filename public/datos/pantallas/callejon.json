@@ -22,6 +22,30 @@
    "dir": "abajo"
   }
  },
+ "alEntrar": [
+  {
+   "si": "!vista_callejon",
+   "entonces": [
+    {
+     "set": "vista_callejon"
+    },
+    {
+     "decir": "callejon.noche1"
+    },
+    {
+     "decir": "callejon.noche2",
+     "quien": "agente"
+    },
+    {
+     "decir": "callejon.noche3"
+    },
+    {
+     "decir": "callejon.noche4",
+     "quien": "agente"
+    }
+   ]
+  }
+ ],
  "puntos": [
   {
    "id": "agente",
