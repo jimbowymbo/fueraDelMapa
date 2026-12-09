@@ -589,6 +589,7 @@ export class Juego {
   // ------------------------------------------------------------ bucle
   private dtFx = 0;
   private actualiza(dt: number) {
+    const entera = this.modo === 'titulo'; if (this.r.entera !== entera) { this.r.entera = entera; this.r.ajusta(); } // el título (logo y aviso ©) se ve siempre entero
     // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
 
     this.ahora += dt; this.dtFx = dt;

@@ -94,6 +94,8 @@ export class Render {
   /** 'proporcion': lo más grande que cabe sin deformar (bandas solo si la pantalla no es 16:10); 'llenar': amplía hasta ocupar toda la ventana y recorta lo que sobra por los bordes;
    *  'exacta': escala entera y píxeles idénticos (la usa la prueba de color). */
   modoImagen: 'proporcion' | 'llenar' | 'exacta' = 'proporcion';
+  /** Pantallas que deben verse enteras (título): «llenar» se trata como «proporción» mientras esté activo. */
+  entera = false;
   /** Lo que queda fuera de la ventana por cada lado en modo 'llenar' (unidades lógicas). */
   margen = { x: 0, y: 0 };
   constructor(public lienzo: HTMLCanvasElement, colores: number[][], private ciclos: [number, number][]) {
@@ -137,7 +139,7 @@ export class Render {
     this.gl.setSize(W, H, false);
     const f = Math.min(W / PW, H / PH);
     let sx: number, sy: number;
-    if (this.modoImagen === 'llenar') sx = sy = Math.max(W / PW, H / PH); // llena recortando los bordes, sin deformar
+    if (this.modoImagen === 'llenar' && !this.entera) sx = sy = Math.max(W / PW, H / PH); // llena recortando los bordes, sin deformar
     else if (this.modoImagen === 'exacta') sx = sy = f >= 1 ? Math.floor(f) : f;
     else sx = sy = f;
     const entera = Number.isInteger(sx) && sx === sy;
