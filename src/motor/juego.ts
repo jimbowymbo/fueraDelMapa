@@ -38,7 +38,7 @@ export class Juego {
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
   private resaltar = false; private verHasta = 0; private toque: { t: number; x: number; y: number; largo: boolean; obj: string | null; movido: boolean } | null = null;
   /** Menú de toque (pantallas táctiles): al tocar algo se elige entre mirarlo y usarlo/cogerlo/hablar. */
-  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private finVisto = false;
+  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private finVisto = false;
 
   /** Pantalla de carga (index.html): avisa de cada archivo que llega mientras arranca, con sus bytes. */
   alTraer: ((u: string, bytes: number) => void) | null = null;
@@ -135,6 +135,7 @@ export class Juego {
   }
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.escena.push(sp);
+    for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
     const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     this.actores.set(a.id, ac); return ac;
   }
@@ -490,7 +491,7 @@ export class Juego {
   private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
 
   private eventos() {
-    const mueve = (e: MouseEvent) => { const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
+    const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) this.tactil = false; const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('mousemove', mueve);
     addEventListener('contextmenu', (e) => e.preventDefault());
     addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); this.apretado = e.button === 0; if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
@@ -511,7 +512,7 @@ export class Juego {
     // empezar sobre un objeto de la bolsa = arrastrarlo. Se cancelan los eventos de ratón que el navegador simula.
     const pos = (t: Touch) => { const p = this.r.aJuego(t.clientX, t.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return; e.preventDefault(); pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
+      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
       const obj = this.modo === 'juego' && !this.ocupado && !this.ctx && !this.llevando ? this.objBajoRaton() : null, q = (this.toque = { t: this.ahora, x: this.raton.x, y: this.raton.y, largo: false as boolean, obj, movido: false as boolean });
       if (!obj && !this.ctx) setTimeout(() => { if (this.toque === q && !q.largo && !q.movido) { q.largo = true; this.derecho(); } }, 500);
     }, { passive: false });
@@ -520,7 +521,7 @@ export class Juego {
       if (q && !q.movido && Math.hypot(this.raton.x - q.x, this.raton.y - q.y) >= 6) { q.movido = true; if (q.obj && !this.llevando) { this.llevando = q.obj; this.pulsado = { x: q.x, y: q.y, obj: q.obj }; } }
     }, { passive: false });
     addEventListener('touchend', (e) => {
-      this.apretado = false; const q = this.toque; this.toque = null; if (!q) return; e.preventDefault();
+      this.apretado = false; const q = this.toque; this.toque = null; if (!q) return; e.preventDefault(); this.cursorHasta = this.ahora + 0.35;
       if (q.obj && q.movido) { this.suelta(); return; }
       if (q.largo) return;
       const r = this.raton; this.raton = { x: q.x, y: q.y }; this.tocar(); this.raton = r;
@@ -627,7 +628,9 @@ export class Juego {
   }
   private dibujaInterfaz() {
     const c = this.capa, u = this.ui; c.limpia(); const mg = this.r.margen, arriba = () => { c.dx = mg.x * K; c.dy = mg.y * K; }, abajo = () => { c.dx = 0; c.dy = -mg.y * K; }, centro = () => { c.dx = c.dy = 0; }; if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
-    const cursor = (n: string) => { const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
+    // en táctil los cursores (mano, botas, lupa, flechas...) solo se ven mientras el dedo toca y un momento después
+    const oculto = () => this.tactil && !this.toque && this.ahora > this.cursorHasta;
+    const cursor = (n: string) => { if (oculto()) return; const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
     if (this.modo === 'carga') return;
     if (this.modo === 'intro') {
       abajo(); const it = this.intro_; if (it) { const h = it.lineas.length * 11 + 10, y = ALTO - h; c.rect(0, y, ANCHO, h, u.negro); c.rect(0, y, ANCHO, 1, u.gris); it.lineas.forEach((l, i) => c.centrado(l, 160, y + 6 + i * 11, u.blanco)); }
@@ -701,6 +704,7 @@ export class Juego {
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
     else cursor('andar');
+    if (oculto()) rotulo = '';
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
   }
 }
