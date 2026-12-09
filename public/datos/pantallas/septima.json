@@ -166,39 +166,6 @@
    }
   },
   {
-   "id": "gato",
-   "nombre": "septima.gato.nombre",
-   "rect": [
-    272,
-    85,
-    20,
-    16
-   ],
-   "ir": [
-    226,
-    162
-   ],
-   "cursor": "mirar",
-   "mirar": [
-    {
-     "decir": "septima.12"
-    }
-   ],
-   "usar": [
-    {
-     "decir": "septima.13"
-    }
-   ],
-   "con": {
-    "pan": [
-     {
-      "decir": "septima.14"
-     }
-    ]
-   },
-   "dir": "arriba"
-  },
-  {
    "id": "barra",
    "nombre": "septima.barra.nombre",
    "rect": [

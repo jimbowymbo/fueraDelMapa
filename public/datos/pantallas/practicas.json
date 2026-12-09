@@ -27,13 +27,13 @@
    "id": "golem",
    "nombre": "practicas.golem.nombre",
    "rect": [
-    150,
-    108,
-    34,
-    54
+    92,
+    70,
+    36,
+    98
    ],
    "ir": [
-    142,
+    140,
     170
    ],
    "cursor": "usar",
@@ -127,7 +127,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "tablon",
@@ -268,7 +268,7 @@
   {
    "id": "golem",
    "arte": "pnj_golem",
-   "x": 170,
+   "x": 110,
    "y": 170,
    "color": 255
   }

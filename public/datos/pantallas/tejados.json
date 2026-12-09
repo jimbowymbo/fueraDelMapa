@@ -113,27 +113,6 @@
    "dir": "arriba"
   },
   {
-   "id": "gato",
-   "nombre": "tejados.gato.nombre",
-   "rect": [
-    188,
-    45,
-    28,
-    20
-   ],
-   "ir": [
-    110,
-    165
-   ],
-   "cursor": "mirar",
-   "mirar": [
-    {
-     "decir": "tejados.8"
-    }
-   ],
-   "dir": "arriba"
-  },
-  {
    "id": "salida",
    "nombre": "tejados.salida.nombre",
    "rect": [
