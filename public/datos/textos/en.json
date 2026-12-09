@@ -1871,7 +1871,7 @@
  "antesala.esclusas.nombre": "three sluices",
  "antesala.9": "The temple door. The water reaches the lintel.",
  "antesala.10": "It's under water. The antechamber must be drained first.",
- "antesala.puerta.nombre": "flooded door",
+ "antesala.puerta.nombre": "temple door",
  "antesala.11": "A relief: a hero handing his sword to a lock. The lock looks unimpressed.",
  "antesala.relieve.nombre": "relief",
  "antesala.12": "Back to the frog village that way.",
@@ -3226,5 +3226,6 @@
  "pasillo_reglas.cafe5": "...A cortado. Regulation. Go in, and do not rattle the cup.",
  "callejon.noche2": "It is always night in Policy Alley, young man. In daylight, people read the small print.",
  "callejon.noche3": "And the moon?",
- "callejon.noche4": "Fully comprehensive. In case it falls."
+ "callejon.noche4": "Fully comprehensive. In case it falls.",
+ "antesala.13": "The temple door, finally out in the air. Down at the bottom of the stairs, dripping like a freshly bathed dog."
 }

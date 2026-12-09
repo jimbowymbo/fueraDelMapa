@@ -12,13 +12,13 @@
  },
  "entradas": {
   "poblado": {
-   "x": 55,
+   "x": 54,
    "y": 146,
    "dir": "der"
   },
   "cerradura1": {
-   "x": 258,
-   "y": 144,
+   "x": 118,
+   "y": 142,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "esclusas",
    "nombre": "antesala.esclusas.nombre",
    "rect": [
-    110,
-    92,
-    105,
-    45
+    112,
+    95,
+    98,
+    40
    ],
    "ir": [
-    162,
-    139
+    126,
+    140
    ],
    "cursor": "usar",
    "mirar": [
@@ -118,19 +118,29 @@
    "id": "puerta",
    "nombre": "antesala.puerta.nombre",
    "rect": [
-    235,
-    45,
-    50,
-    90
+    136,
+    136,
+    54,
+    62
    ],
    "ir": [
-    260,
-    137
+    124,
+    142
    ],
    "cursor": "salir",
    "mirar": [
     {
-     "decir": "antesala.9"
+     "si": "esclusas_abiertas",
+     "entonces": [
+      {
+       "decir": "antesala.13"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "antesala.9"
+      }
+     ]
     }
    ],
    "usar": [
@@ -155,13 +165,13 @@
    "nombre": "antesala.relieve.nombre",
    "rect": [
     115,
-    28,
+    25,
     78,
-    55
+    60
    ],
    "ir": [
-    103,
-    138
+    134,
+    134
    ],
    "cursor": "mirar",
    "mirar": [
@@ -182,7 +192,7 @@
    ],
    "ir": [
     57,
-    140
+    143
    ],
    "cursor": "salir",
    "mirar": [
@@ -199,8 +209,17 @@
   }
  ],
  "luz": [
-  0.989,
-  0.963,
-  0.855
+  1.05,
+  1.042,
+  0.851
+ ],
+ "decorado": [
+  {
+   "arte": "capa_antesala_agua",
+   "x": 91,
+   "y": 135,
+   "si": "!esclusas_abiertas",
+   "base": 0
+  }
  ]
 }
