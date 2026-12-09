@@ -170,13 +170,13 @@
    "id": "vera",
    "nombre": "pasarelas.vera.nombre",
    "rect": [
-    153,
-    89,
-    23,
-    47
+    149,
+    73,
+    31,
+    63
    ],
    "ir": [
-    148,
+    142,
     136
    ],
    "cursor": "hablar",

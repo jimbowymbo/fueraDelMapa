@@ -22,13 +22,13 @@
    "id": "examinador",
    "nombre": "examenes.examinador.nombre",
    "rect": [
-    194,
-    66,
-    36,
-    84
+    190,
+    50,
+    43,
+    100
    ],
    "ir": [
-    232,
+    180,
     160
    ],
    "cursor": "hablar",
@@ -49,7 +49,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "tiza",

@@ -27,13 +27,13 @@
    "id": "vendedor",
    "nombre": "mercado.vendedor.nombre",
    "rect": [
-    81,
-    109,
-    22,
-    56
+    79,
+    96,
+    26,
+    69
    ],
    "ir": [
-    112,
+    116,
     165
    ],
    "cursor": "hablar",

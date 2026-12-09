@@ -27,13 +27,13 @@
    "id": "agente",
    "nombre": "callejon.agente.nombre",
    "rect": [
-    167,
-    98,
-    25,
-    50
+    162,
+    78,
+    35,
+    70
    ],
    "ir": [
-    162,
+    156,
     148
    ],
    "cursor": "hablar",

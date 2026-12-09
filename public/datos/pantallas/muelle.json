@@ -32,13 +32,13 @@
    "id": "picaro",
    "nombre": "muelle.picaro.nombre",
    "rect": [
-    187,
-    106,
-    36,
-    72
+    189,
+    108,
+    32,
+    70
    ],
    "ir": [
-    178,
+    180,
     178
    ],
    "cursor": "hablar",

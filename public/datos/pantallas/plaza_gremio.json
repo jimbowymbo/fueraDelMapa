@@ -103,13 +103,13 @@
    "id": "vera",
    "nombre": "plaza_gremio.vera.nombre",
    "rect": [
-    196,
-    110,
-    18,
-    50
+    194,
+    100,
+    22,
+    60
    ],
    "ir": [
-    187,
+    184,
     160
    ],
    "cursor": "hablar",

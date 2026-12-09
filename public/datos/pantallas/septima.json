@@ -22,13 +22,13 @@
    "id": "aprendiz",
    "nombre": "septima.aprendiz.nombre",
    "rect": [
-    111,
-    70,
-    27,
-    72
+    107,
+    48,
+    36,
+    94
    ],
    "ir": [
-    100,
+    92,
     142
    ],
    "cursor": "hablar",
@@ -86,13 +86,13 @@
    "id": "vera",
    "nombre": "septima.vera.nombre",
    "rect": [
-    205,
-    84,
-    40,
-    81
+    200,
+    68,
+    49,
+    97
    ],
    "ir": [
-    197,
+    191,
     165
    ],
    "cursor": "hablar",

@@ -27,14 +27,14 @@
    "id": "liche",
    "nombre": "notaria.liche.nombre",
    "rect": [
-    160,
-    65,
-    30,
-    73
+    157,
+    59,
+    36,
+    88
    ],
    "ir": [
-    150,
-    148
+    146,
+    147
    ],
    "cursor": "hablar",
    "mirar": [

@@ -22,13 +22,13 @@
    "id": "registrador",
    "nombre": "registro.registrador.nombre",
    "rect": [
-    80,
-    87,
-    30,
-    75
+    76,
+    68,
+    37,
+    94
    ],
    "ir": [
-    68,
+    62,
     162
    ],
    "cursor": "hablar",

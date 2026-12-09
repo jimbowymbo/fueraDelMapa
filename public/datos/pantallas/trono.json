@@ -27,13 +27,13 @@
    "id": "brocal",
    "nombre": "trono.brocal.nombre",
    "rect": [
-    136,
-    122,
-    27,
-    44
+    133,
+    110,
+    34,
+    56
    ],
    "ir": [
-    130,
+    124,
     166
    ],
    "cursor": "hablar",

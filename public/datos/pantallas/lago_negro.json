@@ -27,13 +27,13 @@
    "id": "esqueleto",
    "nombre": "lago_negro.esqueleto.nombre",
    "rect": [
-    197,
-    101,
-    16,
-    37
+    193,
+    76,
+    19,
+    62
    ],
    "ir": [
-    191,
+    184,
     138
    ],
    "cursor": "hablar",
@@ -185,10 +185,10 @@
    "id": "farol",
    "nombre": "lago_negro.farol.nombre",
    "rect": [
-    200,
-    80,
-    20,
-    60
+    212,
+    70,
+    10,
+    70
    ],
    "ir": [
     210,

@@ -22,13 +22,13 @@
    "id": "sacristan",
    "nombre": "claustro.sacristan.nombre",
    "rect": [
-    199,
-    83,
-    25,
-    57
+    197,
+    72,
+    30,
+    68
    ],
    "ir": [
-    192,
+    188,
     140
    ],
    "cursor": "hablar",

@@ -54,13 +54,13 @@
    "id": "cochero",
    "nombre": "patio.cochero.nombre",
    "rect": [
-    203,
-    117,
-    17,
-    45
+    201,
+    103,
+    22,
+    59
    ],
    "ir": [
-    196,
+    191,
     162
    ],
    "cursor": "hablar",

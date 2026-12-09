@@ -27,13 +27,13 @@
    "id": "orsolo",
    "nombre": "balcon_mundo.orsolo.nombre",
    "rect": [
-    114,
-    85,
-    31,
-    75
+    112,
+    71,
+    36,
+    89
    ],
    "ir": [
-    103,
+    98,
     160
    ],
    "cursor": "hablar",
@@ -53,13 +53,13 @@
    "id": "vera",
    "nombre": "balcon_mundo.vera.nombre",
    "rect": [
-    190,
-    84,
-    20,
-    74
+    188,
+    68,
+    24,
+    90
    ],
    "ir": [
-    226,
+    232,
     158
    ],
    "cursor": "hablar",

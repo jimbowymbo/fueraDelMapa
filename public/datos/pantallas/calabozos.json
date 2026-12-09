@@ -22,13 +22,13 @@
    "id": "vera",
    "nombre": "calabozos.vera.nombre",
    "rect": [
-    152,
-    104,
-    16,
-    44
+    150,
+    78,
+    19,
+    70
    ],
    "ir": [
-    144,
+    135,
     148
    ],
    "cursor": "hablar",

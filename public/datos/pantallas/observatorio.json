@@ -22,13 +22,13 @@
    "id": "custodia",
    "nombre": "observatorio.custodia.nombre",
    "rect": [
-    242,
-    100,
-    26,
-    70
+    239,
+    88,
+    31,
+    82
    ],
    "ir": [
-    231,
+    226,
     170
    ],
    "cursor": "hablar",

@@ -27,14 +27,14 @@
    "id": "barquero",
    "nombre": "embarcadero.barquero.nombre",
    "rect": [
-    191,
-    88,
-    19,
-    40
+    183,
+    53,
+    34,
+    75
    ],
    "ir": [
-    182,
-    134
+    174,
+    130
    ],
    "cursor": "hablar",
    "mirar": [

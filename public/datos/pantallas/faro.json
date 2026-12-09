@@ -22,13 +22,13 @@
    "id": "farero",
    "nombre": "faro.farero.nombre",
    "rect": [
-    103,
-    87,
-    33,
-    78
+    99,
+    67,
+    41,
+    98
    ],
    "ir": [
-    92,
+    85,
     165
    ],
    "cursor": "hablar",

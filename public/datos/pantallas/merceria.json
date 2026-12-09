@@ -27,13 +27,13 @@
    "id": "mercera",
    "nombre": "merceria.mercera.nombre",
    "rect": [
-    133,
-    90,
-    34,
-    90
+    131,
+    79,
+    37,
+    101
    ],
    "ir": [
-    118,
+    114,
     180
    ],
    "cursor": "hablar",

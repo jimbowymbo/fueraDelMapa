@@ -22,13 +22,13 @@
    "id": "casera",
    "nombre": "pension.casera.nombre",
    "rect": [
-    180,
-    69,
-    35,
-    81
+    177,
+    54,
+    42,
+    96
    ],
    "ir": [
-    169,
+    164,
     150
    ],
    "cursor": "hablar",

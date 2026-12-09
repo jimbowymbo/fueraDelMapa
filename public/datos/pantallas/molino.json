@@ -39,13 +39,13 @@
    "id": "molinero",
    "nombre": "molino.molinero.nombre",
    "rect": [
-    208,
-    88,
-    28,
-    58
+    204,
+    73,
+    35,
+    73
    ],
    "ir": [
-    202,
+    197,
     146
    ],
    "cursor": "hablar",

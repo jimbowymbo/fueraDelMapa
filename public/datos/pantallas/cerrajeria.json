@@ -22,13 +22,13 @@
    "id": "cerrajero",
    "nombre": "cerrajeria.cerrajero.nombre",
    "rect": [
-    139,
-    122,
-    22,
-    48
+    136,
+    111,
+    27,
+    59
    ],
    "ir": [
-    129,
+    124,
     170
    ],
    "cursor": "hablar",

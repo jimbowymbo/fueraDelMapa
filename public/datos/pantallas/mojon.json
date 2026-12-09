@@ -52,13 +52,13 @@
    "id": "guardia",
    "nombre": "mojon.guardia.nombre",
    "rect": [
-    92,
-    87,
-    25,
-    65
+    90,
+    75,
+    30,
+    77
    ],
    "ir": [
-    82,
+    78,
     152
    ],
    "cursor": "hablar",

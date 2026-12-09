@@ -49,13 +49,13 @@
    "id": "trol",
    "nombre": "puente.trol.nombre",
    "rect": [
-    147,
-    96,
-    46,
-    69
+    140,
+    76,
+    59,
+    89
    ],
    "ir": [
-    151,
+    146,
     165
    ],
    "cursor": "hablar",

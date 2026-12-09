@@ -22,13 +22,13 @@
    "id": "tanteo",
    "nombre": "sala_arbitros.tanteo.nombre",
    "rect": [
-    248,
-    121,
-    24,
-    49
+    243,
+    73,
+    33,
+    97
    ],
    "ir": [
-    232,
+    223,
     170
    ],
    "cursor": "hablar",
@@ -103,13 +103,13 @@
    "id": "albur",
    "nombre": "sala_arbitros.albur.nombre",
    "rect": [
-    152,
-    57,
-    56,
-    113
+    155,
+    67,
+    49,
+    103
    ],
    "ir": [
-    142,
+    143,
     170
    ],
    "cursor": "hablar",

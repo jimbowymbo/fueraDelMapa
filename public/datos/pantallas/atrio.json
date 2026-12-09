@@ -27,13 +27,13 @@
    "id": "profeta",
    "nombre": "atrio.profeta.nombre",
    "rect": [
-    98,
-    107,
-    23,
-    53
+    96,
+    96,
+    28,
+    64
    ],
    "ir": [
-    91,
+    88,
     160
    ],
    "cursor": "hablar",

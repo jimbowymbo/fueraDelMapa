@@ -37,13 +37,13 @@
    "id": "benigno",
    "nombre": "nave.benigno.nombre",
    "rect": [
-    147,
-    106,
-    25,
-    54
+    145,
+    97,
+    30,
+    63
    ],
    "ir": [
-    141,
+    138,
     160
    ],
    "cursor": "hablar",

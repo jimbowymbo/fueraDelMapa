@@ -62,13 +62,13 @@
    "id": "fulgencio",
    "nombre": "campamento.fulgencio.nombre",
    "rect": [
-    140,
-    63,
-    50,
-    107
+    138,
+    57,
+    53,
+    113
    ],
    "ir": [
-    128,
+    126,
     170
    ],
    "cursor": "hablar",
@@ -106,13 +106,13 @@
    "id": "escudero",
    "nombre": "campamento.escudero.nombre",
    "rect": [
-    77,
-    68,
-    45,
-    82
+    75,
+    59,
+    50,
+    91
    ],
    "ir": [
-    69,
+    65,
     150
    ],
    "cursor": "hablar",

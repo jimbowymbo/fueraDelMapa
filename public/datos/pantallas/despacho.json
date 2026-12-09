@@ -22,13 +22,13 @@
    "id": "colegiado",
    "nombre": "despacho.colegiado.nombre",
    "rect": [
-    273,
-    91,
-    34,
-    69
+    271,
+    54,
+    37,
+    106
    ],
    "ir": [
-    257,
+    253,
     160
    ],
    "cursor": "hablar",
@@ -160,14 +160,14 @@
    "id": "vera",
    "nombre": "despacho.vera.nombre",
    "rect": [
-    103,
-    45,
-    53,
-    107
+    116,
+    49,
+    27,
+    103
    ],
    "ir": [
-    166,
-    154
+    94,
+    152
    ],
    "cursor": "hablar",
    "mirar": [
@@ -181,7 +181,7 @@
      "quien": "vera"
     }
    ],
-   "dir": "izq",
+   "dir": "der",
    "si": "impugnado&!licenciado"
   },
   {

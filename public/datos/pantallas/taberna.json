@@ -41,13 +41,13 @@
    "id": "ramona",
    "nombre": "taberna.ramona.nombre",
    "rect": [
-    224,
-    81,
-    32,
-    71
+    219,
+    59,
+    42,
+    93
    ],
    "ir": [
-    265,
+    273,
     152
    ],
    "cursor": "hablar",
@@ -75,13 +75,13 @@
    "id": "parroquiano",
    "nombre": "taberna.parroquiano.nombre",
    "rect": [
-    280,
-    110,
-    35,
-    66
+    277,
+    98,
+    41,
+    78
    ],
    "ir": [
-    269,
+    264,
     176
    ],
    "cursor": "hablar",

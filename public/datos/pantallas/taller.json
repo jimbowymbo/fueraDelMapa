@@ -34,7 +34,7 @@
    "x": 133.0,
    "y": 185.0,
    "color": 250,
-   "escala": 0.4822
+   "escala": 0.4551
   }
  ],
  "alEntrar": [
@@ -60,9 +60,9 @@
    "nombre": "taller.orsolo.nombre",
    "rect": [
     101,
-    80,
+    81,
     69,
-    99
+    104
    ],
    "ir": [
     192,

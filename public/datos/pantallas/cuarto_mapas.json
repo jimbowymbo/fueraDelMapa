@@ -22,13 +22,13 @@
    "id": "orsolo",
    "nombre": "cuarto_mapas.orsolo.nombre",
    "rect": [
-    100,
-    87,
-    29,
-    83
+    98,
+    76,
+    33,
+    94
    ],
    "ir": [
-    85,
+    82,
     170
    ],
    "cursor": "hablar",
@@ -82,9 +82,9 @@
    "id": "sillon",
    "nombre": "cuarto_mapas.sillon.nombre",
    "rect": [
-    110,
+    131,
     108,
-    35,
+    22,
     58
    ],
    "ir": [

@@ -32,13 +32,13 @@
    "id": "sisa",
    "nombre": "cofradia.sisa.nombre",
    "rect": [
-    154,
-    104,
-    22,
-    61
+    151,
+    88,
+    28,
+    77
    ],
    "ir": [
-    144,
+    138,
     165
    ],
    "cursor": "hablar",

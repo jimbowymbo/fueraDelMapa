@@ -56,13 +56,13 @@
    "id": "vera",
    "nombre": "salon.vera.nombre",
    "rect": [
-    71,
-    76,
-    21,
-    70
+    68,
+    55,
+    27,
+    91
    ],
    "ir": [
-    57,
+    50,
     146
    ],
    "cursor": "hablar",
@@ -105,13 +105,13 @@
    "id": "posadero",
    "nombre": "salon.posadero.nombre",
    "rect": [
-    251,
-    88,
-    33,
-    78
+    247,
+    71,
+    41,
+    95
    ],
    "ir": [
-    240,
+    234,
     166
    ],
    "cursor": "hablar",

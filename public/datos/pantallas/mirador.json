@@ -22,13 +22,13 @@
    "id": "vera",
    "nombre": "mirador.vera.nombre",
    "rect": [
-    151,
-    120,
-    18,
-    46
+    149,
+    110,
+    21,
+    56
    ],
    "ir": [
-    144,
+    140,
     166
    ],
    "cursor": "hablar",

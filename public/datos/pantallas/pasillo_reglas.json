@@ -32,13 +32,13 @@
    "id": "norma",
    "nombre": "pasillo_reglas.norma.nombre",
    "rect": [
-    214,
-    108,
-    21,
-    60
+    212,
+    95,
+    25,
+    73
    ],
    "ir": [
-    204,
+    199,
     168
    ],
    "cursor": "hablar",
