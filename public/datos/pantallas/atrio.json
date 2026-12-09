@@ -13,11 +13,11 @@
  "entradas": {
   "plaza_gremio": {
    "x": 26,
-   "y": 147,
+   "y": 150,
    "dir": "der"
   },
   "nave": {
-   "x": 164,
+   "x": 166,
    "y": 146,
    "dir": "abajo"
   }
@@ -93,14 +93,14 @@
    "id": "profetas",
    "nombre": "atrio.profetas.nombre",
    "rect": [
-    230,
+    233,
     102,
-    35,
-    52
+    32,
+    53
    ],
    "ir": [
-    247,
-    156
+    250,
+    158
    ],
    "cursor": "mirar",
    "mirar": [
@@ -123,13 +123,13 @@
    "id": "cepillo",
    "nombre": "atrio.cepillo.nombre",
    "rect": [
-    120,
-    108,
-    22,
-    34
+    122,
+    113,
+    20,
+    31
    ],
    "ir": [
-    127,
+    130,
     150
    ],
    "cursor": "mirar",
@@ -144,13 +144,13 @@
    "id": "p_nave",
    "nombre": "atrio.p_nave.nombre",
    "rect": [
-    146,
-    88,
+    148,
+    89,
     36,
-    52
+    51
    ],
    "ir": [
-    164,
+    166,
     142
    ],
    "cursor": "salir",
@@ -207,8 +207,8 @@
  ],
  "luz": [
   1.05,
-  0.996,
-  0.932
+  1.005,
+  0.916
  ],
  "capas": [
   "capa_atrio_o0",
