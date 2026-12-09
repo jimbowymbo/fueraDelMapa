@@ -338,24 +338,10 @@
 ]
 ]
 },
-"vera_salon": {
-"ojos": [
-[
-34,
-31,
-3,
-2
-],
-[
-41,
-31,
-3,
-2
-]
-]
-},
 "parroquiano_taberna": {
-"ojos": false
+"ojos": false,
+"cabeza": false,
+"respira": 0
 },
 "alcalde_alcalde": {
 "ojos": [
@@ -364,16 +350,6 @@
 53,
 3,
 4.5
-]
-]
-},
-"vera_plaza_gremio": {
-"ojos": [
-[
-67.0,
-29.5,
-3.0,
-3.5
 ]
 ]
 },
@@ -467,16 +443,6 @@
 ]
 ]
 },
-"vera_mirador": {
-"ojos": [
-[
-55.5,
-29.0,
-2.0,
-2.0
-]
-]
-},
 "vera_pasarelas": {
 "ojos": [
 [
@@ -546,15 +512,6 @@
 "agente_callejon": {
 "ojos": false
 },
-"custodia_observatorio": {
-"ojos": false
-},
-"benigno_nave": {
-"ojos": false
-},
-"sisa_cofradia": {
-"ojos": false
-},
 "brocal_trono": {
 "ojos": false
 },
@@ -567,26 +524,8 @@
 "tanteo_sala_arbitros": {
 "ojos": false
 },
-"liche_notaria": {
-"ojos": false,
-"respira": 0
-},
-"esqueleto_lago_negro": {
-"ojos": false,
-"respira": 0
-},
 "dragona_tesoro": {
 "ojos": false
-},
-"vera_calabozos": {
-"ojos": [
-[
-35,
-27,
-3,
-2.5
-]
-]
 },
 "herrera_fraguas": {
 "ojos": [
@@ -613,6 +552,14 @@
 "orsolo_taller": {
 "ojos": false,
 "cabeza": false,
+"respira": 0
+},
+"esqueleto_lago_negro": {
+"ojos": false,
+"respira": 0
+},
+"liche_notaria": {
+"ojos": false,
 "respira": 0
 }
 }

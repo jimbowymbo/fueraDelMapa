@@ -31,9 +31,10 @@
   {
    "id": "parroquiano",
    "arte": "pnj_parroquiano_taberna",
-   "x": 298,
-   "y": 176,
-   "color": 252
+   "x": 290,
+   "y": 196,
+   "color": 252,
+   "escala": 0.4801
   }
  ],
  "puntos": [
@@ -75,14 +76,14 @@
    "id": "parroquiano",
    "nombre": "taberna.parroquiano.nombre",
    "rect": [
-    277,
-    98,
-    41,
-    78
+    248,
+    90,
+    68,
+    100
    ],
    "ir": [
-    264,
-    176
+    226,
+    182
    ],
    "cursor": "hablar",
    "mirar": [

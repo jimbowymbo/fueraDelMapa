@@ -164,13 +164,13 @@
    "id": "sello",
    "nombre": "claro.sello.nombre",
    "rect": [
-    135,
-    112,
-    55,
+    126,
+    113,
+    26,
     28
    ],
    "ir": [
-    158,
+    138,
     150
    ],
    "cursor": "coger",
@@ -200,9 +200,9 @@
    "si": "!sello_cogido",
    "sprite": {
     "arte": "e_sello",
-    "x": 149,
-    "y": 112,
-    "base": 178
+    "x": 126,
+    "y": 113,
+    "base": 143
    }
   },
   {

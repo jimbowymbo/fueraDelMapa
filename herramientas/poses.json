@@ -19,8 +19,9 @@
   "pantalla": "taberna",
   "semilla": 1209,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. He sits on a small old wooden barrel standing upright (an oak barrel with iron hoops, medieval tavern style), knees bent, boots flat on the ground, back slouched, holding the tin mug on his knee, sleepy half-closed droopy eyes, lazy contented smile.",
-  "escala": 0.8
+  "pose": "Sentado en la silla del fondo (escena.py sobre recorte 880,340-1280,800 reales).",
+  "escala": 0.8,
+  "fondo": true
  },
  "molinero_molino": {
   "pnj": "molinero",
@@ -76,9 +77,9 @@
  "vera_salon": {
   "pnj": "vera",
   "pantalla": "salon",
-  "semilla": 1209,
+  "semilla": 77,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed over her chest, weight on one leg, hip cocked, confident amused smirk, her sword still at her belt."
+  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed over her chest, weight on one leg, hip cocked, confident amused smirk, her sword still at her belt. (rehecha 9 dic: pies, cadera, pecho y cara hacia el mismo lado)"
  },
  "posadero_salon": {
   "pnj": "posadero",
@@ -97,9 +98,9 @@
  "vera_plaza_gremio": {
   "pnj": "vera",
   "pantalla": "plaza_gremio",
-  "semilla": 4242,
+  "semilla": 77,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. She stands with both hands on her hips, weight on one leg, looking around the square with curious bright eyes."
+  "pose": "Three-quarter view facing the viewer's left. She stands with both hands on her hips, weight on one leg, looking around the square with curious bright eyes. (rehecha 9 dic: pies, cadera, pecho y cara hacia el mismo lado)"
  },
  "picaro_muelle": {
   "pnj": "picaro",
@@ -223,9 +224,9 @@
  "sisa_cofradia": {
   "pnj": "sisa",
   "pantalla": "cofradia",
-  "semilla": 1209,
-  "espejo": true,
-  "pose": "Three-quarter view facing the viewer's left. She leans back with arms loosely crossed, twirling a small dagger between her fingers, sly smile."
+  "semilla": 4242,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. She leans back with arms loosely crossed, twirling a small dagger between her fingers, sly smile. (rehecha 9 dic: pies, cadera, pecho y cara hacia el mismo lado)"
  },
  "barquero_embarcadero": {
   "pnj": "barquero",
@@ -239,7 +240,7 @@
   "pantalla": "mirador",
   "semilla": 1209,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. She shades her eyes with one hand, looking far into the distance, the other hand on her hip."
+  "pose": "Three-quarter view facing the viewer's left. She shades her eyes with one hand, looking far into the distance, the other hand on her hip. (rehecha 9 dic: pies, cadera, pecho y cara hacia el mismo lado)"
  },
  "vera_pasarelas": {
   "pnj": "vera",
@@ -323,7 +324,7 @@
   "pantalla": "calabozos",
   "semilla": 1209,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed, annoyed, looking sideways with a frown."
+  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed, annoyed, looking sideways with a frown. (rehecha 9 dic: pies, cadera, pecho y cara hacia el mismo lado)"
  },
  "norma_pasillo_reglas": {
   "pnj": "norma",

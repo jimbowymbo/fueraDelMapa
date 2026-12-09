@@ -22,14 +22,14 @@
    "id": "registrador",
    "nombre": "registro.registrador.nombre",
    "rect": [
-    76,
-    68,
-    37,
-    94
+    133,
+    71,
+    49,
+    99
    ],
    "ir": [
-    62,
-    162
+    122,
+    174
    ],
    "cursor": "hablar",
    "mirar": [
@@ -264,8 +264,8 @@
   {
    "id": "registrador",
    "arte": "pnj_registrador_registro",
-   "x": 95,
-   "y": 162,
+   "x": 158,
+   "y": 170,
    "color": 254
   }
  ],
