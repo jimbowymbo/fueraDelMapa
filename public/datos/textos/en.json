@@ -3102,6 +3102,7 @@
  "esclD.op.7": "Turn the middling wheel.",
  "ui.pista": "ask for a hint",
  "pista.fin": "I can't think of anything left to do. Coming from me, that's a good sign.",
+ "pista.final.v": "There is no more road, only the Table. There is more than one way to end this, and which ones are open depends on what we decided along the way. Have a good look at what you're carrying.",
  "pista.v.lejos": "Nothing urgent left here. The next thing is at: %1.",
  "pista.v.con": "Something we're carrying would suit this nicely: %2.",
  "pista.v.combinar": "Two things in the bag would make a fine pair. One of them: %1.",
@@ -3125,5 +3126,12 @@
  "pista.acc.mirarObj": "examine %1 in the bag (right-click or press and hold)",
  "pista.acc.opcion": "talk to %1 and say \"%2\"",
  "pista.acc.opcion_con": "use %1 on %2 and say \"%3\"",
- "registro.vera_sale": "On my way out, Vera is waiting on the steps, arms folded."
+ "registro.vera_sale": "On my way out, Vera is waiting on the steps, arms folded.",
+ "pista.final.c": "No beating about the bush: you could %1.",
+ "pista.final.o": "; or else,",
+ "pista.final.heroico": "crawl under the Table and feed the unclaimed roll into the mechanism, with the three Bolts",
+ "pista.final.rebelde": "spread the sealed deed on the baize, with the four testimonies and the counterseal",
+ "pista.final.tercera": "use the doctored die on the dice in the cup while Vera keeps the Referees busy",
+ "pista.final.tercera_prep": "doctor Ramona's die (bone shavings from the dice workshop, dots in registry ink) and swap it in the cup",
+ "pista.final.comico": "put Fulgencio on the baize with the salts, the original-size seal and the transfer form"
 }

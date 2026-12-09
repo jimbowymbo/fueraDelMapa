@@ -8,6 +8,7 @@ import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
 import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial } from '../src/logica/logica';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
+import { analiza, claveMeta } from '../src/logica/pistas';
 
 const { datos, juego, textos, solucion } = cargaDatos();
 // Verificación por etapas (el espacio entero no cabe en una pasada). Cortes: llegar por primera vez a CORTES[n-1] cuenta como final.
@@ -69,6 +70,10 @@ for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Ob
 [...juego.genericos.noFunciona, ...juego.genericos.nadaQueHacer].forEach((k: string) => txt(k, 'genéricos'));
 for (const v of vars.leidas) if (!vars.escritas.has(v)) err.push(`variable ${v} se lee pero nunca se escribe`);
 for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) { if (glifos) for (const ch of v) if (!glifos.has(ch)) err.push(`texto ${id}/${k}: la fuente no tiene el carácter «${ch}»`); if (!(k in textos[id === 'es' ? 'en' : 'es'])) err.push(`clave ${k} solo existe en ${id}`); if (!claves.has(k) && !/^(ui|final|creditos|cartel|intro|pista)\./.test(k)) err.push(`texto ${id}/${k} sin usar`); }
+// Pistas propias (datos/pistas.json): cada clave tiene que ser un objetivo real de la solución y traer el mismo número de textos en los dos idiomas.
+{ const pp = existsSync(join(RAIZ, 'public/datos/pistas.json')) ? JSON.parse(readFileSync(join(RAIZ, 'public/datos/pistas.json'), 'utf8')) as Record<string, Record<string, string[]>> : {};
+  const limpio = cargaDatos(), metas = new Set(analiza(limpio.datos, limpio.solucion).map(claveMeta));
+  for (const [k, v] of Object.entries(pp)) { if (!metas.has(k)) err.push(`pistas.json: ${k} no es un objetivo de la solución`); if (!v.es?.length || v.es.length !== v.en?.length) err.push(`pistas.json: ${k} no tiene los mismos textos en es y en`); for (const t of [...(v.es ?? []), ...(v.en ?? [])]) if (glifos) for (const ch of t) if (!glifos.has(ch)) err.push(`pistas.json/${k}: la fuente no tiene el carácter «${ch}»`); } }
 
 // 2. espacio de estados
 // El recorrido es exhaustivo sobre un espacio reducido con tres reducciones:

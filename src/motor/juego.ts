@@ -321,11 +321,14 @@ export class Juego {
     try { const s = await this.preparaSolucion(); this.metas ??= analiza(this.datos, s.pasos); await this.di(this.conFulgencio() ? 'fulgencio' : 'elio', this.textoPista(objetivo(this.metas, this.estado))); }
     finally { this.ocupado = false; }
   }
-  /** Texto de la pista para un objetivo. Hay texto propio en datos/pistas.json (clave del objetivo → {es: [vaga, concreta], en: [...]}); si no, se compone. */
+  /** Texto de la pista para un objetivo, de menos a más: primero las pistas propias del puzle (datos/pistas.json: clave del objetivo →
+   *  {es: [pista, ...], en: [...]}, que hacen pensar sin dar la solución), después la vaga compuesta (qué tipo de cosa o dónde) y al final la concreta. */
   textoPista(m: Meta | null): string {
-    if (!m) return this.T('pista.fin');
-    const k = claveMeta(m), nivel = (this.pistaNivel[k] = (this.pistaNivel[k] ?? 0) + 1), a = m.a, d = this.datos;
-    const propio = this.pistasPropias[k]?.[this.idioma]; if (propio?.[Math.min(nivel, propio.length) - 1]) return propio[Math.min(nivel, propio.length) - 1];
+    if (!m) return this.pistaFinal();
+    const k = claveMeta(m), a = m.a, d = this.datos;
+    const propio = this.pistasPropias[k]?.[this.idioma] ?? [], n0 = (this.pistaNivel[k] = (this.pistaNivel[k] ?? 0) + 1);
+    if (n0 <= propio.length) return propio[n0 - 1];
+    const nivel = n0 - propio.length;
     const punto = (pant: string, id: string) => d.pantallas[pant].puntos.find((p) => p.id === id), np = (pant: string, id: string) => { const p = punto(pant, id); return p ? this.T(p.nombre) : id; };
     const no = (o: string) => this.T(d.objetos[o]?.nombre ?? o), lugar = this.T(d.pantallas[m.pant].nombre);
     let tipo: string, n: string[];
@@ -341,6 +344,21 @@ export class Juego {
     return aqui ? this.T('pista.c', acc) : this.T('pista.c_lejos', lugar, acc);
   }
   private pistasPropias: Record<string, Record<string, string[]>> = {};
+  /** Ante la Mesa ya no quedan pasos obligatorios: falta elegir final. Las condiciones copian las de mesa, bajo_mesa y cubilete. */
+  private pistaFinal(): string {
+    const s = this.estado; if (!s.vars.vista_mesa) return this.T('pista.fin');
+    const finales: [string, string][] = [
+      ['heroico', 'tiene:llave_cienaga&tiene:llave_montana&tiene:llave_olvidanza&tiene:tirada&orsolo_1'],
+      ['rebelde', 'giro3&tiene:acta_brocal&tiene:acta_lirio&tiene:acta_sellada&tiene:confesion&tiene:contrasello&!orsolo_2'],
+      ['tercera', 'secreto_orsolo&vera_3&tiene:dado_preparado'],
+      ['tercera_prep', 'secreto_orsolo&vera_3&!tiene:dado_preparado'],
+      ['comico', 'tiene:sales&tiene:sello_original&tiene:impreso_cesion&vera_1'],
+    ];
+    const abiertos = finales.filter(([, c]) => cumple(s, c)).map(([f]) => this.T('pista.final.' + f));
+    const k = 'final', nivel = (this.pistaNivel[k] = (this.pistaNivel[k] ?? 0) + 1);
+    if (nivel === 1 || !abiertos.length) return this.T('pista.final.v');
+    return this.T('pista.final.c', abiertos.join(this.T('pista.final.o') + ' '));
+  }
   /** Para el jugador automático y las pruebas: ejecuta una acción por la misma vía que un clic. */
   async accionAuto(a: Accion) {
     if (a.t === 'punto' || a.t === 'con') { const p = this.puntos().find((q) => q.id === (a.t === 'punto' ? a.id : a.punto)); if (!p) throw new Error('punto no visible: ' + JSON.stringify(a)); await this.sobrePunto(p, a); }

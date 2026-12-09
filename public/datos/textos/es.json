@@ -3102,6 +3102,7 @@
  "esclD.op.7": "Girar la rueda mediana.",
  "ui.pista": "pedir una pista",
  "pista.fin": "No se me ocurre nada más que hacer. Y eso, viniendo de mí, es buena señal.",
+ "pista.final.v": "Ya no hay más camino que la Mesa. Hay más de una forma de acabar esto, y cuál se puede depende de lo que decidimos por el camino. Mira bien lo que llevas en la bolsa.",
  "pista.v.lejos": "Aquí ya no queda nada urgente. Lo siguiente está en: %1.",
  "pista.v.con": "Algo de lo que llevamos encima le vendría de perlas a esto: %2.",
  "pista.v.combinar": "Dos cosas de la bolsa harían buena pareja. Una de ellas: %1.",
@@ -3125,5 +3126,12 @@
  "pista.acc.mirarObj": "examinar %1 en la bolsa (clic derecho o mantener pulsado)",
  "pista.acc.opcion": "hablar con %1 y decir «%2»",
  "pista.acc.opcion_con": "usar %1 con %2 y decir «%3»",
- "registro.vera_sale": "Al salir, Vera me está esperando en la escalinata, de brazos cruzados."
+ "registro.vera_sale": "Al salir, Vera me está esperando en la escalinata, de brazos cruzados.",
+ "pista.final.c": "Sin rodeos, puedes %1.",
+ "pista.final.o": "; o bien,",
+ "pista.final.heroico": "meterte bajo la Mesa y poner la tirada pendiente en el mecanismo, con los tres Pasadores",
+ "pista.final.rebelde": "extender el acta sellada sobre el tapete, con los cuatro testimonios y el contrasello",
+ "pista.final.tercera": "usar el dado preparado con los dados del cubilete mientras Vera distrae a los Árbitros",
+ "pista.final.tercera_prep": "preparar el dado de Ramona (virutas de hueso del taller de dados y puntos con tinta de registro) y cambiarlo en el cubilete",
+ "pista.final.comico": "poner a Fulgencio sobre el tapete con las sales, el sello de tamaño original y el impreso de cesión"
 }
