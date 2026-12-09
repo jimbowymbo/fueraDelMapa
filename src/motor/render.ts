@@ -55,8 +55,22 @@ export class Sprite {
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
   }
-  cuadro(col: number, fila: number) { (this.mat.uniforms.uRect.value as THREE.Vector4).set((col * this.fw * K) / this.img.w, (fila * this.fh * K) / this.img.h, (this.fw * K) / this.img.w, (this.fh * K) / this.img.h); }
+  private col = 0; private fila = 0; private nivel = 1;
+  /** Versiones reducidas de la hoja (nivel L = fracción del tamaño original), ordenadas de mayor a menor. */
+  niveles: { L: number; img: Imagen; tex: THREE.DataTexture }[] = [];
+  cuadro(col: number, fila: number) { this.col = col; this.fila = fila; this.rect(); }
+  private rect() {
+    const n = this.niveles.find((v) => v.L === this.nivel), img = n?.img ?? this.img, fw = Math.round(this.fw * K * this.nivel), fh = Math.round(this.fh * K * this.nivel);
+    (this.mat.uniforms.uRect.value as THREE.Vector4).set((this.col * fw) / img.w, (this.fila * fh) / img.h, fw / img.w, fh / img.h);
+  }
+  /** Elige la hoja reducida más pequeña que no queda por debajo del tamaño en pantalla (al alejarse no se pierden píxeles al azar). */
+  private eligeNivel(escala: number) {
+    let L = 1; for (const v of this.niveles) if (v.L >= escala * 0.97) L = v.L;
+    if (L === this.nivel) return; this.nivel = L;
+    this.mat.uniforms.tIdx.value = this.niveles.find((v) => v.L === L)?.tex ?? this.tex; this.rect();
+  }
   pon(x: number, y: number, orden: number, escala = 1, espejo = false) {
+    if (this.niveles.length) this.eligeNivel(escala);
     this.malla.scale.set(Math.max(1, Math.round(this.fw * escala * K)) / K, Math.max(1, Math.round(this.fh * escala * K)) / K, 1);
     this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0;
   }

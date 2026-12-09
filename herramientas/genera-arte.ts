@@ -47,6 +47,58 @@ const remapa = (d: Uint8Array, tabla: Map<number, number>, base: number) => d.ma
 /** Personajes pintados: arte-manual/rgba/<id>.png (RGBA, tamaño real) y <id>.json (fw, fh, anims). Sustituyen al dibujado por código. */
 const pintados = new Map<string, { w: number; h: number; rgba: Buffer; meta: Record<string, unknown> }>();
 if (existsSync(join(manual, 'rgba'))) for (const f of readdirSync(join(manual, 'rgba'))) if (f.endsWith('.png')) { const p = PNG.sync.read(readFileSync(join(manual, 'rgba', f))), id = f.slice(0, -4); pintados.set(id, { w: p.width, h: p.height, rgba: p.data, meta: JSON.parse(readFileSync(join(manual, 'rgba', id + '.json'), 'utf8')) }); }
+/** Versiones reducidas de una hoja de personaje pintado (como mipmaps, pero cuantizadas a la paleta fija):
+ *  cada fotograma se reduce por promedio de área con alfa premultiplicado, se le da un toque de nitidez y se lleva al color fijo más cercano.
+ *  El motor elige en cada momento el nivel más pequeño que no queda por debajo del tamaño en pantalla: al alejarse Elio no pierde píxeles al azar. */
+// el promedio se hace en luz lineal: en sRGB los contornos oscuros ensucian y oscurecen la figura reducida
+const LIN = Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+const SRGB = (v: number) => 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.max(0, v) ** (1 / 2.4) - 0.055);
+const NIVELES = [0.707, 0.5, 0.354, 0.25];
+function reduceArea(src: Float32Array, sw: number, sh: number, dw: number, dh: number) {
+  const tmp = new Float32Array(dw * sh * 4), dst = new Float32Array(dw * dh * 4);
+  const pasada = (ent: Float32Array, n: number, m: number, paso: (i: number, j: number) => number, pasoD: (i: number, j: number) => number, sal: Float32Array, dn: number) => {
+    const r = n / dn;
+    for (let j = 0; j < m; j++) for (let i = 0; i < dn; i++) {
+      const a = i * r, b = (i + 1) * r; let acc0 = 0, acc1 = 0, acc2 = 0, acc3 = 0;
+      for (let k = Math.floor(a); k < Math.ceil(b); k++) { const w = Math.min(b, k + 1) - Math.max(a, k); const o = paso(k, j) * 4; acc0 += ent[o] * w; acc1 += ent[o + 1] * w; acc2 += ent[o + 2] * w; acc3 += ent[o + 3] * w; }
+      const o = pasoD(i, j) * 4; sal[o] = acc0 / r; sal[o + 1] = acc1 / r; sal[o + 2] = acc2 / r; sal[o + 3] = acc3 / r;
+    }
+  };
+  pasada(src, sw, sh, (k, j) => j * sw + k, (i, j) => j * dw + i, tmp, dw);
+  pasada(tmp, sh, dw, (k, j) => k * dw + j, (i, j) => i * dw + j, dst, dh);
+  return dst;
+}
+function niveles(id: string, s: { w: number; h: number; rgba: Buffer; meta: Record<string, unknown> }, colores: number[][], indice: (r: number, g: number, b: number) => number) {
+  const fw = (s.meta.fw as number) * 4, fh = (s.meta.fh as number) * 4, cols = Math.round(s.w / fw), filas = Math.round(s.h / fh), cache = new Map<number, number>();
+  const cercano = (r: number, g: number, b: number) => { const k = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2); let j = cache.get(k); if (j === undefined) { let mejor = 1e9; j = 0; colores.forEach((c, n) => { const dr = c[0] - r, dg = c[1] - g, db = c[2] - b, d = 2 * dr * dr + 4 * dg * dg + 3 * db * db; if (d < mejor) { mejor = d; j = n; } }); cache.set(k, j); } return j; };
+  const lista: [number, string][] = [];
+  NIVELES.forEach((L, n) => {
+    const fwL = Math.round(fw * L), fhL = Math.round(fh * L), W = fwL * cols, H = fhL * filas, d = new Uint8Array(W * H);
+    const fr = new Float32Array(fw * fh * 4);
+    for (let fy = 0; fy < filas; fy++) for (let fx = 0; fx < cols; fx++) {
+      for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) { const o = ((fy * fh + y) * s.w + fx * fw + x) * 4, a = s.rgba[o + 3] / 255, q = (y * fw + x) * 4; fr[q] = LIN[s.rgba[o]] * a; fr[q + 1] = LIN[s.rgba[o + 1]] * a; fr[q + 2] = LIN[s.rgba[o + 2]] * a; fr[q + 3] = a; }
+      const p = reduceArea(fr, fw, fh, fwL, fhL);
+      for (let y = 0; y < fhL; y++) for (let x = 0; x < fwL; x++) {
+        const q = (y * fwL + x) * 4, a = p[q + 3]; if (a < 0.5) continue;
+        // nitidez suave: resta un poco de la media de los vecinos (sin salir del personaje)
+        let sr = 0, sg = 0, sb = 0, nv = 0;
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= fwL || yy >= fhL) continue; const v = (yy * fwL + xx) * 4, av = p[v + 3]; if (av < 0.5) continue; sr += SRGB(p[v] / av); sg += SRGB(p[v + 1] / av); sb += SRGB(p[v + 2] / av); nv++; }
+        let r = SRGB(p[q] / a), g = SRGB(p[q + 1] / a), b = SRGB(p[q + 2] / a); const S = 0.35 * (L < 0.6 ? 1 : 0.6);
+        if (nv) { r += S * (r - sr / nv); g += S * (g - sg / nv); b += S * (b - sb / nv); }
+        const cl = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+        // se queda con el color original (de los píxeles que cubre) más parecido al promedio: conserva los tonos y no inventa grises
+        let mejor = -1, dm = 1e12; const x0 = Math.floor(x * fw / fwL), x1 = Math.ceil((x + 1) * fw / fwL), y0 = Math.floor(y * fh / fhL), y1 = Math.ceil((y + 1) * fh / fhL);
+        for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const o = ((fy * fh + yy) * s.w + fx * fw + xx) * 4; if (s.rgba[o + 3] <= 127) continue; const dr = s.rgba[o] - r, dg = s.rgba[o + 1] - g, db = s.rgba[o + 2] - b, dd = 2 * dr * dr + 4 * dg * dg + 3 * db * db; if (dd < dm) { dm = dd; mejor = o; } }
+        d[(fy * fhL + y) * W + fx * fwL + x] = FIJO0 + (mejor >= 0 ? indice(s.rgba[mejor], s.rgba[mejor + 1], s.rgba[mejor + 2]) : cercano(cl(r), cl(g), cl(b)));
+      }
+    }
+    const sub = id + '~' + (n + 1), png = new PNG({ width: W, height: H, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(d);
+    writeFileSync(join(out, sub + '.png'), PNG.sync.write(png, { colorType: 0, inputColorType: 0, inputHasAlpha: false }));
+    manifiesto[sub] = { archivo: sub + '.png', w: W, h: H, nivelDe: id }; lista.push([L, sub]);
+  });
+  return lista;
+}
+
 function escribe() {
   const esFondo = (id: string) => id.startsWith('fondo_'), esMascara = (id: string) => id.startsWith('mascara_'), hayManual = (id: string) => existsSync(join(manual, id + '.png'));
   const cuenta = new Float64Array(256);
@@ -60,6 +112,7 @@ function escribe() {
     const d = new Uint8Array(s.w * s.h); for (let i = 0; i < d.length; i++) if (s.rgba[i * 4 + 3] > 127) d[i] = FIJO0 + fijo.tabla.get(256 + idx.get((s.rgba[i * 4] << 16) | (s.rgba[i * 4 + 1] << 8) | s.rgba[i * 4 + 2])!)!;
     const png = new PNG({ width: s.w, height: s.h, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(d); writeFileSync(join(out, id + '.png'), PNG.sync.write(png, { colorType: 0, inputColorType: 0, inputHasAlpha: false }));
     manifiesto[id] = { archivo: id + '.png', w: s.w, h: s.h, ...s.meta, pintado: true };
+    if (s.meta.fw && s.meta.anims) manifiesto[id].niveles = niveles(id, s, fijo.colores as number[][], (r, g, b) => fijo.tabla.get(256 + idx.get((r << 16) | (g << 8) | b)!)!);
   }
   for (const p of pend) {
     if (pintados.has(p.id)) continue;
