@@ -15,7 +15,7 @@
 | P111 | Porteador por triplicado | 10 | P109, P110, O02, O08 | O17, O18, O19 | Rellenar el impreso y responder al escudero con la ruta dibujada |
 | P112 | La emboscada | 11 | P111, O19 | | Mirar a las gárgolas solo por el reflejo del escudo; mirarlas de frente es la muerte 1 |
 | P113 | Copia reducida | 12 | P112, O20, O08 | O21 | Entintar el sello caído y estamparlo en la estatua de Fulgencio |
-| P114 | El posadero indeciso | 14 | P113, O21 | O22 | Plantar la estatuilla de Fulgencio en la barra: mira, decidida, a la bodega, y el posadero se deja guiar por un héroe que nunca ha dudado |
+| P114 | El posadero indeciso | 14 | P113, O21 | O22 | Plantar la estatuilla de Fulgencio en la barra: con la mano en la cintura, mira decidida a la bodega, y el posadero se deja guiar por un héroe que nunca ha dudado |
 | P115 | Pasar por héroe | 13 | O22, O19, O21 | | El cochero solo lleva héroes y los reconoce a simple vista: enseñar el escudo, ponerse la capa de la bodega y copiar la pose de la estatuilla de Fulgencio |
 | P201 | La aduana de héroes | 16 | P115, O18 | | Sin clase ni nivel no se entra; el contrato lo acredita como equipaje de Don Fulgencio |
 | P202 | El turno 9.999 | 23 | P201, O20 | O39 | Estampar «COPIA REDUCIDA» en el turno: pasa a ser el 9 |
