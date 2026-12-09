@@ -29,3 +29,8 @@ cuatro huecos, idioma, sonido); clic o punto = saltar una frase.
   índice de paleta, `manifiesto.json` y `paleta.json`). El motor no dibuja arte: solo carga esos archivos.
 - `arte-manual/`: un PNG con el mismo nombre que una pieza generada la sustituye. Formato: grises de 8 bits, mismas medidas en píxeles reales (un fondo mide 640×400), índice 0 = transparente.
 - `docs/biblia/`: datos de la biblia de diseño. `docs/capturas/`: capturas de la última prueba en navegador.
+
+## Licencia
+
+© 2026 Jaime Reguart. Todos los derechos reservados. Prohibida su venta, copia o distribución sin su consentimiento.
+Ver [LICENSE](LICENSE). Las piezas de terceros (three.js, letra Luckiest Guy) conservan su licencia: `public/LICENCIAS-TERCEROS.txt`.
