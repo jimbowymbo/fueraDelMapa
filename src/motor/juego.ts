@@ -42,6 +42,8 @@ export class Juego {
   alTraer: ((u: string, bytes: number) => void) | null = null;
   /** Opciones que se añaden al final del menú del título (p. ej. «Instalar el juego», ver src/instala.ts). */
   opcionesTitulo: (() => { k: string; f: () => void }[]) | null = null;
+  /** Pasar partidas a otro dispositivo (src/partidas.ts): opciones al final de los menús de guardar y cargar. */
+  partidas: { exporta: () => void; importa: () => void } | null = null;
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
 
@@ -367,13 +369,14 @@ export class Juego {
     if (this.sub) {
       const sub = this.sub, items: { k: string; f: () => void; a?: string[] }[] = [];
       for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else this.cargaPartida(n); } }); }
+      if (this.partidas) { const pt = this.partidas; items.push({ k: 'ui.exportar', f: () => pt.exporta() }, { k: 'ui.importar', f: () => pt.importa() }); }
       items.push({ k: 'ui.atras', f: () => (this.sub = null) }); return items;
     }
     const idioma = { k: 'ui.idioma', f: () => { this.idioma = this.idioma === 'es' ? 'en' : 'es'; this.prefs(); if (this.modo === 'menu') this.montaPantalla(this.estado.pantalla, null, { x: this.elio.x, y: this.elio.y, dir: this.elio.dir }), this.sincronizaVista(); } };
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
     const imagen = { k: this.r.modoImagen === 'llenar' ? 'ui.imagen_llena' : 'ui.imagen_prop', f: () => { this.r.modoImagen = this.r.modoImagen === 'llenar' ? 'proporcion' : 'llenar'; this.r.ajusta(); this.prefs(); } };
     const completa = { k: document.fullscreenElement ? 'ui.completa_si' : 'ui.completa_no', f: () => this.pantallaCompleta() };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen, ...(this.opcionesTitulo?.() ?? [])];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : this.partidas ? [{ k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen, ...(this.opcionesTitulo?.() ?? [])];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, completa, imagen, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */

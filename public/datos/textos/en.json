@@ -338,6 +338,8 @@
  "ui.imagen_prop": "Picture: keep ratio",
  "ui.imagen_llena": "Picture: fill",
  "ui.instalar": "Install the game",
+ "ui.exportar": "Export saves",
+ "ui.importar": "Import saves",
  "ui.volver": "Back to the game",
  "ui.guardada": "Game saved.",
  "ui.cargada": "Game loaded.",

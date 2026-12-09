@@ -338,6 +338,8 @@
  "ui.imagen_prop": "Imagen: proporción",
  "ui.imagen_llena": "Imagen: llenar",
  "ui.instalar": "Instalar el juego",
+ "ui.exportar": "Exportar partidas",
+ "ui.importar": "Importar partidas",
  "ui.volver": "Volver al juego",
  "ui.guardada": "Partida guardada.",
  "ui.cargada": "Partida cargada.",

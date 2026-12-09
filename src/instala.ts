@@ -2,6 +2,7 @@
 // Juego instalable (PWA) y sin conexión: registra el service worker (lo escribe la build desde pwa/sw.js),
 // aplica las versiones nuevas cuando no molesta (en la carga o en el título) y añade «Instalar el juego» al menú del título.
 import type { Juego } from './motor/juego';
+import { carta } from './carta';
 
 interface AvisoInstalar extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 
@@ -73,15 +74,6 @@ export function preparaInstalacion(juego: Juego) {
 /** Cómo instalar donde el navegador no ofrece un botón propio (Safari en iPhone, iPad y Mac; Firefox en Android). */
 function instrucciones(idioma: string, donde: 'ios' | 'mac' | 'firefox') {
   const t = TEXTOS[idioma] ?? TEXTOS.es;
-  const fondo = document.createElement('div');
-  fondo.className = 'fdm-velo';
-  fondo.innerHTML = `<div class="fdm-carta" role="dialog" aria-modal="true"><h2>${t.titulo}</h2><p>${t[donde]}</p>${donde === 'ios' ? `<p class="nota">${t.ios2}</p>` : ''}<button type="button">${t.vale}</button></div>`;
-  // Que los toques y clics no lleguen al juego (escucha en window).
-  for (const ev of ['mousedown', 'mouseup', 'touchstart', 'touchend', 'touchmove', 'keydown', 'dblclick', 'contextmenu'] as const) fondo.addEventListener(ev, (e) => e.stopPropagation());
-  const cierra = () => fondo.remove();
-  fondo.addEventListener('click', (e) => { if (e.target === fondo) cierra(); });
-  fondo.addEventListener('keydown', (e) => { if (e.key === 'Escape') cierra(); });
-  fondo.querySelector('button')!.addEventListener('click', cierra);
-  document.body.appendChild(fondo);
-  fondo.querySelector('button')!.focus();
+  const c = carta(`<h2>${t.titulo}</h2><p>${t[donde]}</p>${donde === 'ios' ? `<p class="nota">${t.ios2}</p>` : ''}<div class="botones"><button type="button" data-cierra>${t.vale}</button></div>`);
+  c.$('button').focus();
 }

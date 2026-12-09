@@ -54,7 +54,7 @@ def rotulo(t, fuente, relleno, contorno, sombra):
     return im
 piezas = {f'panel:{h}': im for h, im in paneles.items()}
 for l in ('es', 'en'):
-    for k in ('ui.nueva', 'ui.continuar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.imagen_prop', 'ui.imagen_llena', 'ui.atras', 'ui.instalar'):
+    for k in ('ui.nueva', 'ui.continuar', 'ui.idioma', 'ui.sonido_si', 'ui.sonido_no', 'ui.completa_si', 'ui.completa_no', 'ui.imagen_prop', 'ui.imagen_llena', 'ui.atras', 'ui.instalar', 'ui.cargar'):
         t = textos[l][k].upper()
         piezas[f'{l}:{k}'] = rotulo(t, f_menu, ((92, 50, 22),), False, False)
         piezas[f'{l}:{k}:s'] = rotulo(t, f_menu, ((255, 226, 80), (240, 140, 20)), True, False)
