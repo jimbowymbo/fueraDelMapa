@@ -3,7 +3,7 @@
 //   ["ve", pantalla]            camina por salidas (búsqueda por simulación)
 //   ["usa", punto] ["mira", punto] ["con", obj, punto] ["comb", a, b]
 //   ["op", "texto"]             elige en el diálogo abierto la opción cuyo texto (es) contiene "texto"
-// Falla en cuanto un paso no cambia nada. Uso: DESDE=309 npx tsx herramientas/escribe-solucion.ts
+// Falla en cuanto un paso no cambia nada. Uso: DESDE=312 npx tsx herramientas/escribe-solucion.ts
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { aplicar, clave, entrarInicial, estadoInicial, opcionesVisibles, puntosVisibles } from '../src/logica/logica';
