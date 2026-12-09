@@ -66,8 +66,9 @@ export function preparaInstalacion(juego: Juego) {
     aplica(reg); if (sw.controller) void reg.update().catch(() => {}); // mira si hay versión nueva en cada arranque
     setInterval(() => aplica(reg), 3000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void reg.update().catch(() => {}); });
-    // Con el juego ya en marcha, se guarda en segundo plano lo que falte (sobre todo la música) para poder jugar sin conexión.
-    const espera = setInterval(() => { if (juego.modo !== 'carga') { clearInterval(espera); setTimeout(guardaTodo, 4000); if (instalada()) void navigator.storage?.persist?.(); } }, 1000);
+    // Instalado como app: con el juego ya en marcha se guarda en segundo plano todo lo que falte (fondos y música) para jugar sin conexión.
+    // En una pestaña del navegador no: solo se guarda lo que se va usando, para no gastar ~97 MB de datos móviles de golpe.
+    const espera = setInterval(() => { if (juego.modo !== 'carga') { clearInterval(espera); if (instalada()) { setTimeout(guardaTodo, 4000); void navigator.storage?.persist?.(); } } }, 1000);
   }).catch((e) => console.warn('sin service worker:', e));
 }
 

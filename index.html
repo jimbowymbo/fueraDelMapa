@@ -108,17 +108,22 @@ canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixela
   var camino = document.getElementById('fdm-camino'), largo = camino.getTotalLength(), g = document.getElementById('fdm-ruta'), cabeza = document.getElementById('fdm-cabeza');
   var puntos = [], paso = 8.5; for (var l = 0; l < largo - 12; l += paso) { var q = camino.getPointAtLength(l), c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', q.x.toFixed(1)); c.setAttribute('cy', q.y.toFixed(1)); c.setAttribute('r', '2.6'); c.style.display = 'none'; g.appendChild(c); puntos.push({ c: c, l: l }); }
 
-  var total = 0, hecho = 0, visto = 0, objetivo = 0, acabado = false;
-  fetch('archivos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
-    if (!a) return; var t = 0; for (var k in a.f) if (/^(arte|datos|fuentes)\//.test(k)) t += a.f[k][1]; total = t;
-  }).catch(function () {});
+  // Total = lo que el motor dice que va a traer (fdmCarga.previstos) más los datos; tamaños de archivos.json.
+  var total = 0, hecho = 0, visto = 0, objetivo = 0, acabado = false, tamanos = null, previstos = null;
+  function calcula() {
+    if (!tamanos) return; var t = 0, k;
+    for (k in tamanos) if (/^(datos|fuentes)\//.test(k) || (!previstos && /^arte\//.test(k))) t += tamanos[k][1];
+    if (previstos) for (var i = 0; i < previstos.length; i++) t += tamanos[previstos[i]] ? tamanos[previstos[i]][1] : 0;
+    total = t;
+  }
+  fetch('archivos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (a) { tamanos = a.f; calcula(); } }).catch(function () {});
   function pinta(f) {
     var l = largo * f; for (var i = 0; i < puntos.length; i++) puntos[i].c.style.display = puntos[i].l <= l ? '' : 'none';
     var q = camino.getPointAtLength(Math.min(l, largo - 12)); cabeza.setAttribute('cx', q.x); cabeza.setAttribute('cy', q.y); cabeza.style.display = acabado ? 'none' : '';
     var pc = Math.floor(f * 100); estado.textContent = acabado ? T.listo : T.cargando + ' ' + pc + ' %'; raiz.setAttribute('aria-valuenow', pc);
   }
   function cuadro() {
-    if (!acabado) objetivo = Math.min(0.99, hecho / (total || 76e6));
+    if (!acabado) objetivo = Math.min(0.99, hecho / (total || 15e6));
     visto += (objetivo - visto) * 0.12; if (objetivo - visto < 0.002) visto = objetivo; pinta(visto);
     if (!raiz.classList.contains('fuera')) requestAnimationFrame(cuadro);
   }
@@ -127,6 +132,7 @@ canvas{display:block;width:100vw;height:100vh;cursor:none;image-rendering:pixela
   otroChiste(); var reloj = setInterval(otroChiste, 2600);
 
   window.fdmCarga = {
+    previstos: function (u) { previstos = u; calcula(); },
     suma: function (u, n) { hecho += n; },
     listo: function () {
       acabado = true; objetivo = 1; clearInterval(reloj); chiste.style.opacity = 0; raiz.classList.add('lista');
