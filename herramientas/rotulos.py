@@ -2,7 +2,8 @@
 """Rótulos y dibujos pintados encima de los fondos (carteles, tablones...), con letra a mano (Kalam, OFL).
 Los fondos originales se guardan una vez en arte-manual/limpios/ y siempre se pinta desde ahí, así que se puede repetir.
 Datos: herramientas/rotulos.json = {pantalla: [{"caja": [x0,y0,x1,y1], "lineas": [...], "tinta": "oscura"|"clara", "giro": grados, "tachar": [i...]}
-                                              | {"caja": [...], "imagen": ruta png sobre magenta}]}   (cajas en lógicos 320x200)
+                                              | {"caja": [...], "imagen": ruta png sobre magenta}
+                                              | {"caja": [...], "parche": ruta RGBA 1280x800 relativa al repo}]}   (cajas en lógicos 320x200)
 Uso: python3 herramientas/rotulos.py [pantallas]"""
 import sys, os, json, shutil
 import numpy as np
@@ -29,21 +30,39 @@ def pinta(i, idioma):
     p = json.load(open(os.path.join(raiz, 'public', 'datos', 'pantallas', i + '.json'))); fo = p['fondo']; suf = '' if idioma == 'es' else '_' + idioma
     lim = os.path.join(raiz, 'arte-manual', 'limpios'); os.makedirs(lim, exist_ok=True)
     if not os.path.exists(os.path.join(lim, fo + '.png')): shutil.copy(os.path.join(raiz, 'arte-manual', fo + '.png'), lim)
-    idx = np.array(Image.open(os.path.join(lim, fo + '.png'))); pal = np.array(json.load(open(os.path.join(raiz, 'arte-manual', fo + '.pal.json'))), float)
+    # el limpio guarda su propia paleta (la del fondo puede rehacerse cuando hay parches con colores nuevos)
+    if not os.path.exists(os.path.join(lim, fo + '.pal.json')): shutil.copy(os.path.join(raiz, 'arte-manual', fo + '.pal.json'), lim)
+    idx = np.array(Image.open(os.path.join(lim, fo + '.png'))); pal = np.array(json.load(open(os.path.join(lim, fo + '.pal.json'))), float)
     # el índice i del png es el color pal[i-1] (índices 1..159)
     rgb = np.zeros(idx.shape + (3,)); ok = idx > 0; rgb[ok] = pal[idx[ok] - 1]
     for c in R[i]:
-        if 'imagen' in c:
+        if 'parche' in c:
+            # parche RGBA del tamaño del fondo (dibujos de FLUX ya encajados en hojas, marcos, libros...)
+            ob = Image.open(os.path.join(raiz, c['parche'])).convert('RGBA'); pos = (0, 0)
+        elif 'imagen' in c:
             x0, y0, x1, y1 = [v * K for v in c['caja']]; ob = recorta(c['imagen']); k = min((x1 - x0) / ob.width, (y1 - y0) / ob.height)
             ob = ob.resize((round(ob.width * k), round(ob.height * k)), Image.LANCZOS); pos = (int(x0 + (x1 - x0 - ob.width) / 2), int(y0 + (y1 - y0 - ob.height) / 2))
         else: ob, pos = texto(dict(c, lineas=c.get(idioma, c['lineas'])))
         a = np.array(ob).astype(float); al = a[..., 3:] / 255; ys, xs = pos[1], pos[0]; h, w = a.shape[:2]
         rgb[ys:ys + h, xs:xs + w] = rgb[ys:ys + h, xs:xs + w] * (1 - al) + a[..., :3] * al
-    # vuelve a los índices de la pantalla: el color de paleta más cercano, solo donde ha cambiado algo
-    nuevo = idx.copy(); cam = np.zeros(idx.shape, bool)
-    for c in R[i]:
-        x0, y0, x1, y1 = [int(v * K) for v in c['caja']]; cam[max(0, y0 - 8):y1 + 8, max(0, x0 - 8):x1 + 8] = True
-    sel = cam & ok; px = rgb[sel]; d2 = ((px[:, None, :] - pal[None, :, :]) ** 2).sum(2); nuevo[sel] = d2.argmin(1) + 1
+    # con parches (dibujos con colores que el fondo no tenía) se rehace la paleta de 159 colores con la imagen entera;
+    # la versión en inglés reutiliza la paleta que dejó la española
+    if any('parche' in c for c in R[i]):
+        if idioma == 'es':
+            q = Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).quantize(159, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+            npal = np.array(q.getpalette()[:159 * 3], float).reshape(-1, 3)
+            json.dump(npal.astype(int).tolist(), open(os.path.join(raiz, 'arte-manual', fo + '.pal.json'), 'w'))
+        npal = np.array(json.load(open(os.path.join(raiz, 'arte-manual', fo + '.pal.json'))), float)
+        nuevo = np.zeros(idx.shape, np.uint8); px = rgb[ok]; res = np.zeros(len(px), np.uint8)
+        for k in range(0, len(px), 200000):
+            d2 = ((px[k:k + 200000, None, :] - npal[None]) ** 2).sum(2); res[k:k + 200000] = d2.argmin(1) + 1
+        nuevo[ok] = res; pal = npal; cam = np.ones(idx.shape, bool)
+    else:
+        nuevo = idx.copy(); cam = np.zeros(idx.shape, bool)
+    if not any('parche' in c for c in R[i]):
+        for c in R[i]:
+            x0, y0, x1, y1 = [int(v * K) for v in c['caja']]; cam[max(0, y0 - 8):y1 + 8, max(0, x0 - 8):x1 + 8] = True
+        sel = cam & ok; px = rgb[sel]; d2 = ((px[:, None, :] - pal[None, :, :]) ** 2).sum(2); nuevo[sel] = d2.argmin(1) + 1
     Image.fromarray(nuevo.astype(np.uint8), 'L').save(os.path.join(raiz, 'arte-manual', fo + suf + '.png'))
     if suf: shutil.copy(os.path.join(raiz, 'arte-manual', fo + '.pal.json'), os.path.join(raiz, 'arte-manual', fo + suf + '.pal.json'))
     print(i, idioma, len(R[i]), 'rótulos')

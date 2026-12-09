@@ -217,5 +217,279 @@
     "Marsh: down"
    ]
   }
+ ],
+ "lonja": [
+  {
+   "caja": [
+    94,
+    34,
+    212,
+    95
+   ],
+   "parche": "arte-manual/parches/lonja.png"
+  }
+ ],
+ "pasillo_reglas": [
+  {
+   "caja": [
+    16,
+    17,
+    307,
+    133
+   ],
+   "parche": "arte-manual/parches/pasillo_reglas.png"
+  },
+  {
+   "caja": [
+    185,
+    112,
+    194,
+    123
+   ],
+   "lineas": [
+    "REGLA CERO",
+    "La casa",
+    "siempre gana"
+   ],
+   "en": [
+    "RULE ZERO",
+    "The house",
+    "always wins"
+   ]
+  }
+ ],
+ "sala_arbitros": [
+  {
+   "caja": [
+    41,
+    18,
+    257,
+    145
+   ],
+   "parche": "arte-manual/parches/sala_arbitros.png"
+  }
+ ],
+ "practicas": [
+  {
+   "caja": [
+    145,
+    92,
+    162,
+    123
+   ],
+   "parche": "arte-manual/parches/practicas.png"
+  },
+  {
+   "caja": [
+    165,
+    96,
+    180,
+    114
+   ],
+   "lineas": [
+    "PRÁCTICAS",
+    "DE COMBATE",
+    "Apúntese en",
+    "una papeleta"
+   ],
+   "en": [
+    "COMBAT",
+    "PRACTICE",
+    "Sign up on",
+    "a slip"
+   ]
+  }
+ ],
+ "umbral": [
+  {
+   "caja": [
+    128,
+    30,
+    200,
+    88
+   ],
+   "parche": "arte-manual/parches/umbral.png"
+  },
+  {
+   "caja": [
+    85,
+    141,
+    100,
+    157
+   ],
+   "lineas": [
+    "TURNOS",
+    "Coja su",
+    "número"
+   ],
+   "en": [
+    "QUEUE",
+    "Take a",
+    "number"
+   ]
+  }
+ ],
+ "camara": [
+  {
+   "caja": [
+    217,
+    46,
+    294,
+    112
+   ],
+   "parche": "arte-manual/parches/camara.png"
+  }
+ ],
+ "balcon_mundo": [
+  {
+   "caja": [
+    66,
+    29,
+    104,
+    56
+   ],
+   "parche": "arte-manual/parches/balcon_mundo.png"
+  }
+ ],
+ "comedor": [
+  {
+   "caja": [
+    65,
+    74,
+    126,
+    101
+   ],
+   "parche": "arte-manual/parches/comedor.png"
+  }
+ ],
+ "desvan": [
+  {
+   "caja": [
+    261,
+    45,
+    292,
+    96
+   ],
+   "parche": "arte-manual/parches/desvan.png"
+  }
+ ],
+ "observatorio": [
+  {
+   "caja": [
+    236,
+    64,
+    279,
+    108
+   ],
+   "parche": "arte-manual/parches/observatorio.png"
+  }
+ ],
+ "notaria": [
+  {
+   "caja": [
+    150,
+    65,
+    173,
+    96
+   ],
+   "parche": "arte-manual/parches/notaria.png"
+  }
+ ],
+ "sala_espera": [
+  {
+   "caja": [
+    104,
+    51,
+    209,
+    108
+   ],
+   "parche": "arte-manual/parches/sala_espera.png"
+  },
+  {
+   "caja": [
+    151,
+    93,
+    162,
+    103
+   ],
+   "lineas": [
+    "Elio",
+    "Borrón"
+   ]
+  }
+ ],
+ "registro": [
+  {
+   "caja": [
+    185,
+    102,
+    245,
+    143
+   ],
+   "parche": "arte-manual/parches/registro.png"
+  }
+ ],
+ "atrio": [
+  {
+   "caja": [
+    68,
+    111,
+    84,
+    132
+   ],
+   "lineas": [
+    "PROFECÍAS",
+    "DE SALDO",
+    "Ayer era",
+    "más caro"
+   ],
+   "en": [
+    "BARGAIN",
+    "PROPHECIES",
+    "Pricier",
+    "yesterday"
+   ],
+   "giro": -2
+  },
+  {
+   "caja": [
+    239,
+    112,
+    254,
+    129
+   ],
+   "lineas": [
+    "¡EL FIN",
+    "DEL MUNDO!",
+    "Pronto.",
+    "Sin fecha."
+   ],
+   "en": [
+    "THE END",
+    "OF THE",
+    "WORLD! Soon.",
+    "No date."
+   ],
+   "giro": 2
+  }
+ ],
+ "merceria": [
+  {
+   "caja": [
+    20,
+    22,
+    51,
+    42
+   ],
+   "lineas": [
+    "Mercería",
+    "El Botón Suelto"
+   ],
+   "en": [
+    "Haberdashery",
+    "The Loose Button"
+   ],
+   "giro": -2
+  }
  ]
 }
