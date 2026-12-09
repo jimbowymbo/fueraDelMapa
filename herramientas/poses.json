@@ -4,7 +4,8 @@
   "pantalla": "taller",
   "semilla": 1209,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. The old man leans his weight on his wooden crutch with both hands on top of it, the leg in the white plaster cast lifted slightly off the ground, head tilted, wry patient look."
+  "pose": "Sentado en el sillón del fondo con la pierna escayolada sobre un taburete (edición del recorte del fondo, x 60-220, y 55-185 lógicos; arte a escala 1:1 con el fondo: actor.escala = 1/escala de la pantalla en y).",
+  "fondo": true
  },
  "ramona_taberna": {
   "pnj": "ramona",
@@ -125,7 +126,7 @@
   "pnj": "aprendiz",
   "pantalla": "septima",
   "semilla": 4242,
-  "espejo": true,
+  "espejo": false,
   "pose": "Three-quarter view facing the viewer's left. The apprentice reads from a small open spellbook held in both hands, nervously biting the lip."
  },
  "vera_septima": {
@@ -167,7 +168,7 @@
   "pnj": "examinador",
   "pantalla": "examenes",
   "semilla": 1209,
-  "espejo": false,
+  "espejo": true,
   "pose": "Three-quarter view facing the viewer's right. The examiner stands rigidly holding a long wooden pointer stick in both hands across his body, stern frown."
  },
  "colegiado_despacho": {
@@ -251,7 +252,7 @@
   "pnj": "bruja",
   "pantalla": "choza",
   "semilla": 1209,
-  "espejo": false,
+  "espejo": true,
   "pose": "Three-quarter view facing the viewer's left. The old woman is hunched, leaning on a gnarled wooden walking stick with both hands, smiling slyly."
  },
  "portero_puerta_honda": {
@@ -293,7 +294,7 @@
   "pnj": "lirio",
   "pantalla": "torre_lirio",
   "semilla": 1209,
-  "espejo": false,
+  "espejo": true,
   "pose": "Three-quarter view facing the viewer's right. The elf scholar reads an open book held in one hand, the other hand raised with an index finger lifted as if lecturing."
  },
  "esqueleto_lago_negro": {
