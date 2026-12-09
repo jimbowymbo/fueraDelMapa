@@ -52,13 +52,13 @@
    "id": "estatua",
    "nombre": "claro.estatua.nombre",
    "rect": [
-    62,
-    68,
+    148,
+    79,
     30,
-    65
+    49
    ],
    "ir": [
-    66,
+    166,
     150
    ],
    "cursor": "mirar",
@@ -142,13 +142,13 @@
    "id": "pedestal",
    "nombre": "claro.pedestal.nombre",
    "rect": [
-    55,
-    128,
-    42,
-    16
+    152,
+    118,
+    46,
+    22
    ],
    "ir": [
-    74,
+    170,
     150
    ],
    "cursor": "mirar",

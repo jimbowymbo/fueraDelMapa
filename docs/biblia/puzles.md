@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | P101 | El encargo de Orsolo | 1 | | O03 | Hablar con Orsolo, que entrega el tubo sellado y la misión |
 | P102 | Fabricar tinta | 1 | O04, O06, O07 | O08 | Hollín y vinagre en el tintero vacío |
-| P103 | La escalera del desván | 6 | | O10, O11, O12 | Despejar el raíl de mapas apilados para rodar la escalera hasta la trampilla |
+| P103 | La escalera del desván | 6 | | O10, O11, O12 | Apartar de la escalera el mapa de tinta fresca que se apoya en ella, para poder subir a la trampilla |
 | P104 | Dibujar el término municipal | 2 | O01, O08 | | Copiar el catastro del tablón en el cuaderno: primer mapa propio |
 | P105 | El salvoconducto | 5 | P104, O08 | O13 | Enseñar el mapa al alcalde para probar que el pueblo existe y entintarle el tampón seco |
 | P106 | Perder para ganar | 3 | | O14 | El dado siempre saca un uno: apostar a que uno mismo pierde; Ramona lo regala por inservible |

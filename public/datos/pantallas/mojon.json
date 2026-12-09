@@ -179,27 +179,6 @@
    "dir": "der"
   },
   {
-   "id": "espantapajaros",
-   "nombre": "mojon.espantapajaros.nombre",
-   "rect": [
-    88,
-    76,
-    28,
-    30
-   ],
-   "ir": [
-    70,
-    141
-   ],
-   "cursor": "mirar",
-   "mirar": [
-    {
-     "decir": "mojon.12"
-    }
-   ],
-   "dir": "arriba"
-  },
-  {
    "id": "camino_plaza",
    "nombre": "mojon.camino_plaza.nombre",
    "rect": [
