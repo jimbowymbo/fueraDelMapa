@@ -497,7 +497,7 @@
       "si": "fulgencio_habla",
       "entonces": [
        {
-        "si": "etiquetado",
+        "si": "pose_heroe",
         "entonces": [
          {
           "decir": "objB.12",
@@ -506,7 +506,7 @@
         ],
         "sino": [
          {
-          "si": "tiene:etiqueta_escrita",
+          "si": "lleva_capa",
           "entonces": [
            {
             "decir": "objB.13",
@@ -515,7 +515,7 @@
           ],
           "sino": [
            {
-            "si": "tiene:etiqueta",
+            "si": "tiene:capa",
             "entonces": [
              {
               "decir": "objB.14",
@@ -541,54 +541,6 @@
       ]
      }
     ]
-   }
-  ]
- },
- "etiqueta": {
-  "nombre": "obj.etiqueta.nombre",
-  "icono": "etiqueta",
-  "mirar": [
-   {
-    "decir": "objB.18"
-   }
-  ],
-  "con": {
-   "pluma": [
-    {
-     "quitar": "etiqueta"
-    },
-    {
-     "dar": "etiqueta_escrita"
-    },
-    {
-     "sonido": "pluma"
-    },
-    {
-     "decir": "objB.17"
-    }
-   ],
-   "tinta": [
-    {
-     "quitar": "etiqueta"
-    },
-    {
-     "dar": "etiqueta_escrita"
-    },
-    {
-     "sonido": "pluma"
-    },
-    {
-     "decir": "objB.17"
-    }
-   ]
-  }
- },
- "etiqueta_escrita": {
-  "nombre": "obj.etiqueta_escrita.nombre",
-  "icono": "etiqueta_escrita",
-  "mirar": [
-   {
-    "decir": "objB.19"
    }
   ]
  },
@@ -1609,6 +1561,15 @@
   "mirar": [
    {
     "decir": "objJ.vale5"
+   }
+  ]
+ },
+ "capa": {
+  "nombre": "obj.capa.nombre",
+  "icono": "capa",
+  "mirar": [
+   {
+    "decir": "objB.20"
    }
   ]
  }

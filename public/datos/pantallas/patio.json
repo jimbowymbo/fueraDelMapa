@@ -74,7 +74,258 @@
      "dialogo": "cochero"
     }
    ],
-   "dir": "der"
+   "dir": "der",
+   "con": {
+    "escudo": [
+     {
+      "si": "escudo_mostrado",
+      "entonces": [
+       {
+        "decir": "patio.11"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "set": "escudo_mostrado"
+       },
+       {
+        "decir": "patio.10"
+       },
+       {
+        "si": "escudo_mostrado&lleva_capa&pose_heroe",
+        "entonces": [
+         {
+          "decir": "patio.1"
+         },
+         {
+          "decir": "patio.2",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.3"
+         },
+         {
+          "decir": "patio.4",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.5",
+          "quien": "fulgencio"
+         },
+         {
+          "sonido": "rueda"
+         },
+         {
+          "set": "llegada"
+         },
+         {
+          "ir": "puerta_ciudad"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!escudo_mostrado",
+          "entonces": [
+           {
+            "decir": "patio.falta_escudo",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "si": "!lleva_capa",
+            "entonces": [
+             {
+              "decir": "patio.falta_capa",
+              "quien": "cochero"
+             }
+            ],
+            "sino": [
+             {
+              "decir": "patio.falta_cara",
+              "quien": "cochero"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "capa": [
+     {
+      "anim": "coger"
+     },
+     {
+      "quitar": "capa"
+     },
+     {
+      "set": "lleva_capa"
+     },
+     {
+      "decir": "patio.12"
+     },
+     {
+      "si": "escudo_mostrado&lleva_capa&pose_heroe",
+      "entonces": [
+       {
+        "decir": "patio.1"
+       },
+       {
+        "decir": "patio.2",
+        "quien": "cochero"
+       },
+       {
+        "decir": "patio.3"
+       },
+       {
+        "decir": "patio.4",
+        "quien": "cochero"
+       },
+       {
+        "decir": "patio.5",
+        "quien": "fulgencio"
+       },
+       {
+        "sonido": "rueda"
+       },
+       {
+        "set": "llegada"
+       },
+       {
+        "ir": "puerta_ciudad"
+       }
+      ],
+      "sino": [
+       {
+        "si": "!escudo_mostrado",
+        "entonces": [
+         {
+          "decir": "patio.falta_escudo",
+          "quien": "cochero"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!lleva_capa",
+          "entonces": [
+           {
+            "decir": "patio.falta_capa",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "patio.falta_cara",
+            "quien": "cochero"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulgencio": [
+     {
+      "si": "pose_heroe",
+      "entonces": [
+       {
+        "decir": "patio.11"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "patio.13"
+       },
+       {
+        "decir": "patio.14",
+        "quien": "fulgencio"
+       },
+       {
+        "set": "pose_heroe"
+       },
+       {
+        "si": "escudo_mostrado&lleva_capa&pose_heroe",
+        "entonces": [
+         {
+          "decir": "patio.1"
+         },
+         {
+          "decir": "patio.2",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.3"
+         },
+         {
+          "decir": "patio.4",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.5",
+          "quien": "fulgencio"
+         },
+         {
+          "sonido": "rueda"
+         },
+         {
+          "set": "llegada"
+         },
+         {
+          "ir": "puerta_ciudad"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!escudo_mostrado",
+          "entonces": [
+           {
+            "decir": "patio.falta_escudo",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "si": "!lleva_capa",
+            "entonces": [
+             {
+              "decir": "patio.falta_capa",
+              "quien": "cochero"
+             }
+            ],
+            "sino": [
+             {
+              "decir": "patio.falta_cara",
+              "quien": "cochero"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "salvoconducto": [
+     {
+      "decir": "patio.15",
+      "quien": "cochero"
+     }
+    ],
+    "contrato": [
+     {
+      "decir": "patio.16",
+      "quien": "cochero"
+     }
+    ]
+   }
   },
   {
    "id": "diligencia",
@@ -118,14 +369,9 @@
     }
    ],
    "con": {
-    "etiqueta": [
+    "escudo": [
      {
-      "decir": "patio.10"
-     }
-    ],
-    "etiqueta_escrita": [
-     {
-      "si": "etiquetado",
+      "si": "escudo_mostrado",
       "entonces": [
        {
         "decir": "patio.11"
@@ -133,28 +379,93 @@
       ],
       "sino": [
        {
-        "quitar": "etiqueta_escrita"
+        "anim": "coger"
        },
        {
-        "set": "etiquetado"
+        "set": "escudo_mostrado"
        },
        {
-        "decir": "patio.12"
+        "decir": "patio.10"
        },
        {
-        "decir": "patio.13",
-        "quien": "cochero"
+        "si": "escudo_mostrado&lleva_capa&pose_heroe",
+        "entonces": [
+         {
+          "decir": "patio.1"
+         },
+         {
+          "decir": "patio.2",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.3"
+         },
+         {
+          "decir": "patio.4",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.5",
+          "quien": "fulgencio"
+         },
+         {
+          "sonido": "rueda"
+         },
+         {
+          "set": "llegada"
+         },
+         {
+          "ir": "puerta_ciudad"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!escudo_mostrado",
+          "entonces": [
+           {
+            "decir": "patio.falta_escudo",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "si": "!lleva_capa",
+            "entonces": [
+             {
+              "decir": "patio.falta_capa",
+              "quien": "cochero"
+             }
+            ],
+            "sino": [
+             {
+              "decir": "patio.falta_cara",
+              "quien": "cochero"
+             }
+            ]
+           }
+          ]
+         }
+        ]
        }
       ]
      }
     ],
-    "cuerda": [
+    "capa": [
      {
-      "si": "etiquetado",
+      "anim": "coger"
+     },
+     {
+      "quitar": "capa"
+     },
+     {
+      "set": "lleva_capa"
+     },
+     {
+      "decir": "patio.12"
+     },
+     {
+      "si": "escudo_mostrado&lleva_capa&pose_heroe",
       "entonces": [
-       {
-        "anim": "coger"
-       },
        {
         "decir": "patio.1"
        },
@@ -185,7 +496,112 @@
       ],
       "sino": [
        {
-        "decir": "patio.14"
+        "si": "!escudo_mostrado",
+        "entonces": [
+         {
+          "decir": "patio.falta_escudo",
+          "quien": "cochero"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!lleva_capa",
+          "entonces": [
+           {
+            "decir": "patio.falta_capa",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "patio.falta_cara",
+            "quien": "cochero"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "fulgencio": [
+     {
+      "si": "pose_heroe",
+      "entonces": [
+       {
+        "decir": "patio.11"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "patio.13"
+       },
+       {
+        "decir": "patio.14",
+        "quien": "fulgencio"
+       },
+       {
+        "set": "pose_heroe"
+       },
+       {
+        "si": "escudo_mostrado&lleva_capa&pose_heroe",
+        "entonces": [
+         {
+          "decir": "patio.1"
+         },
+         {
+          "decir": "patio.2",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.3"
+         },
+         {
+          "decir": "patio.4",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.5",
+          "quien": "fulgencio"
+         },
+         {
+          "sonido": "rueda"
+         },
+         {
+          "set": "llegada"
+         },
+         {
+          "ir": "puerta_ciudad"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!escudo_mostrado",
+          "entonces": [
+           {
+            "decir": "patio.falta_escudo",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "si": "!lleva_capa",
+            "entonces": [
+             {
+              "decir": "patio.falta_capa",
+              "quien": "cochero"
+             }
+            ],
+            "sino": [
+             {
+              "decir": "patio.falta_cara",
+              "quien": "cochero"
+             }
+            ]
+           }
+          ]
+         }
+        ]
        }
       ]
      }

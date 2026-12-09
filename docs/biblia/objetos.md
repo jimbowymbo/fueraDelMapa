@@ -23,7 +23,7 @@
 | O19 | Escudo de gala | 10 | P111 | Pulido como un espejo |
 | O20 | Sello «COPIA REDUCIDA» | 12 | libre | Reduce lo que estampa, también en sentido figurado |
 | O21 | Don Fulgencio (estatuilla) | 12 | P113 | Sistema de pistas |
-| O22 | Etiqueta de equipaje | 15 | P114 | |
+| O22 | Capa de héroe | 15 | P114 | La de Sir Bartolo, de un baúl de la bodega; se la queda el cochero |
 | O23 | Tarro de cristal | 21 | libre | |
 | O24 | Sapo del aprendiz | 19 | P203 | Se devuelve en P204 |
 | O25 | Tiza | 25 | libre | |

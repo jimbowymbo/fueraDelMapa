@@ -15,8 +15,8 @@
 | P111 | Porteador por triplicado | 10 | P109, P110, O02, O08 | O17, O18, O19 | Rellenar el impreso y responder al escudero con la ruta dibujada |
 | P112 | La emboscada | 11 | P111, O19 | | Mirar a las gárgolas solo por el reflejo del escudo; mirarlas de frente es la muerte 1 |
 | P113 | Copia reducida | 12 | P112, O20, O08 | O21 | Entintar el sello caído y estamparlo en la estatua de Fulgencio |
-| P114 | El posadero indeciso | 14 | P113, O14 | O22 | Ofrecerle decidir a dados: siempre sale «uno: sí» y abre la bodega |
-| P115 | Facturarse como equipaje | 13 | O22, O16, O02 | | La diligencia solo lleva héroes o equipaje: etiquetarse y atarse |
+| P114 | El posadero indeciso | 14 | P113, O21 | O22 | Plantar la estatuilla de Fulgencio en la barra: con la mano en la cintura, mira decidida a la bodega, y el posadero se deja guiar por un héroe que nunca ha dudado |
+| P115 | Pasar por héroe | 13 | O22, O19, O21 | | El cochero solo lleva héroes y los reconoce a simple vista: enseñar el escudo, ponerse la capa de la bodega y copiar la pose de la estatuilla de Fulgencio |
 | P201 | La aduana de héroes | 16 | P115, O18 | | Sin clase ni nivel no se entra; el contrato lo acredita como equipaje de Don Fulgencio |
 | P202 | El turno 9.999 | 23 | P201, O20 | O39 | Estampar «COPIA REDUCIDA» en el turno: pasa a ser el 9 |
 | P203 | El sapo del aprendiz | 19 | P201, O23 | O24 | Poner el tarro dentro del yelmo de saldo donde se esconde |
@@ -72,7 +72,7 @@
 | P337 | No lo sé | 75 | P336, P333 | O60 | A «¿quién escribió la profecía?» se responde «no lo sé» |
 | P340 | La tercera llave gira | 46 | O52, O57, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
 | P401 | El descenso | 76 | P340, O16, O56 | | Cuerda y garfio |
-| P402 | Los muertos viajan facturados | 77 | P401, O22 | | El barquero esqueleto solo lleva equipaje: la etiqueta |
+| P402 | Los muertos viajan facturados | 77 | P401, O02 | | El barquero esqueleto solo lleva equipaje: la etiqueta |
 | P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora del retrato de la Compañía: abre la Notaría |
 | P404 | Recuerdos por impresos | 89 | P402, O10 | O63 | Pagar con la caja de recuerdos |
 | P405 | Recurso al Notario Perpetuo | 80 | P403, O63, O02, O08 | O64, O72 | Presentar recurso: el liche queda en trámite cincuenta años. Firmar su acta es la muerte 6 |

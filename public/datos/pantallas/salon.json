@@ -128,33 +128,48 @@
    "con": {
     "dado": [
      {
+      "decir": "salon.dado1",
+      "quien": "posadero"
+     }
+    ],
+    "fulgencio": [
+     {
       "si": "bodega_abierta",
       "entonces": [
        {
-        "decir": "salon.12",
+        "decir": "salon.ful6",
         "quien": "posadero"
        }
       ],
       "sino": [
        {
-        "sonido": "dado"
+        "anim": "coger"
        },
        {
-        "decir": "salon.1"
+        "decir": "salon.ful1"
        },
        {
-        "decir": "salon.2",
+        "decir": "salon.ful2"
+       },
+       {
+        "decir": "salon.ful3",
         "quien": "posadero"
        },
        {
-        "decir": "salon.3"
+        "decir": "salon.ful4",
+        "quien": "posadero"
        },
        {
-        "decir": "salon.4",
-        "quien": "posadero"
+        "sonido": "puerta"
        },
        {
         "set": "bodega_abierta"
+       },
+       {
+        "set": "fulgencio_flecha"
+       },
+       {
+        "decir": "salon.ful5"
        }
       ]
      }
