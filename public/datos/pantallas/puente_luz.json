@@ -12,13 +12,13 @@
  },
  "entradas": {
   "torre_lirio": {
-   "x": 65,
-   "y": 132,
+   "x": 86,
+   "y": 158,
    "dir": "abajo"
   },
   "espejos": {
-   "x": 160,
-   "y": 112,
+   "x": 178,
+   "y": 162,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "espejo",
    "nombre": "puente_luz.espejo.nombre",
    "rect": [
-    105,
-    68,
-    32,
-    80
+    104,
+    66,
+    42,
+    82
    ],
    "ir": [
-    121,
-    150
+    126,
+    160
    ],
    "cursor": "usar",
    "mirar": [
@@ -128,13 +128,13 @@
    "nombre": "puente_luz.vacio.nombre",
    "rect": [
     150,
-    20,
-    90,
-    50
+    50,
+    80,
+    60
    ],
    "ir": [
-    174,
-    90
+    190,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -158,14 +158,14 @@
    "id": "espejos",
    "nombre": "puente_luz.espejos.nombre",
    "rect": [
-    240,
-    10,
-    60,
-    60
+    232,
+    5,
+    88,
+    80
    ],
    "ir": [
-    164,
-    108
+    165,
+    156
    ],
    "cursor": "salir",
    "mirar": [
@@ -194,14 +194,14 @@
    "id": "torre",
    "nombre": "puente_luz.torre.nombre",
    "rect": [
-    35,
-    0,
+    42,
     60,
-    130
+    62,
+    82
    ],
    "ir": [
-    65,
-    132
+    84,
+    155
    ],
    "cursor": "salir",
    "mirar": [
@@ -217,7 +217,18 @@
    "dir": "izq"
   }
  ],
- "capas": [
-  "capa_puente_luz_o0"
+ "decorado": [
+  {
+   "arte": "capa_puente_luz_puente",
+   "x": 132,
+   "y": 61,
+   "si": "puente_ok",
+   "base": 0
+  }
+ ],
+ "luz": [
+  1.05,
+  1.002,
+  0.942
  ]
 }
