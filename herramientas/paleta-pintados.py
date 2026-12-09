@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Reduce todos los sprites pintados (arte-manual/rgba-src/*.png) a una paleta común de pocos colores y los deja en arte-manual/rgba/.
-Así personajes, iconos y objetos caben en el bloque fijo de la paleta del juego. Uso: python3 herramientas/paleta-pintados.py [colores=56]"""
+Así personajes, iconos y objetos caben en el bloque fijo de la paleta del juego. Uso: python3 herramientas/paleta-pintados.py [colores=64]"""
 import sys, os, shutil
 import numpy as np
 from PIL import Image
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); src = os.path.join(raiz, 'arte-manual', 'rgba-src'); dst = os.path.join(raiz, 'arte-manual', 'rgba')
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 56; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 64; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
 ims = {f: np.array(Image.open(os.path.join(src, f)).convert('RGBA')) for f in sorted(os.listdir(src)) if f.endswith('.png')}
 # el protagonista y los iconos pesan más: se ven en todas las pantallas
 def piel(p):  # tonos de piel: tono 0-45°, saturación media, claros. Pesan más para que la piel no salga amarilla ni rosa (Jimbo, 9 dic)
