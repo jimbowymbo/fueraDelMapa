@@ -5,20 +5,20 @@
  "mascara": "mascara_linde",
  "musica": "olvidanza",
  "escala": {
-  "y0": 110,
-  "e0": 1.254,
+  "y0": 118,
+  "e0": 0.75,
   "y1": 198,
-  "e1": 2.09
+  "e1": 2.0
  },
  "entradas": {
   "cruce3": {
-   "x": 35,
-   "y": 142,
+   "x": 54,
+   "y": 118,
    "dir": "der"
   },
   "avenida": {
-   "x": 250,
-   "y": 160,
+   "x": 238,
+   "y": 126,
    "dir": "izq"
   }
  },
@@ -27,14 +27,14 @@
    "id": "arboles",
    "nombre": "linde.arboles.nombre",
    "rect": [
-    70,
+    95,
     0,
-    140,
-    100
+    165,
+    72
    ],
    "ir": [
-    99,
-    143
+    222,
+    122
    ],
    "cursor": "mirar",
    "mirar": [
@@ -48,14 +48,14 @@
    "id": "mojon",
    "nombre": "linde.mojon.nombre",
    "rect": [
-    142,
-    95,
-    45,
-    55
+    72,
+    100,
+    24,
+    34
    ],
    "ir": [
-    164,
-    152
+    86,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -69,14 +69,14 @@
    "id": "cruce",
    "nombre": "linde.cruce.nombre",
    "rect": [
-    0,
-    95,
-    70,
-    45
+    8,
+    94,
+    62,
+    32
    ],
    "ir": [
-    35,
-    142
+    50,
+    112
    ],
    "cursor": "salir",
    "mirar": [
@@ -95,14 +95,14 @@
    "id": "avenida",
    "nombre": "linde.avenida.nombre",
    "rect": [
-    225,
-    85,
-    50,
-    65
+    204,
+    100,
+    54,
+    33
    ],
    "ir": [
-    250,
-    152
+    238,
+    126
    ],
    "cursor": "salir",
    "mirar": [
@@ -133,10 +133,7 @@
  ],
  "luz": [
   1.05,
-  1.009,
-  0.91
- ],
- "capas": [
-  "capa_linde_o0"
+  1.012,
+  0.92
  ]
 }
