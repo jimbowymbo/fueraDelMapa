@@ -40,6 +40,14 @@
    "mirar": [
     {
      "decir": "espejos_destino.1"
+    },
+    {
+     "si": "!espejo_puerta",
+     "entonces": [
+      {
+       "decir": "espejos_destino.pista"
+      }
+     ]
     }
    ],
    "con": {
