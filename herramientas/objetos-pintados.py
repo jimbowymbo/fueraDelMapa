@@ -33,7 +33,7 @@ if not faltan:  # la hoja de iconos solo se sustituye entera
 else: print('sin hoja de iconos; faltan:', faltan)
 # decorado por código -> objeto pintado que lo sustituye, con su caja (ancho, alto, centro x, suelo y) en lógicos
 DECOR = {'e_estatua': 'fulgencio', 'e_bota': 'bota', 'e_tampon': 'tampon', 'e_mapas': 'mapas_rollo'}
-DECOR_CAJA = {'e_estatua': (30, 50, 163, 128), 'e_bota': (11, 10, 187, 122), 'e_tampon': (12, 8, 135, 104)}
+DECOR_CAJA = {'e_estatua': (50, 74, 163, 128), 'e_bota': (11, 10, 187, 122), 'e_tampon': (12, 8, 135, 104)}
 DECOR = {k: v for k, v in DECOR.items() if k in DECOR_CAJA}
 n = 0; dd = os.path.join(raiz, 'public', 'datos', 'pantallas')
 for f in sorted(os.listdir(dd)):
