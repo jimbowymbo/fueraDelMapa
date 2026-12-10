@@ -34,7 +34,7 @@ export class Juego {
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
   sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
-  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null;
+  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null; private luzClave = -1;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
   private acto: { num: string; nombre: string; ilustrada?: boolean } | null = null;
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
@@ -136,7 +136,7 @@ export class Juego {
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
-    this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
+    this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, l); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
@@ -158,7 +158,15 @@ export class Juego {
     this.actores.set(a.id, ac); return ac;
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) c.sp.visible = cumple(s, c.si); const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
+  /** Colores del fondo y luz de los personajes bajo una luz de estado (Pantalla.luces); null = la luz normal de la pantalla. */
+  private palLuz: number[][] | undefined;
+  private aplicaLuz(p: Pantalla, m: number[] | null) {
+    const pal = this.man[p.fondo]?.pal as number[][] | undefined, l = p.luz ?? [1, 1, 1];
+    this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
+    this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
+  }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) c.sp.visible = cumple(s, c.si);
+    const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
   private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
   private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
 

@@ -22,14 +22,14 @@
    "id": "tope",
    "nombre": "cripta.tope.nombre",
    "rect": [
-    121,
-    158,
-    33,
+    50,
+    104,
+    34,
     18
    ],
    "ir": [
-    112,
-    180
+    74,
+    166
    ],
    "cursor": "coger",
    "mirar": [
@@ -97,7 +97,7 @@
      }
     ]
    },
-   "dir": "der",
+   "dir": "arriba",
    "si": "!badajo_cogido"
   },
   {
@@ -189,7 +189,7 @@
     28,
     22,
     48,
-    100
+    80
    ],
    "ir": [
     85,
@@ -219,11 +219,35 @@
  ],
  "decorado": [
   {
+   "arte": "capa_cripta_apagada",
+   "x": 237,
+   "y": 25,
+   "si": "!cripta_luz",
+   "base": 0
+  },
+  {
+   "arte": "capa_cripta_sin_pan",
+   "x": 54,
+   "y": 104,
+   "si": "!badajo_cogido",
+   "base": 0
+  },
+  {
    "arte": "e_badajo",
-   "x": 124,
-   "y": 162,
-   "base": 170,
+   "x": 56,
+   "y": 113,
+   "base": 121,
    "si": "!badajo_cogido"
+  }
+ ],
+ "luces": [
+  {
+   "si": "!cripta_luz",
+   "luz": [
+    0.32,
+    0.33,
+    0.42
+   ]
   }
  ]
 }
