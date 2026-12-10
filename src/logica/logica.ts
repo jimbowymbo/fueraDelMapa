@@ -13,6 +13,8 @@ export function cumple(s: Estado, cond?: string): boolean {
     return neg ? !v : v;
   });
 }
+/** Variable con la que se recuerda una muerte: «desfiladero.muerte» → muerte_desfiladero. */
+export const varMuerte = (clave: string) => 'muerte_' + clave.split('.')[0];
 class Muerte extends Error { constructor(public clave: string) { super('muerte'); } }
 
 function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
@@ -92,7 +94,7 @@ function siempre(s: Estado, cond: string) { return cond.split('&').every((t) => 
 /** Los comandos aún cambiarían algo (más allá de frases y efectos). */
 function produce(s: Estado, cmds: Cmd[] | undefined, obj: string, ob: Set<string>): boolean {
   for (const c of cmds ?? []) {
-    if ('set' in c) { if (!s.vars[c.set]) return true; }
+    if ('set' in c) { if (!s.vars[c.set] && !c.set.startsWith('r_')) return true; } // r_*: reacciones de mundo.json, solo frases
     else if ('dar' in c) { if (!s.inv.includes(c.dar)) return true; }
     else if ('quitar' in c) { if (c.quitar !== obj && s.inv.includes(c.quitar)) return true; }
     else if ('si' in c) { if ((!imposible(s, c.si, ob) && produce(s, c.entonces, obj, ob)) || (!siempre(s, c.si) && produce(s, c.sino, obj, ob))) return true; }
@@ -142,7 +144,8 @@ export function aplicar(d: Datos, s0: Estado, a: Accion, poda = true): { estado:
       const g = d.objetos[a.a].con?.[a.b] ?? d.objetos[a.b].con?.[a.a]; if (g) ejecutar(d, s, g, ev); else generico(d.genericos.noFunciona, s, ev);
     } else if (a.t === 'mirarObj') { if (!s.inv.includes(a.obj)) return { estado: s0, eventos: [] }; ejecutar(d, s, d.objetos[a.obj].mirar, ev); }
   } catch (e) {
-    if (e instanceof Muerte) return { estado: s0, eventos: [...ev, { t: 'muerte', clave: e.clave }] };
+    // La muerte deja el estado intacto, salvo el recuerdo (muerte_<pantalla>) que leen las reacciones de los PNJ.
+    if (e instanceof Muerte) { const v = varMuerte(e.clave); return { estado: s0.vars[v] ? s0 : { ...s0, vars: { ...s0.vars, [v]: true } }, eventos: [...ev, { t: 'muerte', clave: e.clave }] }; }
     throw e;
   }
   const fuera = poda ? gastados(d, s) : []; if (fuera.length) { s.inv = s.inv.filter((o) => !fuera.includes(o)); ev.push({ t: 'inv', inv: [...s.inv] }); }
