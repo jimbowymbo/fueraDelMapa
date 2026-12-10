@@ -28,7 +28,12 @@ try {
   const [vx, vy] = await ev('[window.__fdm.xMenu(), window.__fdm.yMenu(0) + 6]') as number[]; await toca(vx, vy); ok(await ev('window.__fdm.modo') === 'juego', '«Volver al juego» por toque');
   // botón de ver puntos
   await toca(290, 10); ok(await ev('window.__fdm.resaltar') === true, 'el botón del ojo muestra los puntos activos');
-  await p.waitForTimeout(2800); ok(await ev('window.__fdm.resaltar') === false, 'los puntos se ocultan solos');
+  // el plazo (2,5 s) corre en tiempo de juego; con el render por software de la prueba los cuadros van lentos y el tiempo de juego
+  // va por detrás del reloj (dt máximo 0,1 s por cuadro): se espera a que pasen 2,8 s de juego, con un tope de 20 s de reloj
+  { const t0 = await ev('window.__fdm.ahora') as number, w0 = Date.now();
+    while ((await ev('window.__fdm.ahora') as number) - t0 < 2.8 && Date.now() - w0 < 20000) await p.waitForTimeout(200);
+    console.log(`  (2,8 s de juego = ${((Date.now() - w0) / 1000).toFixed(1)} s de reloj)`); }
+  ok(await ev('window.__fdm.resaltar') === false, 'los puntos se ocultan solos');
   await libre();
   // toque = andar
   const antes = await ev('[window.__fdm.elio.x, window.__fdm.elio.y]') as number[]; await toca(240, 185); await p.waitForTimeout(2500);

@@ -24,6 +24,9 @@ function flechaSalida(p: Punto): string {
   const [x, y, w, h] = p.rect;
   if (x <= 4 && w <= 90) return 'salir_izq'; if (x + w >= 316 && w <= 90) return 'salir'; if (y + h >= 196 && h <= 50) return 'salir_abajo'; return 'salir_arriba';
 }
+/** ¿Mirar cambia el estado (pone variables, da objetos…) además de hablar? Una salida así abre en táctil el menú mirar / salir:
+ *  si el toque la cruzara sin más, no habría forma de mirarla (umbral: «bajar» pone borde_visto, que pide el peón). */
+const mirarCambia = (cs: Punto['mirar']): boolean => cs.some((c) => 'entonces' in c ? mirarCambia(c.entonces) || mirarCambia(c.sino ?? []) : !('decir' in c));
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
@@ -604,9 +607,13 @@ export class Juego {
       if (o) { this.abreCtx(this.T(this.datos.objetos[o].nombre), [{ ico: 'mirar', f: () => void this.ejecuta({ t: 'mirarObj', obj: o }) }, { ico: 'usar', f: () => { this.llevando = o; } }], this.altoBolsa() + this.r.margen.y + 14); return; }
       const p = !this.enBolsa() && !['menu', 'pista', 'ver'].some((b) => this.enBoton(b)) ? this.bajoRaton() : null;
       if (p && p.usar && p.cursor !== 'salir') { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: p.cursor === 'mirar' ? 'usar' : p.cursor, f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; }
+      if (p && this.abreMenuAlTocar(p)) { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: flechaSalida(p), f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; } // salida cuyo mirar cambia algo
     }
     this.izquierdo(); this.suelta();
   }
+  /** En táctil, ¿tocar este punto abre el menú mirar / acción? Sí si tiene acción, salvo las salidas, que se cruzan al tocar
+   *  (se miran manteniendo pulsado), a menos que mirarlas cambie algo. */
+  abreMenuAlTocar(p: Punto) { return !!p.usar && (p.cursor !== 'salir' || mirarCambia(p.mirar)); }
   private abreCtx(nombre: string, ops: { ico: string; f: () => void }[], bajo?: number) { this.ctx = { x: this.raton.x, y: this.raton.y, bajo, nombre, ops }; }
   /** Menú de toque: solo los iconos de las acciones sobre una caja translúcida de bordes redondeados, sin rótulos, encima del dedo (o debajo si no caben).
    *  Cada icono tiene una zona de toque de BW_CTX×24 lógicos (unos 45×50 px CSS en un Pixel 6), mayor que lo dibujado. */
