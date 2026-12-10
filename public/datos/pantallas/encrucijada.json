@@ -99,13 +99,13 @@
    "nombre": "encrucijada.cuervo.nombre",
    "rect": [
     148,
-    11,
+    13,
     14,
     13
    ],
    "ir": [
-    218,
-    102
+    186,
+    122
    ],
    "cursor": "hablar",
    "mirar": [
@@ -121,7 +121,7 @@
      "decir": "encrucijada.10"
     }
    ],
-   "dir": "arriba"
+   "dir": "izq"
   },
   {
    "id": "piedra",
@@ -216,7 +216,7 @@
   {
    "arte": "e_cuervo",
    "x": 148,
-   "y": 11
+   "y": 13.25
   }
  ]
 }
