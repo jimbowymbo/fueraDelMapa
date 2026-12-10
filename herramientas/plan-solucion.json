@@ -27,5 +27,10 @@
  ["ve", "pasillo_reglas"], ["con", "lupa", "regla"], ["usa", "norma"], ["op", "ceder"], ["op", "Adiós"],
  ["comb", "vale_cafe", "cincel"], ["usa", "arbitros"], ["con", "ficha", "tanteo"],
  ["ve", "balcon_mundo"], ["usa", "orsolo"], ["op", "no está en el tablero"], ["op", "Luego"],
- ["ve", "bajo_mesa"], ["con", "tirada", "mecanismo"], ["op", "Meter"]
+ ["ve", "bajo_mesa"], ["con", "tirada", "mecanismo"], ["op", "Meter"],
+ ["usa", "guardia"], ["op", "¿Qué ha pasado"], ["op", "¿Me dejas"], ["op", "¿Ha preguntado"], ["op", "Sigue así"],
+ ["ve", "taberna"], ["usa", "ramona"], ["op", "Buenos días"], ["op", "atizador"], ["op", "Hasta luego"], ["usa", "parroquiano"],
+ ["ve", "molino"], ["usa", "molinero"],
+ ["ve", "alcalde"], ["usa", "alcalde"], ["op", "He vuelto"], ["op", "salvoconducto llegó"], ["op", "Me voy"],
+ ["ve", "taller"], ["usa", "orsolo"], ["op", "He vuelto"], ["op", "¿Pongo"], ["op", "¿Qué dibujamos"]
 ]

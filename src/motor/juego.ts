@@ -11,6 +11,7 @@ import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } fr
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
+import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
 interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
@@ -75,6 +76,7 @@ export class Juego {
       ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
       ...juego.dialogos.map(async (d: string) => (this.datos.dialogos[d] = await json(`datos/dialogos/${d}.json`))),
     ]);
+    mezclaMundo(this.datos, await json('datos/mundo.json'), this.textos); // el mundo reacciona: comentarios de los PNJ y epílogo en Nadaquever
     // Los fondos de las pantallas y de la intro (dos tercios del peso) se traen cuando hacen falta, no al arrancar:
     // al arrancar solo van los del título y de la primera pantalla. Las herramientas automáticas (navigator.webdriver) lo cargan todo, como antes.
     this.traeImg = async (id) => { this.imgs.set(id, await decodificaPNG(await trae('arte/' + man[id].archivo))); };
@@ -274,6 +276,8 @@ export class Juego {
         if (sp) { sp.quita(); this.r.paletaFondo(this.man[this.pantalla.fondo]?.pal); }
       }
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
+      else if (e.t === 'fin' && e.final === 'epilogo') { this.cartel = null; await this.creditos(); if (this.rapido) this.alTitulo(); return; } // fin del epílogo: créditos y título
+      else if (e.t === 'fin' && e.final && this.estado.vars.epilogo) { await this.final(e.final, true); } // sigue: el epílogo entra en Nadaquever con el siguiente «ir»
       else if (e.t === 'fin' && e.final) { await this.final(e.final); return; }
       else if (e.t === 'fin' && !this.finVisto) { this.finVisto = true; await this.espera(300, false); this.cartel = [this.T('ui.fin1'), '', this.T('ui.fin2'), this.T('ui.fin3')]; await this.clic(); this.cartel = null; }
     }
@@ -283,7 +287,8 @@ export class Juego {
   private lineasCartel(clave: string) { if (this.T(`cartel.${clave}.1`) !== `cartel.${clave}.1`) clave = `cartel.${clave}`; const r: string[] = []; for (let i = 1; this.T(`${clave}.${i}`) !== `${clave}.${i}`; i++) r.push(...(i === 1 ? [this.T(`${clave}.${i}`)] : ['', ...this.capa.parte(this.T(`${clave}.${i}`), 240)])); return r; }
   /** Final con nombre: música propia, páginas del final, créditos y vuelta al título. */
   ultimoFinal: string | null = null; private cartelAbajo = false;
-  private async final(id: string) {
+  /** Con `epilogo`, tras las páginas del final no van los créditos: cartel del epílogo y se vuelve a jugar (en Nadaquever). */
+  private async final(id: string, epilogo = false) {
     this.ultimoFinal = id; const il = this.man['fondo_final_' + id];
     await this.funde(0); this.audio.musica('final_' + id);
     if (il) { for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; for (const a of this.actores.values()) a.sp.visible = false; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = []; this.elio.sp.visible = false; this.bocadillo = null;
@@ -292,6 +297,8 @@ export class Juego {
     await this.funde(1);
     this.cartel = [this.T(`final.${id}.titulo`)]; await this.clic();
     for (let i = 1; this.T(`final.${id}.${i}`) !== `final.${id}.${i}`; i++) { this.cartel = [this.T(`final.${id}.titulo`), ...this.capa.parte(this.T(`final.${id}.${i}`), 280)]; await this.clic(); }
+    if (epilogo) { this.cartel = null; this.cartelAbajo = false; await this.funde(0); for (const s of this.escena) s.quita(); this.escena = []; this.r.tinte = [1, 1, 1]; await this.funde(1);
+      this.cartel = this.lineasCartel('epilogo'); await this.clic(); this.cartel = null; return; }
     this.cartel = null; await this.creditos(); this.cartelAbajo = false; this.r.tinte = [1, 1, 1];
     if (this.rapido) this.alTitulo();
   }
@@ -447,6 +454,7 @@ export class Juego {
   /** Texto de la pista para un objetivo, de menos a más: primero las pistas propias del puzle (datos/pistas.json: clave del objetivo →
    *  {es: [pista, ...], en: [...]}, que hacen pensar sin dar la solución), después la vaga compuesta (qué tipo de cosa o dónde) y al final la concreta. */
   textoPista(m: Meta | null): string {
+    if (this.estado.vars.epilogo) return this.T('pista.epilogo');
     if (!m) return this.pistaFinal();
     const k = claveMeta(m), a = m.a, d = this.datos;
     const propio = this.pistasPropias[k]?.[this.idioma] ?? [], n0 = (this.pistaNivel[k] = (this.pistaNivel[k] ?? 0) + 1);
