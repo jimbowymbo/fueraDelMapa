@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
-import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial } from '../src/logica/logica';
+import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial, varMuerte } from '../src/logica/logica';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 import { analiza, claveMeta } from '../src/logica/pistas';
 
@@ -39,7 +39,7 @@ function cmds(l: Cmd[], donde: string) {
     else if ('si' in c) { cond(c.si, donde); cmds(c.entonces, donde); cmds(c.sino ?? [], donde); }
     else if ('dialogo' in c) { if (!datos.dialogos[c.dialogo]) err.push(`diálogo desconocido ${c.dialogo} (${donde})`); }
     else if ('primerplano' in c) arte(c.primerplano, donde);
-    else if ('muerte' in c) txt(c.muerte, donde);
+    else if ('muerte' in c) { txt(c.muerte, donde); vars.escritas.add(varMuerte(c.muerte)); } // la muerte se recuerda (logica.ts)
   }
 }
 // Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.

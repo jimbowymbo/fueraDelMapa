@@ -5,8 +5,8 @@ import { aplicar, estadoInicial } from './logica';
 import type { Accion, Datos, Estado } from './tipos';
 
 export interface Meta { k: number; a: Accion; pant: string; vars: string[]; objs: string[]; abre?: { pant: string; punto: string; a: Accion }; opcion?: string }
-/** Variables de decisión (Vera, Orsolo) y de finales: tienen alternativas, así que no son objetivos de pista. */
-const DECISION = /^(v\d+|o\d+)(_|$)|^final_|^fin_porcion$/;
+/** Variables de decisión (Vera, Orsolo), de finales y de adorno: no son objetivos de pista. */
+const DECISION = /^(v\d+|o\d+)(_|$)|^final_|^fin_porcion$|^(r|muerte)_|^epilogo$/; // r_*, muerte_*, epilogo: «el mundo reacciona» (mundo.json)
 
 export function analiza(d: Datos, pasos: Accion[]): Meta[] {
   let s = estadoInicial(d); const metas: Meta[] = []; let abre: Meta['abre'];
