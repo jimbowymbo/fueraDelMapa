@@ -33,7 +33,7 @@ export class Juego {
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
   private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
-  private acto: { num: string; nombre: string } | null = null;
+  private acto: { num: string; nombre: string; ilustrada?: boolean } | null = null;
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
   private primerPlano: Imagen | null = null; private cartel: string[] | null = null; private aviso: { t: string; hasta: number } | null = null;
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
@@ -74,7 +74,7 @@ export class Juego {
     const todo = navigator.webdriver && !location.search.includes('perezoso');
     if (!todo) {
       for (const p of Object.values(this.datos.pantallas)) for (const id of this.fondosDe(p.id)) this.perezosos.add(id);
-      for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_')) this.perezosos.add(id);
+      for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_') || id.startsWith('fondo_acto')) this.perezosos.add(id);
       for (const id of [...this.fondosDe('mojon'), ...this.fondosDe(estadoInicial(this.datos).pantalla)]) this.perezosos.delete(id);
     }
     const ya = Object.keys(man).filter((id) => !this.perezosos.has(id));
@@ -256,7 +256,13 @@ export class Juego {
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null); }
-      else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`) }; this.audio.toca('campana'); await this.espera(6000); this.acto = null; } // pantalla de acto: se pasa con un clic o un toque
+      else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
+        const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
+        let sp: Sprite | null = null;
+        if (il) { try { await this.asegura([il]); sp = this.r.sprite(this.img(il)); this.r.paletaFondo(this.man[fa].pal); sp.pon(0, 0, 1e6); } catch { sp = null; } } // ilustración con el estilo del título (herramientas/actos.py)
+        this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`), ilustrada: !!sp }; this.audio.toca('campana'); await this.espera(6000); this.acto = null;
+        if (sp) { sp.quita(); this.r.paletaFondo(this.man[this.pantalla.fondo]?.pal); }
+      }
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
       else if (e.t === 'fin' && e.final) { await this.final(e.final); return; }
       else if (e.t === 'fin' && !this.finVisto) { this.finVisto = true; await this.espera(300, false); this.cartel = [this.T('ui.fin1'), '', this.T('ui.fin2'), this.T('ui.fin3')]; await this.clic(); this.cartel = null; }
@@ -698,6 +704,7 @@ export class Juego {
       if (cr && !cr.listo && cr.s < 120) c.texto(this.T('creditos.acelera'), 4, 4, u.gris, 1, false);
       centro(); cursor('usar'); return;
     }
+    if (this.acto?.ilustrada) return; // la ilustración lleva ya el número y el nombre
     if (this.acto) { // pantalla de acto: negro, pergamino del menú, número grande y nombre con la letra del título
       centro(); c.rect(-mg.x, -mg.y, ANCHO + 2 * mg.x, ALTO + 2 * mg.y, u.negro);
       const tu = this.man.menu_ui, im = this.img('menu_ui'), ix = tu.indice as Record<string, number[]>, P = ix['panel:106'], top = 47;
