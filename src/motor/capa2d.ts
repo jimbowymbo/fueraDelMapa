@@ -22,6 +22,11 @@ export class Capa2D {
     const SX = Math.round(sx * K), SY = Math.round(sy * K), DX = Math.round(dx * K), DY = Math.round(dy * K);
     for (let j = 0; j < h * K; j++) for (let i = 0; i < w * K; i++) { const c = o.d[(SY + j) * o.w + SX + i]; if (c) this.px(DX + i, DY + j, c); }
   }
+  /** Contorno de una pieza: sus píxeles opacos en un solo color, desplazados hasta g píxeles reales alrededor (se pinta antes que la pieza). */
+  silueta(o: Imagen, sx: number, sy: number, w: number, h: number, dx: number, dy: number, c: number, g: number) {
+    const SX = Math.round(sx * K), SY = Math.round(sy * K), DX = Math.round(dx * K), DY = Math.round(dy * K);
+    for (let j = 0; j < h * K; j++) for (let i = 0; i < w * K; i++) if (o.d[(SY + j) * o.w + SX + i]) for (let b = -g; b <= g; b++) for (let a = -g; a <= g; a++) if (a * a + b * b <= g * g + 1) this.px(DX + i + a, DY + j + b, c);
+  }
   /** Texto con letra de imprenta (la del logo, cargada como FontFace «Titulo»): se rasteriza en un lienzo y se copia en un color de paleta. */
   private lienzo: OffscreenCanvas | null = null;
   ttf(t: string, cx: number, y: number, c: number, px: number, borde = 0) {

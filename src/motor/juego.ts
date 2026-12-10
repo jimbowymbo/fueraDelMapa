@@ -16,7 +16,7 @@ interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 const FONDO = 0.5;
-const BW_CTX = 38; // ancho lógico de cada botón del menú de toque
+const BW_CTX = 24; // zona de toque (lógica, cuadrada) de cada icono del menú de toque
 /** Cursor de salida que apunta hacia donde va el camino: «flecha» del punto, o por su posición (borde izquierdo, derecho, de abajo; si no, hacia el fondo). */
 function flechaSalida(p: Punto): string {
   const f = p.flecha; if (f) return f === 'der' ? 'salir' : 'salir_' + f;
@@ -600,21 +600,14 @@ export class Juego {
     this.izquierdo(); this.suelta();
   }
   private abreCtx(nombre: string, ops: { ico: string; f: () => void }[], bajo?: number) { this.ctx = { x: this.raton.x, y: this.raton.y, bajo, nombre, ops }; }
-  /** Menú de toque: un pergamino pequeño (el del menú de pausa) con el nombre arriba y un botón grande por acción, con su icono y su palabra debajo.
-   *  Va encima del dedo (o debajo si no cabe) y nunca se sale de la pantalla. Devuelve [x, y, ancho, alto] del pergamino. */
-  private ctxCarta(): number[] {
-    const c = this.ctx!; const n = c.ops.length, aw = n * BW_CTX + (n - 1) * 8 + 20, nw = this.anchoNombreCtx(c.nombre) + 26, w = Math.min(148, Math.max(aw, nw)), h = 64;
-    const x = Math.round(Math.max(2, Math.min(ANCHO - w - 2, c.x - w / 2))), y = Math.round(c.bajo !== undefined ? c.bajo - 12 : c.y - h - 8 >= 2 ? c.y - h - 8 : Math.min(ALTO - h - 2, c.y + 12));
-    return [x, y, w, h];
-  }
-  private anchoNombreCtx(t: string) { if (!document.fonts.check('32px Titulo')) return this.capa.ancho(t); const g = (this.medidor ??= new OffscreenCanvas(8, 8).getContext('2d')!); g.font = '32px Titulo'; return g.measureText(t.toUpperCase()).width / K; }
-  private medidor: OffscreenCanvasRenderingContext2D | null = null;
-  /** Botones del menú de toque (lógicos, unos 75x55 px CSS en un Pixel 6 apaisado). */
+  /** Menú de toque: solo los iconos de las acciones, sin cajas ni rótulos, encima del dedo (o debajo si no caben).
+   *  Cada icono tiene una zona de toque de BW_CTX lógicos (unos 50 px CSS en un Pixel 6), mayor que lo dibujado. */
   private ctxCajas(): number[][] {
-    if (!this.ctx) return []; const [x, y, w] = this.ctxCarta(), n = this.ctx.ops.length, an = n * BW_CTX + (n - 1) * 8, x0 = Math.round(x + (w - an) / 2);
-    return this.ctx.ops.map((_, i) => [x0 + i * (BW_CTX + 8), y + 18, BW_CTX, 28]);
+    const c = this.ctx; if (!c) return []; const n = c.ops.length, an = n * BW_CTX + (n - 1) * 4, x0 = Math.round(Math.max(2, Math.min(ANCHO - an - 2, c.x - an / 2)));
+    const y = Math.round(c.bajo !== undefined ? c.bajo - 6 : c.y - BW_CTX - 6 >= 2 ? c.y - BW_CTX - 6 : Math.min(ALTO - BW_CTX - 2, c.y + 8));
+    return c.ops.map((_, i) => [x0 + i * (BW_CTX + 4), y, BW_CTX, BW_CTX]);
   }
-  private ctxBajoRaton() { return this.ctxCajas().findIndex(([x, y, w, h]) => this.raton.x >= x - 4 && this.raton.x < x + w + 4 && this.raton.y >= y - 4 && this.raton.y < y + h + 14); }
+  private ctxBajoRaton() { return this.ctxCajas().findIndex(([x, y, w, h]) => this.raton.x >= x - 4 && this.raton.x < x + w + 4 && this.raton.y >= y - 4 && this.raton.y < y + h + 4); }
   private izquierdo() {
     this.ctx = null;
     if (this.raton.x < 16 + this.r.margen.x && this.raton.y < 16 + this.r.margen.y && this.modo !== 'juego') { const t = performance.now(); this.toquesEsquina = [...this.toquesEsquina.filter((v) => t - v < 3000), t]; if (this.toquesEsquina.length >= 5) { this.toquesEsquina = []; void this.panelDepura(); return; } }
@@ -699,25 +692,14 @@ export class Juego {
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true;
     if (this.sinActores) { const vis = [...this.actores.values()].map((a) => [a, a.sp.visible] as const); for (const [a] of vis) a.sp.visible = false; this.r.pinta(); for (const [a, v] of vis) a.sp.visible = v; } else this.r.pinta();
   }
-  /** Pergamino del menú de toque, con la tinta y el oro de la hoja menu_ui (bloque fijo de la paleta: vale en cualquier pantalla). */
+  /** Menú de toque: cada icono con un contorno fino de tinta (dorado el que está bajo el dedo), para leerse sobre cualquier fondo sin taparlo. */
   private dibujaCtx() {
-    const c = this.capa, u = this.ui, cx = this.ctx!, cj = this.ctxCajas(), sel = this.ctxBajoRaton(), cur = this.img('cursores');
-    const tu = this.man.menu_ui; if (!tu) { // sin la hoja del pergamino: cajas sencillas
-      cj.forEach(([x, y, bw, bh], i) => { c.rect(x, y, bw, bh, u.negro); c.marco(x, y, bw, bh, i === sel ? u.blanco : u.amarillo); c.copia(cur, this.man.cursores.indice[cx.ops[i].ico] * 16, 0, 16, 16, x + bw / 2 - 8, y + 6); }); return;
-    }
-    const im = this.img('menu_ui'), ix = tu.indice as Record<string, number[]>, P = ix['panel:70'], col = (k: string) => im.d[(ix[k][1] * K + 1) * im.w + ix[k][0] * K + 1];
-    const tinta = col('tinta'), oro = col('oro'), [x, y, w, h] = this.ctxCarta(), w1 = Math.ceil(w / 2), h1 = Math.ceil(h / 2), w2 = w - w1, h2 = h - h1;
-    // el pergamino en cuatro esquinas del de 150x70: así conserva el borde rasgado con cualquier tamaño
-    c.copia(im, P[0], P[1], w1, h1, x, y); c.copia(im, P[0] + P[2] - w2, P[1], w2, h1, x + w1, y);
-    c.copia(im, P[0], P[1] + P[3] - h2, w1, h2, x, y + h1); c.copia(im, P[0] + P[2] - w2, P[1] + P[3] - h2, w2, h2, x + w1, y + h1);
-    if (document.fonts.check('32px Titulo')) { const px = Math.min(32, Math.floor((32 * (w - 24)) / this.anchoNombreCtx(cx.nombre))); c.ttf(cx.nombre.toUpperCase(), x + w / 2, y + 3 + (32 - px) / 8, tinta, px); } else c.centrado(cx.nombre, x + w / 2, y + 6, tinta, 1, false);
-    cj.forEach(([bx, by, bw, bh], i) => {
-      const s = i === sel, fondo = s ? oro : tinta;
-      c.rect(bx + 1, by, bw - 2, bh, fondo); c.rect(bx, by + 1, bw, bh - 2, fondo); // esquinas romas
-      if (!s) { c.rect(bx + 2, by + 1, bw - 4, 1, oro); c.rect(bx + 2, by + bh - 2, bw - 4, 1, oro); c.rect(bx + 1, by + 2, 1, bh - 4, oro); c.rect(bx + bw - 2, by + 2, 1, bh - 4, oro); } // filete dorado
-      else c.marco(bx + 1, by + 1, bw - 2, bh - 2, tinta);
-      c.copia(cur, this.man.cursores.indice[cx.ops[i].ico] * 16, 0, 16, 16, bx + bw / 2 - 8, by + 6);
-      const pal = this.T('ui.accion_' + cx.ops[i].ico); if (document.fonts.check('32px Titulo')) c.ttf(pal.toUpperCase(), bx + bw / 2, by + bh + 1, tinta, 28); else c.centrado(pal, bx + bw / 2, by + bh + 3, tinta, 1, false);
+    const c = this.capa, u = this.ui, cx = this.ctx!, sel = this.ctxBajoRaton(), cur = this.img('cursores'), tu = this.man.menu_ui;
+    const col = (k: string, d: number) => { if (!tu) return d; const im = this.img('menu_ui'), r = (tu.indice as Record<string, number[]>)[k]; return r ? im.d[(r[1] * K + 1) * im.w + r[0] * K + 1] : d; };
+    const tinta = col('tinta', u.negro), oro = col('oro', u.amarillo);
+    this.ctxCajas().forEach(([x, y, w, h], i) => {
+      const sx = this.man.cursores.indice[cx.ops[i].ico] * 16, ix = x + (w - 16) / 2, iy = y + (h - 16) / 2;
+      c.silueta(cur, sx, 0, 16, 16, ix, iy, i === sel ? oro : tinta, i === sel ? 3 : 2); c.copia(cur, sx, 0, 16, 16, ix, iy);
     });
   }
   private dibujaInterfaz() {
