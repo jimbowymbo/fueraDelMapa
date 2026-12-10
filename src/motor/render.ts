@@ -8,7 +8,7 @@ export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
-uniform sampler2D tFondo; uniform float uAA; uniform vec2 uFondo; in vec2 vL; out vec4 color;
+uniform sampler2D tFondo; uniform float uAA; uniform vec2 uFondo; uniform highp sampler3D tCubo; in vec2 vL; out vec4 color;
 // uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
 float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
   if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
@@ -18,18 +18,20 @@ float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5
 vec3 pal(float i){ return texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; }
 void main(){ float i = indice(vL);
   if (uAA < 0.5) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; }
-  // Contorno suavizado sin salir de la paleta: cobertura con 3x3 muestras en un píxel de pantalla; en el borde se mezcla el color
-  // del personaje con el del fondo que tiene detrás en ese momento y se pinta el color de la paleta (fondo + bloques) más parecido.
-  vec2 d = fwidth(vL) * 0.5; float n = 0.0; vec3 suma = vec3(0.0);
-  for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float j = (a == 0 && b == 0) ? i : indice(vL + d * vec2(float(a), float(b))); if (j > 0.5) { n += 1.0; suma += pal(j); } }
-  if (n > 8.5) { color = vec4(pal(i), 1.0); return; }
-  float cob = n / 9.0; if (cob < 0.3) discard;
-  vec3 pj = i > 0.5 ? pal(i) : suma / n;
-  vec2 uf = vec2(gl_FragCoord.x / uFondo.x, 1.0 - gl_FragCoord.y / uFondo.y);
-  float k = floor(texture(tFondo, uf).r * 255.0 + 0.5); if (k < 0.5) { if (i < 0.5) discard; color = vec4(pj, 1.0); return; }
-  vec3 m = mix(pal(k), pj, min(1.0, cob * 1.2)), mejor = pj; float md = 1e9; // algo más de personaje que de fondo: el contorno oscuro no se pierde
-  for (int q = 1; q < 248; q++) { vec3 c = pal(float(q)), e = c - m; float dd = 2.0 * e.r * e.r + 4.0 * e.g * e.g + 3.0 * e.b * e.b; if (dd < md) { md = dd; mejor = c; } }
-  color = vec4(mejor, 1.0); }`;
+  // Personajes filtrados sin salir de la paleta: 3x3 muestras dentro de cada píxel de pantalla (al escalar, una sola muestra
+  // dejaba las líneas en escalera). La media se lleva al color más parecido de la paleta de la pantalla con el cubo tCubo
+  // (Render.cubo). En el borde, además, se mezcla con el fondo que el personaje tiene detrás en ese momento.
+  // filtro en tienda (centro 4, lados 2, esquinas 1): quita la escalera sin emborronar el dibujo
+  vec2 d = fwidth(vL) * 0.5; float n = 0.0, w = 0.0; vec3 suma = vec3(0.0); bool igual = true;
+  for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float j = (a == 0 && b == 0) ? i : indice(vL + d * vec2(float(a), float(b))), p = float((2 - abs(a)) * (2 - abs(b)));
+    if (j > 0.5) { n += 1.0; w += p; suma += pal(j) * p; } if (j != i) igual = false; }
+  if (igual) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; }
+  float cob = w / 16.0; if (cob < 0.3) discard;
+  vec3 m = suma / w;
+  if (n < 8.5) { vec2 uf = vec2(gl_FragCoord.x / uFondo.x, 1.0 - gl_FragCoord.y / uFondo.y); float k = floor(texture(tFondo, uf).r * 255.0 + 0.5);
+    if (k > 0.5) m = mix(pal(k), m, min(1.0, cob * 1.2)); else if (i < 0.5) discard; } // algo más de personaje que de fondo: el contorno oscuro no se pierde
+  float q = floor(texture(tCubo, m * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5);
+  color = vec4(pal(q), 1.0); }`;
 // Fondo con zonas animadas: desplaza la lectura de índices (agua, cosas que cuelgan, hierba y llamas, banderas) y aclara con trama
 // los alrededores de las luces usando una tabla índice->índice más claro de la propia paleta de la pantalla. No sale de los 256 colores.
 const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
@@ -66,7 +68,7 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tFondo: r.uFondo, uAA: { value: 0 }, uFondo: { value: new THREE.Vector2(PW, PH) },
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tFondo: r.uFondo, tCubo: r.uCubo, uAA: { value: 0 }, uFondo: { value: new THREE.Vector2(PW, PH) },
         ...(fondo ? { tLut: { value: r.texLut }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
@@ -154,6 +156,7 @@ export class Render {
     THREE.ColorManagement.enabled = false;
     this.gl = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
     this.gl.toneMapping = THREE.NoToneMapping; this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.setPixelRatio(1); this.gl.autoClear = false;
+    { const t = new THREE.Data3DTexture(this.cuboD, 32, 32, 32); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; this.uCubo = { value: t }; }
     this.desfase = ciclos.map(() => 0); this.base = new Uint8Array(256 * 4); colores.forEach((c, i) => { this.base.set([c[0], c[1], c[2], 255], i * 4); });
     this.pal.set(this.base);
     this.texPaleta = this.textura(this.pal, 256, 1, THREE.RGBAFormat); for (let i = 0; i < 256; i++) this.lut[i] = i; this.texLut = this.textura(this.lut, 256, 1, THREE.RedFormat); for (let i = 0; i < 256; i++) this.lutPj[i] = i; this.texLutPj = this.textura(this.lutPj, 256, 1, THREE.RedFormat);
@@ -171,6 +174,17 @@ export class Render {
   /** Fondo con zonas animadas. */
   /** Fondo de la pantalla actual: los personajes mezclan su contorno con él (Sprite con paleta propia). */
   uFondo: { value: THREE.DataTexture | null } = { value: null }; suaviza = true;
+  /** Cubo 32x32x32 color -> índice de la paleta más parecido (fondo 1..159 y bloques 160..247), para filtrar personajes sin salir de la paleta. */
+  private cuboD = new Uint8Array(32 ** 3); uCubo: { value: THREE.Data3DTexture };
+  cubo() {
+    const P: number[][] = []; for (let q = 1; q < 248; q++) P.push([this.base[q * 4], this.base[q * 4 + 1], this.base[q * 4 + 2]]);
+    for (let b = 0; b < 32; b++) for (let g = 0; g < 32; g++) for (let r = 0; r < 32; r++) {
+      const R = r * 8.226, G = g * 8.226, B = b * 8.226; let m = 0, md = 1e12;
+      for (let q = 0; q < P.length; q++) { const c = P[q], e0 = c[0] - R, e1 = c[1] - G, e2 = c[2] - B, dd = 2 * e0 * e0 + 4 * e1 * e1 + 3 * e2 * e2; if (dd < md) { md = dd; m = q; } }
+      this.cuboD[(b * 32 + g) * 32 + r] = m + 1;
+    }
+    this.uCubo.value.needsUpdate = true;
+  }
   fondo(img: Imagen) { const t = this.texIndices(img); this.uFondo.value = t; return new Sprite(this, img, t, undefined, undefined, true); }
   /** Índice de la paleta del fondo (1..n) más parecido a un color. */
   cercano(pal: number[][], r: number, g: number, b: number) { let m = 1, md = 1e9; pal.forEach((c, i) => { const d = (c[0] - r) ** 2 * 0.3 + (c[1] - g) ** 2 * 0.59 + (c[2] - b) ** 2 * 0.11; if (d < md) { md = d; m = i + 1; } }); return m; }
@@ -223,6 +237,7 @@ export class Render {
     C.forEach((c, k) => { const [r, g, b] = deOkLab(c); this.base.set([r, g, b, 255], (B + k) * 4); });
     for (let k = C.length; k < N; k++) this.base.set([0, 0, 0, 255], (B + k) * 4);
     for (const pl of this.tablas.keys()) this.tablaDe(pl);
+    this.cubo();
   }
   sprite(img: Imagen, fw?: number, fh?: number) { return new Sprite(this, img, this.texIndices(img), fw, fh); }
   ajusta() {
