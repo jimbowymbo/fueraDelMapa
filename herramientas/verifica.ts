@@ -40,6 +40,7 @@ function cmds(l: Cmd[], donde: string) {
     else if ('dialogo' in c) { if (!datos.dialogos[c.dialogo]) err.push(`diálogo desconocido ${c.dialogo} (${donde})`); }
     else if ('primerplano' in c) arte(c.primerplano, donde);
     else if ('muerte' in c) { txt(c.muerte, donde); vars.escritas.add(varMuerte(c.muerte)); } // la muerte se recuerda (logica.ts)
+    else if ('fin' in c && typeof c.fin === 'string') vars.escritas.add('final_' + c.fin); // el epílogo (mundo.json) pregunta por el final elegido
   }
 }
 // Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.
