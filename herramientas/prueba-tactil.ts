@@ -55,11 +55,13 @@ try {
   await ev('(() => { const j = window.__fdm; j.vista.inv = ["cuaderno", "pluma"]; j.estado.inv = ["cuaderno", "pluma"]; j.estado.vars.ruta_copiada = true; j.estado.vars.mapa_dibujado = true; })()');
   await toca(8, 8); await toca(30, 10); ok(await ev('!!window.__fdm.ctx') as boolean, 'tocar un objeto de la bolsa abre mirar / usar'); await p.screenshot({ path: '/tmp/ctx2.png' });
   cj = await ev('window.__fdm.ctxCajas()') as number[][]; await toca(cj[0][0] + 12, cj[0][1] + 12);
-  let dlg = false; for (let k = 0; k < 60 && !dlg; k++) { if (await ev('window.__fdm.ocupado')) await toca(160, 100); dlg = await ev('!!window.__fdm.estado.dlg && window.__fdm.opciones().length > 0') as boolean; await p.waitForTimeout(150); }
-  ok(dlg, '«mirar» el cuaderno abre el viaje rápido');
-  const p0 = await ev('window.__fdm.estado.pantalla'), ops = await ev('window.__fdm.opciones().length') as number;
-  const y0 = 200 - ops * 11 - 3; await toca(40, y0 + 4); await p.waitForTimeout(1500); await libre();
-  ok(await ev('window.__fdm.estado.pantalla') !== p0, 'tocar un destino del cuaderno lleva allí (' + await ev('window.__fdm.estado.pantalla') + ')');
+  // desde el mapa del cuaderno (PR #23), mirar el cuaderno tras copiar la ruta abre el mapa; el viaje por el mapa lo prueba prueba-mapa-ui.ts
+  let mapa = false; for (let k = 0; k < 40 && !mapa; k++) { mapa = await ev('!!document.querySelector(".fdm-mapa canvas")') as boolean; await p.waitForTimeout(150); }
+  ok(mapa, '«mirar» el cuaderno abre el mapa');
+  const bc = await p.locator('.fdm-mapa .cierra').boundingBox();
+  if (bc) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: bc.x + bc.width / 2, y: bc.y + bc.height / 2 }] }); await p.waitForTimeout(40); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+  let cerrado = false; for (let k = 0; k < 30 && !cerrado; k++) { cerrado = await ev('!document.querySelector(".fdm-mapa")') as boolean; await p.waitForTimeout(150); }
+  ok(cerrado, 'tocar «cerrar» cierra el mapa');
   // arrastrar un objeto de la bolsa
   await ev('(() => { const j = window.__fdm; j.vista.inv = ["cuaderno", "pluma"]; j.estado.inv = ["cuaderno", "pluma"]; })()');
   await p.waitForTimeout(1500); await libre(); await ev('window.__fdm.bolsa = false'); await toca(8, 8); ok(await ev('window.__fdm.bolsa') === true, 'tocar la bolsa la abre');
