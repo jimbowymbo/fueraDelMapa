@@ -16,7 +16,7 @@ interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 const FONDO = 0.5;
-const BW_CTX = 24; // zona de toque (lógica, cuadrada) de cada icono del menú de toque
+const BW_CTX = 22; // ancho lógico de la zona de toque de cada icono del menú de toque (los iconos quedan a 6 de distancia)
 /** Cursor de salida que apunta hacia donde va el camino: «flecha» del punto, o por su posición (borde izquierdo, derecho, de abajo; si no, hacia el fondo). */
 function flechaSalida(p: Punto): string {
   const f = p.flecha; if (f) return f === 'der' ? 'salir' : 'salir_' + f;
@@ -600,12 +600,12 @@ export class Juego {
     this.izquierdo(); this.suelta();
   }
   private abreCtx(nombre: string, ops: { ico: string; f: () => void }[], bajo?: number) { this.ctx = { x: this.raton.x, y: this.raton.y, bajo, nombre, ops }; }
-  /** Menú de toque: solo los iconos de las acciones, sin cajas ni rótulos, encima del dedo (o debajo si no caben).
-   *  Cada icono tiene una zona de toque de BW_CTX lógicos (unos 50 px CSS en un Pixel 6), mayor que lo dibujado. */
+  /** Menú de toque: solo los iconos de las acciones sobre una caja translúcida de bordes redondeados, sin rótulos, encima del dedo (o debajo si no caben).
+   *  Cada icono tiene una zona de toque de BW_CTX×24 lógicos (unos 45×50 px CSS en un Pixel 6), mayor que lo dibujado. */
   private ctxCajas(): number[][] {
-    const c = this.ctx; if (!c) return []; const n = c.ops.length, an = n * BW_CTX + (n - 1) * 4, x0 = Math.round(Math.max(2, Math.min(ANCHO - an - 2, c.x - an / 2)));
-    const y = Math.round(c.bajo !== undefined ? c.bajo - 6 : c.y - BW_CTX - 6 >= 2 ? c.y - BW_CTX - 6 : Math.min(ALTO - BW_CTX - 2, c.y + 8));
-    return c.ops.map((_, i) => [x0 + i * (BW_CTX + 4), y, BW_CTX, BW_CTX]);
+    const c = this.ctx; if (!c) return []; const n = c.ops.length, an = n * BW_CTX, x0 = Math.round(Math.max(4, Math.min(ANCHO - an - 4, c.x - an / 2)));
+    const y = Math.round(c.bajo !== undefined ? c.bajo - 6 : c.y - 24 - 8 >= 4 ? c.y - 24 - 8 : Math.min(ALTO - 24 - 4, c.y + 8));
+    return c.ops.map((_, i) => [x0 + i * BW_CTX, y, BW_CTX, 24]);
   }
   private ctxBajoRaton() { return this.ctxCajas().findIndex(([x, y, w, h]) => this.raton.x >= x - 4 && this.raton.x < x + w + 4 && this.raton.y >= y - 4 && this.raton.y < y + h + 4); }
   private izquierdo() {
@@ -696,8 +696,9 @@ export class Juego {
   private dibujaCtx() {
     const c = this.capa, u = this.ui, cx = this.ctx!, sel = this.ctxBajoRaton(), cur = this.img('cursores'), tu = this.man.menu_ui;
     const col = (k: string, d: number) => { if (!tu) return d; const im = this.img('menu_ui'), r = (tu.indice as Record<string, number[]>)[k]; return r ? im.d[(r[1] * K + 1) * im.w + r[0] * K + 1] : d; };
-    const tinta = col('tinta', u.negro), oro = col('oro', u.amarillo);
-    this.ctxCajas().forEach(([x, y, w, h], i) => {
+    const tinta = col('tinta', u.negro), oro = col('oro', u.amarillo), cj = this.ctxCajas();
+    if (cj.length) { const [x0, y0] = cj[0], [x1, , w1] = cj[cj.length - 1]; c.trama(x0 + 1, y0 + 1, x1 + w1 - x0 - 2, 22, 3, u.negro); } // caja translúcida (trama a medias, como en VGA)
+    cj.forEach(([x, y, w, h], i) => {
       const sx = this.man.cursores.indice[cx.ops[i].ico] * 16, ix = x + (w - 16) / 2, iy = y + (h - 16) / 2;
       c.silueta(cur, sx, 0, 16, 16, ix, iy, i === sel ? oro : tinta, i === sel ? 3 : 2); c.copia(cur, sx, 0, 16, 16, ix, iy);
     });
