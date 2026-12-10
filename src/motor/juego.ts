@@ -18,6 +18,7 @@ interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
 const FONDO = 0.5;
+const BW_CTX = 22; // ancho lógico de la zona de toque de cada icono del menú de toque (los iconos quedan a 6 de distancia)
 /** Cursor de salida que apunta hacia donde va el camino: «flecha» del punto, o por su posición (borde izquierdo, derecho, de abajo; si no, hacia el fondo). */
 function flechaSalida(p: Punto): string {
   const f = p.flecha; if (f) return f === 'der' ? 'salir' : 'salir_' + f;
@@ -643,12 +644,14 @@ export class Juego {
     this.izquierdo(); this.suelta();
   }
   private abreCtx(nombre: string, ops: { ico: string; f: () => void }[], bajo?: number) { this.ctx = { x: this.raton.x, y: this.raton.y, bajo, nombre, ops }; }
-  /** Botones del menú de toque: 24x24 lógicos, encima del dedo (o debajo si no caben). */
+  /** Menú de toque: solo los iconos de las acciones sobre una caja translúcida de bordes redondeados, sin rótulos, encima del dedo (o debajo si no caben).
+   *  Cada icono tiene una zona de toque de BW_CTX×24 lógicos (unos 45×50 px CSS en un Pixel 6), mayor que lo dibujado. */
   private ctxCajas(): number[][] {
-    const c = this.ctx; if (!c) return []; const n = c.ops.length, an = n * 26 - 2, x0 = Math.max(2, Math.min(ANCHO - an - 2, c.x - an / 2)), y = c.bajo ?? (c.y - 34 >= 14 ? c.y - 34 : c.y + 12);
-    return c.ops.map((_, i) => [x0 + i * 26, y, 24, 24]);
+    const c = this.ctx; if (!c) return []; const n = c.ops.length, an = n * BW_CTX, x0 = Math.round(Math.max(4, Math.min(ANCHO - an - 4, c.x - an / 2)));
+    const y = Math.round(c.bajo !== undefined ? c.bajo - 6 : c.y - 24 - 8 >= 4 ? c.y - 24 - 8 : Math.min(ALTO - 24 - 4, c.y + 8));
+    return c.ops.map((_, i) => [x0 + i * BW_CTX, y, BW_CTX, 24]);
   }
-  private ctxBajoRaton() { return this.ctxCajas().findIndex(([x, y, w, h]) => this.raton.x >= x - 2 && this.raton.x < x + w + 2 && this.raton.y >= y - 2 && this.raton.y < y + h + 2); }
+  private ctxBajoRaton() { return this.ctxCajas().findIndex(([x, y, w, h]) => this.raton.x >= x - 4 && this.raton.x < x + w + 4 && this.raton.y >= y - 4 && this.raton.y < y + h + 4); }
   private izquierdo() {
     this.ctx = null;
     if (this.raton.x < 16 + this.r.margen.x && this.raton.y < 16 + this.r.margen.y && this.modo !== 'juego') { const t = performance.now(); this.toquesEsquina = [...this.toquesEsquina.filter((v) => t - v < 3000), t]; if (this.toquesEsquina.length >= 5) { this.toquesEsquina = []; void this.panelDepura(); return; } }
@@ -735,6 +738,17 @@ export class Juego {
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true;
     if (this.sinActores) { const vis = [...this.actores.values()].map((a) => [a, a.sp.visible] as const); for (const [a] of vis) a.sp.visible = false; this.r.pinta(); for (const [a, v] of vis) a.sp.visible = v; } else this.r.pinta();
   }
+  /** Menú de toque: cada icono con un contorno fino de tinta (dorado el que está bajo el dedo), para leerse sobre cualquier fondo sin taparlo. */
+  private dibujaCtx() {
+    const c = this.capa, u = this.ui, cx = this.ctx!, sel = this.ctxBajoRaton(), cur = this.img('cursores'), tu = this.man.menu_ui;
+    const col = (k: string, d: number) => { if (!tu) return d; const im = this.img('menu_ui'), r = (tu.indice as Record<string, number[]>)[k]; return r ? im.d[(r[1] * K + 1) * im.w + r[0] * K + 1] : d; };
+    const tinta = col('tinta', u.negro), oro = col('oro', u.amarillo), cj = this.ctxCajas();
+    if (cj.length) { const [x0, y0] = cj[0], [x1, , w1] = cj[cj.length - 1]; c.trama(x0 + 1, y0 + 1, x1 + w1 - x0 - 2, 22, 3, u.negro); } // caja translúcida (trama a medias, como en VGA)
+    cj.forEach(([x, y, w, h], i) => {
+      const sx = this.man.cursores.indice[cx.ops[i].ico] * 16, ix = x + (w - 16) / 2, iy = y + (h - 16) / 2;
+      c.silueta(cur, sx, 0, 16, 16, ix, iy, i === sel ? oro : tinta, i === sel ? 3 : 2); c.copia(cur, sx, 0, 16, 16, ix, iy);
+    });
+  }
   private dibujaInterfaz() {
     const c = this.capa, u = this.ui; c.limpia(); const mg = this.r.margen, arriba = () => { c.dx = mg.x * K; c.dy = mg.y * K; }, abajo = () => { c.dx = 0; c.dy = -mg.y * K; }, centro = () => { c.dx = c.dy = 0; }; if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
     // en táctil los cursores (mano, botas, lupa, flechas...) solo se ven mientras el dedo toca y un momento después
@@ -808,12 +822,7 @@ export class Juego {
     const ops = this.opciones();
     abajo(); if (ops.length) { const y0 = ALTO - ops.length * 11 - 3, sel = this.opcionBajoRaton(); c.rect(0, y0 - 2, ANCHO, ALTO - y0 + 2, u.negro); ops.forEach((o, k) => c.texto(this.T(o.o.texto), 6, y0 + k * 11, o.i === sel ? u.amarillo : u.cian, 1, false)); centro(); cursor('usar'); return; }
     centro(); if (this.ocupado) { this.ctx = null; return; } // sin cursor mientras corre una escena
-    if (this.ctx) {
-      const cj = this.ctxCajas(), sel = this.ctxBajoRaton(), nm = this.ctx.nombre, w = this.capa.ancho(nm) + 8, ty = cj[0][1] - 12, tx = Math.max(2, Math.min(ANCHO - w - 2, this.ctx.x - w / 2));
-      c.rect(tx, ty, w, 11, u.negro); c.centrado(nm, tx + w / 2, ty + 2, u.blanco);
-      cj.forEach(([x, y, bw, bh], i) => { c.rect(x, y, bw, bh, u.negro); c.marco(x, y, bw, bh, i === sel ? u.blanco : u.amarillo); const n = this.ctx!.ops[i].ico; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, x + 4, y + 4); });
-      return;
-    }
+    if (this.ctx) { this.dibujaCtx(); return; }
     const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
     if (this.llevando) {
       const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : p ? this.T(p.nombre) : '';

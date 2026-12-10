@@ -104,10 +104,10 @@
  "puente": [
   {
    "caja": [
-    117,
-    83,
-    145,
-    106
+    99.5,
+    99.5,
+    120.25,
+    115
    ],
    "lineas": [
     "PEAJE SINDICAL",
@@ -120,7 +120,8 @@
     "40 coins",
     "Children: half",
     "Heroes: and a half"
-   ]
+   ],
+   "giro": 3
   }
  ],
  "puerta_ciudad": [
