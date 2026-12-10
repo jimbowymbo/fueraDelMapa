@@ -568,7 +568,7 @@ export class Juego {
     return mejor;
   }
   /** Huecos por fila de la bolsa: los que caben sin llegar a los botones de pista, ver y menú (también en «llenar»). */
-  private porFila() { return Math.max(4, Math.floor((ANCHO - 80 - 2 * this.r.margen.x - 14 - 22 + 2) / 18)); }
+  private porFila() { return Math.max(4, Math.floor((ANCHO - 60 - 2 * this.r.margen.x - 14 - 22 + 2) / 18)); }
   private altoBolsa() { return 4 + 18 * Math.max(1, Math.ceil(this.vista.inv.length / this.porFila())); }
   /** Ratón en coordenadas de la interfaz de arriba (la bolsa se aparta del borde recortado en modo «llenar»). */
   private ui0() { return { x: this.raton.x - this.r.margen.x, y: this.raton.y - this.r.margen.y }; }
@@ -576,7 +576,9 @@ export class Juego {
   private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18], pista: [ANCHO - 60 - m.x, 2 + m.y, 18, 18], mapa: [ANCHO - 80 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
   /** El mapa existe desde que Elio dibuja su primera página de verdad (el catastro de la plaza). */
   hayMapa() { return !!this.mapa && !!this.estado?.vars.mapa_dibujado; }
-  private enBoton(b: string) { if (b === 'mapa' && !this.hayMapa()) return false; const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
+  /** El botón del mapa se esconde con la bolsa abierta (ocuparía su primera fila); dentro de la bolsa, mirar el cuaderno abre el mapa. */
+  private botonMapa() { return this.hayMapa() && !this.bolsa; }
+  private enBoton(b: string) { if (b === 'mapa' && !this.botonMapa()) return false; const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
   private enSaltar(k = 'intro.saltar') { const t = this.T(k), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
   private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * this.porFila(); return col < this.porFila() && i < this.vista.inv.length ? this.vista.inv[i] : null; }
@@ -785,7 +787,7 @@ export class Juego {
         else c.copia(this.img('botones_ui'), this.man.botones_ui.indice.pista * 16, 0, 16, 16, px + 1, py + 1);
         c.copia(this.img('cursores'), this.man.cursores.indice.mirar * 16, 0, 16, 16, vx + 1, vy + 1);
         c.copia(this.img('botones_ui'), this.man.botones_ui.indice.menu * 16, 0, 16, 16, mx + 1, my + 1);
-        if (this.hayMapa()) { const [ax, ay] = B.mapa; c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.cuaderno.icono] * 16, 0, 16, 16, ax + 1, ay + 1); }
+        if (this.botonMapa()) { const [ax, ay] = B.mapa; c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.cuaderno.icono] * 16, 0, 16, 16, ax + 1, ay + 1); }
       }
     }
     if (this.resaltar && this.verHasta && this.ahora > this.verHasta) { this.resaltar = false; this.verHasta = 0; }
