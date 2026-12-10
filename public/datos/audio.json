@@ -305,5 +305,25 @@
   "templo",
   "torre",
   "intro"
+ ],
+ "capas": [
+  "camino",
+  "cienaga",
+  "ciudadela",
+  "cofradia",
+  "cruce",
+  "durmiente",
+  "gremio",
+  "hondaforja",
+  "mesa",
+  "nadaquever",
+  "olvidanza",
+  "peligro",
+  "posada",
+  "prueba",
+  "puertoluengo",
+  "taberna",
+  "templo",
+  "torre"
  ]
 }

@@ -22,7 +22,8 @@
     "test:partida-tactil": "tsx herramientas/partida-tactil.ts",
     "test:vuelta": "tsx herramientas/prueba-vuelta.ts",
     "test:mapa": "tsx herramientas/prueba-mapa.ts",
-    "mapa": "python3 herramientas/mapa/genera.py"
+    "mapa": "python3 herramientas/mapa/genera.py",
+    "test:musica": "tsx herramientas/prueba-musica.ts"
   },
   "dependencies": {
     "three": "0.187.0"
