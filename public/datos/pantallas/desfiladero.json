@@ -46,7 +46,13 @@
    "y": 84,
    "color": 255,
    "base": 500,
-   "escala": 1.3
+   "escala": 1.3,
+   "piedra": {
+    "si": "gargolas_vencidas",
+    "x": 80,
+    "y": 191,
+    "giro": -82
+   }
   },
   {
    "id": "gargola2",
@@ -55,7 +61,13 @@
    "y": 100,
    "color": 255,
    "base": 500,
-   "escala": 1.3
+   "escala": 1.3,
+   "piedra": {
+    "si": "gargolas_vencidas",
+    "x": 227,
+    "y": 167,
+    "giro": 13
+   }
   }
  ],
  "puntos": [
@@ -75,94 +87,57 @@
    "cursor": "hablar",
    "mirar": [
     {
-     "si": "gargolas_vencidas",
-     "entonces": [
-      {
-       "decir": "desfiladero.8"
-      }
-     ],
-     "sino": [
-      {
-       "muerte": "desfiladero.muerte"
-      }
-     ]
+     "muerte": "desfiladero.muerte"
     }
    ],
    "usar": [
     {
-     "si": "gargolas_vencidas",
-     "entonces": [
-      {
-       "decir": "desfiladero.9"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "desfiladero.10"
-      },
-      {
-       "decir": "desfiladero.11",
-       "quien": "gargola"
-      },
-      {
-       "decir": "desfiladero.12"
-      }
-     ]
+     "decir": "desfiladero.10"
+    },
+    {
+     "decir": "desfiladero.11",
+     "quien": "gargola"
+    },
+    {
+     "decir": "desfiladero.12"
     }
    ],
    "con": {
     "escudo": [
      {
-      "si": "gargolas_vencidas",
-      "entonces": [
-       {
-        "decir": "desfiladero.13"
-       }
-      ],
-      "sino": [
-       {
-        "anim": "coger"
-       },
-       {
-        "decir": "desfiladero.1"
-       },
-       {
-        "decir": "desfiladero.2",
-        "quien": "gargola"
-       },
-       {
-        "decir": "desfiladero.3",
-        "quien": "gargola"
-       },
-       {
-        "decir": "desfiladero.4",
-        "quien": "gargola2"
-       },
-       {
-        "sonido": "sello"
-       },
-       {
-        "set": "gargolas_vencidas"
-       },
-       {
-        "decir": "desfiladero.5"
-       }
+      "anim": "coger"
+     },
+     {
+      "decir": "desfiladero.1"
+     },
+     {
+      "decir": "desfiladero.2",
+      "quien": "gargola"
+     },
+     {
+      "decir": "desfiladero.3",
+      "quien": "gargola"
+     },
+     {
+      "decir": "desfiladero.4",
+      "quien": "gargola2"
+     },
+     {
+      "estatua": [
+       "gargola",
+       "gargola2"
       ]
+     },
+     {
+      "set": "gargolas_vencidas"
+     },
+     {
+      "decir": "desfiladero.5"
      }
     ],
     "lupa": [
      {
-      "si": "gargolas_vencidas",
-      "entonces": [
-       {
-        "decir": "desfiladero.14"
-       }
-      ],
-      "sino": [
-       {
-        "decir": "desfiladero.15"
-       }
-      ]
+      "decir": "desfiladero.15"
      }
     ],
     "salvoconducto": [
@@ -171,7 +146,8 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "arriba",
+   "si": "!gargolas_vencidas"
   },
   {
    "id": "gargola2",
@@ -189,94 +165,57 @@
    "cursor": "hablar",
    "mirar": [
     {
-     "si": "gargolas_vencidas",
-     "entonces": [
-      {
-       "decir": "desfiladero.17"
-      }
-     ],
-     "sino": [
-      {
-       "muerte": "desfiladero.muerte"
-      }
-     ]
+     "muerte": "desfiladero.muerte"
     }
    ],
    "usar": [
     {
-     "si": "gargolas_vencidas",
-     "entonces": [
-      {
-       "decir": "desfiladero.18"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "desfiladero.19"
-      },
-      {
-       "decir": "desfiladero.20",
-       "quien": "gargola2"
-      },
-      {
-       "decir": "desfiladero.21"
-      }
-     ]
+     "decir": "desfiladero.19"
+    },
+    {
+     "decir": "desfiladero.20",
+     "quien": "gargola2"
+    },
+    {
+     "decir": "desfiladero.21"
     }
    ],
    "con": {
     "escudo": [
      {
-      "si": "gargolas_vencidas",
-      "entonces": [
-       {
-        "decir": "desfiladero.22"
-       }
-      ],
-      "sino": [
-       {
-        "anim": "coger"
-       },
-       {
-        "decir": "desfiladero.1"
-       },
-       {
-        "decir": "desfiladero.2",
-        "quien": "gargola"
-       },
-       {
-        "decir": "desfiladero.3",
-        "quien": "gargola"
-       },
-       {
-        "decir": "desfiladero.4",
-        "quien": "gargola2"
-       },
-       {
-        "sonido": "sello"
-       },
-       {
-        "set": "gargolas_vencidas"
-       },
-       {
-        "decir": "desfiladero.5"
-       }
+      "anim": "coger"
+     },
+     {
+      "decir": "desfiladero.1"
+     },
+     {
+      "decir": "desfiladero.2",
+      "quien": "gargola"
+     },
+     {
+      "decir": "desfiladero.3",
+      "quien": "gargola"
+     },
+     {
+      "decir": "desfiladero.4",
+      "quien": "gargola2"
+     },
+     {
+      "estatua": [
+       "gargola",
+       "gargola2"
       ]
+     },
+     {
+      "set": "gargolas_vencidas"
+     },
+     {
+      "decir": "desfiladero.5"
      }
     ],
     "lupa": [
      {
-      "si": "gargolas_vencidas",
-      "entonces": [
-       {
-        "decir": "desfiladero.23"
-       }
-      ],
-      "sino": [
-       {
-        "decir": "desfiladero.24"
-       }
-      ]
+      "decir": "desfiladero.24"
      }
     ],
     "salvoconducto": [
@@ -285,7 +224,86 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "arriba",
+   "si": "!gargolas_vencidas"
+  },
+  {
+   "id": "gargola_piedra",
+   "nombre": "desfiladero.gargola.nombre",
+   "si": "gargolas_vencidas",
+   "rect": [
+    57,
+    160,
+    46,
+    30
+   ],
+   "ir": [
+    113,
+    186
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desfiladero.8"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "desfiladero.9"
+    }
+   ],
+   "con": {
+    "escudo": [
+     {
+      "decir": "desfiladero.13"
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "desfiladero.14"
+     }
+    ]
+   },
+   "dir": "izq"
+  },
+  {
+   "id": "gargola2_piedra",
+   "nombre": "desfiladero.gargola2.nombre",
+   "si": "gargolas_vencidas",
+   "rect": [
+    213,
+    121,
+    28,
+    46
+   ],
+   "ir": [
+    204,
+    170
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "desfiladero.17"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "desfiladero.18"
+    }
+   ],
+   "con": {
+    "escudo": [
+     {
+      "decir": "desfiladero.22"
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "desfiladero.23"
+     }
+    ]
+   },
+   "dir": "der"
   },
   {
    "id": "archivador",
