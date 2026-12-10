@@ -8,7 +8,7 @@ export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
-uniform sampler2D tFondo; uniform float uAA; uniform vec2 uFondo; uniform highp sampler3D tCubo; in vec2 vL; out vec4 color;
+uniform sampler2D tFondo; uniform float uAA; uniform vec2 uFondo; uniform highp sampler3D tCubo; uniform vec2 uFil; in vec2 vL; out vec4 color;
 // uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
 float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
   if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
@@ -22,12 +22,16 @@ void main(){ float i = indice(vL);
   // dejaba las líneas en escalera). La media se lleva al color más parecido de la paleta de la pantalla con el cubo tCubo
   // (Render.cubo). En el borde, además, se mezcla con el fondo que el personaje tiene detrás en ese momento.
   // filtro en tienda (centro 4, lados 2, esquinas 1): quita la escalera sin emborronar el dibujo
-  vec2 d = fwidth(vL) * 0.5; float n = 0.0, w = 0.0; vec3 suma = vec3(0.0); bool igual = true;
+  vec2 d = fwidth(vL) * uFil.x; float n = 0.0, w = 0.0; vec3 suma = vec3(0.0), mn = vec3(1.0), mx = vec3(0.0); bool igual = true;
   for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float j = (a == 0 && b == 0) ? i : indice(vL + d * vec2(float(a), float(b))), p = float((2 - abs(a)) * (2 - abs(b)));
-    if (j > 0.5) { n += 1.0; w += p; suma += pal(j) * p; } if (j != i) igual = false; }
+    if (j > 0.5) { vec3 c = pal(j); n += 1.0; w += p; suma += c * p; mn = min(mn, c); mx = max(mx, c); } if (j != i) igual = false; }
   if (igual) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; }
   float cob = w / 16.0; if (cob < 0.3) discard;
   vec3 m = suma / w;
+  // realce de nitidez (máscara de enfoque): compara con un anillo de 4 muestras a un píxel y separa la media de él
+  if (uFil.y > 0.0 && n > 8.5) { vec2 e = fwidth(vL); float no = 0.0; vec3 so = vec3(0.0);
+    for (int k = 0; k < 4; k++) { vec2 o = k == 0 ? vec2(e.x, 0.0) : k == 1 ? vec2(-e.x, 0.0) : k == 2 ? vec2(0.0, e.y) : vec2(0.0, -e.y); float j = indice(vL + o); if (j > 0.5) { no += 1.0; so += pal(j); } }
+    if (no > 0.5) m = clamp(m + uFil.y * (m - so / no), mn, mx); } // sin pasarse de los colores que cubre el píxel: no hay halos claros junto a las líneas
   if (n < 8.5) { vec2 uf = vec2(gl_FragCoord.x / uFondo.x, 1.0 - gl_FragCoord.y / uFondo.y); float k = floor(texture(tFondo, uf).r * 255.0 + 0.5);
     if (k > 0.5) m = mix(pal(k), m, min(1.0, cob * 1.2)); else if (i < 0.5) discard; } // algo más de personaje que de fondo: el contorno oscuro no se pierde
   float q = floor(texture(tCubo, m * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5);
@@ -68,7 +72,7 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tFondo: r.uFondo, tCubo: r.uCubo, uAA: { value: 0 }, uFondo: { value: new THREE.Vector2(PW, PH) },
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tFondo: r.uFondo, tCubo: r.uCubo, uFil: r.uFil, uAA: { value: 0 }, uFondo: { value: new THREE.Vector2(PW, PH) },
         ...(fondo ? { tLut: { value: r.texLut }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
@@ -174,6 +178,8 @@ export class Render {
   /** Fondo con zonas animadas. */
   /** Fondo de la pantalla actual: los personajes mezclan su contorno con él (Sprite con paleta propia). */
   uFondo: { value: THREE.DataTexture | null } = { value: null }; suaviza = true;
+  /** Filtro de los personajes: ancho de las muestras (en píxeles de pantalla, desde el centro) y fuerza del realce de nitidez. */
+  uFil = { value: new THREE.Vector2(0.4, 0.8) };
   /** Cubo 32x32x32 color -> índice de la paleta más parecido (fondo 1..159 y bloques 160..247), para filtrar personajes sin salir de la paleta. */
   private cuboD = new Uint8Array(32 ** 3); uCubo: { value: THREE.Data3DTexture };
   cubo() {
