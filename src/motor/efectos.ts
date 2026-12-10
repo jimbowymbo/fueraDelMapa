@@ -5,7 +5,7 @@ import type { Capa2D } from './capa2d';
 import type { Render, Sprite, Zona } from './render';
 export type Efecto = { t: string; x?: number; y?: number; r?: number; rect?: [number, number, number, number]; n?: number; f?: number; v?: number; si?: string };
 interface Particula { k: string; x: number; y: number; vx: number; vy: number; vida: number; edad: number; fase: number; c: number; e: Efecto }
-const TIPO: Record<string, number> = { agua: 1, cuelga: 2, hierba: 3, llama: 3, bandera: 4, luz: 5 };
+const TIPO: Record<string, number> = { agua: 1, cuelga: 2, hierba: 3, llama: 3, bandera: 4, luz: 5, lava: 6 };
 const R = Math.random;
 
 export class Efectos {

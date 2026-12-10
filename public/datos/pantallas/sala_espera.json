@@ -39,12 +39,22 @@
    "cursor": "coger",
    "mirar": [
     {
-     "decir": "sala_espera.1"
+     "si": "ficha_cogida",
+     "entonces": [
+      {
+       "decir": "sala_espera.13"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "sala_espera.1"
+      }
+     ]
     }
    ],
    "usar": [
     {
-     "si": "tiene:ficha",
+     "si": "ficha_cogida",
      "entonces": [
       {
        "decir": "sala_espera.2"
@@ -53,6 +63,9 @@
      "sino": [
       {
        "anim": "coger"
+      },
+      {
+       "set": "ficha_cogida"
       },
       {
        "dar": "ficha"
@@ -175,5 +188,14 @@
   "capa_sala_espera_o2",
   "capa_sala_espera_o3",
   "capa_sala_espera_o4"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_sala_espera_sin_ficha",
+   "x": 149.0,
+   "y": 90.0,
+   "si": "ficha_cogida",
+   "base": 0
+  }
  ]
 }
