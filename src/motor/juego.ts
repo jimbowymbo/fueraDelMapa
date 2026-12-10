@@ -10,6 +10,7 @@ import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles 
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
+import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
 interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
 interface Espera { t: number; res: () => void; saltable: boolean }
@@ -49,6 +50,12 @@ export class Juego {
   opcionesTitulo: (() => { k: string; f: () => void }[]) | null = null;
   /** Pasar partidas a otro dispositivo (src/partidas.ts): opciones al final de los menús de guardar y cargar. */
   partidas: { exporta: () => void; importa: () => void } | null = null;
+  /** Mapa del cuaderno (src/mapa.ts): se abre con el botón del cuaderno, la tecla M o mirando el cuaderno tras copiar la ruta del poste. */
+  mapa: { abre: () => void } | null = null;
+  /** Pantallas pisadas en esta partida (para el mapa) y las que el mapa ya ha dibujado (las demás salen con la animación de tinta). Van en la partida guardada. */
+  visitadas = new Set<string>(); enMapa = new Set<string>();
+  /** Trae un archivo del juego (suelto o de la versión empaquetada). */
+  trae: (u: string) => Promise<ArrayBuffer> = async (u) => (await fetch(u)).arrayBuffer();
   constructor(private lienzo: HTMLCanvasElement) {}
   T(k: string, ...a: string[]) { let s = this.textos[this.idioma]?.[k] ?? k; a.forEach((v, i) => (s = s.replace('%' + (i + 1), v))); return s; }
 
@@ -58,7 +65,7 @@ export class Juego {
     const paq = new Map<number, Promise<Uint8Array>>();
     const trae0 = async (u: string): Promise<ArrayBuffer> => { const e = idx?.[u]; if (!e) return (await fetch(u)).arrayBuffer(); if (!paq.has(e[0])) paq.set(e[0], fetch(`paq-${e[0]}.png`).then((r) => r.arrayBuffer()).then(decodificaPNG).then((i) => i.d)); const d = await paq.get(e[0])!; return d.slice(e[1], e[1] + e[2]).buffer; };
     const trae = async (u: string) => { const b = await trae0(u); if (this.modo === 'carga') this.alTraer?.(u, b.byteLength); return b; };
-    const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u))); this.json = json;
+    const json = async (u: string) => JSON.parse(new TextDecoder().decode(await trae(u))); this.json = json; this.trae = trae0;
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
     this.datosFx = await json('datos/efectos.json').catch(() => ({}));
     this.pistasPropias = await json('datos/pistas.json').catch(() => ({}));
@@ -251,7 +258,7 @@ export class Juego {
       if (e.t === 'decir') await this.di(e.quien, e.clave);
       else if (e.t === 'inv') this.vista.inv = e.inv;
       else if (e.t === 'refrescar') { this.vista.vars = e.vars; this.refresca(); }
-      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
+      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); this.visitadas.add(e.pantalla); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim') { const el = this.elio, an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = 'coger'; el.t = 0; await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
@@ -335,6 +342,9 @@ export class Juego {
 
   /** Ejecuta una acción de la lógica y representa sus eventos. */
   private async ejecuta(a: Accion) {
+    // Mirar el cuaderno tras copiar la ruta abriría el diálogo de viaje: en su lugar se abre el mapa, que lleva a los mismos sitios y a más.
+    // El recorrido automático (rápido o con sonda) sigue usando el diálogo, que es lo que juega solucion.json.
+    if (a.t === 'mirarObj' && a.obj === 'cuaderno' && this.estado.vars.ruta_copiada && this.hayMapa() && !this.rapido && !this.sonda) { this.bolsa = false; this.mapa!.abre(); return; }
     this.ocupado = true; this.bolsa = false;
     const res = aplicar(this.datos, this.estado, a); this.estado = res.estado;
     await this.representa(res.eventos);
@@ -390,6 +400,7 @@ export class Juego {
     let { estado, desde } = s.antes[paso];
     if (pantalla && pantalla !== estado.pantalla) { desde = estado.pantalla; estado = { ...estado, pantalla }; }
     await this.asegura(this.fondosDe(estado.pantalla));
+    this.visitadas = new Set([...s.antes.slice(0, paso + 1).map((x) => x.estado.pantalla), estado.pantalla]); this.enMapa = new Set(this.visitadas);
     this.ficha++; this.estado = { ...estado, dlg: null }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null; this.cartel = null;
     this.montaPantalla(this.estado.pantalla, desde && this.datos.pantallas[this.estado.pantalla].entradas[desde] ? desde : null); this.sincronizaVista();
   }
@@ -478,15 +489,35 @@ export class Juego {
   }
 
   // ------------------------------------------------------------ partida
-  nueva(pantalla?: string) { this.estado = estadoInicial(this.datos); if (pantalla) this.estado = { ...this.estado, pantalla, inv: [] }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
+  nueva(pantalla?: string) { this.estado = estadoInicial(this.datos); if (pantalla) this.estado = { ...this.estado, pantalla, inv: [] }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.visitadas = new Set([this.estado.pantalla]); this.enMapa = new Set(); this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
   private claveHueco(n: number) { return CLAVE_GUARDADO + '.' + n; }
   private leeHueco(n: number): any { try { return JSON.parse(localStorage.getItem(this.claveHueco(n)) ?? 'null'); } catch { return null; } }
-  guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto })); this.claveGuardada = clave(this.estado); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
+  guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto, vistas: [...this.visitadas], mapa: [...this.enMapa] })); this.claveGuardada = clave(this.estado); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
+  /** Pantallas visitadas de una partida guardada. Las guardadas antes del mapa no las traen: se toman la actual y las que tienen su variable `vista_*`. */
+  private ponVisitadas(g: any) {
+    const ok = (l: unknown) => (Array.isArray(l) ? l.filter((p) => typeof p === 'string' && this.datos.pantallas[p]) : null);
+    const v = ok(g.vistas) ?? Object.keys(this.datos.pantallas).filter((p) => g.estado.vars?.['vista_' + p]);
+    this.visitadas = new Set([...v, g.estado.pantalla]); this.enMapa = new Set(ok(g.mapa) ?? this.visitadas);
+  }
+  // ------------------------------------------------------------ viaje rápido por el mapa
+  /** Destinos del mapa ahora mismo: pantallas ya visitadas a las que se llega sin cambiar nada (ver logica/viaje.ts). Vacío si no se puede viajar. */
+  destinos(): Map<string, Viaje> {
+    if (this.modo !== 'juego' || this.ocupado || this.estado.dlg || !this.estado.vars.ruta_copiada) return new Map();
+    return new Map([...viajes(this.datos, this.estado)].filter(([p]) => this.visitadas.has(p)));
+  }
+  /** Viaja a una pantalla del mapa: aplica en la lógica la misma cadena de pasos que andando y muestra solo la llegada. */
+  async viajaA(id: string) {
+    const v = this.destinos().get(id); if (!v) return false;
+    const h = haceViaje(this.datos, this.estado, v); this.ficha++; this.finRuta?.(false); this.finRuta = null; this.ruta = []; this.llevando = null; this.bolsa = false;
+    this.ocupado = true; this.estado = h.estado;
+    await this.representa([{ t: 'sonido', id: 'pluma' }, { t: 'ir', pantalla: id, desde: h.desde }, ...h.llegada]);
+    this.ocupado = false; return true;
+  }
   hayPartida() { for (let n = 1; n <= HUECOS; n++) if (this.leeHueco(n)) return true; return false; }
   async cargaPartida(n = 1) {
     const g = this.leeHueco(n); if (!g) { this.avisa('ui.sin_partida'); return; }
     try { await this.asegura(this.fondosDe(g.estado.pantalla)); } catch { this.avisa('ui.sin_partida'); return; }
-    this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
+    this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.ponVisitadas(g); this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
     this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
   }
   /** Pantalla completa (también con la tecla F). Dentro de un iframe sin permiso el navegador la niega: se avisa. */
@@ -537,13 +568,15 @@ export class Juego {
     return mejor;
   }
   /** Huecos por fila de la bolsa: los que caben sin llegar a los botones de pista, ver y menú (también en «llenar»). */
-  private porFila() { return Math.max(4, Math.floor((ANCHO - 60 - 2 * this.r.margen.x - 14 - 22 + 2) / 18)); }
+  private porFila() { return Math.max(4, Math.floor((ANCHO - 80 - 2 * this.r.margen.x - 14 - 22 + 2) / 18)); }
   private altoBolsa() { return 4 + 18 * Math.max(1, Math.ceil(this.vista.inv.length / this.porFila())); }
   /** Ratón en coordenadas de la interfaz de arriba (la bolsa se aparta del borde recortado en modo «llenar»). */
   private ui0() { return { x: this.raton.x - this.r.margen.x, y: this.raton.y - this.r.margen.y }; }
   /** Botones táctiles arriba a la derecha (menú y ver puntos activos): rectángulos lógicos ya desplazados por el recorte. */
-  private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18], pista: [ANCHO - 60 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
-  private enBoton(b: string) { const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
+  private botones() { const m = this.r.margen; return { menu: [ANCHO - 20 - m.x, 2 + m.y, 18, 18], ver: [ANCHO - 40 - m.x, 2 + m.y, 18, 18], pista: [ANCHO - 60 - m.x, 2 + m.y, 18, 18], mapa: [ANCHO - 80 - m.x, 2 + m.y, 18, 18] } as Record<string, number[]>; }
+  /** El mapa existe desde que Elio dibuja su primera página de verdad (el catastro de la plaza). */
+  hayMapa() { return !!this.mapa && !!this.estado?.vars.mapa_dibujado; }
+  private enBoton(b: string) { if (b === 'mapa' && !this.hayMapa()) return false; const [x, y, w, h] = this.botones()[b]; return this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h; }
   private enSaltar(k = 'intro.saltar') { const t = this.T(k), w = this.capa.ancho(t); return this.raton.y < 16 + this.r.margen.y && this.raton.x > ANCHO - 10 - w - this.r.margen.x; }
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
   private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * this.porFila(); return col < this.porFila() && i < this.vista.inv.length ? this.vista.inv[i] : null; }
@@ -566,6 +599,7 @@ export class Juego {
       else if (e.code === 'KeyD' && e.ctrlKey && e.shiftKey) { e.preventDefault(); void this.panelDepura(); }
       else if (e.code === 'KeyF' && !e.repeat) this.pantallaCompleta();
       else if (e.code === 'KeyH' && !e.repeat && this.modo === 'juego') void this.pista();
+      else if (e.code === 'KeyM' && !e.repeat && this.modo === 'juego' && !this.ocupado && !this.estado.dlg && this.hayMapa()) this.mapa!.abre();
     });
     addEventListener('keyup', (e) => { if (e.code === 'Space') this.resaltar = false; });
     // Pantallas táctiles: toque = clic izquierdo; mantener pulsado medio segundo sin mover = clic derecho (examinar);
@@ -593,7 +627,7 @@ export class Juego {
     if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && !this.llevando) {
       const o = this.objBajoRaton();
       if (o) { this.abreCtx(this.T(this.datos.objetos[o].nombre), [{ ico: 'mirar', f: () => void this.ejecuta({ t: 'mirarObj', obj: o }) }, { ico: 'usar', f: () => { this.llevando = o; } }], this.altoBolsa() + this.r.margen.y + 14); return; }
-      const p = !this.enBolsa() && !['menu', 'pista', 'ver'].some((b) => this.enBoton(b)) ? this.bajoRaton() : null;
+      const p = !this.enBolsa() && !['menu', 'pista', 'ver', 'mapa'].some((b) => this.enBoton(b)) ? this.bajoRaton() : null;
       if (p && p.usar && p.cursor !== 'salir') { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: p.cursor === 'mirar' ? 'usar' : p.cursor, f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; }
     }
     this.izquierdo(); this.suelta();
@@ -615,6 +649,7 @@ export class Juego {
     if (this.ocupado) { this.salta(); return; }
     if (!this.estado.dlg && !this.llevando && this.enBoton('menu')) { this.modo = 'menu'; return; }
     if (!this.estado.dlg && !this.llevando && this.enBoton('pista')) { void this.pista(); return; }
+    if (!this.estado.dlg && !this.llevando && this.enBoton('mapa')) { this.mapa!.abre(); return; }
     if (!this.estado.dlg && !this.llevando && this.enBoton('ver')) { this.resaltar = true; this.verHasta = this.ahora + 2.5; return; }
     if (this.estado.dlg) { const i = this.opcionBajoRaton(); if (i >= 0) void this.ejecuta({ t: 'opcion', i }); return; }
     if (this.enBolsa()) { this.bolsa = !this.bolsa; return; }
@@ -750,6 +785,7 @@ export class Juego {
         else c.copia(this.img('botones_ui'), this.man.botones_ui.indice.pista * 16, 0, 16, 16, px + 1, py + 1);
         c.copia(this.img('cursores'), this.man.cursores.indice.mirar * 16, 0, 16, 16, vx + 1, vy + 1);
         c.copia(this.img('botones_ui'), this.man.botones_ui.indice.menu * 16, 0, 16, 16, mx + 1, my + 1);
+        if (this.hayMapa()) { const [ax, ay] = B.mapa; c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.cuaderno.icono] * 16, 0, 16, 16, ax + 1, ay + 1); }
       }
     }
     if (this.resaltar && this.verHasta && this.ahora > this.verHasta) { this.resaltar = false; this.verHasta = 0; }
@@ -777,6 +813,7 @@ export class Juego {
     else if (!this.estado.dlg && this.enBoton('menu')) { rotulo = this.T('ui.menu'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('pista')) { rotulo = this.T('ui.pista'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
+    else if (!this.estado.dlg && this.enBoton('mapa')) { rotulo = this.T('ui.mapa'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
     else cursor('andar');
     if (oculto()) rotulo = '';

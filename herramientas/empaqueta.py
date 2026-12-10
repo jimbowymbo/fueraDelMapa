@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Junta dist/arte y dist/datos en pocos archivos grandes para publicar el juego como artefacto (pocos archivos que subir).
+"""Junta dist/arte, dist/datos, dist/fuentes y dist/mapa en pocos archivos grandes para publicar el juego como artefacto (pocos archivos que subir).
 Escribe <destino>/: index.html assets/, paq.json y paq-N.png (imágenes de grises cuyos píxeles son los bytes de los archivos; el motor las lee si existe paq.json).
 Uso: python3 herramientas/empaqueta.py <destino>"""
 import sys, os, json, shutil
@@ -12,7 +12,7 @@ def cierra():
     global n, buf
     if buf:
         W = 4096; h = -(-len(buf) // W); Image.frombytes('L', (W, h), bytes(buf) + bytes(W * h - len(buf))).save(os.path.join(dest, 'paq-%d.png' % n), compress_level=1); n += 1; buf = bytearray()
-for carpeta in ('arte', 'datos', 'fuentes'):
+for carpeta in ('arte', 'datos', 'fuentes', 'mapa'):
     for r, _, fs in sorted(os.walk(os.path.join(dist, carpeta))):
         for f in sorted(fs):
             d = open(os.path.join(r, f), 'rb').read()
