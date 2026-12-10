@@ -2,7 +2,7 @@
  ["usa", "grieta"],
  ["con", "garfio", "saliente"], ["con", "cuerda", "saliente"], ["usa", "descenso"],
  ["usa", "esqueleto"], ["op", "factura"], ["op", "Nada, gracias"],
- ["comb", "etiqueta_lago", "pluma"], ["con", "etiqueta_lago_escrita", "esqueleto"], ["usa", "barca"],
+ ["con", "fulgencio", "esqueleto"], ["usa", "barca"],
  ["usa", "gargola"], ["op", "Vengo a ver"], ["op", "Adiós"], ["usa", "puerta"],
  ["ve", "cuartel"], ["con", "insignia", "taquilla"], ["comb", "carta_blanco", "polvo"],
  ["ve", "retratos"], ["con", "lupa", "cuadro"],
@@ -21,11 +21,11 @@
  ["con", "hongo", "cuenco"], ["usa", "puerta"],
  ["con", "contrasello", "durmiente"], ["usa", "durmiente"], ["op", "Amaro."], ["usa", "escalera"],
  ["con", "cuaderno", "escalera"], ["usa", "escalera"],
- ["usa", "dispensador"], ["comb", "sello", "tinta"], ["comb", "turno_mesa", "sello_entintado"], ["con", "turno_mesa_9", "peon"], ["usa", "cartas"],
+ ["mira", "bajar"], ["usa", "peon"], ["op", "gusta"], ["op", "vuelta"], ["usa", "cartas"],
  ["ve", "sala_espera"], ["usa", "atril"], ["ve", "almacen_tiradas"], ["con", "ficha", "mostrador"],
- ["ve", "casilla_salida"], ["con", "cuaderno", "flecha"], ["comb", "sello", "tinta"], ["comb", "vale_cafe", "sello_entintado"],
+ ["ve", "casilla_salida"], ["con", "cuaderno", "flecha"],
  ["ve", "pasillo_reglas"], ["con", "lupa", "regla"], ["usa", "norma"], ["op", "ceder"], ["op", "Adiós"],
- ["usa", "arbitros"], ["con", "ficha", "tanteo"],
+ ["comb", "vale_cafe", "cincel"], ["usa", "arbitros"], ["con", "ficha", "tanteo"],
  ["ve", "balcon_mundo"], ["usa", "orsolo"], ["op", "no está en el tablero"], ["op", "Luego"],
  ["ve", "bajo_mesa"], ["con", "tirada", "mecanismo"], ["op", "Meter"]
 ]

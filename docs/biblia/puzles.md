@@ -72,7 +72,7 @@
 | P337 | No lo sé | 75 | P336, P333 | O60 | A «¿quién escribió la profecía?» se responde «no lo sé» |
 | P340 | La tercera llave gira | 46 | O52, O57, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
 | P401 | El descenso | 76 | P340, O16, O56 | | Cuerda y garfio |
-| P402 | Los muertos viajan facturados | 77 | P401, O02 | | El barquero esqueleto solo lleva equipaje: la etiqueta |
+| P402 | Los muertos viajan facturados | 77 | P401, O21 | | El barquero esqueleto solo lleva muertos y su equipaje: Fulgencio, archivado en piedra, cuenta como difunto y Elio viaja como su equipaje de mano |
 | P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora del retrato de la Compañía: abre la Notaría |
 | P404 | Recuerdos por impresos | 89 | P402, O10 | O63 | Pagar con la caja de recuerdos |
 | P405 | Recurso al Notario Perpetuo | 80 | P403, O63, O02, O08 | O64, O72 | Presentar recurso: el liche queda en trámite cincuenta años. Firmar su acta es la muerte 6 |
@@ -90,14 +90,14 @@
 | P417 | El perro de tres turnos | 92 | P415, O70 | | Hongo en el cuenco: las tres cabezas piden el relevo |
 | P418 | La voz del Durmiente | 93 | P417, P409, O69 | | El contrasello afloja el sello del sueño y el nombre que da Orsolo, Amaro, lo hace responder: Giro 3 |
 | P419 | Dibujar lo que aún no existe | 95 | P418, O65, O01, O08 | | El acta dice que solo sube quien no está escrito: dibujar la escalera en el mapa la hace real |
-| P501 | El turno nueve millones | 96 | P419, O20 | | Otra vez el sello sobre el turno |
+| P501 | Coronar al peón | 96 | P419 | | El peón de la recepción sueña con llegar a la última fila; el tablero se acaba a su espalda: darse la vuelta lo corona y las cartas dejan pasar |
 | P502 | La ficha en blanco | 98 | P501 | O73 | Reclamar la ficha propia: está vacía |
 | P503 | El comprobante sin reclamar | 99 | P502, O31 | O74 | La profecía de saldo es el resguardo de una tirada que nadie cobró |
 | P504 | La regla cero | 100 | P501, O11 | O76 | Leer con lupa «la casa siempre gana» y coger el impreso de cesión |
 | P505 | La cuenta que no cuadra | 101 | P504, P510, O73 | | Enseñar a Tanteo una ficha que no figura en su cuenta: los Árbitros dejan la Mesa |
 | P506 | El secreto de Orsolo | 102 | P504 | | Orsolo confiesa o Elio lo deduce del mapa: Nadaquever está fuera de los dados |
 | P509 | Cobre al pasar | 97 | P501, O01 | O77 | La Salida paga a quien ha dado la vuelta al tablero: el cuaderno lo prueba y sale un vale por un café |
-| P510 | Un cortado para los Árbitros | 100 | P509, O77, O20, O08 | | «Prohibido pasar salvo con café», pero en la pausa solo toman café reducido: el sello lo deja en cortado y Norma deja pasar |
+| P510 | Un cortado para los Árbitros | 100 | P509, O77, O50 | | «Prohibido pasar salvo con café», pero en la pausa solo toman cortado: el vale, cortado por la mitad con el cincel, y Norma deja pasar |
 | P507 | Preparar el dado | 103 | O14, O42, O71 | O75 | Viruta sobre el dado trucado y puntos con tinta oficial |
 | F1 | Final heroico | 104 | P505, O52, O57, O60, O74, ORSOLO>=1 | | Tres pasadores bajo la Mesa y la tirada pendiente vuelven a sellar al Durmiente |
 | F2 | Final rebelde | 103 | P505, P418, O61, O62, O65, O67, O69, ORSOLO<=1 | | Con los cuatro testimonios, despertar al Durmiente y sujetar el cubilete mientras él toma los dados |
