@@ -1,0 +1,92 @@
+{
+ "camino": {
+  "dur": 41.5172,
+  "bpm": 103.36,
+  "fase": 0.348
+ },
+ "cienaga": {
+  "dur": 84.2666,
+  "bpm": 166.71,
+  "fase": 0.163
+ },
+ "ciudadela": {
+  "dur": 41.998,
+  "bpm": 79.51,
+  "fase": 0.517
+ },
+ "cofradia": {
+  "dur": 62.2144,
+  "bpm": 54.4,
+  "fase": 0.737
+ },
+ "cruce": {
+  "dur": 62.6093,
+  "bpm": 92.29,
+  "fase": 0.226
+ },
+ "durmiente": {
+  "dur": 83.1878,
+  "bpm": 60.09,
+  "fase": 0.163
+ },
+ "gremio": {
+  "dur": 57.6002,
+  "bpm": 99.38,
+  "fase": 0.325
+ },
+ "hondaforja": {
+  "dur": 79.9992,
+  "bpm": 95.7,
+  "fase": 0.418
+ },
+ "mesa": {
+  "dur": 64.0001,
+  "bpm": 90.67,
+  "fase": 0.308
+ },
+ "nadaquever": {
+  "dur": 42.0223,
+  "bpm": 107.67,
+  "fase": 0.267
+ },
+ "olvidanza": {
+  "dur": 72.7237,
+  "bpm": 132.51,
+  "fase": 0.244
+ },
+ "peligro": {
+  "dur": 53.3546,
+  "bpm": 143.55,
+  "fase": 0.313
+ },
+ "posada": {
+  "dur": 54.4245,
+  "bpm": 92.29,
+  "fase": 0.232
+ },
+ "prueba": {
+  "dur": 66.1229,
+  "bpm": 156.61,
+  "fase": 0.221
+ },
+ "puertoluengo": {
+  "dur": 48.0002,
+  "bpm": 120.19,
+  "fase": 0.116
+ },
+ "taberna": {
+  "dur": 69.8171,
+  "bpm": 109.96,
+  "fase": 0.528
+ },
+ "templo": {
+  "dur": 39.9917,
+  "bpm": 71.78,
+  "fase": 0.731
+ },
+ "torre": {
+  "dur": 45.72,
+  "bpm": 166.71,
+  "fase": 0.197
+ }
+}
