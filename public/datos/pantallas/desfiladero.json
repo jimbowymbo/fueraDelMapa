@@ -45,7 +45,8 @@
    "x": 107,
    "y": 84,
    "color": 255,
-   "base": 500
+   "base": 500,
+   "escala": 1.3
   },
   {
    "id": "gargola2",
@@ -53,7 +54,8 @@
    "x": 209,
    "y": 100,
    "color": 255,
-   "base": 500
+   "base": 500,
+   "escala": 1.3
   }
  ],
  "puntos": [

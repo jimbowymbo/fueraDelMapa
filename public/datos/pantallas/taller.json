@@ -114,10 +114,10 @@
    "id": "tintero",
    "nombre": "taller.tintero.nombre",
    "rect": [
-    176,
-    112,
-    10,
-    10
+    174,
+    111,
+    15,
+    18
    ],
    "ir": [
     194,
@@ -346,8 +346,8 @@
  "decorado": [
   {
    "arte": "capa_taller_sin_tintero",
-   "x": 170.0,
-   "y": 106.0,
+   "x": 169.0,
+   "y": 95.0,
    "si": "cogido_tintero",
    "base": 0
   },

@@ -158,6 +158,25 @@ export class Juego {
     if (a.pintado) { const m = this.marco(a), fw = a.sp.fw * e, fh = a.sp.fh * e, mw = Math.max(Math.abs(m.l - 0.5), Math.abs(m.r - 0.5)) * fw; return [a.x - mw, a.y - fh * (1 - m.t), a.x + mw, a.y]; }
     const w = 24 * e, h = 46 * e; return [a.x - w / 2, a.y - h, a.x + w / 2, a.y];
   }
+  /** Lados izquierdo y derecho de la figura dibujada de un actor si estuviera en (x, y). */
+  private ladosActor(a: Actor, x = a.x, y = a.y): [number, number] {
+    const e = a.pintado ? this.escalaEn(y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(y));
+    if (!a.pintado) return [x - 8 * e, x + 8 * e];
+    const m = this.marco(a), fw = a.sp.fw * e; let l = (m.l - 0.5) * fw, r = (m.r - 0.5) * fw;
+    if (!a.fijo && a.dir === 'izq') [l, r] = [-r, -l];
+    return [x + l, x + r];
+  }
+  /** Sitio para hablar con un PNJ: Elio no se le pega ni se le superpone (Jimbo, 10 dic). Deja un hueco entre las dos
+   *  figuras dibujadas; si el «ir» del punto está más cerca, lo aleja por el mismo lado (o por el otro) sobre suelo pisable. */
+  apartado(pnj: Actor, x: number, y: number): [number, number] {
+    if (Math.abs(y - pnj.y) > 30) return [x, y];
+    const [pl, pr] = this.ladosActor(pnj), [el, er] = this.ladosActor(this.elio, 0, y), medio = Math.max(-el, er) * 0.8, hueco = 5 * this.escalaEn(y);
+    const lado = x === pnj.x ? (this.elio.x >= pnj.x ? 1 : -1) : x > pnj.x ? 1 : -1;
+    const lim = (s: number) => (s > 0 ? pr + hueco + medio : pl - hueco - medio), basta = (s: number, v: number) => (s > 0 ? v >= lim(s) : v <= lim(s));
+    if (basta(lado, x)) return [x, y];
+    for (const s of [lado, -lado]) for (let d = 0; d <= 40; d += 2) { const v = lim(s) + s * d; if (v > 4 && v < 316 && this.cam.pisable(v, y)) return [v, y]; }
+    return [x, y];
+  }
   /** Márgenes transparentes de la figura en reposo (fracciones de la celda): arriba, izquierda y derecha. Así la caja es la del dibujo y no la de la celda. */
   private marcos = new Map<string, { t: number; l: number; r: number }>();
   private marco(a: Actor) {
@@ -323,8 +342,8 @@ export class Juego {
   /** Camina hasta un punto activo y actúa sobre él. */
   private async sobrePunto(p: Punto, a: Accion, instantaneo = false) {
     const ficha = ++this.ficha;
-    if (!(await this.andar(p.ir[0], p.ir[1], instantaneo)) || ficha !== this.ficha) { this.sonda?.('no_llega', { punto: p.id, ir: p.ir }); return; }
-    const pnj = this.actores.get(p.id);
+    const pnj = this.actores.get(p.id), [ix, iy] = pnj && pnj !== this.elio && pnj.sp.malla.visible ? this.apartado(pnj, p.ir[0], p.ir[1]) : p.ir;
+    if (!(await this.andar(ix, iy, instantaneo)) || ficha !== this.ficha) { this.sonda?.('no_llega', { punto: p.id, ir: p.ir }); return; }
     if (pnj && pnj !== this.elio && pnj.sp.malla.visible && Math.abs(pnj.x - this.elio.x) > 2) this.elio.dir = pnj.x > this.elio.x ? 'der' : 'izq'; // a quien le habla, se le mira
     else if (p.dir) this.elio.dir = p.dir;
     else { const dx = p.rect[0] + p.rect[2] / 2 - this.elio.x, dy = p.rect[1] + p.rect[3] - this.elio.y; this.elio.dir = Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 0.6 ? (dx > 0 ? 'der' : 'izq') : dy < 0 ? 'arriba' : 'abajo'; } // mira hacia lo que toca

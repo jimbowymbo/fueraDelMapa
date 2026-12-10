@@ -5,15 +5,15 @@
  "mascara": "mascara_molino",
  "musica": "nadaquever",
  "escala": {
-  "y0": 135,
+  "y0": 143,
   "e0": 0.833,
   "y1": 198,
-  "e1": 2.2
+  "e1": 1.751
  },
  "entradas": {
   "plaza": {
-   "x": 155,
-   "y": 194,
+   "x": 106,
+   "y": 196,
    "dir": "der"
   }
  },
@@ -21,17 +21,24 @@
   {
    "id": "molinero",
    "arte": "pnj_molinero_molino",
-   "x": 222,
-   "y": 146,
+   "x": 226,
+   "y": 174,
    "color": 251
   }
  ],
  "decorado": [
   {
    "arte": "e_bota",
-   "x": 182,
-   "y": 113,
+   "x": 140.7,
+   "y": 114.4,
    "si": "!bota_sacada"
+  },
+  {
+   "arte": "capa_molino_agua",
+   "x": 43.0,
+   "y": 82.0,
+   "si": "bota_sacada",
+   "base": 0
   }
  ],
  "puntos": [
@@ -39,14 +46,14 @@
    "id": "molinero",
    "nombre": "molino.molinero.nombre",
    "rect": [
-    204,
-    73,
-    35,
-    73
+    212,
+    104,
+    30,
+    70
    ],
    "ir": [
-    197,
-    146
+    204,
+    176
    ],
    "cursor": "hablar",
    "mirar": [
@@ -65,14 +72,14 @@
    "id": "rueda",
    "nombre": "molino.rueda.nombre",
    "rect": [
-    115,
-    85,
-    75,
-    55
+    54,
+    78,
+    98,
+    72
    ],
    "ir": [
-    152,
-    142
+    102,
+    152
    ],
    "cursor": "usar",
    "mirar": [
@@ -159,13 +166,13 @@
    "nombre": "molino.rio.nombre",
    "rect": [
     0,
-    82,
-    115,
-    55
+    74,
+    54,
+    72
    ],
    "ir": [
-    52,
-    144
+    30,
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -179,14 +186,14 @@
    "id": "sacos",
    "nombre": "molino.sacos.nombre",
    "rect": [
-    240,
-    122,
-    68,
-    30
+    216,
+    126,
+    88,
+    39
    ],
    "ir": [
-    250,
-    156
+    214,
+    190
    ],
    "cursor": "mirar",
    "mirar": [
@@ -200,14 +207,14 @@
    "id": "puerta_molino",
    "nombre": "molino.puerta_molino.nombre",
    "rect": [
-    198,
-    98,
-    24,
-    38
+    162,
+    95,
+    31,
+    49
    ],
    "ir": [
-    210,
-    138
+    178,
+    154
    ],
    "cursor": "mirar",
    "mirar": [
@@ -221,14 +228,14 @@
    "id": "camino",
    "nombre": "molino.camino.nombre",
    "rect": [
-    110,
-    170,
-    90,
-    28
+    60,
+    184,
+    140,
+    16
    ],
    "ir": [
-    155,
-    199
+    106,
+    197
    ],
    "cursor": "salir",
    "mirar": [

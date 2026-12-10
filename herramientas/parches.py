@@ -7,7 +7,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); K = 4
 origen = sys.argv[1]
-PEDIDO = sys.argv[2:] or ['desvan:caja', 'taberna:atizador', 'taberna:vinagre', 'taberna:pan', 'taller:tintero', 'taller:mapas', 'examenes:tiza', 'laboratorio:frasco', 'registro:tinta_oficial']
+# taller:tintero (con pluma y cristal oscurecido) y taller:mapas (sin la zona del tintero) se hicieron a mano el 10 dic: no regenerarlos aquí
+PEDIDO = sys.argv[2:] or ['desvan:caja', 'taberna:atizador', 'taberna:vinagre', 'taberna:pan', 'examenes:tiza', 'laboratorio:frasco', 'registro:tinta_oficial']
 def contrario(c): return '&'.join(t[1:] if t.startswith('!') else '!' + t for t in c.split('&')) if '&' not in c else None
 for pq in PEDIDO:
     a, q = pq.split(':'); f = f'{raiz}/public/datos/pantallas/{a}.json'; p = json.load(open(f)); pt = next(x for x in p['puntos'] if x['id'] == q)
@@ -17,6 +18,9 @@ for pq in PEDIDO:
     orig = pal[np.clip(idx[y0:y1, x0:x1].astype(int) - 1, 0, 158)]; nuevo = sin[y0:y1, x0:x1]
     dif = np.abs(orig - nuevo).sum(2) > 60
     dif = np.array(Image.fromarray((dif * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(3))) > 0
+    # parche macizo: cerrar huecos y rellenar agujeros, o quedan restos sueltos del objeto (Jimbo, 10 dic: caja del desván)
+    from scipy import ndimage
+    dif = ndimage.binary_fill_holes(ndimage.binary_closing(dif, np.ones((15, 15)), border_value=0)); dif = ndimage.binary_dilation(dif, np.ones((5, 5)))
     q_idx = ((nuevo[:, :, None, :] - pal[None, None, :, :]) ** 2).sum(3).argmin(2) + 1
     out = np.where(dif, q_idx, 0).astype(np.uint8)
     nombre = f'capa_{a}_sin_{q}'

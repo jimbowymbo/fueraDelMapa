@@ -42,9 +42,9 @@
   {
    "arte": "e_estatua",
    "x": 138,
-   "y": 66,
+   "y": 55,
    "si": "!fulgencio_reducido",
-   "base": 150
+   "base": 140
   }
  ],
  "puntos": [
@@ -53,7 +53,7 @@
    "nombre": "claro.estatua.nombre",
    "rect": [
     138,
-    66,
+    55,
     50,
     62
    ],
@@ -164,10 +164,10 @@
    "id": "sello",
    "nombre": "claro.sello.nombre",
    "rect": [
-    126,
-    113,
-    26,
-    28
+    108,
+    128,
+    20,
+    20
    ],
    "ir": [
     138,
@@ -200,9 +200,9 @@
    "si": "!sello_cogido",
    "sprite": {
     "arte": "e_sello",
-    "x": 126,
-    "y": 113,
-    "base": 143
+    "x": 109,
+    "y": 129,
+    "base": 160
    }
   },
   {
