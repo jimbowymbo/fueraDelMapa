@@ -1,0 +1,24 @@
+{
+ "_nota": "Música adaptativa. Cada tema de juego está separado en capas (armonia, bajo, ritmo; ver herramientas/musica/capas.py) y el motor añade una capa de tensión FM al compás. 'niveles' dice cuánto suena cada capa (1 = como el original). Nivel de una pantalla: la primera regla que se cumpla, si no porPantalla, si no porTema, si no 'normal'. Al dejar el juego quieto un rato baja un nivel; en los diálogos el ritmo se aparta; con el menú o la bolsa la música suena tapada.",
+ "niveles": {
+  "calma": { "armonia": 0.95, "bajo": 0.75, "ritmo": 0, "tension": 0 },
+  "normal": { "armonia": 1, "bajo": 1, "ritmo": 1, "tension": 0 },
+  "tension": { "armonia": 0.9, "bajo": 1.1, "ritmo": 1.25, "tension": 1 },
+  "peligro": { "armonia": 0.85, "bajo": 1.15, "ritmo": 1.35, "tension": 2 }
+ },
+ "orden": ["calma", "normal", "tension", "peligro"],
+ "porTema": { "peligro": "peligro", "durmiente": "tension", "prueba": "tension" },
+ "porPantalla": {
+  "desvan": "calma", "taller": "calma", "alcalde": "calma", "biblioteca": "calma", "laboratorio": "calma", "observatorio": "calma",
+  "bodega": "calma", "choza": "calma", "archivo_actas": "calma", "cuarto_mapas": "calma", "retratos": "calma", "biblio_rota": "calma",
+  "jardin": "calma", "claustro": "calma", "pension": "calma", "merceria": "calma", "sala_espera": "calma", "sala_arbitros": "calma",
+  "despacho": "calma", "sotano": "calma", "comedor": "calma", "almacen_tiradas": "calma", "lonja": "calma",
+  "practicas": "tension", "espejos": "tension", "mina": "tension", "mesa": "tension", "pasarelas": "tension", "calabozos": "tension",
+  "grieta": "tension", "lago_negro": "tension", "islote": "tension", "mercado_muertos": "tension", "puente": "tension", "cripta": "tension",
+  "camara_durmiente": "peligro", "tronera": "peligro"
+ },
+ "reglas": [],
+ "dialogo": { "ritmo": 0.45, "tension": 0.4, "total": 0.85 },
+ "tapado": { "frecuencia": 750, "total": 0.8 },
+ "quietoSegundos": 50
+}

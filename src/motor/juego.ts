@@ -85,7 +85,7 @@ export class Juego {
     this.r = new Render(this.lienzo, pal.colores, Object.values(pal.ciclos) as [number, number][]); if (pal.dinamico) this.r.dyn = pal.dinamico;
     this.capa = new Capa2D({ img: this.img('fuente'), celda: man.fuente.celda, glifos: man.fuente.glifos }, this.ui.negro);
     this.spCapa = this.r.sprite(this.capa.img); this.spCapa.pon(0, 0, 100000); this.r.fueraDePrevia(this.spCapa.malla);
-    this.audio = new Audio(audio as DatosAudio); this.audio.trae = trae;
+    this.audio = new Audio(audio as DatosAudio); this.audio.trae = trae; this.audio.cumple = (c) => cumple(this.estado, c);
     try { const ff = new FontFace('Titulo', await trae('fuentes/luckiest-guy.woff2')); await ff.load(); document.fonts.add(ff); } catch { /* sin letra de imprenta: se usa la de píxel */ }
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
     this.alTitulo();
@@ -136,7 +136,7 @@ export class Juego {
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
     this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
     this.r.reparte(); // colores de los personajes y objetos de esta pantalla, con su luz
-    this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null);
+    this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null, p.id);
   }
   /** Hojas pintadas con paleta propia: pasan al bloque dinámico (Elio pesa más: está en todas las pantallas). */
   private conPaleta(s: Sprite, arte: string) { const m = this.man[arte]; if (m?.pintado && m.pal) s.paleta(m.pal, arte === 'elio' ? 2 : 1); }
@@ -260,7 +260,7 @@ export class Juego {
       else if (e.t === 'sube') await this.sube(e.pts);
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
-      else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null); }
+      else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
         let sp: Sprite | null = null;
@@ -661,6 +661,7 @@ export class Juego {
     // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
 
     this.ahora += dt; this.dtFx = dt;
+    this.audio.sigue({ dialogo: this.modo === 'juego' && !!this.estado?.dlg, tapado: this.modo === 'menu' || (this.modo === 'juego' && this.bolsa) }); // música adaptativa
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
     // movimiento del protagonista: arranca y frena con suavidad, y el ciclo de andar avanza con la distancia recorrida (los pies no patinan)
     const el = this.elio, velAntes = el.an.vel; let recorrido = 0;
