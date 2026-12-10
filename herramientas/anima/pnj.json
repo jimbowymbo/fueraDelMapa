@@ -341,7 +341,8 @@
 "parroquiano_taberna": {
 "ojos": false,
 "cabeza": false,
-"respira": 0
+"respira": 0,
+"fijo": true
 },
 "alcalde_alcalde": {
 "ojos": [
@@ -381,7 +382,8 @@
 2.0,
 4.0
 ]
-]
+],
+"fijo": true
 },
 "casera_pension": {
 "ojos": [
@@ -565,8 +567,34 @@
 ]
 ],
 "cerrado": false,
-"cabeza": false,
-"respira": 0
+"respira": 0,
+"fijo": true,
+"cabeza_zona": [
+[
+134,
+0
+],
+[
+200,
+0
+],
+[
+200,
+92
+],
+[
+160,
+98
+],
+[
+136,
+86
+],
+[
+134,
+55
+]
+]
 },
 "esqueleto_lago_negro": {
 "ojos": false,
