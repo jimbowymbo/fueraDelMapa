@@ -22,8 +22,8 @@
    "dir": "abajo"
   },
   "faro": {
-   "x": 239,
-   "y": 150,
+   "x": 225,
+   "y": 134,
    "dir": "izq"
   }
  },
@@ -167,14 +167,14 @@
    "id": "faro",
    "nombre": "muelle.faro.nombre",
    "rect": [
-    285,
+    250,
     8,
-    35,
-    75
+    70,
+    125
    ],
    "ir": [
-    239,
-    150
+    225,
+    133
    ],
    "cursor": "salir",
    "mirar": [
