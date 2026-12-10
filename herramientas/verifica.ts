@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
-import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial } from '../src/logica/logica';
+import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial, varMuerte } from '../src/logica/logica';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 import { analiza, claveMeta } from '../src/logica/pistas';
 
@@ -39,12 +39,21 @@ function cmds(l: Cmd[], donde: string) {
     else if ('si' in c) { cond(c.si, donde); cmds(c.entonces, donde); cmds(c.sino ?? [], donde); }
     else if ('dialogo' in c) { if (!datos.dialogos[c.dialogo]) err.push(`diálogo desconocido ${c.dialogo} (${donde})`); }
     else if ('primerplano' in c) arte(c.primerplano, donde);
-    else if ('muerte' in c) txt(c.muerte, donde);
+    else if ('muerte' in c) { txt(c.muerte, donde); vars.escritas.add(varMuerte(c.muerte)); } // la muerte se recuerda (logica.ts)
+    else if ('fin' in c && typeof c.fin === 'string') vars.escritas.add('final_' + c.fin); // el epílogo (mundo.json) pregunta por el final elegido
   }
 }
 // Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.
-{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }>; grabadas?: string[] };
-  for (const g of au.grabadas ?? []) if (!existsSync(join(RAIZ, 'public/musica', g + '.ogg'))) err.push(`música grabada sin archivo: ${g}.ogg`);
+{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }>; grabadas?: string[]; capas?: string[] };
+  for (const g of au.grabadas ?? []) if (!(au.capas?.includes(g) ? ['armonia', 'bajo', 'ritmo'].every((c) => existsSync(join(RAIZ, 'public/musica', `${g}-${c}.ogg`))) : existsSync(join(RAIZ, 'public/musica', g + '.ogg')))) err.push(`música grabada sin archivo: ${g}`);
+  { // música adaptativa: capas medidas y reglas de musica.json
+    const info = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica-capas.json'), 'utf8')) as Record<string, { dur: number; bpm: number; fase: number }>;
+    const mu = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica.json'), 'utf8')) as { niveles: Record<string, unknown>; orden: string[]; porTema: Record<string, string>; porPantalla: Record<string, string>; reglas?: { pantalla?: string; tema?: string; nivel: string }[] };
+    for (const g of au.capas ?? []) { const i = info[g]; if (!au.grabadas?.includes(g)) err.push(`capas de ${g}: no está en grabadas`); if (!i || !(i.dur > 0) || !(i.bpm > 30 && i.bpm < 240) || !(i.fase >= 0 && i.fase < 60 / i.bpm + 0.01)) err.push(`capas de ${g}: falta o mal medido en musica-capas.json`); }
+    for (const n of mu.orden) if (!mu.niveles[n]) err.push(`musica.json: nivel desconocido en orden: ${n}`);
+    for (const [k, n] of [...Object.entries(mu.porTema), ...Object.entries(mu.porPantalla), ...(mu.reglas ?? []).map((r) => [r.pantalla ?? r.tema ?? '', r.nivel] as [string, string])]) if (!mu.niveles[n]) err.push(`musica.json: ${k}: nivel desconocido ${n}`);
+    for (const k of Object.keys(mu.porPantalla)) if (!datos.pantallas[k]) err.push(`musica.json: pantalla desconocida ${k}`);
+  }
   for (const [id, t] of Object.entries(au.temas)) { const tot = t.pistas.map((p) => { if (!au.parches[p.instr]) err.push(`audio ${id}: parche desconocido ${p.instr}`); let n = 0; for (const tok of p.notas.trim().split(/\s+/)) { if (!/^(-|[A-G][#b]?-?\d(\+[A-G][#b]?-?\d)*):\d+$/.test(tok)) err.push(`audio ${id}: nota mal escrita ${tok}`); n += parseInt(tok.split(':')[1]); } return n; }); if (new Set(tot).size > 1) err.push(`audio ${id}: las pistas duran distinto (${tot})`); }
   for (const p of Object.values(datos.pantallas)) if (p.musica && !au.temas[p.musica] && !au.grabadas?.includes(p.musica)) err.push(`${p.id}: tema musical desconocido ${p.musica}`); }
 function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archivo); const p = PNG.sync.read(readFileSync(f)); const k = p.width / 320; return (x: number, y: number) => p.data[(Math.round(y * k) * p.width + Math.round(x * k)) * 4] > 0; }
@@ -69,7 +78,7 @@ for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); cmds
 for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) n.forEach((o, i) => { const donde = `${did}/${nid}/${i}`; txt(o.texto, donde); cond(o.si, donde); cmds(o.hacer, donde); if (o.ir && o.ir !== 'fin' && !d.nodos[o.ir]) err.push(`${donde}: nodo desconocido ${o.ir}`); });
 [...juego.genericos.noFunciona, ...juego.genericos.nadaQueHacer].forEach((k: string) => txt(k, 'genéricos'));
 for (const v of vars.leidas) if (!vars.escritas.has(v)) err.push(`variable ${v} se lee pero nunca se escribe`);
-for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) { if (glifos) for (const ch of (/^creditos\.\d/.test(k) ? v.replace(/^[#*~]\s*/, '') : v)) if (!glifos.has(ch)) err.push(`texto ${id}/${k}: la fuente no tiene el carácter «${ch}»`); if (!(k in textos[id === 'es' ? 'en' : 'es'])) err.push(`clave ${k} solo existe en ${id}`); if (!claves.has(k) && !/^(ui|final|creditos|cartel|intro|pista)\./.test(k)) err.push(`texto ${id}/${k} sin usar`); }
+for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) { if (glifos) for (const ch of (/^creditos\.\d/.test(k) ? v.replace(/^[#*~]\s*/, '') : v)) if (!glifos.has(ch)) err.push(`texto ${id}/${k}: la fuente no tiene el carácter «${ch}»`); if (!(k in textos[id === 'es' ? 'en' : 'es'])) err.push(`clave ${k} solo existe en ${id}`); if (!claves.has(k) && !/^(ui|final|creditos|cartel|intro|pista|mapa)\./.test(k)) err.push(`texto ${id}/${k} sin usar`); }
 // Pistas propias (datos/pistas.json): cada clave tiene que ser un objetivo real de la solución y traer el mismo número de textos en los dos idiomas.
 { const pp = existsSync(join(RAIZ, 'public/datos/pistas.json')) ? JSON.parse(readFileSync(join(RAIZ, 'public/datos/pistas.json'), 'utf8')) as Record<string, Record<string, string[]>> : {};
   const limpio = cargaDatos(), metas = new Set(analiza(limpio.datos, limpio.solucion).map(claveMeta));

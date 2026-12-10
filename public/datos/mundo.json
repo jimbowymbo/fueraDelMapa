@@ -1,0 +1,1956 @@
+{
+ "_": "El mundo reacciona (src/logica/mundo.ts): reacciones de los PNJ a lo que Elio ha hecho, decidido o sufrido, y epílogo jugable en Nadaquever tras el final. Solo frases: no toca puzles.",
+ "reacciones": [
+  {
+   "id": "orsolo_marca",
+   "en": "taller/orsolo",
+   "si": "marca",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_marca.1"
+    ],
+    [
+     "elio",
+     "mundo.orsolo_marca.2"
+    ],
+    [
+     "orsolo",
+     "mundo.orsolo_marca.3"
+    ]
+   ]
+  },
+  {
+   "id": "orsolo_caja",
+   "en": "taller/orsolo",
+   "si": "caja_abierta",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_caja.1"
+    ],
+    [
+     "elio",
+     "mundo.orsolo_caja.2"
+    ],
+    [
+     "orsolo",
+     "mundo.orsolo_caja.3"
+    ]
+   ]
+  },
+  {
+   "id": "orsolo_salvo",
+   "en": "taller/orsolo",
+   "si": "salvo_dado",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_salvo.1"
+    ],
+    [
+     "orsolo",
+     "mundo.orsolo_salvo.2"
+    ]
+   ]
+  },
+  {
+   "id": "ramona_trol",
+   "en": "taberna/ramona",
+   "si": "trol_pagado",
+   "dice": [
+    [
+     "ramona",
+     "mundo.ramona_trol.1"
+    ],
+    [
+     "elio",
+     "mundo.ramona_trol.2"
+    ],
+    [
+     "ramona",
+     "mundo.ramona_trol.3"
+    ]
+   ]
+  },
+  {
+   "id": "ramona_molino",
+   "en": "taberna/ramona",
+   "si": "bota_sacada",
+   "dice": [
+    [
+     "ramona",
+     "mundo.ramona_molino.1"
+    ],
+    [
+     "ramona",
+     "mundo.ramona_molino.2"
+    ]
+   ]
+  },
+  {
+   "id": "parroquiano_dado",
+   "en": "taberna/parroquiano",
+   "si": "dado_ganado",
+   "dice": [
+    [
+     "parroquiano",
+     "mundo.parroquiano_dado.1"
+    ],
+    [
+     "parroquiano",
+     "mundo.parroquiano_dado.2"
+    ]
+   ]
+  },
+  {
+   "id": "molinero_dado",
+   "en": "molino/molinero",
+   "si": "dado_ganado",
+   "dice": [
+    [
+     "molinero",
+     "mundo.molinero_dado.1"
+    ],
+    [
+     "molinero",
+     "mundo.molinero_dado.2"
+    ]
+   ]
+  },
+  {
+   "id": "alcalde_rueda",
+   "en": "alcalde/alcalde",
+   "si": "bota_sacada",
+   "dice": [
+    [
+     "alcalde",
+     "mundo.alcalde_rueda.1"
+    ],
+    [
+     "alcalde",
+     "mundo.alcalde_rueda.2"
+    ]
+   ]
+  },
+  {
+   "id": "guardia_vuelta",
+   "en": "mojon/guardia",
+   "si": "vista_puente",
+   "dice": [
+    [
+     "guardia",
+     "mundo.guardia_vuelta.1"
+    ],
+    [
+     "elio",
+     "mundo.guardia_vuelta.2"
+    ],
+    [
+     "guardia",
+     "mundo.guardia_vuelta.3"
+    ]
+   ]
+  },
+  {
+   "id": "guardia_dado",
+   "en": "mojon/guardia",
+   "si": "dado_ganado",
+   "dice": [
+    [
+     "guardia",
+     "mundo.guardia_dado.1"
+    ],
+    [
+     "guardia",
+     "mundo.guardia_dado.2"
+    ]
+   ]
+  },
+  {
+   "id": "escudero_trol",
+   "en": "campamento/escudero",
+   "si": "trol_pagado",
+   "dice": [
+    [
+     "escudero",
+     "mundo.escudero_trol.1"
+    ],
+    [
+     "escudero",
+     "mundo.escudero_trol.2"
+    ]
+   ]
+  },
+  {
+   "id": "fulgencio_trol",
+   "en": "campamento/fulgencio",
+   "si": "trol_pagado",
+   "dice": [
+    [
+     "fulgencio",
+     "mundo.fulgencio_trol.1"
+    ]
+   ]
+  },
+  {
+   "id": "vera_muerte",
+   "en": "salon/vera",
+   "si": "muerte_desfiladero",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_muerte.1"
+    ],
+    [
+     "elio",
+     "mundo.vera_muerte.2"
+    ],
+    [
+     "vera",
+     "mundo.vera_muerte.3"
+    ]
+   ]
+  },
+  {
+   "id": "posadero_gargolas",
+   "en": "salon/posadero",
+   "si": "gargolas_vencidas",
+   "dice": [
+    [
+     "posadero",
+     "mundo.posadero_gargolas.1"
+    ],
+    [
+     "posadero",
+     "mundo.posadero_gargolas.2"
+    ]
+   ]
+  },
+  {
+   "id": "aprendiz_golem",
+   "en": "septima/aprendiz",
+   "si": "golem_vencido",
+   "dice": [
+    [
+     "aprendiz",
+     "mundo.aprendiz_golem.1"
+    ],
+    [
+     "aprendiz",
+     "mundo.aprendiz_golem.2"
+    ]
+   ]
+  },
+  {
+   "id": "picaro_cofradia",
+   "en": "muelle/picaro",
+   "si": "aval_cofradia_dado",
+   "dice": [
+    [
+     "picaro",
+     "mundo.picaro_cofradia.1"
+    ],
+    [
+     "picaro",
+     "mundo.picaro_cofradia.2"
+    ]
+   ]
+  },
+  {
+   "id": "farero_campana",
+   "en": "faro/farero",
+   "si": "campana_suena",
+   "dice": [
+    [
+     "farero",
+     "mundo.farero_campana.1"
+    ],
+    [
+     "farero",
+     "mundo.farero_campana.2"
+    ]
+   ]
+  },
+  {
+   "id": "lonjista_torre",
+   "en": "lonja/lonjista",
+   "si": "aval_torre_dado",
+   "dice": [
+    [
+     "lonjista",
+     "mundo.lonjista_torre.1"
+    ],
+    [
+     "lonjista",
+     "mundo.lonjista_torre.2"
+    ]
+   ]
+  },
+  {
+   "id": "sisa_golem",
+   "en": "cofradia/sisa",
+   "si": "golem_vencido",
+   "dice": [
+    [
+     "sisa",
+     "mundo.sisa_golem.1"
+    ],
+    [
+     "sisa",
+     "mundo.sisa_golem.2"
+    ]
+   ]
+  },
+  {
+   "id": "custodia_libro",
+   "en": "observatorio/custodia",
+   "si": "receta_leida",
+   "dice": [
+    [
+     "custodia",
+     "mundo.custodia_libro.1"
+    ]
+   ]
+  },
+  {
+   "id": "benigno_muerte",
+   "en": "nave/benigno",
+   "si": "muerte_practicas",
+   "dice": [
+    [
+     "benigno",
+     "mundo.benigno_muerte.1"
+    ],
+    [
+     "benigno",
+     "mundo.benigno_muerte.2"
+    ]
+   ]
+  },
+  {
+   "id": "agente_muerte",
+   "en": "callejon/agente",
+   "si": "muerte_practicas",
+   "dice": [
+    [
+     "agente",
+     "mundo.agente_muerte.1"
+    ],
+    [
+     "elio",
+     "mundo.agente_muerte.2"
+    ],
+    [
+     "agente",
+     "mundo.agente_muerte.3"
+    ]
+   ]
+  },
+  {
+   "id": "funcionario_examen",
+   "en": "vestibulo/ventanilla",
+   "si": "examen_aprobado",
+   "dice": [
+    [
+     "funcionario",
+     "mundo.funcionario_examen.1"
+    ],
+    [
+     "funcionario",
+     "mundo.funcionario_examen.2"
+    ]
+   ]
+  },
+  {
+   "id": "casera_guardapelo",
+   "en": "pension/casera",
+   "si": "v3_favor",
+   "dice": [
+    [
+     "casera",
+     "mundo.casera_guardapelo.1"
+    ],
+    [
+     "casera",
+     "mundo.casera_guardapelo.2"
+    ]
+   ]
+  },
+  {
+   "id": "vera_mirador_mentira",
+   "en": "mirador/vera",
+   "si": "v2_contra",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_mirador_mentira.1"
+    ],
+    [
+     "vera",
+     "mundo.vera_mirador_mentira.2"
+    ]
+   ]
+  },
+  {
+   "id": "vera_mirador_verdad",
+   "en": "mirador/vera",
+   "si": "v2_favor",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_mirador_verdad.1"
+    ],
+    [
+     "vera",
+     "mundo.vera_mirador_verdad.2"
+    ]
+   ]
+  },
+  {
+   "id": "barquero_muerte",
+   "en": "embarcadero/barquero",
+   "si": "muerte_pasarelas",
+   "dice": [
+    [
+     "barquero",
+     "mundo.barquero_muerte.1"
+    ],
+    [
+     "barquero",
+     "mundo.barquero_muerte.2"
+    ]
+   ]
+  },
+  {
+   "id": "bruja_vera",
+   "en": "choza/bruja",
+   "si": "v4_contra",
+   "dice": [
+    [
+     "bruja",
+     "mundo.bruja_vera.1"
+    ],
+    [
+     "bruja",
+     "mundo.bruja_vera.2"
+    ]
+   ]
+  },
+  {
+   "id": "bruja_muerte",
+   "en": "choza/bruja",
+   "si": "muerte_pasarelas",
+   "dice": [
+    [
+     "bruja",
+     "mundo.bruja_muerte.1"
+    ],
+    [
+     "bruja",
+     "mundo.bruja_muerte.2"
+    ]
+   ]
+  },
+  {
+   "id": "rana_muerte",
+   "en": "poblado/consejo",
+   "si": "muerte_pasarelas",
+   "dice": [
+    [
+     "rana",
+     "mundo.rana_muerte.1"
+    ]
+   ]
+  },
+  {
+   "id": "portero_humildad",
+   "en": "puerta_honda/portero",
+   "si": "cerradura1_abierta",
+   "dice": [
+    [
+     "portero",
+     "mundo.portero_humildad.1"
+    ],
+    [
+     "portero",
+     "mundo.portero_humildad.2"
+    ]
+   ]
+  },
+  {
+   "id": "herrera_mina",
+   "en": "fraguas/herrera",
+   "si": "muerte_mina",
+   "dice": [
+    [
+     "herrera",
+     "mundo.herrera_mina.1"
+    ],
+    [
+     "herrera",
+     "mundo.herrera_mina.2"
+    ]
+   ]
+  },
+  {
+   "id": "ascua_bota",
+   "en": "tesoro/ascua",
+   "si": "muerte_cerradura2",
+   "dice": [
+    [
+     "ascua",
+     "mundo.ascua_bota.1"
+    ],
+    [
+     "elio",
+     "mundo.ascua_bota.2"
+    ],
+    [
+     "ascua",
+     "mundo.ascua_bota.3"
+    ]
+   ]
+  },
+  {
+   "id": "brocal_lirio",
+   "en": "trono/brocal",
+   "si": "testimonio2",
+   "dice": [
+    [
+     "brocal",
+     "mundo.brocal_lirio.1"
+    ]
+   ]
+  },
+  {
+   "id": "lirio_brocal",
+   "en": "torre_lirio/lirio",
+   "si": "testimonio1",
+   "dice": [
+    [
+     "lirio",
+     "mundo.lirio_brocal.1"
+    ],
+    [
+     "lirio",
+     "mundo.lirio_brocal.2"
+    ]
+   ]
+  },
+  {
+   "id": "gargola_muerte",
+   "en": "puerta_ciudadela/gargola",
+   "si": "muerte_desfiladero",
+   "dice": [
+    [
+     "gargola_n",
+     "mundo.gargola_muerte.1"
+    ],
+    [
+     "gargola_n",
+     "mundo.gargola_muerte.2"
+    ]
+   ]
+  },
+  {
+   "id": "gargola_hermanas",
+   "en": "puerta_ciudadela/gargola",
+   "si": "gargolas_vencidas",
+   "dice": [
+    [
+     "gargola_n",
+     "mundo.gargola_hermanas.1"
+    ],
+    [
+     "gargola_n",
+     "mundo.gargola_hermanas.2"
+    ]
+   ]
+  },
+  {
+   "id": "esqueleto_muerte",
+   "en": "lago_negro/esqueleto",
+   "si": "muerte_pasarelas",
+   "dice": [
+    [
+     "esqueleto",
+     "mundo.esqueleto_muerte.1"
+    ],
+    [
+     "elio",
+     "mundo.esqueleto_muerte.2"
+    ],
+    [
+     "esqueleto",
+     "mundo.esqueleto_muerte.3"
+    ]
+   ]
+  },
+  {
+   "id": "liche_muerte",
+   "en": "notaria/liche",
+   "si": "muerte_notaria",
+   "dice": [
+    [
+     "liche",
+     "mundo.liche_muerte.1"
+    ],
+    [
+     "liche",
+     "mundo.liche_muerte.2"
+    ]
+   ]
+  },
+  {
+   "id": "orsolo_carta_abierta",
+   "en": "cuarto_mapas/orsolo",
+   "si": "o1_contra",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_carta_abierta.1"
+    ],
+    [
+     "elio",
+     "mundo.orsolo_carta_abierta.2"
+    ],
+    [
+     "orsolo",
+     "mundo.orsolo_carta_abierta.3"
+    ]
+   ]
+  },
+  {
+   "id": "orsolo_carta_cerrada",
+   "en": "cuarto_mapas/orsolo",
+   "si": "o1_favor",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_carta_cerrada.1"
+    ],
+    [
+     "orsolo",
+     "mundo.orsolo_carta_cerrada.2"
+    ]
+   ]
+  },
+  {
+   "id": "vera_celda_ayuda",
+   "en": "calabozos/vera",
+   "si": "v4_favor",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_celda_ayuda.1"
+    ]
+   ]
+  },
+  {
+   "id": "vera_celda_sola",
+   "en": "calabozos/vera",
+   "si": "v4_contra",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_celda_sola.1"
+    ]
+   ]
+  },
+  {
+   "id": "norma_examen",
+   "en": "pasillo_reglas/norma",
+   "si": "examen_aprobado",
+   "dice": [
+    [
+     "norma",
+     "mundo.norma_examen.1"
+    ],
+    [
+     "norma",
+     "mundo.norma_examen.2"
+    ]
+   ]
+  },
+  {
+   "id": "tanteo_espejo",
+   "en": "sala_arbitros/tanteo",
+   "si": "muerte_espejos",
+   "dice": [
+    [
+     "tanteo",
+     "mundo.tanteo_espejo.1"
+    ],
+    [
+     "tanteo",
+     "mundo.tanteo_espejo.2"
+    ]
+   ]
+  },
+  {
+   "id": "orsolo_balcon_enfado",
+   "en": "balcon_mundo/orsolo",
+   "si": "o2_contra",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_balcon_enfado.1"
+    ]
+   ]
+  },
+  {
+   "id": "orsolo_balcon_perdon",
+   "en": "balcon_mundo/orsolo",
+   "si": "o2_favor",
+   "dice": [
+    [
+     "orsolo",
+     "mundo.orsolo_balcon_perdon.1"
+    ]
+   ]
+  },
+  {
+   "id": "vera_balcon_celda",
+   "en": "balcon_mundo/vera",
+   "si": "v5_contra",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_balcon_celda.1"
+    ]
+   ]
+  },
+  {
+   "id": "vera_balcon_libre",
+   "en": "balcon_mundo/vera",
+   "si": "vera_libre",
+   "dice": [
+    [
+     "vera",
+     "mundo.vera_balcon_libre.1"
+    ]
+   ]
+  },
+  {
+   "id": "fulg_vera_ayuda",
+   "en": "obj/fulgencio",
+   "si": "v4_favor&fulgencio_habla",
+   "dice": [
+    [
+     "fulgencio",
+     "mundo.fulg_vera_ayuda.1"
+    ]
+   ]
+  },
+  {
+   "id": "fulg_pasarelas",
+   "en": "obj/fulgencio",
+   "si": "muerte_pasarelas&fulgencio_habla",
+   "dice": [
+    [
+     "fulgencio",
+     "mundo.fulg_pasarelas.1"
+    ]
+   ]
+  },
+  {
+   "id": "fulg_cerraduras",
+   "en": "obj/fulgencio",
+   "si": "cerradura1_abierta&cerradura2_abierta&cerradura3_abierta&fulgencio_habla",
+   "dice": [
+    [
+     "fulgencio",
+     "mundo.fulg_cerraduras.1"
+    ]
+   ]
+  },
+  {
+   "id": "fulg_golem",
+   "en": "obj/fulgencio",
+   "si": "golem_vencido&fulgencio_habla",
+   "dice": [
+    [
+     "fulgencio",
+     "mundo.fulg_golem.1"
+    ]
+   ]
+  }
+ ],
+ "epilogo": {
+  "tras": [
+   {
+    "set": "epilogo"
+   },
+   {
+    "ir": "mojon"
+   }
+  ],
+  "entradas": {
+   "mojon": {
+    "mesa": {
+     "x": 44,
+     "y": 154,
+     "dir": "abajo"
+    },
+    "bajo_mesa": {
+     "x": 44,
+     "y": 154,
+     "dir": "abajo"
+    },
+    "cubilete": {
+     "x": 44,
+     "y": 154,
+     "dir": "abajo"
+    }
+   }
+  },
+  "cambia": [
+   {
+    "en": "mojon",
+    "hacer": [
+     {
+      "si": "!r_epi_mojon",
+      "entonces": [
+       {
+        "decir": "epi.mojon.1",
+        "quien": "guardia"
+       },
+       {
+        "decir": "epi.mojon.2",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.mojon.3",
+        "quien": "guardia"
+       },
+       {
+        "set": "r_epi_mojon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "en": "mojon/guardia",
+    "hacer": [
+     {
+      "dialogo": "epi_guardia"
+     }
+    ]
+   },
+   {
+    "en": "mojon/mojon",
+    "hacer": [
+     {
+      "decir": "epi.mojon_mirar.1",
+      "quien": "elio"
+     }
+    ]
+   },
+   {
+    "en": "mojon/barrera",
+    "hacer": [
+     {
+      "decir": "epi.barrera.1",
+      "quien": "elio"
+     }
+    ]
+   },
+   {
+    "en": "plaza",
+    "hacer": [
+     {
+      "si": "!r_epi_plaza",
+      "entonces": [
+       {
+        "decir": "epi.plaza.1",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.plaza.2",
+        "quien": "elio"
+       },
+       {
+        "set": "r_epi_plaza"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "en": "plaza/tablon",
+    "hacer": [
+     {
+      "decir": "epi.tablon.1",
+      "quien": "elio"
+     }
+    ]
+   },
+   {
+    "en": "plaza/pozo",
+    "hacer": [
+     {
+      "decir": "epi.pozo.1",
+      "quien": "elio"
+     }
+    ]
+   },
+   {
+    "en": "taberna/ramona",
+    "hacer": [
+     {
+      "dialogo": "epi_ramona"
+     }
+    ]
+   },
+   {
+    "en": "taberna/parroquiano",
+    "hacer": [
+     {
+      "si": "r_epi_parroquiano",
+      "entonces": [
+       {
+        "decir": "epi.parroquiano2.1",
+        "quien": "parroquiano"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "epi.parroquiano.1",
+        "quien": "parroquiano"
+       },
+       {
+        "decir": "epi.parroquiano.2",
+        "quien": "parroquiano"
+       },
+       {
+        "si": "final_heroico",
+        "entonces": [
+         {
+          "decir": "epi.parroquiano.3",
+          "quien": "parroquiano"
+         }
+        ]
+       },
+       {
+        "si": "final_rebelde",
+        "entonces": [
+         {
+          "decir": "epi.parroquiano.4",
+          "quien": "parroquiano"
+         }
+        ]
+       },
+       {
+        "si": "final_tercera",
+        "entonces": [
+         {
+          "decir": "epi.parroquiano.5",
+          "quien": "parroquiano"
+         }
+        ]
+       },
+       {
+        "si": "final_comico",
+        "entonces": [
+         {
+          "decir": "epi.parroquiano.6",
+          "quien": "parroquiano"
+         }
+        ]
+       },
+       {
+        "set": "r_epi_parroquiano"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "en": "molino/molinero",
+    "hacer": [
+     {
+      "si": "r_epi_molinero",
+      "entonces": [
+       {
+        "decir": "epi.molinero2.1",
+        "quien": "molinero"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "epi.molinero.1",
+        "quien": "molinero"
+       },
+       {
+        "decir": "epi.molinero.2",
+        "quien": "molinero"
+       },
+       {
+        "decir": "epi.molinero.3",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.molinero.4",
+        "quien": "molinero"
+       },
+       {
+        "set": "r_epi_molinero"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "en": "alcalde/alcalde",
+    "hacer": [
+     {
+      "dialogo": "epi_alcalde"
+     }
+    ]
+   },
+   {
+    "en": "taller",
+    "hacer": [
+     {
+      "si": "!r_epi_taller",
+      "entonces": [
+       {
+        "decir": "epi.taller.1",
+        "quien": "orsolo"
+       },
+       {
+        "decir": "epi.taller.2",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.taller.3",
+        "quien": "orsolo"
+       },
+       {
+        "set": "r_epi_taller"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "en": "taller/orsolo",
+    "hacer": [
+     {
+      "dialogo": "epi_orsolo"
+     }
+    ]
+   },
+   {
+    "en": "obj/fulgencio",
+    "hacer": [
+     {
+      "si": "r_epi_fulgencio",
+      "entonces": [
+       {
+        "decir": "epi.fulgencio2.1",
+        "quien": "fulgencio"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "epi.fulgencio.1",
+        "quien": "fulgencio"
+       },
+       {
+        "decir": "epi.fulgencio.2",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.fulgencio.3",
+        "quien": "fulgencio"
+       },
+       {
+        "set": "r_epi_fulgencio"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "dialogos": {
+  "epi_guardia": {
+   "inicio": "n0",
+   "nodos": {
+    "n0": [
+     {
+      "texto": "epi.guardia.op.1",
+      "hacer": [
+       {
+        "decir": "epi.guardia.1",
+        "quien": "guardia"
+       },
+       {
+        "si": "muerte_desfiladero",
+        "entonces": [
+         {
+          "decir": "epi.guardia.2",
+          "quien": "guardia"
+         }
+        ]
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.guardia.op.2",
+      "hacer": [
+       {
+        "decir": "epi.guardia.3",
+        "quien": "guardia"
+       },
+       {
+        "decir": "epi.guardia.4",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.guardia.5",
+        "quien": "guardia"
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.guardia.op.3",
+      "hacer": [
+       {
+        "si": "final_tercera",
+        "entonces": [
+         {
+          "decir": "epi.guardia.6",
+          "quien": "guardia"
+         },
+         {
+          "decir": "epi.guardia.7",
+          "quien": "guardia"
+         }
+        ],
+        "sino": [
+         {
+          "si": "vera_1",
+          "entonces": [
+           {
+            "decir": "epi.guardia.8",
+            "quien": "guardia"
+           }
+          ],
+          "sino": [
+           {
+            "decir": "epi.guardia.9",
+            "quien": "guardia"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.guardia.op.4",
+      "hacer": [
+       {
+        "decir": "epi.guardia.10",
+        "quien": "guardia"
+       }
+      ],
+      "ir": "fin"
+     }
+    ]
+   }
+  },
+  "epi_ramona": {
+   "inicio": "n0",
+   "nodos": {
+    "n0": [
+     {
+      "texto": "epi.ramona.op.1",
+      "hacer": [
+       {
+        "decir": "epi.ramona.1",
+        "quien": "ramona"
+       },
+       {
+        "decir": "epi.ramona.2",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.ramona.3",
+        "quien": "ramona"
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.ramona.op.2",
+      "hacer": [
+       {
+        "decir": "epi.ramona.4",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.ramona.5",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.ramona.6",
+        "quien": "ramona"
+       },
+       {
+        "decir": "epi.ramona.7",
+        "quien": "ramona"
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.ramona.op.3",
+      "hacer": [
+       {
+        "decir": "epi.ramona.8",
+        "quien": "ramona"
+       },
+       {
+        "si": "final_rebelde",
+        "entonces": [
+         {
+          "decir": "epi.ramona.9",
+          "quien": "ramona"
+         }
+        ]
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.ramona.op.4",
+      "hacer": [
+       {
+        "decir": "epi.ramona.10",
+        "quien": "ramona"
+       },
+       {
+        "decir": "epi.ramona.11",
+        "quien": "ramona"
+       }
+      ],
+      "si": "final_tercera",
+      "unaVez": true
+     },
+     {
+      "texto": "epi.ramona.op.5",
+      "hacer": [
+       {
+        "decir": "epi.ramona.12",
+        "quien": "ramona"
+       },
+       {
+        "decir": "epi.ramona.13",
+        "quien": "ramona"
+       }
+      ],
+      "si": "tiene:dado",
+      "unaVez": true
+     },
+     {
+      "texto": "epi.ramona.op.6",
+      "hacer": [
+       {
+        "decir": "epi.ramona.14",
+        "quien": "ramona"
+       }
+      ],
+      "ir": "fin"
+     }
+    ]
+   }
+  },
+  "epi_alcalde": {
+   "inicio": "n0",
+   "nodos": {
+    "n0": [
+     {
+      "texto": "epi.alcalde.op.1",
+      "hacer": [
+       {
+        "decir": "epi.alcalde.1",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "epi.alcalde.2",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "epi.alcalde.3",
+        "quien": "alcalde"
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.alcalde.op.2",
+      "hacer": [
+       {
+        "decir": "epi.alcalde.4",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.alcalde.5",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "epi.alcalde.6",
+        "quien": "alcalde"
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.alcalde.op.3",
+      "hacer": [
+       {
+        "decir": "epi.alcalde.7",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "epi.alcalde.8",
+        "quien": "alcalde"
+       },
+       {
+        "si": "final_rebelde",
+        "entonces": [
+         {
+          "decir": "epi.alcalde.9",
+          "quien": "alcalde"
+         }
+        ],
+        "sino": [
+         {
+          "si": "final_tercera",
+          "entonces": [
+           {
+            "decir": "epi.alcalde.10",
+            "quien": "alcalde"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.alcalde.op.4",
+      "hacer": [
+       {
+        "decir": "epi.alcalde.11",
+        "quien": "alcalde"
+       }
+      ],
+      "ir": "fin"
+     }
+    ]
+   }
+  },
+  "epi_orsolo": {
+   "inicio": "n0",
+   "nodos": {
+    "n0": [
+     {
+      "texto": "epi.orsolo.op.1",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.1",
+        "quien": "orsolo"
+       },
+       {
+        "si": "final_heroico",
+        "entonces": [
+         {
+          "decir": "epi.orsolo.2",
+          "quien": "orsolo"
+         },
+         {
+          "decir": "epi.orsolo.3",
+          "quien": "orsolo"
+         }
+        ]
+       },
+       {
+        "si": "final_rebelde",
+        "entonces": [
+         {
+          "decir": "epi.orsolo.4",
+          "quien": "orsolo"
+         },
+         {
+          "decir": "epi.orsolo.5",
+          "quien": "orsolo"
+         }
+        ]
+       },
+       {
+        "si": "final_tercera",
+        "entonces": [
+         {
+          "decir": "epi.orsolo.6",
+          "quien": "orsolo"
+         },
+         {
+          "decir": "epi.orsolo.7",
+          "quien": "orsolo"
+         }
+        ]
+       },
+       {
+        "si": "final_comico",
+        "entonces": [
+         {
+          "decir": "epi.orsolo.8",
+          "quien": "orsolo"
+         },
+         {
+          "decir": "epi.orsolo.9",
+          "quien": "orsolo"
+         }
+        ]
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.orsolo.op.2",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.10",
+        "quien": "orsolo"
+       },
+       {
+        "decir": "epi.orsolo.11",
+        "quien": "orsolo"
+       }
+      ],
+      "si": "o1_contra",
+      "unaVez": true
+     },
+     {
+      "texto": "epi.orsolo.op.3",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.12",
+        "quien": "orsolo"
+       }
+      ],
+      "si": "o1_favor",
+      "unaVez": true
+     },
+     {
+      "texto": "epi.orsolo.op.4",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.13",
+        "quien": "orsolo"
+       },
+       {
+        "decir": "epi.orsolo.14",
+        "quien": "orsolo"
+       }
+      ],
+      "si": "o2_contra",
+      "unaVez": true
+     },
+     {
+      "texto": "epi.orsolo.op.5",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.15",
+        "quien": "orsolo"
+       }
+      ],
+      "si": "o2_favor",
+      "unaVez": true
+     },
+     {
+      "texto": "epi.orsolo.op.6",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.16",
+        "quien": "orsolo"
+       },
+       {
+        "decir": "epi.orsolo.17",
+        "quien": "elio"
+       },
+       {
+        "decir": "epi.orsolo.18",
+        "quien": "orsolo"
+       }
+      ],
+      "unaVez": true
+     },
+     {
+      "texto": "epi.orsolo.op.7",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.19",
+        "quien": "orsolo"
+       },
+       {
+        "decir": "epi.orsolo.20",
+        "quien": "elio"
+       },
+       {
+        "fin": "epilogo"
+       }
+      ],
+      "ir": "fin"
+     },
+     {
+      "texto": "epi.orsolo.op.8",
+      "hacer": [
+       {
+        "decir": "epi.orsolo.21",
+        "quien": "orsolo"
+       }
+      ],
+      "ir": "fin"
+     }
+    ]
+   }
+  }
+ },
+ "textos": {
+  "es": {
+   "mundo.orsolo_marca.1": "Esa mano. Escóndela.",
+   "mundo.orsolo_marca.2": "¿Sabe lo que es, maese?",
+   "mundo.orsolo_marca.3": "Sé lo que cuesta. Vete a Puertoluengo, Elio. Hoy.",
+   "mundo.orsolo_caja.1": "¿Has subido al desván? Hueles a desván.",
+   "mundo.orsolo_caja.2": "Huele a cincuenta años, maese.",
+   "mundo.orsolo_caja.3": "Pues ventílate por el camino. El mapa no se entrega solo.",
+   "mundo.orsolo_salvo.1": "Salvoconducto número uno. En mis tiempos salíamos sin papeles.",
+   "mundo.orsolo_salvo.2": "Así nos fue.",
+   "mundo.ramona_trol.1": "¿Ya de vuelta? ¿Y mi dado?",
+   "mundo.ramona_trol.2": "Le ha ganado un pleito a un trol.",
+   "mundo.ramona_trol.3": "Siempre supe que valía para algo. Para perder, sobre todo.",
+   "mundo.ramona_molino.1": "Dicen que mi atizador ha sacado una bota del río y ha puesto el molino en marcha.",
+   "mundo.ramona_molino.2": "Es lo más útil que ha hecho desde que llegó al pueblo. El atizador, digo.",
+   "mundo.parroquiano_dado.1": "Apostar a perder... Veinte años perdiendo y nunca se me ocurrió apostarlo.",
+   "mundo.parroquiano_dado.2": "Ahora apuesto a que no se me ocurrirá nada más. Y gano.",
+   "mundo.molinero_dado.1": "¿Es verdad que le has ganado a Ramona? En veinte años, nadie.",
+   "mundo.molinero_dado.2": "Tú ten cuidado ahí fuera. La suerte del pueblo se gasta enseguida.",
+   "mundo.alcalde_rueda.1": "Me informan de que el molino vuelve a moler. Lo apunto en el libro de obras públicas.",
+   "mundo.alcalde_rueda.2": "Es la primera obra pública del libro. Lo he estrenado contigo.",
+   "mundo.guardia_vuelta.1": "¿Ya has vuelto? ¿Cómo es aquello?",
+   "mundo.guardia_vuelta.2": "Hay un trol con gorra que cobra peaje.",
+   "mundo.guardia_vuelta.3": "Lo sabía. Por eso no paso de la barrera.",
+   "mundo.guardia_dado.1": "Primo, dicen que has desplumado a la tía Ramona.",
+   "mundo.guardia_dado.2": "Si piensas irte del pueblo, que sea antes de que ella entienda cómo.",
+   "mundo.escudero_trol.1": "¿Has pasado el puente gratis? A nosotros el trol nos cobró tarifa y media, por héroes.",
+   "mundo.escudero_trol.2": "Y otra media por el ego de don Fulgencio, que no cabía por la garita.",
+   "mundo.fulgencio_trol.1": "¿Gratis? ¿Has cruzado gratis? Un héroe paga siempre. Es lo que nos distingue de los porteadores.",
+   "mundo.vera_muerte.1": "Tienes cara de haber mirado de frente a una gárgola notarial.",
+   "mundo.vera_muerte.2": "¿Se nota?",
+   "mundo.vera_muerte.3": "Es una cara muy concreta. De piedra, pero con remordimientos.",
+   "mundo.posadero_gargolas.1": "Dicen que alguien ha dejado a las gárgolas del desfiladero levantándose acta la una a la otra.",
+   "mundo.posadero_gargolas.2": "Desde entonces el camino está tranquilo. O no. No sé. Sí. Tranquilo. Creo.",
+   "mundo.aprendiz_golem.1": "¿Tú eres el que venció al gólem del Gremio con una papeleta? Mi maestro lleva años intentando que le obedezca.",
+   "mundo.aprendiz_golem.2": "Lo apunto en mi grimorio, en «hechizos administrativos».",
+   "mundo.picaro_cofradia.1": "Así que en la mercería te vendieron el botón que no abrocha. Se te nota al andar.",
+   "mundo.picaro_cofradia.2": "Andas como quien sabe dónde están las monedas de los demás.",
+   "mundo.farero_campana.1": "¿Has oído la campana del Templo? Cien años muda y ahora suena con cada racha de viento.",
+   "mundo.farero_campana.2": "Los barcos ya no saben si es misa o niebla. Entran rezando, por si acaso.",
+   "mundo.lonjista_torre.1": "La Archimaga dice que ha visto un pueblo con su telescopio. Un pueblo que no sale en ninguno de mis mapas.",
+   "mundo.lonjista_torre.2": "Me ha arruinado la semana. Y el catálogo.",
+   "mundo.sisa_golem.1": "Me cuentan que tumbaste a un gólem cambiándole un papel por otro.",
+   "mundo.sisa_golem.2": "En la Cofradía eso tiene nombre: falsificación aplicada. Sigue así y te hacemos socio.",
+   "mundo.custodia_libro.1": "Has leído mi libro de polvos y conservas los diez dedos. Prometedor.",
+   "mundo.benigno_muerte.1": "Hijo, tienes cara de haberte apuntado a prácticas de combate sin saber combatir.",
+   "mundo.benigno_muerte.2": "Te recuerdo que el Templo hace funerales a plazos. Por si acaso.",
+   "mundo.agente_muerte.1": "Me han dicho que un gólem te aplastó en prácticas. Lástima: tu póliza no cubre actos heroicos.",
+   "mundo.agente_muerte.2": "Pero estoy bien.",
+   "mundo.agente_muerte.3": "Tampoco cubre eso.",
+   "mundo.funcionario_examen.1": "Consta en su H-3 que aprobó el examen. El examinador ha subrayado la nota tres veces.",
+   "mundo.funcionario_examen.2": "No he sabido si es una felicitación o una denuncia. Lo he archivado en ambas.",
+   "mundo.casera_guardapelo.1": "La señorita Alcotán encontró su guardapelo bajo la puerta. Preguntó quién había sido. Le dije que nadie.",
+   "mundo.casera_guardapelo.2": "Sonrió. No sabía que sabía.",
+   "mundo.vera_mirador_mentira.1": "Mira quién viene: el de «un mapa viejo de mi pueblo». Sigo sin creerte, Borrón.",
+   "mundo.vera_mirador_mentira.2": "Pero ya me importa menos.",
+   "mundo.vera_mirador_verdad.1": "Tres Cerraduras, dijiste en el Registro. No me mentiste.",
+   "mundo.vera_mirador_verdad.2": "Todavía no sé si eso me gusta.",
+   "mundo.barquero_muerte.1": "Juraría que te vi hundirte en la tabla de la cruz. Y aquí estás, seco.",
+   "mundo.barquero_muerte.2": "No pregunto. Cobro igual.",
+   "mundo.bruja_vera.1": "Ha pasado por aquí una heroína con barro hasta la cintura, maldiciendo a un cartógrafo. Con nombre y apellido.",
+   "mundo.bruja_vera.2": "Le he vendido una toalla. Las toallas no piden lágrimas.",
+   "mundo.bruja_muerte.1": "Tú eres el que pisó la tabla de corcho. Las ranas todavía lo cantan por las tardes.",
+   "mundo.bruja_muerte.2": "Eso y el orden de las esclusas. Es todo su repertorio.",
+   "mundo.rana_muerte.1": "¡Croac! ¡El del chapuzón! Tenemos una canción sobre ti. Es corta. Acaba en «plof».",
+   "mundo.portero_humildad.1": "Dicen que superaste la prueba de humildad del templo hundido.",
+   "mundo.portero_humildad.2": "Aquí no te servirá. En Hondaforja la humildad se cobra aparte.",
+   "mundo.herrera_mina.1": "Te vi coger la vía inacabada. Con mucha decisión.",
+   "mundo.herrera_mina.2": "Hemos añadido una muesca al cartel de «Días sin accidentes». La has estrenado tú.",
+   "mundo.ascua_bota.1": "La Segunda Cerradura me ha mandado a tasar la decimotercera bota de su colección. Es tuya, ¿verdad?",
+   "mundo.ascua_bota.2": "Yo llevo las dos puestas.",
+   "mundo.ascua_bota.3": "Entonces vale el doble. Las botas fantasma se cotizan mucho.",
+   "mundo.brocal_lirio.1": "¿Has hablado con Lirio Tardío, el bibliotecario élfico? Nunca llega a tiempo a nada. Ni a la verdad.",
+   "mundo.lirio_brocal.1": "¿El regente Brocal te ha hablado de la Compañía? Ese enano no suelta ni un secreto ni una moneda.",
+   "mundo.lirio_brocal.2": "Algo habrás hecho bien. O muy mal. Con los enanos es lo mismo.",
+   "mundo.gargola_muerte.1": "Según el archivo de superficie, usted fue archivado en piedra en el desfiladero, sección «Viajeros varios».",
+   "mundo.gargola_muerte.2": "Según usted, no. Abro expediente de discrepancia.",
+   "mundo.gargola_hermanas.1": "Consta en acta que usted dejó a dos compañeras del turno de superficie levantándose acta mutuamente.",
+   "mundo.gargola_hermanas.2": "Siguen en ello. Se han hecho inseparables. Literalmente.",
+   "mundo.esqueleto_muerte.1": "Me suena tu cara. ¿No te pesqué yo en la ciénaga de arriba, entre el corcho?",
+   "mundo.esqueleto_muerte.2": "No. Fue una confusión.",
+   "mundo.esqueleto_muerte.3": "Aquí abajo todos dicen eso.",
+   "mundo.liche_muerte.1": "Curioso. Su firma figura en el acta de entrega y, sin embargo, usted sigue constando.",
+   "mundo.liche_muerte.2": "Lo atribuiremos a una errata. Las erratas son eternas. Usted, no.",
+   "mundo.orsolo_carta_abierta.1": "Abriste mi carta antes del Cruce, ¿verdad?",
+   "mundo.orsolo_carta_abierta.2": "Lo ponía dentro.",
+   "mundo.orsolo_carta_abierta.3": "Por eso la escribí así. Te conozco desde que eras un borrón.",
+   "mundo.orsolo_carta_cerrada.1": "No abriste mi carta hasta el Cruce. Te enseñé bien.",
+   "mundo.orsolo_carta_cerrada.2": "Demasiado bien: te ha traído hasta aquí.",
+   "mundo.vera_celda_ayuda.1": "No lo digas. Ya sé que es la segunda vez que me ves atascada.",
+   "mundo.vera_celda_sola.1": "Mírala, la que se las arreglaba sola. Ríete, Borrón. Te lo ganaste en la ciénaga.",
+   "mundo.norma_examen.1": "Consta que aprobó el examen de heroísmo copiando la pose de una estatuilla.",
+   "mundo.norma_examen.2": "Reglamentario.",
+   "mundo.tanteo_espejo.1": "Según mis cuentas, usted pasó setenta años mirándose en un espejo. Y aquí está, tan fresco.",
+   "mundo.tanteo_espejo.2": "La cuenta no cuadra. Otra más.",
+   "mundo.orsolo_balcon_enfado.1": "Sigues enfadado. Bien. Un cartógrafo enfadado mide con más cuidado.",
+   "mundo.orsolo_balcon_perdon.1": "Me dijiste que lo entendías. Desde entonces intento entenderlo yo.",
+   "mundo.vera_balcon_celda.1": "Me dejaste en la celda, Borrón. Salí sola. Tardé diez minutos y te los dediqué todos.",
+   "mundo.vera_balcon_libre.1": "Cadena perpetua, copia reducida: diez minutos. Todavía me río. Ni se te ocurra contarlo.",
+   "mundo.fulg_vera_ayuda.1": "Has sacado a Alcotán del fango. Yo la habría dejado. Supongo que por eso el Elegido era yo.",
+   "mundo.fulg_pasarelas.1": "Porteador, como vuelvas a hundirte en el fango conmigo en la bolsa, presento queja al Gremio.",
+   "mundo.fulg_cerraduras.1": "Tres Cerraduras abiertas por un porteador. Los cantares de gesta van a necesitar notas a pie de página.",
+   "mundo.fulg_golem.1": "¿Has vencido al gólem con un papel? En mis tiempos se les vencía con la espada. Y luego con un papel, para que constara.",
+   "epi.guardia.1": "Nada. Como siempre. Pero ahora lo hacemos a propósito.",
+   "epi.guardia.2": "Ah, y la abuela soñó que te convertían en piedra. Le dije que eras demasiado blando.",
+   "epi.guardia.3": "El alcalde dice que para entrar no hace falta. Para salir, ahora hacen falta dos.",
+   "epi.guardia.4": "¿Por qué?",
+   "epi.guardia.5": "Porque los que salen vuelven raros. Mírate.",
+   "epi.guardia.6": "La espadachina que venía contigo se ha ido derecha a la taberna. Le pedí el salvoconducto y me enseñó la espada.",
+   "epi.guardia.7": "La he dado por buena.",
+   "epi.guardia.8": "Una heroína colegiada. Ha dejado dicho que no te debe nada. Lo ha repetido tres veces, por si acaso.",
+   "epi.guardia.9": "Una mujer con espada. Le pedí el salvoconducto. Se rio tanto que se fue.",
+   "epi.guardia.10": "A la orden. Y ahora de verdad: ya sé lo que hay fuera.",
+   "epi.guardia.op.1": "¿Qué ha pasado en el pueblo?",
+   "epi.guardia.op.2": "¿Me dejas pasar sin salvoconducto?",
+   "epi.guardia.op.3": "¿Ha preguntado alguien por mí?",
+   "epi.guardia.op.4": "Sigue así, Baldo.",
+   "epi.ramona.1": "¿Ya de vuelta? Te fuiste el martes.",
+   "epi.ramona.2": "He estado en la Mesa de los dioses.",
+   "epi.ramona.3": "Y yo en la cocina. Ya veremos quién ha fregado más.",
+   "epi.ramona.4": "Su atizador venció a un libro que muerde y a un gólem. Luego una herrera enana lo convirtió en garfio.",
+   "epi.ramona.5": "Ahora está clavado en el borde de una grieta sin fondo.",
+   "epi.ramona.6": "«Eso vuelve», te dije. No dije en qué estado.",
+   "epi.ramona.7": "Te lo apunto en la cuenta del taller. Con lo demás.",
+   "epi.ramona.8": "Ahora juego con un dado normal. Saca de todo. Es horrible: la gente gana.",
+   "epi.ramona.9": "Aunque esta semana ni eso. Los dados salen como les da la gana, como si nadie los mirara desde arriba.",
+   "epi.ramona.10": "¿La de la espada? Arriba, en la habitación buena. Ha pagado por adelantado.",
+   "epi.ramona.11": "Aquí nadie paga por adelantado. Me ha dado miedo.",
+   "epi.ramona.12": "¿El que solo sabe sacar unos? Quédatelo. Desde que te fuiste, aquí todo el mundo apuesta a perder.",
+   "epi.ramona.13": "Un dado así, en esta taberna, ya es un peligro público.",
+   "epi.ramona.14": "Cierra al salir. Y no vuelvas a tardar tanto: ese pan era para un año.",
+   "epi.ramona.op.1": "Buenos días, tía Ramona.",
+   "epi.ramona.op.2": "Tengo que confesarle lo del atizador.",
+   "epi.ramona.op.3": "¿Jugamos a «La Última Ronda»?",
+   "epi.ramona.op.4": "¿Ha venido Vera?",
+   "epi.ramona.op.5": "Le devuelvo su dado.",
+   "epi.ramona.op.6": "Hasta luego.",
+   "epi.alcalde.1": "¡Muchacho! El único vecino de Nadaquever con experiencia internacional.",
+   "epi.alcalde.2": "Nos ha escrito una señora de una torre. Dice que nos ha visto con un telescopio.",
+   "epi.alcalde.3": "Le he contestado que es imposible, porque no constamos. Por triplicado.",
+   "epi.alcalde.4": "Lo enseñé hasta en un poblado de ranas. Les convenció de que yo no era nadie importante.",
+   "epi.alcalde.5": "¿Un documento de Nadaquever, aceptado en una ciénaga? ¡Constamos en el extranjero!",
+   "epi.alcalde.6": "Lo apunto en el libro de obras públicas.",
+   "epi.alcalde.7": "Treinta años reclamando que nos pusieran. Y ahora el maese me ha contado por qué no salimos.",
+   "epi.alcalde.8": "He retirado la reclamación. Por triplicado. Me ha costado más que ponerla.",
+   "epi.alcalde.9": "Él dice que ahora ya daría igual, que los dados van por su cuenta. Por si acaso, seguimos sin constar.",
+   "epi.alcalde.10": "Él dice que ahora la casa ya no gana. Por si acaso, seguimos sin constar.",
+   "epi.alcalde.11": "Ve con cuidado. Y la próxima vez que salgas, pide otro salvoconducto: me he quedado sin ninguno.",
+   "epi.alcalde.op.1": "He vuelto, don Próspero.",
+   "epi.alcalde.op.2": "Su salvoconducto llegó muy lejos.",
+   "epi.alcalde.op.3": "¿Pondremos Nadaquever en los mapas?",
+   "epi.alcalde.op.4": "Me voy, don Próspero.",
+   "epi.orsolo.1": "Ya lo veo. Con las dos piernas enteras, que es más de lo que traje yo.",
+   "epi.orsolo.2": "Amaro sigue dormido. Pero ahora duerme con su nombre. Los domingos bajo a leerle mapas.",
+   "epi.orsolo.3": "El primer domingo vienes tú. Lees mejor las bahías.",
+   "epi.orsolo.4": "Amaro me ha escrito. Bueno: me ha mandado un mapa. De un sitio que todavía no existe.",
+   "epi.orsolo.5": "Creo que es una invitación. O un reproche. Con Amaro nunca se sabía.",
+   "epi.orsolo.6": "Dicen que los dados ya no saben lo que va a salir. Que nadie gana y nadie pierde.",
+   "epi.orsolo.7": "Cincuenta años dibujando para que no nos tocaran, y tú lo arreglas en una tarde. Con una heroína.",
+   "epi.orsolo.8": "Así que ahora el que duerme bajo la Ciudadela es Fulgencio de Altaluz. Y Amaro, despierto por los ronquidos.",
+   "epi.orsolo.9": "Nunca creí que diría esto: gracias, Fulgencio.",
+   "epi.orsolo.10": "Lo sé. Lo ponía dentro.",
+   "epi.orsolo.11": "Hasta mis cartas te conocen, Elio.",
+   "epi.orsolo.12": "Lo sé. Es de lo poco que me ha salido bien en cincuenta años. Tú, digo. No la carta.",
+   "epi.orsolo.13": "Tienes derecho. Y mala letra cuando te enfadas.",
+   "epi.orsolo.14": "Te he dejado la mesa buena. No es una disculpa. Bueno, un poco.",
+   "epi.orsolo.15": "Y yo lo guardo en serio. En el cajón de los mapas buenos.",
+   "epi.orsolo.16": "Eso ya no lo decido yo. Los mapas los hace el cartógrafo.",
+   "epi.orsolo.17": "Entonces se queda en blanco en todos. Menos en mi cuaderno.",
+   "epi.orsolo.18": "Buen sitio. Ahí no lo encuentran ni los dioses.",
+   "epi.orsolo.19": "Lo que haya más allá del mojón. Que, por lo visto, es todo.",
+   "epi.orsolo.20": "Pues empezaré por el principio.",
+   "epi.orsolo.21": "Aquí estaré. Esta vez, de verdad.",
+   "epi.orsolo.op.1": "He vuelto, maese.",
+   "epi.orsolo.op.2": "Abrí tu carta antes de tiempo.",
+   "epi.orsolo.op.3": "No abrí tu carta hasta el Cruce.",
+   "epi.orsolo.op.4": "Sigo enfadado contigo.",
+   "epi.orsolo.op.5": "Lo que te dije abajo iba en serio.",
+   "epi.orsolo.op.6": "¿Pongo Nadaquever en el mapa?",
+   "epi.orsolo.op.7": "¿Qué dibujamos ahora?",
+   "epi.orsolo.op.8": "Ahora vuelvo.",
+   "epi.mojon.1": "¡Alto! ¿Quién va?",
+   "epi.mojon.2": "Baldo. Soy yo.",
+   "epi.mojon.3": "Ya. Pero ahora vienes de fuera, y eso hay que preguntarlo dos veces.",
+   "epi.mojon_mirar.1": "«Aquí acaba el mapa.» Ahora sé que no es verdad. Pero queda bonito.",
+   "epi.barrera.1": "Por esta temporada ya he salido bastante. Primero, a casa: el maese me espera en el taller.",
+   "epi.plaza.1": "Siete casas, un pozo y un molino. Después de Puertoluengo, parece una maqueta.",
+   "epi.plaza.2": "Y, aun así, es el único sitio del mundo que no está en el tablero.",
+   "epi.tablon.1": "El catastro del pueblo: siete casas, un pozo, un molino y una mancha de vino. Ni una sola casilla.",
+   "epi.pozo.1": "Después del Lago Negro, este pozo me parece hasta simpático.",
+   "epi.parroquiano2.1": "¿Otra ronda? Apuesto a que no.",
+   "epi.parroquiano.1": "Desde que te fuiste apuesto a perder. Llevo once días ganando.",
+   "epi.parroquiano.2": "Ramona me ha prohibido la entrada a partir del jueves.",
+   "epi.parroquiano.3": "Esta semana hay una calma rarísima. Tiro el dado y parece que ni los dioses tienen ganas de mirar.",
+   "epi.parroquiano.4": "Aunque esta semana los dados están rarísimos. Salen lo que quieren, como si nadie los vigilara.",
+   "epi.parroquiano.5": "Y el martes, con un dado de seis, salió un siete. Nadie se atreve a cobrarlo.",
+   "epi.parroquiano.6": "Por las noches se oye un ronquido lejano, en la tonalidad del himno del Gremio. Ramona dice que es el viento.",
+   "epi.molinero2.1": "Ya sabes dónde estoy: moliendo. Ahora, sin parar.",
+   "epi.molinero.1": "¡Elio! La rueda no ha parado desde que le sacaste la bota. Ahora hacemos pan dos veces al año. El pueblo está desconcertado.",
+   "epi.molinero.2": "¿Y mi cuerda? ¿Te sirvió de algo?",
+   "epi.molinero.3": "Tocó una campana sin mano humana, sacó un cofre de una ciénaga y me bajó a una grieta sin fondo.",
+   "epi.molinero.4": "Siempre dije que era buena cuerda. Nadie me hacía caso. Normal: es una cuerda.",
+   "epi.taller.1": "¡Elio! ¡ELIO! ¡Deja de dibujar dragones en los márgenes y ven aquí!",
+   "epi.taller.2": "Eran lagartijas con ambición, maese.",
+   "epi.taller.3": "Ya lo sé. He visto hasta dónde llegan.",
+   "epi.fulgencio2.1": "Sigo pensando que esta plaza se queda pequeña para mi estatua.",
+   "epi.fulgencio.1": "¿Esto es tu pueblo? Siete casas. He tenido capas más grandes.",
+   "epi.fulgencio.2": "Aquí no hay gárgolas, ni Gremio, ni dados.",
+   "epi.fulgencio.3": "...Me quedo unos días. Por descansar.",
+   "cartel.epilogo.1": "Epílogo",
+   "cartel.epilogo.2": "Unos días después, de vuelta en Nadaquever.",
+   "pista.epilogo": "Ya está todo hecho. Date una vuelta por el pueblo, saluda a quien quieras y, cuando te apetezca terminar, pregúntale al maese Orsolo, en el taller, qué dibujáis ahora."
+  },
+  "en": {
+   "mundo.orsolo_marca.1": "That hand. Hide it.",
+   "mundo.orsolo_marca.2": "Do you know what it is, Master?",
+   "mundo.orsolo_marca.3": "I know what it costs. Go to Longhaven, Elio. Today.",
+   "mundo.orsolo_caja.1": "Been up in the attic? You smell of attic.",
+   "mundo.orsolo_caja.2": "It smells of fifty years, Master.",
+   "mundo.orsolo_caja.3": "Then air yourself out on the road. That map won't deliver itself.",
+   "mundo.orsolo_salvo.1": "Safe-conduct number one. In my day we left without papers.",
+   "mundo.orsolo_salvo.2": "And look how that turned out.",
+   "mundo.ramona_trol.1": "Back already? And my die?",
+   "mundo.ramona_trol.2": "It's won a lawsuit against a troll.",
+   "mundo.ramona_trol.3": "I always knew it was good for something. Losing, mostly.",
+   "mundo.ramona_molino.1": "They say my poker fished a boot out of the river and got the mill going.",
+   "mundo.ramona_molino.2": "It's the most useful thing it's done since it came to the village. The poker, I mean.",
+   "mundo.parroquiano_dado.1": "Betting on losing... Twenty years of losing and it never crossed my mind to bet on it.",
+   "mundo.parroquiano_dado.2": "Now I bet I won't think of anything else. And I win.",
+   "mundo.molinero_dado.1": "Is it true you beat Ramona? Nobody has in twenty years.",
+   "mundo.molinero_dado.2": "You be careful out there. Village luck runs out fast.",
+   "mundo.alcalde_rueda.1": "I'm informed the mill is grinding again. I'll note it in the public works ledger.",
+   "mundo.alcalde_rueda.2": "It's the first public work in the ledger. You've christened it.",
+   "mundo.guardia_vuelta.1": "Back already? What's it like out there?",
+   "mundo.guardia_vuelta.2": "There's a troll in a cap charging a toll.",
+   "mundo.guardia_vuelta.3": "I knew it. That's why I don't go past the barrier.",
+   "mundo.guardia_dado.1": "Cousin, word is you've cleaned out Aunt Ramona.",
+   "mundo.guardia_dado.2": "If you're leaving the village, do it before she works out how.",
+   "mundo.escudero_trol.1": "You crossed the bridge for free? The troll charged us hero rate and a half.",
+   "mundo.escudero_trol.2": "And another half for Don Fulgencio's ego, which wouldn't fit through the booth.",
+   "mundo.fulgencio_trol.1": "Free? You crossed for free? A hero always pays. It's what sets us apart from porters.",
+   "mundo.vera_muerte.1": "You've got the face of someone who looked a notarial gargoyle in the eye.",
+   "mundo.vera_muerte.2": "Does it show?",
+   "mundo.vera_muerte.3": "It's a very particular face. Stony, but with regrets.",
+   "mundo.posadero_gargolas.1": "They say someone left the gorge gargoyles taking each other's statements.",
+   "mundo.posadero_gargolas.2": "The road's been quiet ever since. Or not. I don't know. Yes. Quiet. I think.",
+   "mundo.aprendiz_golem.1": "You're the one who beat the Guild golem with a slip of paper? My master's spent years trying to make it obey him.",
+   "mundo.aprendiz_golem.2": "I'm writing it in my grimoire. Under 'administrative spells'.",
+   "mundo.picaro_cofradia.1": "So the haberdasher sold you the button that doesn't fasten. It shows in your walk.",
+   "mundo.picaro_cofradia.2": "You walk like someone who knows where other people's coins are.",
+   "mundo.farero_campana.1": "Did you hear the Temple bell? A hundred years silent and now it rings with every gust.",
+   "mundo.farero_campana.2": "Ships can't tell whether it's mass or fog. They come in praying, just in case.",
+   "mundo.lonjista_torre.1": "The Archmage says she saw a village through her telescope. A village that isn't on any of my maps.",
+   "mundo.lonjista_torre.2": "She's ruined my week. And my catalogue.",
+   "mundo.sisa_golem.1": "I hear you floored a golem by swapping one piece of paper for another.",
+   "mundo.sisa_golem.2": "In the Brotherhood we have a name for that: applied forgery. Keep it up and we'll make you a member.",
+   "mundo.custodia_libro.1": "You've read my book of powders and kept all ten fingers. Promising.",
+   "mundo.benigno_muerte.1": "My son, you look like someone who signed up for combat practice without knowing how to fight.",
+   "mundo.benigno_muerte.2": "May I remind you the Temple does funerals in instalments. Just in case.",
+   "mundo.agente_muerte.1": "I hear a golem flattened you at practice. Pity: your policy doesn't cover heroic acts.",
+   "mundo.agente_muerte.2": "But I'm fine.",
+   "mundo.agente_muerte.3": "It doesn't cover that either.",
+   "mundo.funcionario_examen.1": "Your H-3 records that you passed the examination. The examiner has underlined the mark three times.",
+   "mundo.funcionario_examen.2": "I could not tell whether it was a commendation or a complaint. I have filed it under both.",
+   "mundo.casera_guardapelo.1": "Miss Kestrel found her locket under the door. She asked who'd done it. I told her nobody.",
+   "mundo.casera_guardapelo.2": "She smiled. I didn't know she could.",
+   "mundo.vera_mirador_mentira.1": "Look who it is: Mr 'just an old map of my village'. I still don't believe you, Blot.",
+   "mundo.vera_mirador_mentira.2": "But I mind less.",
+   "mundo.vera_mirador_verdad.1": "Three Locks, you said at the Registry. You didn't lie to me.",
+   "mundo.vera_mirador_verdad.2": "I still can't decide if I like that.",
+   "mundo.barquero_muerte.1": "I'd swear I saw you sink on the cross-marked plank. And here you are, dry.",
+   "mundo.barquero_muerte.2": "I don't ask. Same fare either way.",
+   "mundo.bruja_vera.1": "A heroine came by, mud up to her waist, cursing a cartographer. By full name.",
+   "mundo.bruja_vera.2": "I sold her a towel. Towels don't cost tears.",
+   "mundo.bruja_muerte.1": "You're the one who stepped on the cork plank. The frogs still sing about it in the evenings.",
+   "mundo.bruja_muerte.2": "That and the order of the locks. It's their entire repertoire.",
+   "mundo.rana_muerte.1": "Croak! It's the one who went for a dip! We have a song about you. It's short. It ends in 'plop'.",
+   "mundo.portero_humildad.1": "They say you passed the humility trial at the sunken temple.",
+   "mundo.portero_humildad.2": "Won't help you here. In Deepforge, humility costs extra.",
+   "mundo.herrera_mina.1": "I saw you take the unfinished track. Very decisively.",
+   "mundo.herrera_mina.2": "We've added a notch to the 'Days without accidents' sign. You christened it.",
+   "mundo.ascua_bota.1": "The Second Lock sent me the thirteenth boot of its collection to appraise. It's yours, isn't it?",
+   "mundo.ascua_bota.2": "I'm wearing both of mine.",
+   "mundo.ascua_bota.3": "Then it fetches double. Ghost boots are highly prized.",
+   "mundo.brocal_lirio.1": "You've spoken with Lirio Latebloom, the elven librarian? Never on time for anything. Not even the truth.",
+   "mundo.lirio_brocal.1": "Regent Brocal told you about the Company? That dwarf never parts with a secret or a coin.",
+   "mundo.lirio_brocal.2": "You must have done something right. Or very wrong. With dwarves it's the same thing.",
+   "mundo.gargola_muerte.1": "According to the surface archive, you were filed in stone at the gorge, section 'Sundry Travellers'.",
+   "mundo.gargola_muerte.2": "According to you, you were not. I am opening a discrepancy file.",
+   "mundo.gargola_hermanas.1": "It is on record that you left two colleagues from the surface shift taking each other's statements.",
+   "mundo.gargola_hermanas.2": "They are still at it. They have become inseparable. Literally.",
+   "mundo.esqueleto_muerte.1": "Your face rings a bell. Didn't I fish you out of the swamp up top, among the cork?",
+   "mundo.esqueleto_muerte.2": "No. It was a misunderstanding.",
+   "mundo.esqueleto_muerte.3": "Everyone says that down here.",
+   "mundo.liche_muerte.1": "Curious. Your signature appears on the deed of surrender and yet you are still on record.",
+   "mundo.liche_muerte.2": "We shall put it down to a misprint. Misprints are eternal. You are not.",
+   "mundo.orsolo_carta_abierta.1": "You opened my letter before the Crossing, didn't you?",
+   "mundo.orsolo_carta_abierta.2": "It said so inside.",
+   "mundo.orsolo_carta_abierta.3": "That's why I wrote it that way. I've known you since you were a blot.",
+   "mundo.orsolo_carta_cerrada.1": "You didn't open my letter till the Crossing. I taught you well.",
+   "mundo.orsolo_carta_cerrada.2": "Too well: it's brought you all the way here.",
+   "mundo.vera_celda_ayuda.1": "Don't say it. I know it's the second time you've seen me stuck.",
+   "mundo.vera_celda_sola.1": "Look at her, the one who could manage on her own. Go on, laugh, Blot. You earned it in the swamp.",
+   "mundo.norma_examen.1": "It is recorded that you passed the heroism examination by copying a statuette's pose.",
+   "mundo.norma_examen.2": "Within the rules.",
+   "mundo.tanteo_espejo.1": "By my reckoning you spent seventy years staring into a mirror. And here you are, fresh as a daisy.",
+   "mundo.tanteo_espejo.2": "The figures don't add up. Another one.",
+   "mundo.orsolo_balcon_enfado.1": "Still angry. Good. An angry cartographer measures more carefully.",
+   "mundo.orsolo_balcon_perdon.1": "You told me you understood. I've been trying to understand it myself ever since.",
+   "mundo.vera_balcon_celda.1": "You left me in that cell, Blot. I got out on my own. Took ten minutes, and I spent every one of them on you.",
+   "mundo.vera_balcon_libre.1": "Life imprisonment, reduced copy: ten minutes. I'm still laughing. Don't you dare tell anyone.",
+   "mundo.fulg_vera_ayuda.1": "You pulled Kestrel out of the mud. I'd have left her there. I suppose that's why I was the Chosen One.",
+   "mundo.fulg_pasarelas.1": "Porter, sink into the mud again with me in the bag and I'm lodging a complaint with the Guild.",
+   "mundo.fulg_cerraduras.1": "Three Locks opened by a porter. The epic ballads are going to need footnotes.",
+   "mundo.fulg_golem.1": "You beat the golem with a piece of paper? In my day we beat them with a sword. And then with a piece of paper, so it was on record.",
+   "epi.guardia.1": "Nothing. As usual. But now we do it on purpose.",
+   "epi.guardia.2": "Oh, and Gran dreamt you'd been turned to stone. I told her you're far too soft.",
+   "epi.guardia.3": "The mayor says you don't need one to come in. To get out, you now need two.",
+   "epi.guardia.4": "Why?",
+   "epi.guardia.5": "Because the ones who leave come back strange. Look at you.",
+   "epi.guardia.6": "The swordswoman who came with you went straight to the tavern. I asked for her safe-conduct and she showed me her sword.",
+   "epi.guardia.7": "I accepted it.",
+   "epi.guardia.8": "A chartered heroine. She left word that she owes you nothing. Said it three times, just in case.",
+   "epi.guardia.9": "A woman with a sword. I asked for her safe-conduct. She laughed so hard she left.",
+   "epi.guardia.10": "Yes, sir. And for real now: I know what's out there.",
+   "epi.guardia.op.1": "What's happened in the village?",
+   "epi.guardia.op.2": "Will you let me in without a safe-conduct?",
+   "epi.guardia.op.3": "Has anyone asked after me?",
+   "epi.guardia.op.4": "Keep it up, Baldo.",
+   "epi.ramona.1": "Back already? You left on Tuesday.",
+   "epi.ramona.2": "I've been to the Table of the gods.",
+   "epi.ramona.3": "And I've been in the kitchen. We'll see who's done more washing-up.",
+   "epi.ramona.4": "Your poker beat a biting book and a golem. Then a dwarf smith turned it into a grappling hook.",
+   "epi.ramona.5": "Now it's stuck in the edge of a bottomless chasm.",
+   "epi.ramona.6": "'That comes back,' I said. I never said in what state.",
+   "epi.ramona.7": "I'll put it on the workshop's tab. With everything else.",
+   "epi.ramona.8": "I play with a normal die now. It rolls everything. It's dreadful: people win.",
+   "epi.ramona.9": "Not that it matters this week. The dice come up however they please, as if nobody up there was watching.",
+   "epi.ramona.10": "The one with the sword? Upstairs, in the good room. She paid in advance.",
+   "epi.ramona.11": "Nobody here pays in advance. It frightened me.",
+   "epi.ramona.12": "The one that only rolls ones? Keep it. Since you left, everyone here bets on losing.",
+   "epi.ramona.13": "A die like that, in this tavern, is a public menace now.",
+   "epi.ramona.14": "Shut the door on your way out. And don't take so long next time: that bread was meant to last a year.",
+   "epi.ramona.op.1": "Morning, Aunt Ramona.",
+   "epi.ramona.op.2": "I have to confess about the poker.",
+   "epi.ramona.op.3": "Fancy a game of The Last Round?",
+   "epi.ramona.op.4": "Has Vera been in?",
+   "epi.ramona.op.5": "Here's your die back.",
+   "epi.ramona.op.6": "See you later.",
+   "epi.alcalde.1": "My boy! The only resident of Nowt-to-See with international experience.",
+   "epi.alcalde.2": "A lady in a tower has written to us. She says she's seen us through a telescope.",
+   "epi.alcalde.3": "I've replied that it's impossible, because we're not on record. In triplicate.",
+   "epi.alcalde.4": "I even showed it in a frog village. It convinced them I was nobody important.",
+   "epi.alcalde.5": "A Nowt-to-See document, accepted in a swamp? We're on record abroad!",
+   "epi.alcalde.6": "I'll note it in the public works ledger.",
+   "epi.alcalde.7": "Thirty years complaining that they should list us. And now the master's told me why we're not there.",
+   "epi.alcalde.8": "I've withdrawn the complaint. In triplicate. It cost me more than filing it.",
+   "epi.alcalde.9": "He says it wouldn't matter now, that the dice go their own way. Just in case, we're staying off the record.",
+   "epi.alcalde.10": "He says the house doesn't win any more. Just in case, we're staying off the record.",
+   "epi.alcalde.11": "Go carefully. And next time you leave, ask for another safe-conduct: I've run out.",
+   "epi.alcalde.op.1": "I'm back, Don Prospero.",
+   "epi.alcalde.op.2": "Your safe-conduct went a long way.",
+   "epi.alcalde.op.3": "Shall we put Nowt-to-See on the maps?",
+   "epi.alcalde.op.4": "I'll be off, Don Prospero.",
+   "epi.orsolo.1": "So I see. With both legs in one piece, which is more than I managed.",
+   "epi.orsolo.2": "Amaro is still asleep. But now he sleeps with his name. On Sundays I go down and read him maps.",
+   "epi.orsolo.3": "The first Sunday you come with me. You read bays better than I do.",
+   "epi.orsolo.4": "Amaro wrote to me. Well, he sent me a map. Of a place that doesn't exist yet.",
+   "epi.orsolo.5": "I think it is an invitation. Or a reproach. With Amaro you could never tell.",
+   "epi.orsolo.6": "They say the dice don't know what's coming up any more. That nobody wins and nobody loses.",
+   "epi.orsolo.7": "Fifty years drawing so they would never touch us, and you fix it in an afternoon. With a heroine.",
+   "epi.orsolo.8": "So now the one sleeping under the Citadel is Fulgencio of Highlight. And Amaro, woken up by the snoring.",
+   "epi.orsolo.9": "I never thought I would say this: thank you, Fulgencio.",
+   "epi.orsolo.10": "I know. It said so inside.",
+   "epi.orsolo.11": "Even my letters know you, Elio.",
+   "epi.orsolo.12": "I know. It's one of the few things I've got right in fifty years. You, I mean. Not the letter.",
+   "epi.orsolo.13": "You've every right. And terrible handwriting when you're angry.",
+   "epi.orsolo.14": "I've given you the good desk. It isn't an apology. Well, a bit.",
+   "epi.orsolo.15": "And I'm keeping it seriously. In the drawer with the good maps.",
+   "epi.orsolo.16": "That's not my call any more. Maps are made by the cartographer.",
+   "epi.orsolo.17": "Then it stays blank on all of them. Except in my notebook.",
+   "epi.orsolo.18": "Good place. Not even the gods will find it there.",
+   "epi.orsolo.19": "Whatever lies beyond the milestone. Which, it turns out, is everything.",
+   "epi.orsolo.20": "Then I'll start at the beginning.",
+   "epi.orsolo.21": "I'll be here. This time, for real.",
+   "epi.orsolo.op.1": "I'm back, Master.",
+   "epi.orsolo.op.2": "I opened your letter early.",
+   "epi.orsolo.op.3": "I didn't open your letter till the Crossing.",
+   "epi.orsolo.op.4": "I'm still angry with you.",
+   "epi.orsolo.op.5": "What I said down there, I meant.",
+   "epi.orsolo.op.6": "Should I put Nowt-to-See on the map?",
+   "epi.orsolo.op.7": "What shall we draw next?",
+   "epi.orsolo.op.8": "I'll be right back.",
+   "epi.mojon.1": "Halt! Who goes there?",
+   "epi.mojon.2": "Baldo. It's me.",
+   "epi.mojon.3": "I know. But now you're coming from outside, and that needs asking twice.",
+   "epi.mojon_mirar.1": "'Here ends the map.' I know now it isn't true. But it looks nice.",
+   "epi.barrera.1": "I've done enough leaving for one season. Home first: the master's waiting in the workshop.",
+   "epi.plaza.1": "Seven houses, a well and a mill. After Longhaven it looks like a scale model.",
+   "epi.plaza.2": "And yet it's the only place in the world that isn't on the board.",
+   "epi.tablon.1": "The village survey: seven houses, a well, a mill and a wine stain. Not a single square.",
+   "epi.pozo.1": "After the Black Lake, this well seems almost friendly.",
+   "epi.parroquiano2.1": "Another round? I bet not.",
+   "epi.parroquiano.1": "Since you left I've been betting on losing. Eleven days winning straight.",
+   "epi.parroquiano.2": "Ramona's barred me from Thursday on.",
+   "epi.parroquiano.3": "It's been oddly calm this week. I roll the die and it's like not even the gods can be bothered to look.",
+   "epi.parroquiano.4": "Mind you, the dice have been very odd this week. They come up whatever they like, as if nobody was keeping an eye on them.",
+   "epi.parroquiano.5": "And on Tuesday a six-sided die came up seven. Nobody dares collect on it.",
+   "epi.parroquiano.6": "At night you can hear distant snoring, in the key of the Guild anthem. Ramona says it's the wind.",
+   "epi.molinero2.1": "You know where to find me: milling. Non-stop, these days.",
+   "epi.molinero.1": "Elio! The wheel hasn't stopped since you pulled that boot out. We bake bread twice a year now. The village is baffled.",
+   "epi.molinero.2": "And my rope? Was it any use?",
+   "epi.molinero.3": "It rang a bell with no human hand, hauled a chest out of a swamp and lowered me into a bottomless chasm.",
+   "epi.molinero.4": "I always said it was good rope. Nobody listened. Fair enough: it's a rope.",
+   "epi.taller.1": "Elio! ELIO! Stop doodling dragons in the margins and come here!",
+   "epi.taller.2": "They were lizards with ambition, Master.",
+   "epi.taller.3": "I know. I've seen how far they get.",
+   "epi.fulgencio2.1": "I still think this square is too small for my statue.",
+   "epi.fulgencio.1": "This is your village? Seven houses. I've owned bigger cloaks.",
+   "epi.fulgencio.2": "There are no gargoyles here, no Guild, no dice.",
+   "epi.fulgencio.3": "...I'll stay a few days. For the rest.",
+   "cartel.epilogo.1": "Epilogue",
+   "cartel.epilogo.2": "A few days later, back in Nowt-to-See.",
+   "pista.epilogo": "Everything's done. Take a stroll round the village, say hello to whoever you like and, when you feel like finishing, ask Master Orsolo in the workshop what you'll draw next."
+  }
+ }
+}

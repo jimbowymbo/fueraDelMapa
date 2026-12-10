@@ -15,7 +15,7 @@ const alcanzables = (s0: Estado) => {
 const malas: string[] = []; const visitadas: string[] = [s.pantalla]; const perdidas = new Map<string, number>();
 (solucion as Accion[]).forEach((a, i) => {
   const antes = s.vars; s = aplicar(datos, s, a).estado; const cambioActo = Object.keys(s.vars).some((v) => /^acto\d/.test(v) && !antes[v]); if (!visitadas.includes(s.pantalla)) visitadas.push(s.pantalla);
-  if (s.dlg) return;
+  if (s.dlg || s.vars.fin_porcion) return; // tras el final viene el epílogo en Nadaquever (mundo.json): ya no se vuelve a ningún sitio
   const al = alcanzables(s);
   for (const v of visitadas) if (!al.has(v) && !perdidas.has(v)) { perdidas.set(v, i); if (!cambioActo) malas.push(`paso ${i} (${s.pantalla}): ya no se vuelve a ${v}`); }
 });
