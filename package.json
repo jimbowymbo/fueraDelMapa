@@ -20,7 +20,8 @@
     "test:tactil": "tsx herramientas/prueba-tactil.ts",
     "test:pistas": "tsx herramientas/prueba-pistas.ts",
     "test:partida-tactil": "tsx herramientas/partida-tactil.ts",
-    "test:vuelta": "tsx herramientas/prueba-vuelta.ts"
+    "test:vuelta": "tsx herramientas/prueba-vuelta.ts",
+    "test:musica": "tsx herramientas/prueba-musica.ts"
   },
   "dependencies": {
     "three": "0.187.0"
