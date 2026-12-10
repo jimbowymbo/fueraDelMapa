@@ -44,12 +44,14 @@ function cmds(l: Cmd[], donde: string) {
   }
 }
 // Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.
-{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }>; grabadas?: string[]; capas?: string[] };
-  for (const g of au.grabadas ?? []) if (!(au.capas?.includes(g) ? ['armonia', 'bajo', 'ritmo'].every((c) => existsSync(join(RAIZ, 'public/musica', `${g}-${c}.ogg`))) : existsSync(join(RAIZ, 'public/musica', g + '.ogg')))) err.push(`música grabada sin archivo: ${g}`);
-  { // música adaptativa: capas medidas y reglas de musica.json
-    const info = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica-capas.json'), 'utf8')) as Record<string, { dur: number; bpm: number; fase: number }>;
-    const mu = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica.json'), 'utf8')) as { niveles: Record<string, unknown>; orden: string[]; porTema: Record<string, string>; porPantalla: Record<string, string>; reglas?: { pantalla?: string; tema?: string; nivel: string }[] };
-    for (const g of au.capas ?? []) { const i = info[g]; if (!au.grabadas?.includes(g)) err.push(`capas de ${g}: no está en grabadas`); if (!i || !(i.dur > 0) || !(i.bpm > 30 && i.bpm < 240) || !(i.fase >= 0 && i.fase < 60 / i.bpm + 0.01)) err.push(`capas de ${g}: falta o mal medido en musica-capas.json`); }
+{ const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }>; grabadas?: string[]; compas?: string[] };
+  for (const g of au.grabadas ?? []) if (!existsSync(join(RAIZ, 'public/musica', g + '.ogg'))) err.push(`música grabada sin archivo: ${g}.ogg`);
+  { // música por zonas: pulso medido y reglas de musica.json
+    const info = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica-pulso.json'), 'utf8')) as Record<string, { dur: number; bpm: number; fase: number }>;
+    const mu = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica.json'), 'utf8')) as { niveles: Record<string, { volumen: number; filtro: number }>; orden: string[]; porTema: Record<string, string>; porPantalla: Record<string, string>; reglas?: { pantalla?: string; tema?: string; nivel: string }[]; fundido: number };
+    for (const g of au.compas ?? []) { const i = info[g]; if (!au.grabadas?.includes(g)) err.push(`compás de ${g}: no está en grabadas`); if (!i || !(i.dur > 0) || !(i.bpm > 30 && i.bpm < 240) || !(i.fase >= 0 && i.fase < 60 / i.bpm + 0.01)) err.push(`compás de ${g}: falta o mal medido en musica-pulso.json`); }
+    for (const [n, v] of Object.entries(mu.niveles)) if (!(v.volumen > 0 && v.volumen <= 1.5 && v.filtro >= 200)) err.push(`musica.json: nivel ${n} mal escrito`);
+    if (!(mu.fundido > 0 && mu.fundido < 10)) err.push('musica.json: fundido fuera de rango');
     for (const n of mu.orden) if (!mu.niveles[n]) err.push(`musica.json: nivel desconocido en orden: ${n}`);
     for (const [k, n] of [...Object.entries(mu.porTema), ...Object.entries(mu.porPantalla), ...(mu.reglas ?? []).map((r) => [r.pantalla ?? r.tema ?? '', r.nivel] as [string, string])]) if (!mu.niveles[n]) err.push(`musica.json: ${k}: nivel desconocido ${n}`);
     for (const k of Object.keys(mu.porPantalla)) if (!datos.pantallas[k]) err.push(`musica.json: pantalla desconocida ${k}`);
