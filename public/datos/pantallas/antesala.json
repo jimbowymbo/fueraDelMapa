@@ -213,6 +213,16 @@
   1.042,
   0.851
  ],
+ "luces": [
+  {
+   "si": "!esclusas_luz",
+   "luz": [0.34, 0.37, 0.5]
+  },
+  {
+   "si": "esclusas_luz",
+   "luz": [0.84, 0.97, 1.0]
+  }
+ ],
  "decorado": [
   {
    "arte": "capa_antesala_agua",
