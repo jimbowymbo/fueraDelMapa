@@ -550,7 +550,21 @@
 "ojos": false
 },
 "orsolo_taller": {
-"ojos": false,
+"ojos": [
+[
+161,
+42.5,
+3,
+2.5
+],
+[
+178,
+43,
+1.8,
+2.5
+]
+],
+"cerrado": false,
 "cabeza": false,
 "respira": 0
 },
