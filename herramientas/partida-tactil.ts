@@ -20,9 +20,9 @@ try {
   const cdp = await ctx.newCDPSession(p);
   const ev = <T = any>(f: string) => p.evaluate(f) as Promise<T>;
   /** Toca el píxel lógico (x, y) del juego. */
-  const toca = async (x: number, y: number) => {
+  const toca = async (x: number, y: number, ms = 40) => {
     const [X, Y] = await ev<number[]>(`(() => { const v = window.__fdm.r.vista, d = devicePixelRatio; return [((${x} + 0.5) * 4 * v.sx + v.x) / d, ((${y} + 0.5) * 4 * v.sy + v.y) / d]; })()`);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: X, y: Y }] }); await p.waitForTimeout(40);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: X, y: Y }] }); await p.waitForTimeout(ms);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(60);
   };
   /** Espera a que acabe la escena, tocando para pasar los textos. */
@@ -42,19 +42,24 @@ try {
   for (let k = 0; k < 30 && (await ev('window.__fdm.modo')) === 'intro'; k++) { await toca(300, 6); await p.waitForTimeout(400); }
   if ((await ev('window.__fdm.modo')) !== 'juego') fallo('no se llega al juego desde el título');
   await ev('window.__fdm.rapido = true');
+  // Cuenta las frases dichas: una opción de diálogo que solo hace hablar (sin cambiar variables) también es un efecto
+  await ev(`(() => { window.__dichas = 0; window.__fdm.sonda = (t) => { if (t === 'decir') window.__dichas++; }; })()`);
   if (DESDE > 0) await ev(`window.__fdm.saltaA(${DESDE})`);
   await libre();
   const t0 = Date.now(); let pantallas = new Set<string>();
   for (let i = DESDE; i < sol.length; i++) {
-    const a = sol[i], antes = await ev<string>('JSON.stringify([window.__fdm.estado.vars, window.__fdm.estado.inv, window.__fdm.estado.pantalla, window.__fdm.estado.dlg])');
+    const a = sol[i], antes = await ev<string>('JSON.stringify([window.__fdm.estado.vars, window.__fdm.estado.inv, window.__fdm.estado.pantalla, window.__fdm.estado.dlg, window.__dichas])');
     if (a.t !== 'opcion' && (await ev('!!window.__fdm.ctx'))) await toca(2, 190); // cierra un menú de toque olvidado
     if (a.t === 'punto') {
       const q = await ev<any>(`window.__fdm.puntos().find((q) => q.id === ${JSON.stringify(a.id)}) ?? null`);
       if (!q) { fallo(`paso ${i}: punto no visible ${a.id}`); continue; }
       await ev('window.__fdm.bolsa = false');
-      if (!(await tocaPunto(a.id))) continue;
+      // mirar una salida: si su mirar cambia algo, el toque abre el menú mirar / salir; si solo habla, se mantiene pulsado (un toque la cruzaría)
+      const largo = a.modo === 'mirar' && q.usar && q.cursor === 'salir' && !(await ev<boolean>(`window.__fdm.abreMenuAlTocar(window.__fdm.puntos().find((q) => q.id === ${JSON.stringify(a.id)}))`));
+      if (largo) { const c = await enPunto(a.id); if (!c) { fallo(`paso ${i}: no se puede tocar ${a.id}`); continue; } await toca(c[0], c[1], 800); }
+      else if (!(await tocaPunto(a.id))) continue;
       if (await ev('!!window.__fdm.ctx')) await eligeCtx(a.modo === 'mirar' ? 0 : 1);
-      else if (a.modo === 'mirar' && q.usar && q.cursor === 'salir') fallo(`paso ${i}: no hay forma táctil de mirar la salida ${a.id}`);
+      else if (a.modo === 'mirar' && q.usar && q.cursor === 'salir' && !largo) fallo(`paso ${i}: no hay forma táctil de mirar la salida ${a.id}`);
     } else if (a.t === 'con') {
       if (!(await tocaObjeto(a.obj))) continue; if (!(await eligeCtx(1))) { fallo(`paso ${i}: sin menú sobre ${a.obj}`); continue; }
       await tocaPunto(a.punto);
@@ -69,7 +74,7 @@ try {
       const mgy = await ev<number>('window.__fdm.r.margen.y'); await toca(40, 200 - n * 11 - 3 + k * 11 + 5 - mgy);
     }
     await p.waitForTimeout(100); await libre();
-    const despues = await ev<string>('JSON.stringify([window.__fdm.estado.vars, window.__fdm.estado.inv, window.__fdm.estado.pantalla, window.__fdm.estado.dlg])');
+    const despues = await ev<string>('JSON.stringify([window.__fdm.estado.vars, window.__fdm.estado.inv, window.__fdm.estado.pantalla, window.__fdm.estado.dlg, window.__dichas])');
     const esperado = await ev<string>(`(() => { const j = window.__fdm; return null; })()`);
     if (antes === despues && a.t !== 'punto' && a.t !== 'mirarObj') fallo(`paso ${i} (${JSON.stringify(a)}): el toque no cambió nada`);
     pantallas.add(await ev<string>('window.__fdm.estado.pantalla'));
