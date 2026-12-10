@@ -12,7 +12,7 @@
  },
  "entradas": {
   "tronera": {
-   "x": 62,
+   "x": 38,
    "y": 130,
    "dir": "der"
   },
@@ -59,8 +59,8 @@
     15
    ],
    "ir": [
-    90,
-    126
+    124,
+    150
    ],
    "cursor": "coger",
    "mirar": [
@@ -76,7 +76,7 @@
      "decir": "umbral.7"
     }
    ],
-   "dir": "arriba"
+   "dir": "izq"
   },
   {
    "id": "cartas",
@@ -148,8 +148,8 @@
     50
    ],
    "ir": [
-    52,
-    126
+    38,
+    130
    ],
    "cursor": "salir",
    "mirar": [
@@ -587,6 +587,7 @@
   "capa_umbral_o0",
   "capa_umbral_o1",
   "capa_umbral_o2",
-  "capa_umbral_o3"
+  "capa_umbral_o3",
+  "capa_umbral_o4"
  ]
 }

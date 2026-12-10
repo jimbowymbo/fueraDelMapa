@@ -41,17 +41,19 @@ void main(){ float i = indice(vL);
 const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
 float b2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); } float b4(vec2 a){ return b2(0.5 * a) * 0.25 + b2(a); }
 bool esAgua(vec2 p){ float i = floor(texture(tIdx, uRect.xy + p * uRect.zw).r * 255.0 + 0.5); vec3 c = texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; return c.b > c.r + 0.03 && c.b > c.g - 0.06; }
-void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0;
+void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0, dL = 0.0;
   for (int k = 0; k < 8; k++) { float tp = uP[k].x; if (tp < 0.5) continue; vec4 r = uZ[k]; vec2 q = (vL - r.xy) / r.zw; float a = uP[k].y, v = uP[k].z, ph = uP[k].w;
-    if (tp > 4.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.62 + 0.22 * sin(uT * 9.0 * v + ph) + 0.16 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
+    if (tp > 4.5 && tp < 5.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.62 + 0.22 * sin(uT * 9.0 * v + ph) + 0.16 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
     if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) continue;
     float bx = smoothstep(0.0, 0.15, q.x) * smoothstep(0.0, 0.15, 1.0 - q.x), by = smoothstep(0.0, 0.15, q.y) * smoothstep(0.0, 0.15, 1.0 - q.y);
     if (tp < 1.5) dA += a * bx * by * (sin(vL.y * 330.0 + uT * 2.2 * v + ph) + 0.6 * sin(vL.y * 137.0 - uT * 1.4 * v));
+    else if (tp > 5.5) dL += a * bx * by * (sin(vL.y * 330.0 + uT * 2.2 * v + ph) + 0.6 * sin(vL.y * 137.0 - uT * 1.4 * v));
     else if (tp < 2.5) uv.x += a * q.y * bx * sin(uT * 1.6 * v + ph);
     else if (tp < 3.5) uv.x += a * (1.0 - q.y) * smoothstep(0.0, 0.3, q.y) * bx * (sin(uT * 1.3 * v + ph + vL.x * 18.0) + 0.5 * sin(uT * 2.9 * v + vL.x * 41.0));
     else uv.y += a * q.x * by * sin(q.x * 7.0 - uT * 5.0 * v + ph);
   }
   // el agua solo ondula lo que es agua (azulado) y solo con agua: la valla o la hierba de delante no se deforman
+  uv.x += dL; // la lava ondula entera (no es azulada, así que no pasa por esAgua)
   if (dA != 0.0 && esAgua(clamp(uv, 0.0, 1.0)) && esAgua(clamp(uv + vec2(dA, 0.0), 0.0, 1.0))) uv.x += dA;
   float i = floor(texture(tIdx, uRect.xy + clamp(uv, 0.0, 1.0) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard;
   if (luz > b4(floor(gl_FragCoord.xy / 2.0)) * 0.94 + 0.03) i = floor(texture(tLut, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
