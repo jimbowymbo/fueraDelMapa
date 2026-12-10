@@ -33,6 +33,8 @@ export interface Pantalla {
   entradas: Record<string, { x: number; y: number; dir: Dir }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number }[];
+  /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
+  luces?: { si: string; luz: number[] }[];
 }
 export interface Objeto { nombre: string; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]> }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }

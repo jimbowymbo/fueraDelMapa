@@ -2,19 +2,19 @@
 // tarjetas OPL2/OPL3, sobre Web Audio. No es una emulación exacta del chip: es síntesis FM con los mismos principios.
 export interface Parche { c: number; m: number; indice: number; a: number; d: number; s: number; r: number; vol: number; caida?: number; ruido?: boolean }
 export interface Tema { bpm: number; pistas: { instr: string; notas: string }[] }
-export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<string, { instr: string; notas: string; bpm: number }>; temas: Record<string, Tema>; grabadas?: string[]; capas?: string[] }
-/** Capas de un tema grabado (public/datos/musica-capas.json): duración del bucle y pulso medido. */
-export interface InfoCapas { dur: number; bpm: number; fase: number }
-type Mezcla = { armonia: number; bajo: number; ritmo: number; tension: number };
-/** Reglas de la música adaptativa (public/datos/musica.json). */
+export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<string, { instr: string; notas: string; bpm: number }>; temas: Record<string, Tema>; grabadas?: string[]; compas?: string[] }
+/** Pulso medido de un tema grabado (public/datos/musica-pulso.json): duración del bucle, bpm y fase del primer tiempo. */
+export interface InfoPulso { dur: number; bpm: number; fase: number }
+const VOL = 1.6; // volumen de los temas grabados (como antes)
+type Nivel = { volumen: number; filtro: number };
+/** Reglas de la música por zonas (public/datos/musica.json). */
 export interface DatosMusica {
-  niveles: Record<string, Mezcla>; orden: string[]; porTema: Record<string, string>; porPantalla: Record<string, string>;
-  reglas?: { pantalla?: string; tema?: string; si: string; nivel: string }[];
-  dialogo: { ritmo: number; tension: number; total: number }; tapado: { frecuencia: number; total: number }; quietoSegundos: number;
+  niveles: Record<string, Nivel>; orden: string[]; porTema: Record<string, string>; porPantalla: Record<string, string>;
+  reglas?: { pantalla?: string; tema?: string; si: string; nivel: string }[]; fundido: number;
+  dialogo: { total: number }; tapado: { frecuencia: number; total: number };
 }
-const CAPAS = ['armonia', 'bajo', 'ritmo'] as const;
-/** Tema en capas sonando: tres fuentes en bucle que arrancan juntas, cada una con su volumen. */
-interface Sonando { id: string; info: InfoCapas; nodos: AudioBufferSourceNode[]; g: Record<(typeof CAPAS)[number], GainNode>; grupo: GainNode; t0: number; off: number }
+/** Tema completo sonando en bucle, con su volumen (g) dentro de su grupo (fundidos de entrada y salida) y su filtro de brillo. */
+interface Sonando { id: string; info: InfoPulso; nodo: AudioBufferSourceNode; g: GainNode; brillo: BiquadFilterNode; grupo: GainNode; t0: number; off: number }
 const NOTAS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function midi(n: string) { const m = /^([A-G])(#|b)?(-?\d)$/.exec(n)!; return 12 * (parseInt(m[3]) + 1) + NOTAS[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); }
 /** "G4:2 B4+D5:4 -:2" -> eventos [paso, duración, notas midi]. La duración va en semicorcheas. */
@@ -26,21 +26,24 @@ export class Audio {
   /** Música grabada (public/musica/<id>.ogg): se carga al pedirla y suena en bucle; si falta o no se puede decodificar, suena el tema FM. */
   trae: ((u: string) => Promise<ArrayBuffer>) | null = null; private grab = new Map<string, Promise<AudioBuffer | null>>(); private fuente: { n: AudioBufferSourceNode; g: GainNode } | null = null;
   constructor(private datos: DatosAudio) {}
-  private para() { clearInterval(this.temporizador); const f = this.fuente; this.fuente = null; if (f && this.ctx) { const t = this.ctx.currentTime; f.g.gain.setTargetAtTime(0, t, 0.15); f.n.stop(t + 0.8); } this.sueltaCapas(this.ctx?.currentTime ?? 0, 0.15); }
+  private para() { clearInterval(this.temporizador); const f = this.fuente; this.fuente = null; if (f && this.ctx) { const t = this.ctx.currentTime; f.g.gain.setTargetAtTime(0, t, 0.15); f.n.stop(t + 0.8); } this.suelta(this.ctx?.currentTime ?? 0, 0.5); }
 
-  // ------------------------------------------------------------ música adaptativa (estilo iMUSE, hecha a nuestra manera)
+  // ------------------------------------------------------------ música por zonas
+  // Los temas suenan completos, tal cual se grabaron (sin trocear ni cambiar tempo). Al cambiar de tema, el nuevo entra
+  // en el siguiente compás del que sonaba con un fundido cruzado. Dentro de una zona el tema no se corta; cada pantalla
+  // solo puede bajarle volumen y brillo (nivel), y los diálogos, el menú y la bolsa lo bajan un poco más.
   /** Condiciones de las reglas de musica.json (el juego pone aquí cumple() sobre su estado). */
   cumple: (c: string) => boolean = () => false;
-  private cfg: DatosMusica | null = null; private info: Record<string, InfoCapas> = {}; private cargaCfg: Promise<void> | null = null;
-  private bufs = new Map<string, Promise<AudioBuffer[] | null>>(); private son: Sonando | null = null; private pantallaId: string | null = null;
-  private recuerda = new Map<string, { pos: number; t: number }>(); private tensionG!: GainNode; private filtro!: BiquadFilterNode;
-  private nivelAct = 'normal'; private sit = { dialogo: false, tapado: false }; private gesto = 0; private repaso = 0; private pulsoT = 0; private sigBeat = { n: 0, k: 0 };
+  private cfg: DatosMusica | null = null; private info: Record<string, InfoPulso> = {}; private cargaCfg: Promise<void> | null = null;
+  private son: Sonando | null = null; private pantallaId: string | null = null;
+  private recuerda = new Map<string, { pos: number; t: number }>(); private filtro!: BiquadFilterNode;
+  private nivelAct = 'normal'; private sit = { dialogo: false, tapado: false };
   /** Nivel que toca ahora (para pruebas y depuración). */
-  get nivel() { return this.nivelAct; } get capasSonando() { return this.son?.id ?? null; }
+  get nivel() { return this.nivelAct; } get temaSonando() { return this.son?.id ?? null; }
   private config() {
     if (!this.cargaCfg && this.trae) {
       const lee = (u: string) => this.trae!(u).then((b) => JSON.parse(new TextDecoder().decode(b)));
-      this.cargaCfg = Promise.all([lee('datos/musica.json'), lee('datos/musica-capas.json')]).then(([c, i]) => { this.cfg = c; this.info = i; }).catch(() => {});
+      this.cargaCfg = Promise.all([lee('datos/musica.json'), lee('datos/musica-pulso.json')]).then(([c, i]) => { this.cfg = c; this.info = i; }).catch(() => {});
     }
     return this.cargaCfg ?? Promise.resolve();
   }
@@ -50,83 +53,56 @@ export class Audio {
     for (const r of c.reglas ?? []) if ((!r.pantalla || r.pantalla === p) && (!r.tema || r.tema === t) && this.cumple(r.si)) return r.nivel;
     return (p && c.porPantalla[p]) || (t && c.porTema[t]) || 'normal';
   }
-  /** Mezcla efectiva: nivel de la pantalla, un escalón menos si el jugador lleva rato sin tocar nada, y el ritmo apartado en los diálogos. */
-  private mezcla(): { m: Mezcla; total: number } {
-    const c = this.cfg!; let n = this.nivelBase();
-    if (this.gesto && performance.now() - this.gesto > c.quietoSegundos * 1000) { const i = c.orden.indexOf(n); if (i > 0) n = c.orden[i - 1]; }
-    this.nivelAct = n; const m = { ...(c.niveles[n] ?? c.niveles.normal) }; let total = 1;
-    if (this.sit.dialogo) { m.ritmo *= c.dialogo.ritmo; m.tension *= c.dialogo.tension; total *= c.dialogo.total; }
-    if (this.sit.tapado) total *= c.tapado.total;
-    return { m, total };
+  private mezcla(): Nivel {
+    const c = this.cfg!, n = this.nivelBase(); this.nivelAct = n; const v = c.niveles[n] ?? c.niveles.normal;
+    return { volumen: v.volumen * (this.sit.dialogo ? c.dialogo.total : 1) * (this.sit.tapado ? c.tapado.total : 1), filtro: v.filtro };
   }
-  private aplicaMezcla(t: number, tau: number) {
-    const s = this.son, ctx = this.ctx; if (!s || !ctx || !this.cfg) return; const { m, total } = this.mezcla(); this.aplicado = this.nivelAct;
-    for (const k of CAPAS) s.g[k].gain.setTargetAtTime(m[k] * total, t, tau);
-    this.tensionG.gain.setTargetAtTime(Math.min(1, m.tension) * total * 0.9, t, tau); this.dobleTension = m.tension > 1;
-    this.filtro.frequency.setTargetAtTime(this.sit.tapado ? this.cfg.tapado.frecuencia : 20000, ctx.currentTime, 0.12);
+  private aplicaMezcla(tau: number) {
+    const s = this.son, ctx = this.ctx; if (!s || !ctx || !this.cfg) return; const { volumen, filtro } = this.mezcla(), t = ctx.currentTime;
+    s.g.gain.setTargetAtTime(volumen, t, tau); s.brillo.frequency.setTargetAtTime(filtro, t, tau);
+    this.filtro.frequency.setTargetAtTime(this.sit.tapado ? this.cfg.tapado.frecuencia : 20000, t, 0.12);
   }
-  private dobleTension = false; private aplicado = '';
-  /** Lo llama el juego en cada fotograma: diálogo abierto, menú o bolsa encima. Los cambios de nivel entran al siguiente tiempo de compás. */
+  /** Lo llama el juego en cada fotograma: diálogo abierto, menú o bolsa encima. */
   sigue(sit: { dialogo: boolean; tapado: boolean }) {
-    if (!this.son || !this.ctx || !this.cfg) return; const ctx = this.ctx;
-    if (sit.dialogo !== this.sit.dialogo || sit.tapado !== this.sit.tapado) { this.sit = { ...sit }; this.aplicaMezcla(ctx.currentTime, 0.18); return; }
-    if (ctx.currentTime < this.repaso) return; this.repaso = ctx.currentTime + 0.5; this.mezcla();
-    if (this.nivelAct !== this.aplicado) this.aplicaMezcla(this.proximoTiempo(this.son, ctx.currentTime + 0.05, false), 0.6);
+    if (!this.son || !this.ctx || !this.cfg) return;
+    if (sit.dialogo !== this.sit.dialogo || sit.tapado !== this.sit.tapado) { const lento = sit.dialogo !== this.sit.dialogo; this.sit = { ...sit }; this.aplicaMezcla(lento ? 0.4 : 0.18); }
   }
-  /** Siguiente tiempo (o primer tiempo de compás si llega pronto) del tema que suena, en tiempo del AudioContext. */
-  private proximoTiempo(s: Sonando, desde: number, compas: boolean) {
+  /** Primer tiempo del siguiente compás del tema que suena (si falta menos de 0,25 s, el de después), en tiempo del AudioContext. */
+  private proximoCompas(s: Sonando, desde: number) {
     const per = 60 / s.info.bpm, pos = this.posicion(s, desde), d = s.info.dur;
-    let k = Math.ceil((pos - s.info.fase) / per); if (k < 0) k = 0;
-    if (compas) { const kc = Math.ceil(k / 4) * 4; if ((kc - k) * per < 1.6) k = kc; }
-    const enBuf = s.info.fase + k * per; return enBuf < d ? desde + (enBuf - pos) : desde + (d - pos) + s.info.fase; // si cae tras el final del bucle, al primer tiempo de la vuelta siguiente
+    let k = Math.ceil((pos - s.info.fase) / per / 4) * 4; if (k < 0) k = 0;
+    if ((s.info.fase + k * per - pos) < 0.25) k += 4;
+    const enBuf = s.info.fase + k * per; return enBuf < d ? desde + (enBuf - pos) : desde + (d - pos) + s.info.fase; // tras el final del bucle: primer tiempo de la vuelta siguiente
   }
   private posicion(s: Sonando, t: number) { const d = s.info.dur; return (((s.off + (t - s.t0)) % d) + d) % d; }
-  /** Baja el tema en capas que suena y se acuerda de por dónde iba (al volver a él en menos de 3 minutos sigue desde ese compás). */
-  private sueltaCapas(t: number, tau: number) {
-    const s = this.son; if (!s || !this.ctx) return; this.son = null; clearInterval(this.pulsoT);
+  /** Funde el tema que suena desde t y se acuerda de por dónde iba (al volver a él en menos de 3 minutos sigue desde ese compás). */
+  private suelta(t: number, dur: number) {
+    const s = this.son; if (!s || !this.ctx) return; this.son = null;
     this.recuerda.set(s.id, { pos: this.posicion(s, t), t: performance.now() });
-    s.grupo.gain.setTargetAtTime(0, t, tau); for (const n of s.nodos) n.stop(t + tau * 8 + 0.1);
-    this.tensionG.gain.setTargetAtTime(0, t, tau);
+    s.grupo.gain.cancelScheduledValues(t); s.grupo.gain.setValueAtTime(VOL, t); s.grupo.gain.linearRampToValueAtTime(0, t + dur); s.nodo.stop(t + dur + 0.1);
   }
-  private capas(id: string) {
-    let p = this.bufs.get(id);
-    if (!p) {
-      p = Promise.all(CAPAS.map((c) => this.trae!(`musica/${id}-${c}.ogg`).then((b) => this.ctx!.decodeAudioData(b.slice(0))))).catch(() => null);
-      this.bufs.set(id, p);
-      for (const k of [...this.bufs.keys()]) if (this.bufs.size > 2 && k !== id && k !== this.son?.id) this.bufs.delete(k); // en memoria, como mucho el tema actual y el anterior
-    }
-    return p;
-  }
-  private enCapas(id: string) {
-    void Promise.all([this.config(), this.capas(id)]).then(([, bufs]) => {
+  private enZona(id: string) {
+    void Promise.all([this.config(), this.carga(id)]).then(([, buf]) => {
       const ctx = this.ctx; if (this.tema !== id || !ctx || this.son?.id === id) return;
-      const info = this.info[id]; if (!bufs || !info || !this.cfg) { this.grabada(id); return; }
-      const ahora = ctx.currentTime, antes = this.son, T = antes ? this.proximoTiempo(antes, ahora + 0.08, true) : ahora + 0.05;
-      if (antes) this.sueltaCapas(T, 0.35);
-      const per = 60 / info.bpm, r = this.recuerda.get(id); let off = info.fase;
+      const info = this.info[id]; if (!buf || !info || !this.cfg) { this.grabada(id); return; }
+      const antes = this.son, fd = this.cfg.fundido, T = antes ? this.proximoCompas(antes, ctx.currentTime + 0.05) : ctx.currentTime + 0.05;
+      if (antes) this.suelta(T, fd);
+      const per = 60 / info.bpm, r = this.recuerda.get(id); let off = 0;
       if (r && performance.now() - r.t < 180000) { const k = Math.floor((r.pos - info.fase) / per / 4) * 4; if (k > 0) off = info.fase + k * per; }
-      const grupo = ctx.createGain(); grupo.gain.value = 0; grupo.gain.setTargetAtTime(1.6, T, antes ? 0.12 : 0.3); grupo.connect(this.filtro);
-      const g = {} as Sonando['g'], nodos = bufs.map((b, i) => { const n = ctx.createBufferSource(), gi = ctx.createGain(); n.buffer = b; n.loop = true; n.connect(gi); gi.connect(grupo); g[CAPAS[i]] = gi; n.start(T, off); return n; });
-      const s: Sonando = { id, info, nodos, g, grupo, t0: T, off }; this.son = s;
-      const { m, total } = this.mezcla(); for (const k of CAPAS) g[k].gain.value = m[k] * total; this.aplicaMezcla(T, 0.05);
-      this.sigBeat = { n: 0, k: Math.max(0, Math.ceil((off - info.fase) / per - 1e-6)) }; this.pulsoT = window.setInterval(() => this.pulso(), 90); this.pulso();
+      const grupo = ctx.createGain(), g = ctx.createGain(), brillo = ctx.createBiquadFilter(), nodo = ctx.createBufferSource();
+      brillo.type = 'lowpass'; brillo.Q.value = 0.5; nodo.buffer = buf; nodo.loop = true;
+      nodo.connect(brillo); brillo.connect(g); g.connect(grupo); grupo.connect(this.filtro);
+      grupo.gain.setValueAtTime(0, ctx.currentTime); grupo.gain.setValueAtTime(0, T); grupo.gain.linearRampToValueAtTime(VOL, T + (antes ? fd : 0.8));
+      this.son = { id, info, nodo, g, brillo, grupo, t0: T, off };
+      const m = this.mezcla(); g.gain.value = m.volumen; brillo.frequency.value = m.filtro; this.aplicaMezcla(0.05);
+      nodo.start(T, off);
     });
   }
-  /** Capa de tensión: golpes FM graves en cada tiempo (más fuerte en el primero del compás) y, en peligro, un chasquido a contratiempo. */
-  private pulso() {
-    const s = this.son, ctx = this.ctx; if (!s || !ctx || ctx.state !== 'running') return;
-    const per = 60 / s.info.bpm, d = s.info.dur, hasta = ctx.currentTime + 0.35, golpe = this.datos.parches.golpe, plat = this.datos.parches.platillo;
-    for (let i = 0; i < 64; i++) {
-      // tiempo k de la vuelta n del bucle, contando desde que arrancó el tema
-      const enBuf = s.info.fase + this.sigBeat.k * per; if (enBuf >= d) { this.sigBeat = { n: this.sigBeat.n + 1, k: 0 }; continue; }
-      const t = s.t0 + this.sigBeat.n * d - s.off + enBuf; if (t > hasta) break; this.sigBeat.k++;
-      if (t < ctx.currentTime || t < s.t0 - 0.01 || this.tensionG.gain.value < 0.01 && !this.quiereTension()) continue;
-      const fuerte = (this.sigBeat.k - 1) % 4 === 0;
-      if (golpe) this.voz({ ...golpe, vol: golpe.vol * (fuerte ? 1 : 0.55) }, 33, t, per * 0.5, this.tensionG);
-      if (this.dobleTension && plat) this.voz(plat, 84, t + per / 2, 0.05, this.tensionG);
-    }
+  private carga(id: string) {
+    let p = this.grab.get(id); if (!p) { p = this.trae!(`musica/${id}.ogg`).then((b) => this.ctx!.decodeAudioData(b.slice(0))).catch(() => null); this.grab.set(id, p); }
+    for (const k of [...this.grab.keys()]) if (this.grab.size > 3 && k !== id && k !== this.son?.id) this.grab.delete(k); // en memoria, pocos temas
+    return p;
   }
-  private quiereTension() { return !!this.cfg && this.mezcla().m.tension > 0; }
   private grabada(id: string) {
     let p = this.grab.get(id); if (!p) { p = this.trae!(`musica/${id}.ogg`).then((b) => this.ctx!.decodeAudioData(b.slice(0))).catch(() => null); this.grab.set(id, p); }
     void p.then((buf) => {
@@ -137,13 +113,12 @@ export class Audio {
 
   /** Los navegadores solo dejan sonar tras un gesto del usuario. */
   arranca() {
-    this.gesto = performance.now();
     if (this.ctx) { if (this.ctx.state === 'suspended') void this.ctx.resume(); return; }
     try { this.ctx = new AudioContext(); } catch { return; }
     this.salida = this.ctx.createGain(); this.salida.gain.value = this.activo ? 0.5 : 0; this.salida.connect(this.ctx.destination);
     this.musicaG = this.ctx.createGain(); this.musicaG.gain.value = 0.55; this.musicaG.connect(this.salida);
     this.filtro = this.ctx.createBiquadFilter(); this.filtro.type = 'lowpass'; this.filtro.frequency.value = 20000; this.filtro.connect(this.musicaG);
-    this.tensionG = this.ctx.createGain(); this.tensionG.gain.value = 0; this.tensionG.connect(this.filtro); void this.config();
+    void this.config();
     if (this.tema) { const t = this.tema; this.tema = null; this.musica(t, this.pantallaId); }
   }
   ponActivo(v: boolean) { this.activo = v; if (this.ctx) this.salida.gain.setTargetAtTime(v ? 0.5 : 0, this.ctx.currentTime, 0.05); }
@@ -162,18 +137,18 @@ export class Audio {
     const paso = 60 / s.bpm / 4, t = this.ctx.currentTime + 0.01;
     for (const [ini, dur, notas] of parsea(s.notas).ev) for (const n of notas) this.voz(this.datos.parches[s.instr], n, t + ini * paso, dur * paso * 0.9, this.salida);
   }
-  /** Tema de la pantalla. Si es un tema en capas y ya sonaba otro en capas, el cambio entra a tiempo (al compás) con fundido cruzado;
+  /** Tema de la pantalla. Si es un tema por zonas y ya sonaba otro, el nuevo entra al compás del anterior con fundido cruzado;
    * si es el mismo tema, no se corta: solo cambia la mezcla según la pantalla. */
   musica(id: string | null, pantalla: string | null = null) {
     this.pantallaId = pantalla;
-    if (id === this.tema) { if (this.son && this.ctx) this.aplicaMezcla(this.proximoTiempo(this.son, this.ctx.currentTime + 0.05, false), 0.6); return; }
-    this.tema = id; const capas = !!id && !!this.ctx && !!this.trae && this.datos.grabadas?.includes(id) && this.tieneCapas(id);
-    if (capas && this.son) { clearInterval(this.temporizador); const f = this.fuente; this.fuente = null; if (f) { f.g.gain.setTargetAtTime(0, this.ctx!.currentTime, 0.15); f.n.stop(this.ctx!.currentTime + 0.8); } }
+    if (id === this.tema) { this.aplicaMezcla(0.6); return; }
+    this.tema = id; const zona = !!id && !!this.ctx && !!this.trae && this.datos.grabadas?.includes(id) && this.porZonas(id);
+    if (zona && this.son) { clearInterval(this.temporizador); const f = this.fuente; this.fuente = null; if (f) { f.g.gain.setTargetAtTime(0, this.ctx!.currentTime, 0.15); f.n.stop(this.ctx!.currentTime + 0.8); } }
     else this.para();
-    if (!id || !this.ctx) return; if (capas) this.enCapas(id); else if (this.trae && this.datos.grabadas?.includes(id)) this.grabada(id); else this.fm(id);
+    if (!id || !this.ctx) return; if (zona) this.enZona(id); else if (this.trae && this.datos.grabadas?.includes(id)) this.grabada(id); else this.fm(id);
   }
-  /** Temas separados en capas (los de juego): los dice audio.json en 'capas'. */
-  private tieneCapas(id: string) { return !!this.datos.capas?.includes(id); }
+  /** Temas de juego que cambian al compás: los dice audio.json en 'compas' (su pulso, en musica-pulso.json). */
+  private porZonas(id: string) { return !!this.datos.compas?.includes(id); }
   private fm(id: string) {
     const tema = this.datos.temas[id]; if (!tema || !this.ctx) return;
     this.pistas = tema.pistas.map((p) => ({ instr: p.instr, ...parsea(p.notas) })); this.total = Math.max(...this.pistas.map((p) => p.total));

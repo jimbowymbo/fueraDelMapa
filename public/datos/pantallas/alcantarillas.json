@@ -272,5 +272,24 @@
   0.774,
   0.754,
   0.691
+ ],
+ "decorado": [
+  {
+   "arte": "capa_alcantarillas_apagada",
+   "x": 0,
+   "y": 16,
+   "si": "!alc_luz",
+   "base": 0
+  }
+ ],
+ "luces": [
+  {
+   "si": "!alc_luz",
+   "luz": [
+    0.3,
+    0.33,
+    0.4
+   ]
+  }
  ]
 }

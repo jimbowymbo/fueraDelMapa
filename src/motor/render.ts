@@ -55,12 +55,14 @@ void main(){ if (uPre > 0.5) discard; vec2 q = (vL - 0.5) * 2.0; float r = dot(q
   float k = floor(texture(tCubo, c * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5); color = vec4(pal(k), 1.0); }`;
 // Fondo con zonas animadas: desplaza la lectura de índices (agua, cosas que cuelgan, hierba y llamas, banderas) y aclara con trama
 // los alrededores de las luces usando una tabla índice->índice más claro de la propia paleta de la pantalla. No sale de los 256 colores.
-const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
+const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform sampler2D tMov; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
 float b2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); } float b4(vec2 a){ return b2(0.5 * a) * 0.25 + b2(a); }
+// tMov (mascara-efectos.ts): lo que puede moverse en las zonas; un píxel solo se desplaza si él y el que lee lo son
+bool mueve(vec2 p){ return texture(tMov, clamp(p, 0.0, 1.0)).r > 0.5; }
 bool esAgua(vec2 p){ float i = floor(texture(tIdx, uRect.xy + p * uRect.zw).r * 255.0 + 0.5); vec3 c = texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; return c.b > c.r + 0.03 && c.b > c.g - 0.06; }
 void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0, dL = 0.0;
   for (int k = 0; k < 8; k++) { float tp = uP[k].x; if (tp < 0.5) continue; vec4 r = uZ[k]; vec2 q = (vL - r.xy) / r.zw; float a = uP[k].y, v = uP[k].z, ph = uP[k].w;
-    if (tp > 4.5 && tp < 5.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.62 + 0.22 * sin(uT * 9.0 * v + ph) + 0.16 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
+    if (tp > 4.5 && tp < 5.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.8 + 0.12 * sin(uT * 9.0 * v + ph) + 0.08 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
     if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) continue;
     float bx = smoothstep(0.0, 0.15, q.x) * smoothstep(0.0, 0.15, 1.0 - q.x), by = smoothstep(0.0, 0.15, q.y) * smoothstep(0.0, 0.15, 1.0 - q.y);
     if (tp < 1.5) dA += a * bx * by * (sin(vL.y * 330.0 + uT * 2.2 * v + ph) + 0.6 * sin(vL.y * 137.0 - uT * 1.4 * v));
@@ -69,11 +71,12 @@ void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0, dL = 0.0;
     else if (tp < 3.5) uv.x += a * (1.0 - q.y) * smoothstep(0.0, 0.3, q.y) * bx * (sin(uT * 1.3 * v + ph + vL.x * 18.0) + 0.5 * sin(uT * 2.9 * v + vL.x * 41.0));
     else uv.y += a * q.x * by * sin(q.x * 7.0 - uT * 5.0 * v + ph);
   }
+  if (uv != vL && !(mueve(vL) && mueve(uv))) uv = vL; // cosas que cuelgan, hierba, llamas y banderas
   // el agua solo ondula lo que es agua (azulado) y solo con agua: la valla o la hierba de delante no se deforman
-  uv.x += dL; // la lava ondula entera (no es azulada, así que no pasa por esAgua)
-  if (dA != 0.0 && esAgua(clamp(uv, 0.0, 1.0)) && esAgua(clamp(uv + vec2(dA, 0.0), 0.0, 1.0))) uv.x += dA;
+  if (dL != 0.0 && mueve(uv) && mueve(uv + vec2(dL, 0.0))) uv.x += dL; // la lava no es azulada, así que no pasa por esAgua
+  if (dA != 0.0 && mueve(uv) && mueve(uv + vec2(dA, 0.0)) && esAgua(clamp(uv, 0.0, 1.0)) && esAgua(clamp(uv + vec2(dA, 0.0), 0.0, 1.0))) uv.x += dA;
   float i = floor(texture(tIdx, uRect.xy + clamp(uv, 0.0, 1.0) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard;
-  if (luz > b4(floor(gl_FragCoord.xy / 2.0)) * 0.94 + 0.03) i = floor(texture(tLut, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
+  if (luz > b4(floor(gl_FragCoord.xy)) * 0.94 + 0.03) i = floor(texture(tLut, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
   color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 export interface Zona { tipo: number; rect: [number, number, number, number]; amp: number; vel: number; fase: number }
 const VERT_P = `in vec3 position; in vec2 uv; out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
@@ -92,7 +95,7 @@ export class Sprite {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
       uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 },
-        ...(fondo ? { tLut: { value: r.texLut }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
+        ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
   }
@@ -126,6 +129,8 @@ export class Sprite {
   deforma(inc: number, est: number, resp: number) { (this.mat.uniforms.uDef.value as THREE.Vector3).set(inc, est, resp); }
   /** Zonas animadas de un fondo (máximo 8); rect en unidades lógicas. */
   zonas(z: Zona[]) { const Z = this.mat.uniforms.uZ.value as THREE.Vector4[], P = this.mat.uniforms.uP.value as THREE.Vector4[]; for (let k = 0; k < 8; k++) { const q = z[k]; if (q) { Z[k].set(q.rect[0] / ANCHO, q.rect[1] / ALTO, q.rect[2] / ANCHO, q.rect[3] / ALTO); P[k].set(q.tipo, q.tipo === 5 ? q.amp : q.amp / (q.tipo === 4 ? ALTO : ANCHO), q.vel, q.fase); } else P[k].set(0, 0, 0, 0); } }
+  /** Máscara de lo que puede moverse (PW x PH, 255 = sí); null = todo el rectángulo de cada zona. */
+  mascara(d: Uint8Array | null) { const u = this.mat.uniforms.tMov; if (!u) return; if (u.value !== this.r.texMovTodo) (u.value as THREE.DataTexture).dispose(); u.value = d ? this.r.texR8(d, PW, PH) : this.r.texMovTodo; }
   tiempo(t: number) { if (this.mat.uniforms.uT) this.mat.uniforms.uT.value = t; }
   /** Personajes y objetos de escena: reciben la luz de la pantalla (tabla de Render.luzPersonajes). */
   set iluminado(v: boolean) { if (!this.pl) this.mat.uniforms.uLp.value = v ? 1 : 0; }
@@ -215,6 +220,9 @@ export class Render {
     t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.flipY = false; t.unpackAlignment = 1; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
     return t;
   }
+  /** Textura de un canal (para máscaras); y la de «todo se mueve». */
+  texR8(d: Uint8Array, w: number, h: number) { return this.textura(d, w, h, THREE.RedFormat); }
+  texMovTodo = this.textura(new Uint8Array([255]), 1, 1, THREE.RedFormat);
   texIndices(img: Imagen) { let t = this.texturas.get(img); if (!t) { t = this.textura(img.d, img.w, img.h, THREE.RedFormat); this.texturas.set(img, t); } return t; }
   /** Fondo con zonas animadas. */
   /** Fondo de la pantalla actual: los personajes mezclan su contorno con él (Sprite con paleta propia). */

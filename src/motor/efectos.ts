@@ -2,8 +2,9 @@
 // y partículas dibujadas en la capa de interfaz con colores de la paleta de la pantalla (polvo, chispas, humo, luciérnagas, hojas).
 // Los datos están en public/datos/efectos.json: { pantalla: [efecto, ...] }.
 import type { Capa2D } from './capa2d';
+import { mascaraZona, type MascaraZona } from './mascara-efectos';
 import type { Render, Sprite, Zona } from './render';
-export type Efecto = { t: string; x?: number; y?: number; r?: number; rect?: [number, number, number, number]; n?: number; f?: number; v?: number; si?: string };
+export type Efecto = { t: string; x?: number; y?: number; r?: number; rect?: [number, number, number, number]; n?: number; f?: number; v?: number; si?: string; m?: MascaraZona };
 interface Particula { k: string; x: number; y: number; vx: number; vy: number; vida: number; edad: number; fase: number; c: number; e: Efecto }
 const TIPO: Record<string, number> = { agua: 1, cuelga: 2, hierba: 3, llama: 3, bandera: 4, luz: 5, lava: 6 };
 const R = Math.random;
@@ -22,6 +23,11 @@ export class Efectos {
       for (let i = 0; i < (e.n ?? 10); i++) this.ps.push({ k: e.t, x: x + R() * w, y: y + R() * h, vx: (R() - 0.5) * 3, vy: e.t === 'hojas' ? 9 + R() * 8 : 0.6 + R() * 1.6, vida: Infinity, edad: 0, fase: R() * 6.28, c: e.t === 'hojas' && R() < 0.5 ? this.col.hoja2 : this.col[e.t === 'polvo' ? 'polvo' : e.t === 'hojas' ? 'hoja' : 'luc'], e });
     }
     fondo.zonas(zonas.slice(0, 8));
+    // solo se mueve el material de cada zona (mascara-efectos.ts): ni las lanzas delante de un pendón ni las rocas de un río
+    const conM = lista.filter((e) => e.m && e.rect && TIPO[e.t] && TIPO[e.t] !== 5);
+    let mov: Uint8Array | null = null;
+    if (conM.length && pal) { mov = new Uint8Array(1280 * 800).fill(255); for (const e of conM) mascaraZona(mov, fondo.img, pal, e.rect!, e.m!); }
+    fondo.mascara(mov);
   }
   /** Golpe contra el suelo: nube de polvo que se abre a ras de suelo y cascotes que saltan (x, y = punto de impacto; an = ancho). */
   estallido(x: number, y: number, an: number, fuerza = 1) {

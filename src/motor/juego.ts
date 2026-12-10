@@ -26,6 +26,9 @@ function flechaSalida(p: Punto): string {
   const [x, y, w, h] = p.rect;
   if (x <= 4 && w <= 90) return 'salir_izq'; if (x + w >= 316 && w <= 90) return 'salir'; if (y + h >= 196 && h <= 50) return 'salir_abajo'; return 'salir_arriba';
 }
+/** ¿Mirar cambia el estado (pone variables, da objetos…) además de hablar? Una salida así abre en táctil el menú mirar / salir:
+ *  si el toque la cruzara sin más, no habría forma de mirarla (umbral: «bajar» pone borde_visto, que pide el peón). */
+const mirarCambia = (cs: Punto['mirar']): boolean => cs.some((c) => 'entonces' in c ? mirarCambia(c.entonces) || mirarCambia(c.sino ?? []) : !('decir' in c));
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
@@ -35,7 +38,7 @@ export class Juego {
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
   sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
   private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
-  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null;
+  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null; private luzClave = -1;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
   private acto: { num: string; nombre: string; ilustrada?: boolean } | null = null;
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
@@ -137,7 +140,7 @@ export class Juego {
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
-    this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
+    this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, l); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
@@ -214,7 +217,15 @@ export class Juego {
     });
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) c.sp.visible = cumple(s, c.si); const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
+  /** Colores del fondo y luz de los personajes bajo una luz de estado (Pantalla.luces); null = la luz normal de la pantalla. */
+  private palLuz: number[][] | undefined;
+  private aplicaLuz(p: Pantalla, m: number[] | null) {
+    const pal = this.man[p.fondo]?.pal as number[][] | undefined, l = p.luz ?? [1, 1, 1];
+    this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
+    this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
+  }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) c.sp.visible = cumple(s, c.si);
+    const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
   private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
   private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
 
@@ -697,9 +708,13 @@ export class Juego {
       if (o) { this.abreCtx(this.T(this.datos.objetos[o].nombre), [{ ico: 'mirar', f: () => void this.ejecuta({ t: 'mirarObj', obj: o }) }, { ico: 'usar', f: () => { this.llevando = o; } }], this.altoBolsa() + this.r.margen.y + 14); return; }
       const p = !this.enBolsa() && !['menu', 'pista', 'ver', 'mapa'].some((b) => this.enBoton(b)) ? this.bajoRaton() : null;
       if (p && p.usar && p.cursor !== 'salir') { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: p.cursor === 'mirar' ? 'usar' : p.cursor, f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; }
+      if (p && this.abreMenuAlTocar(p)) { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: flechaSalida(p), f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; } // salida cuyo mirar cambia algo
     }
     this.izquierdo(); this.suelta();
   }
+  /** En táctil, ¿tocar este punto abre el menú mirar / acción? Sí si tiene acción, salvo las salidas, que se cruzan al tocar
+   *  (se miran manteniendo pulsado), a menos que mirarlas cambie algo. */
+  abreMenuAlTocar(p: Punto) { return !!p.usar && (p.cursor !== 'salir' || mirarCambia(p.mirar)); }
   private abreCtx(nombre: string, ops: { ico: string; f: () => void }[], bajo?: number) { this.ctx = { x: this.raton.x, y: this.raton.y, bajo, nombre, ops }; }
   /** Menú de toque: solo los iconos de las acciones sobre una caja translúcida de bordes redondeados, sin rótulos, encima del dedo (o debajo si no caben).
    *  Cada icono tiene una zona de toque de BW_CTX×24 lógicos (unos 45×50 px CSS en un Pixel 6), mayor que lo dibujado. */
