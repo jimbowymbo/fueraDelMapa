@@ -48,7 +48,7 @@
     }
    ],
    "con": {
-    "etiqueta_lago_escrita": [
+    "fulgencio": [
      {
       "si": "facturado",
       "entonces": [
@@ -57,12 +57,6 @@
        }
       ],
       "sino": [
-       {
-        "quitar": "etiqueta_lago_escrita"
-       },
-       {
-        "set": "facturado"
-       },
        {
         "decir": "lago_negro.3"
        },
@@ -77,14 +71,18 @@
        {
         "decir": "lago_negro.6",
         "quien": "esqueleto"
+       },
+       {
+        "decir": "lago_negro.12"
+       },
+       {
+        "decir": "lago_negro.13",
+        "quien": "esqueleto"
+       },
+       {
+        "set": "facturado"
        }
       ]
-     }
-    ],
-    "etiqueta_lago": [
-     {
-      "decir": "lago_negro.7",
-      "quien": "esqueleto"
      }
     ],
     "salvoconducto": [

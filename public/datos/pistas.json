@@ -1039,28 +1039,14 @@
    "The hook is in. Now something to hang from it."
   ]
  },
- "lago_negro|esqueleto#1": {
+ "lago_negro|fulgencio>esqueleto": {
   "es": [
-   "Este barquero solo lleva equipaje. Ya fuiste equipaje una vez. Pregúntale cómo se factura uno."
+   "Este barquero solo lleva muertos y su equipaje. Vivo no hay nadie que no lo esté, pero archivado...",
+   "Muerto no estás, pero llevas en la bolsa a alguien archivado en piedra. Y tu contrato dice que eres su equipaje."
   ],
   "en": [
-   "This ferryman only carries luggage. You have been luggage before. Ask him how one checks in."
-  ]
- },
- "lago_negro|etiqueta_lago+pluma": {
-  "es": [
-   "«Nombre» y «Contenido». Una etiqueta en blanco hay que rellenarla."
-  ],
-  "en": [
-   "\"Name\" and \"Contents\". A blank label needs filling in."
-  ]
- },
- "lago_negro|etiqueta_lago_escrita>esqueleto": {
-  "es": [
-   "Ya eres un bulto en regla. Preséntate al barquero."
-  ],
-  "en": [
-   "You are now properly labelled luggage. Present yourself to the ferryman."
+   "This ferryman only carries the dead and their luggage. Nobody here is dead, but filed away...",
+   "You're not dead, but there's someone filed in stone in your bag. And your contract says you're his luggage."
   ]
  },
  "puerta_ciudadela|gargola#0": {
@@ -1295,36 +1281,28 @@
    "The staircase is complete. Up you go."
   ]
  },
- "umbral|dispensador": {
+ "umbral|bajar": {
   "es": [
-   "Hasta los dioses tienen recepción. Coge número."
+   "Nueve millones de turnos son demasiados. Mira bien dónde está el mostrador del peón: en qué parte del tablero."
   ],
   "en": [
-   "Even the gods have a reception desk. Take a number."
+   "Nine million in the queue is too many. Take a good look at where the pawn's counter is: which part of the board."
   ]
  },
- "umbral|sello+tinta": {
+ "umbral|peon#3": {
   "es": [
-   "Nueve millones de turnos. Esto ya te pasó en el Gremio, y sabes cómo se arregló."
+   "Habla con el peón. Un peón también tiene sueños, aunque sean de ajedrez."
   ],
   "en": [
-   "Nine million in the queue. This happened to you at the Guild, and you know how you fixed it."
+   "Talk to the pawn. Even a pawn has dreams, chess-shaped ones."
   ]
  },
- "umbral|turno_mesa+sello_entintado": {
+ "umbral|peon#4": {
   "es": [
-   "Un número así de grande merece una copia reducida."
+   "El peón sueña con la última fila y el tablero se acaba a su espalda. Que se dé la vuelta."
   ],
   "en": [
-   "A number that big deserves a reduced copy."
-  ]
- },
- "umbral|turno_mesa_9>peon": {
-  "es": [
-   "Con un 9 te toca. Al mostrador."
-  ],
-  "en": [
-   "With a 9 it is your turn. To the counter."
+   "The pawn dreams of the last row, and the board ends right behind him. Get him to turn around."
   ]
  },
  "umbral|cartas": {
@@ -1399,20 +1377,12 @@
    "\"Collect on passing.\" Whoever has gone all the way round the board gets paid. You have, on foot, and you drew all of it."
   ]
  },
- "casilla_salida|sello+tinta": {
+ "pasillo_reglas|vale_cafe+cincel": {
   "es": [
-   "A los Árbitros hay que llevarles el café reducido. Tu sello reduce, pero está seco."
+   "Los árbitros solo toman cortado. ¿Qué le haces a un vale para que sea un vale cortado?"
   ],
   "en": [
-   "The Referees want their coffee reduced. Your stamp reduces things, but it is dry."
-  ]
- },
- "casilla_salida|vale_cafe+sello_entintado": {
-  "es": [
-   "Doña Norma lo dijo: el café del árbitro será reducido. ¿Qué es un café en copia reducida?"
-  ],
-  "en": [
-   "Lady Norma said it: the referee's coffee shall be reduced. What is a coffee as a reduced copy?"
+   "The referees only drink a cortado, which means \"cut\". What do you do to a voucher to make it a cut one?"
   ]
  },
  "pasillo_reglas|arbitros": {

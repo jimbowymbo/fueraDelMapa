@@ -47,33 +47,6 @@
      "dialogo": "peon"
     }
    ],
-   "con": {
-    "turno_mesa_9": [
-     {
-      "quitar": "turno_mesa_9"
-     },
-     {
-      "set": "turno_atendido"
-     },
-     {
-      "sonido": "campana"
-     },
-     {
-      "decir": "umbral.2",
-      "quien": "peon"
-     },
-     {
-      "decir": "umbral.3",
-      "quien": "peon"
-     }
-    ],
-    "turno_mesa": [
-     {
-      "decir": "umbral.4",
-      "quien": "peon"
-     }
-    ]
-   },
    "dir": "izq"
   },
   {
@@ -97,23 +70,10 @@
    ],
    "usar": [
     {
-     "si": "!tiene:turno_mesa&!tiene:turno_mesa_9&!turno_atendido",
-     "entonces": [
-      {
-       "anim": "coger"
-      },
-      {
-       "dar": "turno_mesa"
-      },
-      {
-       "decir": "umbral.7"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "umbral.6"
-      }
-     ]
+     "anim": "coger"
+    },
+    {
+     "decir": "umbral.7"
     }
    ],
    "dir": "arriba"
@@ -195,6 +155,9 @@
    "mirar": [
     {
      "decir": "umbral.11"
+    },
+    {
+     "set": "borde_visto"
     }
    ],
    "usar": [

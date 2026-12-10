@@ -30,6 +30,55 @@
     ]
    },
    {
+    "texto": "peoD.op.5",
+    "hacer": [
+     {
+      "decir": "peoD.6",
+      "quien": "peon"
+     },
+     {
+      "decir": "peoD.7",
+      "quien": "peon"
+     },
+     {
+      "set": "peon_sueno"
+     }
+    ],
+    "si": "!turno_atendido"
+   },
+   {
+    "texto": "peoD.op.6",
+    "si": "peon_sueno&borde_visto&!turno_atendido",
+    "ir": "fin",
+    "hacer": [
+     {
+      "decir": "peoD.8",
+      "quien": "peon"
+     },
+     {
+      "decir": "peoD.9"
+     },
+     {
+      "decir": "peoD.10",
+      "quien": "peon"
+     },
+     {
+      "sonido": "campana"
+     },
+     {
+      "set": "turno_atendido"
+     },
+     {
+      "decir": "peoD.11",
+      "quien": "peon"
+     },
+     {
+      "decir": "peoD.12",
+      "quien": "peon"
+     }
+    ]
+   },
+   {
     "texto": "peoD.op.4",
     "hacer": [],
     "ir": "fin"

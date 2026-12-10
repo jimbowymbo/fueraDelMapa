@@ -18,20 +18,11 @@
     "texto": "esqD.op.2",
     "hacer": [
      {
-      "set": "etiqueta_pedida"
-     },
-     {
       "decir": "esqD.3",
       "quien": "esqueleto"
-     },
-     {
-      "dar": "etiqueta_lago"
-     },
-     {
-      "sonido": "coger"
      }
     ],
-    "si": "!etiqueta_pedida&!facturado"
+    "si": "!facturado"
    },
    {
     "texto": "esqD.op.3",
