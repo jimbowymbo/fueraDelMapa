@@ -7,13 +7,29 @@ import type { Imagen } from './png';
 export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
+const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
+uniform sampler2D tFondo; uniform float uAA; uniform vec2 uFondo; in vec2 vL; out vec4 color;
 // uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
-void main(){ float h = (1.0 - vL.y) / uDef.y; float x = 0.5 + (vL.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
-  if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) discard;
-  float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard;
+float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
+  if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
+  float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) return 0.0;
   if (uLp > 0.5) i = floor(texture(tLp, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5); // luz de la pantalla sobre personajes y objetos (sin salir de la paleta)
-  color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
+  return i; }
+vec3 pal(float i){ return texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; }
+void main(){ float i = indice(vL);
+  if (uAA < 0.5) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; }
+  // Contorno suavizado sin salir de la paleta: cobertura con 3x3 muestras en un píxel de pantalla; en el borde se mezcla el color
+  // del personaje con el del fondo que tiene detrás en ese momento y se pinta el color de la paleta (fondo + bloques) más parecido.
+  vec2 d = fwidth(vL) * 0.5; float n = 0.0; vec3 suma = vec3(0.0);
+  for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float j = (a == 0 && b == 0) ? i : indice(vL + d * vec2(float(a), float(b))); if (j > 0.5) { n += 1.0; suma += pal(j); } }
+  if (n > 8.5) { color = vec4(pal(i), 1.0); return; }
+  float cob = n / 9.0; if (cob < 0.3) discard;
+  vec3 pj = i > 0.5 ? pal(i) : suma / n;
+  vec2 uf = vec2(gl_FragCoord.x / uFondo.x, 1.0 - gl_FragCoord.y / uFondo.y);
+  float k = floor(texture(tFondo, uf).r * 255.0 + 0.5); if (k < 0.5) { if (i < 0.5) discard; color = vec4(pj, 1.0); return; }
+  vec3 m = mix(pal(k), pj, min(1.0, cob * 1.2)), mejor = pj; float md = 1e9; // algo más de personaje que de fondo: el contorno oscuro no se pierde
+  for (int q = 1; q < 248; q++) { vec3 c = pal(float(q)), e = c - m; float dd = 2.0 * e.r * e.r + 4.0 * e.g * e.g + 3.0 * e.b * e.b; if (dd < md) { md = dd; mejor = c; } }
+  color = vec4(mejor, 1.0); }`;
 // Fondo con zonas animadas: desplaza la lectura de índices (agua, cosas que cuelgan, hierba y llamas, banderas) y aclara con trama
 // los alrededores de las luces usando una tabla índice->índice más claro de la propia paleta de la pantalla. No sale de los 256 colores.
 const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
@@ -50,7 +66,7 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 },
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tFondo: r.uFondo, uAA: { value: 0 }, uFondo: { value: new THREE.Vector2(PW, PH) },
         ...(fondo ? { tLut: { value: r.texLut }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
@@ -80,16 +96,52 @@ export class Sprite {
   zonas(z: Zona[]) { const Z = this.mat.uniforms.uZ.value as THREE.Vector4[], P = this.mat.uniforms.uP.value as THREE.Vector4[]; for (let k = 0; k < 8; k++) { const q = z[k]; if (q) { Z[k].set(q.rect[0] / ANCHO, q.rect[1] / ALTO, q.rect[2] / ANCHO, q.rect[3] / ALTO); P[k].set(q.tipo, q.tipo === 5 ? q.amp : q.amp / (q.tipo === 4 ? ALTO : ANCHO), q.vel, q.fase); } else P[k].set(0, 0, 0, 0); } }
   tiempo(t: number) { if (this.mat.uniforms.uT) this.mat.uniforms.uT.value = t; }
   /** Personajes y objetos de escena: reciben la luz de la pantalla (tabla de Render.luzPersonajes). */
-  set iluminado(v: boolean) { this.mat.uniforms.uLp.value = v ? 1 : 0; }
+  set iluminado(v: boolean) { if (!this.pl) this.mat.uniforms.uLp.value = v ? 1 : 0; }
   set visible(v: boolean) { this.malla.visible = v; }
-  quita() { this.r.escena.remove(this.malla); this.mat.dispose(); }
+  /** Hoja con paleta propia (personajes y objetos pintados): sus índices 1..n pasan por su tabla al bloque dinámico de la pantalla. */
+  pl: number[][] | null = null; peso = 1; lutTex: THREE.DataTexture | null = null;
+  paleta(pl: number[][], peso = 1) {
+    this.pl = pl; this.peso = peso; this.lutTex = this.r.tablaDe(pl);
+    this.mat.uniforms.tLp.value = this.lutTex; this.mat.uniforms.uLp.value = 1; this.mat.uniforms.uAA.value = this.r.suaviza ? 1 : 0; this.r.conPaleta.add(this);
+  }
+  quita() { this.r.escena.remove(this.malla); this.mat.dispose(); this.r.conPaleta.delete(this); }
+}
+// OKLab (Björn Ottosson): espacio de color perceptual para repartir y elegir colores.
+const aLin = (v: number) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const aSrgb = (v: number) => Math.max(0, Math.min(255, Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.max(0, v) ** (1 / 2.4) - 0.055))));
+export function okLab(r: number, g: number, b: number) {
+  const R = aLin(r), G = aLin(g), B = aLin(b);
+  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B), m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B), s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+export function deOkLab([L, a, b]: number[]) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [aSrgb(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), aSrgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), aSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)];
+}
+/** k-medias ponderado y determinista (semillas: el punto más pesado y después el más lejano ponderado). */
+export function kMedias(P: number[][], W: number[], n: number, vueltas = 16) {
+  if (P.length <= n) return P.map((p) => [...p]);
+  const d2 = (a: number[], b: number[]) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  let i0 = 0; W.forEach((w, i) => { if (w > W[i0]) i0 = i; });
+  const C = [[...P[i0]]], dm = P.map((p) => d2(p, C[0]));
+  while (C.length < n) { let j = 0, mj = -1; dm.forEach((d, i) => { const v = d * Math.sqrt(W[i]); if (v > mj) { mj = v; j = i; } }); C.push([...P[j]]); P.forEach((p, i) => { dm[i] = Math.min(dm[i], d2(p, P[j])); }); }
+  const asig = new Int32Array(P.length);
+  for (let v = 0; v < vueltas; v++) {
+    P.forEach((p, i) => { let m = 0, md = 1e9; C.forEach((c, k) => { const d = d2(p, c); if (d < md) { md = d; m = k; } }); asig[i] = m; });
+    const S = C.map(() => [0, 0, 0, 0]); P.forEach((p, i) => { const s = S[asig[i]]; s[0] += p[0] * W[i]; s[1] += p[1] * W[i]; s[2] += p[2] * W[i]; s[3] += W[i]; });
+    S.forEach((s, k) => { if (s[3] > 0) C[k] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+  }
+  return C;
 }
 export class Render {
   gl: THREE.WebGLRenderer; escena = new THREE.Scene(); cam = new THREE.OrthographicCamera(0, ANCHO, 0, ALTO, -10, 10);
   rt: THREE.WebGLRenderTarget; geo = cuad(); texPaleta: THREE.DataTexture; lut = new Uint8Array(256); texLut!: THREE.DataTexture; lutPj = new Uint8Array(256); texLutPj!: THREE.DataTexture; base: Uint8Array; pal = new Uint8Array(256 * 4);
   private escenaP = new THREE.Scene(); private camP = new THREE.Camera(); private matP: THREE.RawShaderMaterial;
   private texturas = new Map<Imagen, THREE.DataTexture>();
-  brillo = 1; tinte: [number, number, number] = [1, 1, 1]; private desfase = [0, 0, 0]; private tCiclo = 0;
+  brillo = 1; tinte: [number, number, number] = [1, 1, 1]; private desfase: number[]; private tCiclo = 0;
+  /** Bloque dinámico de la paleta (inicio, tamaño): colores de los personajes y objetos presentes, ya iluminados. */
+  dyn: [number, number] = [208, 40]; conPaleta = new Set<Sprite>(); private luz: number[] = [1, 1, 1];
+  private tablas = new Map<number[][], { d: Uint8Array; tex: THREE.DataTexture }>(); private hist = new Map<number[][], Float64Array>();
   vista = { x: 0, y: 0, s: 1, sx: 1, sy: 1 };
   /** 'proporcion': lo más grande que cabe sin deformar (bandas solo si la pantalla no es 16:10); 'llenar': amplía hasta ocupar toda la ventana y recorta lo que sobra por los bordes;
    *  'exacta': escala entera y píxeles idénticos (la usa la prueba de color). */
@@ -102,7 +154,7 @@ export class Render {
     THREE.ColorManagement.enabled = false;
     this.gl = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
     this.gl.toneMapping = THREE.NoToneMapping; this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.setPixelRatio(1); this.gl.autoClear = false;
-    this.base = new Uint8Array(256 * 4); colores.forEach((c, i) => { this.base.set([c[0], c[1], c[2], 255], i * 4); });
+    this.desfase = ciclos.map(() => 0); this.base = new Uint8Array(256 * 4); colores.forEach((c, i) => { this.base.set([c[0], c[1], c[2], 255], i * 4); });
     this.pal.set(this.base);
     this.texPaleta = this.textura(this.pal, 256, 1, THREE.RGBAFormat); for (let i = 0; i < 256; i++) this.lut[i] = i; this.texLut = this.textura(this.lut, 256, 1, THREE.RedFormat); for (let i = 0; i < 256; i++) this.lutPj[i] = i; this.texLutPj = this.textura(this.lutPj, 256, 1, THREE.RedFormat);
     this.rt = new THREE.WebGLRenderTarget(PW, PH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false, colorSpace: THREE.NoColorSpace });
@@ -117,21 +169,60 @@ export class Render {
   }
   texIndices(img: Imagen) { let t = this.texturas.get(img); if (!t) { t = this.textura(img.d, img.w, img.h, THREE.RedFormat); this.texturas.set(img, t); } return t; }
   /** Fondo con zonas animadas. */
-  fondo(img: Imagen) { return new Sprite(this, img, this.texIndices(img), undefined, undefined, true); }
+  /** Fondo de la pantalla actual: los personajes mezclan su contorno con él (Sprite con paleta propia). */
+  uFondo: { value: THREE.DataTexture | null } = { value: null }; suaviza = true;
+  fondo(img: Imagen) { const t = this.texIndices(img); this.uFondo.value = t; return new Sprite(this, img, t, undefined, undefined, true); }
   /** Índice de la paleta del fondo (1..n) más parecido a un color. */
   cercano(pal: number[][], r: number, g: number, b: number) { let m = 1, md = 1e9; pal.forEach((c, i) => { const d = (c[0] - r) ** 2 * 0.3 + (c[1] - g) ** 2 * 0.59 + (c[2] - b) ** 2 * 0.11; if (d < md) { md = d; m = i + 1; } }); return m; }
   /** Tabla «más claro y cálido» para las luces que tiemblan, dentro de la paleta de la pantalla. */
   tablaLuz(pal?: number[][]) { for (let i = 0; i < 256; i++) this.lut[i] = i; if (pal) pal.forEach((c, i) => { this.lut[i + 1] = this.cercano(pal, Math.min(255, c[0] * 1.2 + 16), Math.min(255, c[1] * 1.17 + 9), Math.min(255, c[2] * 1.08)); }); this.texLut.needsUpdate = true; }
-  /** Luz de la pantalla para personajes y objetos (bloque fijo 160..223): cada color, multiplicado por el tinte, pasa al más
-   *  parecido del bloque fijo (nunca a uno del fondo, que cambiaba el tono de la piel). Llamar después de paletaFondo. Sin tinte, tabla identidad. */
+  /** Luz de la pantalla (campo «luz» del JSON). Las hojas con paleta propia la reciben en Render.reparte; lo dibujado por código
+   *  que va en el bloque fijo (160..dyn) pasa al color más parecido del propio bloque fijo. Llamar después de paletaFondo. */
   luzPersonajes(t?: number[]) {
+    this.luz = t ?? [1, 1, 1];
     for (let i = 0; i < 256; i++) this.lutPj[i] = i;
-    if (t && (t[0] !== 1 || t[1] !== 1 || t[2] !== 1)) for (let i = 160; i < 224; i++) {
+    if (t && (t[0] !== 1 || t[1] !== 1 || t[2] !== 1)) for (let i = 160; i < this.dyn[0]; i++) {
       const r = Math.min(255, this.base[i * 4] * t[0]), g = Math.min(255, this.base[i * 4 + 1] * t[1]), b = Math.min(255, this.base[i * 4 + 2] * t[2]);
-      let m = i, md = 1e9; for (let j = 160; j < 224; j++) { const R = this.base[j * 4], rm = (R + r) / 2, d = (2 + rm / 256) * (R - r) ** 2 + 4 * (this.base[j * 4 + 1] - g) ** 2 + (2 + (255 - rm) / 256) * (this.base[j * 4 + 2] - b) ** 2; if (d < md) { md = d; m = j; } } // solo el bloque fijo: la piel no toma colores del fondo (Jimbo, 9 dic: «amarillento»)
+      let m = i, md = 1e9; for (let j = 160; j < this.dyn[0]; j++) { const R = this.base[j * 4], rm = (R + r) / 2, d = (2 + rm / 256) * (R - r) ** 2 + 4 * (this.base[j * 4 + 1] - g) ** 2 + (2 + (255 - rm) / 256) * (this.base[j * 4 + 2] - b) ** 2; if (d < md) { md = d; m = j; } } // solo el bloque fijo: la piel no toma colores del fondo (Jimbo, 9 dic: «amarillento»)
       this.lutPj[i] = m;
     }
     this.texLutPj.needsUpdate = true;
+  }
+  /** Color de una hoja pintada bajo la luz de la pantalla. */
+  // Además de multiplicar por la luz, con luces de color marcado (taberna, fragua) los colores muy saturados ceden un poco hacia
+  // el tono de la luz: un verde chillón no puede seguir chillón bajo una lumbre (Jimbo, 10 dic). La piel apenas cambia.
+  private ilumina(c: number[]) {
+    // el tinte sale del color medio del fondo (paredes incluidas): se suaviza un 30 % para que una pared roja no vuelva rosa un delantal blanco
+    const m = (this.luz[0] + this.luz[1] + this.luz[2]) / 3, t = this.luz.map((v) => m + 0.7 * (v - m)), cast = Math.max(...this.luz) - Math.min(...this.luz), Y = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+    const sat = (Math.max(...c) - Math.min(...c)) / Math.max(1, Math.max(...c)), s = Math.min(0.35, 1.6 * cast) * Math.min(1, sat * 1.6);
+    return c.map((v, k) => Math.min(255, (v * (1 - s) + Y * s) * t[k]));
+  }
+  /** Tabla índice propio -> índice del bloque dinámico (una por paleta, compartida por la hoja y sus versiones reducidas). */
+  tablaDe(pl: number[][]) {
+    let t = this.tablas.get(pl);
+    if (!t) { const d = new Uint8Array(256); t = { d, tex: this.textura(d, 256, 1, THREE.RedFormat) }; this.tablas.set(pl, t); }
+    const B = this.dyn[0], N = this.dyn[1], blq: number[][] = [];
+    for (let k = 0; k < N; k++) blq.push(okLab(this.base[(B + k) * 4], this.base[(B + k) * 4 + 1], this.base[(B + k) * 4 + 2]));
+    pl.forEach((c, i) => { const q = okLab(...(this.ilumina(c) as [number, number, number])); let m = 0, md = 1e9; blq.forEach((b, k) => { const d = (b[0] - q[0]) ** 2 + (b[1] - q[1]) ** 2 + (b[2] - q[2]) ** 2; if (d < md) { md = d; m = k; } }); t!.d[i + 1] = B + m; });
+    t.tex.needsUpdate = true; return t.tex;
+  }
+  /** Reparte el bloque dinámico entre los personajes y objetos de la pantalla (también los ocultos, que pueden aparecer):
+   *  k-medias en OKLab sobre sus colores ya iluminados, pesados por lo que ocupan (raíz suavizada, para no perder ojos ni brillos).
+   *  Así nunca hay más de 256 colores en pantalla, pero cada personaje conserva sus tonos y recibe la luz de la escena. */
+  reparte() {
+    const B = this.dyn[0], N = this.dyn[1], pals = new Map<number[][], { img: Imagen; peso: number }>();
+    for (const s of this.conPaleta) { const v = pals.get(s.pl!); if (!v || v.peso < s.peso) pals.set(s.pl!, { img: s.img, peso: s.peso }); }
+    if (!pals.size) return;
+    const P: number[][] = [], W: number[] = [];
+    for (const [pl, { img, peso }] of pals) {
+      let h = this.hist.get(pl); if (!h) { h = new Float64Array(256); for (let i = 0; i < img.d.length; i += 3) h[img.d[i]]++; this.hist.set(pl, h); }
+      let tot = 0; for (let i = 1; i < 256; i++) tot += h[i];
+      pl.forEach((c, i) => { if (h![i + 1] > 0) { P.push(okLab(...(this.ilumina(c) as [number, number, number]))); W.push(peso * Math.pow(h![i + 1] / tot, 0.6)); } });
+    }
+    const C = kMedias(P, W, N);
+    C.forEach((c, k) => { const [r, g, b] = deOkLab(c); this.base.set([r, g, b, 255], (B + k) * 4); });
+    for (let k = C.length; k < N; k++) this.base.set([0, 0, 0, 255], (B + k) * 4);
+    for (const pl of this.tablas.keys()) this.tablaDe(pl);
   }
   sprite(img: Imagen, fw?: number, fh?: number) { return new Sprite(this, img, this.texIndices(img), fw, fh); }
   ajusta() {

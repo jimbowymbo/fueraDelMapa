@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync, existsSync, copyFileSync, readFileSync, readd
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Lienzo } from './arte/lienzo';
-import { PALETA, CICLOS, UI, R } from './arte/paleta';
+import { PALETA, UI, R } from './arte/paleta';
 import { ESCENAS } from './arte/fondos';
 import { generaFuente } from './arte/fuente';
 import { persona, hojaElio, hojaPnj, ANIMS_ELIO, ASPECTOS, FW, FH } from './arte/personajes';
@@ -21,17 +21,22 @@ mkdirSync(out, { recursive: true }); mkdirSync(join(raiz, 'docs'), { recursive: 
 const manifiesto: Record<string, any> = {};
 // El arte se junta primero y se escribe al final, cuando ya se conoce el reparto de la paleta:
 //   1..159   colores del fondo, propios de cada pantalla (van en el manifiesto, campo «pal»)
-//   160..223 bloque fijo para personajes, iconos, cursores, objetos y capas
-//   224..247 ciclos de color · 248..255 interfaz
+//   160..207 bloque fijo: iconos, cursores, botones, menú, letra y lo dibujado por código
+//   208..247 bloque dinámico: el motor lo rellena en cada pantalla con los colores, ya iluminados, de los personajes y objetos presentes
+//            (cada hoja pintada de personaje u objeto trae su propia paleta en el manifiesto, campo «pal», como los fondos)
+//   248..255 interfaz. Los ciclos de color (224..247) ya no se usan: ninguna pantalla pintada los tenía.
 // Un fondo pintado se entrega en arte-manual/ como fondo_<id>.png (índices 1..159) y fondo_<id>.pal.json (sus colores).
-const BG_N = 159, FIJO0 = 160, FIJO_N = 64;
+const BG_N = 159, FIJO0 = 160, FIJO_N = 48, DIN0 = FIJO0 + FIJO_N, DIN_N = 248 - DIN0;
+/** Hojas pintadas con paleta propia (personajes y objetos de escena); el resto de lo pintado va al bloque fijo. */
+const propia = (id: string) => id === 'elio' || id.startsWith('pnj_') || id.startsWith('e_');
 const PAL0 = PALETA.map((c) => [...c]);
 const pend: { id: string; l: Lienzo; extra: Record<string, unknown> }[] = [];
 function guarda(id: string, l: Lienzo, extra: Record<string, unknown> = {}) { pend.push({ id, l, extra }); }
 /** Agrupa los índices usados en «n» colores (método de Ward) y devuelve los colores y la tabla índice antiguo -> posición. */
-function reduce(cuenta: Float64Array, n: number, extra: { c: number[]; w: number }[] = []) {
-  let g = [...cuenta.keys()].filter((i) => i > 0 && i < 224 && cuenta[i] > 0).map((i) => ({ c: PAL0[i].map(Number), w: cuenta[i], ids: [i] }));
-  extra.forEach((e, k) => g.push({ c: e.c, w: e.w, ids: [256 + k] }));
+function reduce(cuenta: Float64Array, n: number, extra: { c: number[]; w: number }[] = [], raiz = false) {
+  const pw = (w: number) => (raiz ? Math.sqrt(w) : w); // con raíz, lo que ocupa poco (un verde en un icono) no se lo come lo que ocupa mucho
+  let g = [...cuenta.keys()].filter((i) => i > 0 && i < 224 && cuenta[i] > 0).map((i) => ({ c: PAL0[i].map(Number), w: pw(cuenta[i]), ids: [i] }));
+  extra.forEach((e, k) => g.push({ c: e.c, w: pw(e.w), ids: [256 + k] }));
   while (g.length > n) {
     let mejor = Infinity, A = 0, B = 1;
     for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) { const d = (g[i].c[0] - g[j].c[0]) ** 2 + (g[i].c[1] - g[j].c[1]) ** 2 + (g[i].c[2] - g[j].c[2]) ** 2, k = (g[i].w * g[j].w) / (g[i].w + g[j].w) * d; if (k < mejor) { mejor = k; A = i; B = j; } }
@@ -68,7 +73,7 @@ function reduceArea(src: Float32Array, sw: number, sh: number, dw: number, dh: n
   pasada(tmp, sh, dw, (k, j) => k * dw + j, (i, j) => i * dw + j, dst, dh);
   return dst;
 }
-function niveles(id: string, s: { w: number; h: number; rgba: Buffer; meta: Record<string, unknown> }, colores: number[][], indice: (r: number, g: number, b: number) => number) {
+function niveles(id: string, s: { w: number; h: number; rgba: Buffer; meta: Record<string, unknown> }, colores: number[][], indice: (r: number, g: number, b: number) => number, base: number) {
   const fw = (s.meta.fw as number) * 4, fh = (s.meta.fh as number) * 4, cols = Math.round(s.w / fw), filas = Math.round(s.h / fh), cache = new Map<number, number>();
   const cercano = (r: number, g: number, b: number) => { const k = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2); let j = cache.get(k); if (j === undefined) { let mejor = 1e9; j = 0; colores.forEach((c, n) => { const dr = c[0] - r, dg = c[1] - g, db = c[2] - b, d = 2 * dr * dr + 4 * dg * dg + 3 * db * db; if (d < mejor) { mejor = d; j = n; } }); cache.set(k, j); } return j; };
   const lista: [number, string][] = [];
@@ -89,7 +94,7 @@ function niveles(id: string, s: { w: number; h: number; rgba: Buffer; meta: Reco
         // se queda con el color original (de los píxeles que cubre) más parecido al promedio: conserva los tonos y no inventa grises
         let mejor = -1, dm = 1e12; const x0 = Math.floor(x * fw / fwL), x1 = Math.ceil((x + 1) * fw / fwL), y0 = Math.floor(y * fh / fhL), y1 = Math.ceil((y + 1) * fh / fhL);
         for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const o = ((fy * fh + yy) * s.w + fx * fw + xx) * 4; if (s.rgba[o + 3] <= 127) continue; const dr = s.rgba[o] - r, dg = s.rgba[o + 1] - g, db = s.rgba[o + 2] - b, dd = 2 * dr * dr + 4 * dg * dg + 3 * db * db; if (dd < dm) { dm = dd; mejor = o; } }
-        d[(fy * fhL + y) * W + fx * fwL + x] = FIJO0 + (mejor >= 0 ? indice(s.rgba[mejor], s.rgba[mejor + 1], s.rgba[mejor + 2]) : cercano(cl(r), cl(g), cl(b)));
+        d[(fy * fhL + y) * W + fx * fwL + x] = base + (mejor >= 0 ? indice(s.rgba[mejor], s.rgba[mejor + 1], s.rgba[mejor + 2]) : cercano(cl(r), cl(g), cl(b)));
       }
     }
     const sub = id + '~' + (n + 1), png = new PNG({ width: W, height: H, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(d);
@@ -102,17 +107,26 @@ function niveles(id: string, s: { w: number; h: number; rgba: Buffer; meta: Reco
 function escribe() {
   const esFondo = (id: string) => id.startsWith('fondo_'), esMascara = (id: string) => id.startsWith('mascara_'), hayManual = (id: string) => existsSync(join(manual, id + '.png'));
   const cuenta = new Float64Array(256);
-  for (const p of pend) if (!esFondo(p.id) && !esMascara(p.id) && !hayManual(p.id) && !pintados.has(p.id)) for (const v of p.l.d) cuenta[v]++;
+  // primeros planos de fondos pintados: se vacían al escribirlos, así que no cuentan para el bloque fijo
+  const tapada = (id: string) => id.startsWith('capa_') && pend.some((f) => esFondo(f.id) && hayManual(f.id) && id.startsWith('capa_' + f.id.slice(6) + '_'));
+  for (const p of pend) if (!esFondo(p.id) && !esMascara(p.id) && !hayManual(p.id) && !pintados.has(p.id) && !tapada(p.id)) { const w = /^pnj_[a-z]+$/.test(p.id) ? 1e-4 : 1; for (const v of p.l.d) cuenta[v] += w; } // los PNJ dibujados por código ya no salen en el juego
   // los colores de los personajes pintados entran en el mismo reparto, como entradas extra (índices 256 en adelante)
   const extra: { c: number[]; w: number }[] = [], idx = new Map<number, number>();
-  for (const s of pintados.values()) for (let i = 0; i < s.rgba.length; i += 4) if (s.rgba[i + 3] > 127) { const k = (s.rgba[i] << 16) | (s.rgba[i + 1] << 8) | s.rgba[i + 2]; let j = idx.get(k); if (j === undefined) { j = extra.length; idx.set(k, j); extra.push({ c: [s.rgba[i], s.rgba[i + 1], s.rgba[i + 2]], w: 0 }); } extra[j].w += 4; }
-  const fijo = reduce(cuenta, FIJO_N, extra);
-  for (let i = 1; i < 224; i++) PALETA[i] = [0, 0, 0]; fijo.colores.forEach((c, k) => { PALETA[FIJO0 + k] = c as [number, number, number]; });
+  for (const [id, s] of pintados) if (!propia(id)) for (let i = 0; i < s.rgba.length; i += 4) if (s.rgba[i + 3] > 127) { const k = (s.rgba[i] << 16) | (s.rgba[i + 1] << 8) | s.rgba[i + 2]; let j = idx.get(k); if (j === undefined) { j = extra.length; idx.set(k, j); extra.push({ c: [s.rgba[i], s.rgba[i + 1], s.rgba[i + 2]], w: 0 }); } extra[j].w += 4; }
+  const fijo = reduce(cuenta, FIJO_N, extra, true);
+  for (let i = 1; i < 248; i++) PALETA[i] = [0, 0, 0]; fijo.colores.forEach((c, k) => { PALETA[FIJO0 + k] = c as [number, number, number]; });
   for (const [id, s] of pintados) {
-    const d = new Uint8Array(s.w * s.h); for (let i = 0; i < d.length; i++) if (s.rgba[i * 4 + 3] > 127) d[i] = FIJO0 + fijo.tabla.get(256 + idx.get((s.rgba[i * 4] << 16) | (s.rgba[i * 4 + 1] << 8) | s.rgba[i * 4 + 2])!)!;
+    const d = new Uint8Array(s.w * s.h); let pal: number[][] | undefined, indice: (r: number, g: number, b: number) => number, base = FIJO0;
+    if (propia(id)) { // paleta propia: índices 1..n
+      const loc = new Map<number, number>(); pal = [];
+      for (let i = 0; i < d.length; i++) if (s.rgba[i * 4 + 3] > 127) { const k = (s.rgba[i * 4] << 16) | (s.rgba[i * 4 + 1] << 8) | s.rgba[i * 4 + 2]; if (!loc.has(k)) { loc.set(k, pal.length); pal.push([s.rgba[i * 4], s.rgba[i * 4 + 1], s.rgba[i * 4 + 2]]); } }
+      if (pal.length > 255) throw new Error(`${id}: ${pal.length} colores; pasa antes herramientas/paleta-pintados.py`);
+      indice = (r, g, b) => loc.get((r << 16) | (g << 8) | b)!; base = 1;
+    } else indice = (r, g, b) => fijo.tabla.get(256 + idx.get((r << 16) | (g << 8) | b)!)!;
+    for (let i = 0; i < d.length; i++) if (s.rgba[i * 4 + 3] > 127) d[i] = base + indice(s.rgba[i * 4], s.rgba[i * 4 + 1], s.rgba[i * 4 + 2]);
     const png = new PNG({ width: s.w, height: s.h, colorType: 0, inputColorType: 0, bitDepth: 8, inputHasAlpha: false }); png.data = Buffer.from(d); writeFileSync(join(out, id + '.png'), PNG.sync.write(png, { colorType: 0, inputColorType: 0, inputHasAlpha: false }));
-    manifiesto[id] = { archivo: id + '.png', w: s.w, h: s.h, ...s.meta, pintado: true };
-    if (s.meta.fw && s.meta.anims) manifiesto[id].niveles = niveles(id, s, fijo.colores as number[][], (r, g, b) => fijo.tabla.get(256 + idx.get((r << 16) | (g << 8) | b)!)!);
+    manifiesto[id] = { archivo: id + '.png', w: s.w, h: s.h, ...s.meta, pintado: true, ...(pal ? { pal } : {}) };
+    if (s.meta.fw && s.meta.anims) manifiesto[id].niveles = niveles(id, s, pal ?? (fijo.colores as number[][]), indice, base);
   }
   for (const p of pend) {
     if (pintados.has(p.id)) continue;
@@ -174,6 +188,6 @@ hc.pegar(ic.l, 104, y0 + 52); hc.pegar(cu.l, 104, y0 + 72); hc.pegar(fu.lienzo, 
 writeFileSync(join(raiz, 'docs', 'hoja-contactos.png'), PNG.sync.write(rgb(hc, 1)));
 escribe();
 writeFileSync(join(out, 'manifiesto.json'), JSON.stringify(manifiesto, null, 1));
-writeFileSync(join(out, 'paleta.json'), JSON.stringify({ colores: PALETA, ciclos: CICLOS, ui: UI, rampas: R }));
+writeFileSync(join(out, 'paleta.json'), JSON.stringify({ colores: PALETA, ciclos: {}, ui: UI, rampas: R, dinamico: [DIN0, DIN_N] }));
 
 console.log('arte generado:', Object.keys(manifiesto).length, 'archivos;', provisionales.length, 'provisionales');

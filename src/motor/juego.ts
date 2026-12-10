@@ -80,7 +80,7 @@ export class Juego {
     const ya = Object.keys(man).filter((id) => !this.perezosos.has(id));
     this.alPrevisto?.(ya.map((id) => 'arte/' + man[id].archivo));
     await Promise.all(ya.map((id) => this.traeImg(id)));
-    this.r = new Render(this.lienzo, pal.colores, Object.values(pal.ciclos) as [number, number][]);
+    this.r = new Render(this.lienzo, pal.colores, Object.values(pal.ciclos) as [number, number][]); if (pal.dinamico) this.r.dyn = pal.dinamico;
     this.capa = new Capa2D({ img: this.img('fuente'), celda: man.fuente.celda, glifos: man.fuente.glifos }, this.ui.negro);
     this.spCapa = this.r.sprite(this.capa.img); this.spCapa.pon(0, 0, 100000);
     this.audio = new Audio(audio as DatosAudio); this.audio.trae = trae;
@@ -124,7 +124,7 @@ export class Juego {
     this.subida = null; this.tramoEsc = null;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear();
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
-    const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; s.pon(x, y, orden); this.escena.push(s); return s; };
+    const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
     this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
@@ -133,10 +133,13 @@ export class Juego {
     for (const a of p.actores ?? []) { const ac = this.creaActor(a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
     this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
+    this.r.reparte(); // colores de los personajes y objetos de esta pantalla, con su luz
     this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null);
   }
+  /** Hojas pintadas con paleta propia: pasan al bloque dinámico (Elio pesa más: está en todas las pantallas). */
+  private conPaleta(s: Sprite, arte: string) { const m = this.man[arte]; if (m?.pintado && m.pal) s.paleta(m.pal, arte === 'elio' ? 2 : 1); }
   private creaActor(a: ActorDef, fijo = true): Actor {
-    const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.escena.push(sp);
+    const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, a.arte); this.escena.push(sp);
     for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
     const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     this.actores.set(a.id, ac); return ac;
