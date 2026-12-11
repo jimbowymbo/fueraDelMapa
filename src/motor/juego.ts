@@ -835,11 +835,16 @@ export class Juego {
     this.r.actualizaPaleta(dt); this.r.texIndices(this.capa.img).needsUpdate = true;
     if (this.sinActores) { const vis = [...this.actores.values()].map((a) => [a, a.sp.visible] as const); for (const [a] of vis) a.sp.visible = false; this.r.pinta(); for (const [a, v] of vis) a.sp.visible = v; } else this.r.pinta();
   }
+  /** Color de la hoja del menú en pergamino (tinta, oro…), o el de reserva si la hoja no está. */
+  private colorMenu(k: string, d: number) { const tu = this.man.menu_ui; if (!tu) return d; const im = this.img('menu_ui'), r = (tu.indice as Record<string, number[]>)[k]; return r ? im.d[(r[1] * K + 1) * im.w + r[0] * K + 1] : d; }
+  /** Icono fijo de la interfaz (bolsa y botones de arriba) con un contorno negro de 1 píxel real, como en las aventuras VGA: sin él,
+   *  el borde se perdía sobre fondos claros, sobre todo al escalar la imagen a pantallas que no miden 1280x800 (móvil, 1080p).
+   *  Con 2 píxeles o con la tinta marrón del menú tapaba el hueco entre el asa y la bolsa (Jimbo, 11 dic). */
+  private iconoUI(im: Imagen, i: number, x: number, y: number) { this.capa.silueta(im, i * 16, 0, 16, 16, x, y, this.ui.negro, 1); this.capa.copia(im, i * 16, 0, 16, 16, x, y); }
   /** Menú de toque: cada icono con un contorno fino de tinta (dorado el que está bajo el dedo), para leerse sobre cualquier fondo sin taparlo. */
   private dibujaCtx() {
-    const c = this.capa, u = this.ui, cx = this.ctx!, sel = this.ctxBajoRaton(), cur = this.img('cursores'), tu = this.man.menu_ui;
-    const col = (k: string, d: number) => { if (!tu) return d; const im = this.img('menu_ui'), r = (tu.indice as Record<string, number[]>)[k]; return r ? im.d[(r[1] * K + 1) * im.w + r[0] * K + 1] : d; };
-    const tinta = col('tinta', u.negro), oro = col('oro', u.amarillo), cj = this.ctxCajas();
+    const c = this.capa, u = this.ui, cx = this.ctx!, sel = this.ctxBajoRaton(), cur = this.img('cursores');
+    const tinta = this.colorMenu('tinta', u.negro), oro = this.colorMenu('oro', u.amarillo), cj = this.ctxCajas();
     if (cj.length) { const [x0, y0] = cj[0], [x1, , w1] = cj[cj.length - 1]; c.trama(x0 + 1, y0 + 1, x1 + w1 - x0 - 2, 22, 3, u.negro); } // caja translúcida (trama a medias, como en VGA)
     cj.forEach(([x, y, w, h], i) => {
       const sx = this.man.cursores.indice[cx.ops[i].ico] * 16, ix = x + (w - 16) / 2, iy = y + (h - 16) / 2;
@@ -901,14 +906,14 @@ export class Juego {
     // bolsa e inventario
     if (!this.ocupado && !this.estado.dlg) {
       arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % this.porFila()) * 18, 3 + Math.floor(i / this.porFila()) * 18); }); }
-      c.copia(this.img('cursores'), this.man.cursores.indice.bolsa * 16, 0, 16, 16, 2, 2); centro();
+      this.iconoUI(this.img('cursores'), this.man.cursores.indice.bolsa, 2, 2); centro();
       if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (pergamino)
         const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu, [px, py] = B.pista;
-        if (this.conFulgencio()) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.fulgencio.icono] * 16, 0, 16, 16, px + 1, py + 1);
-        else c.copia(this.img('botones_ui'), this.man.botones_ui.indice.pista * 16, 0, 16, 16, px + 1, py + 1);
-        c.copia(this.img('cursores'), this.man.cursores.indice.mirar * 16, 0, 16, 16, vx + 1, vy + 1);
-        c.copia(this.img('botones_ui'), this.man.botones_ui.indice.menu * 16, 0, 16, 16, mx + 1, my + 1);
-        if (this.botonMapa()) { const [ax, ay] = B.mapa; c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.cuaderno.icono] * 16, 0, 16, 16, ax + 1, ay + 1); }
+        if (this.conFulgencio()) this.iconoUI(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.fulgencio.icono], px + 1, py + 1);
+        else this.iconoUI(this.img('botones_ui'), this.man.botones_ui.indice.pista, px + 1, py + 1);
+        this.iconoUI(this.img('cursores'), this.man.cursores.indice.mirar, vx + 1, vy + 1);
+        this.iconoUI(this.img('botones_ui'), this.man.botones_ui.indice.menu, mx + 1, my + 1);
+        if (this.botonMapa()) { const [ax, ay] = B.mapa; this.iconoUI(this.img('iconos'), this.man.iconos.indice[this.datos.objetos.cuaderno.icono], ax + 1, ay + 1); }
       }
     }
     if (this.resaltar && this.verHasta && this.ahora > this.verHasta) { this.resaltar = false; this.verHasta = 0; }
