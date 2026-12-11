@@ -39,6 +39,7 @@ function cmds(l: Cmd[], donde: string) {
     else if ('si' in c) { cond(c.si, donde); cmds(c.entonces, donde); cmds(c.sino ?? [], donde); }
     else if ('dialogo' in c) { if (!datos.dialogos[c.dialogo]) err.push(`diálogo desconocido ${c.dialogo} (${donde})`); }
     else if ('primerplano' in c) arte(c.primerplano, donde);
+    else if ('estatua' in c) { for (const id of c.estatua) if (!Object.values(datos.pantallas).some((p) => p.actores?.some((a) => a.id === id && a.piedra))) err.push(`estatua: el actor ${id} no tiene sitio de piedra (${donde})`); }
     else if ('muerte' in c) { txt(c.muerte, donde); vars.escritas.add(varMuerte(c.muerte)); } // la muerte se recuerda (logica.ts)
     else if ('fin' in c && typeof c.fin === 'string') vars.escritas.add('final_' + c.fin); // el epílogo (mundo.json) pregunta por el final elegido
   }
@@ -96,7 +97,7 @@ for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) 
 // Variables «de adorno»: solo deciden si se dice una frase (por ejemplo, la primera vez que se entra en una pantalla).
 // Se calculan por punto fijo: una variable importa si alguna condición que la lee protege algo que cambia el juego.
 const importan = new Set<string>();
-const inerteC = (c: Cmd): boolean => 'decir' in c || 'sonido' in c || 'esperar' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
+const inerteC = (c: Cmd): boolean => 'decir' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
 const inerte = (l: Cmd[]): boolean => l.every(inerteC);
 { const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
   const marca = (c: string | undefined, importa: boolean) => { let n = 0; if (importa) for (const v of varsDe(c)) if (!importan.has(v)) { importan.add(v); n++; } return n; };

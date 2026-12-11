@@ -33,6 +33,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('sube' in c) ev.push({ t: 'sube', pts: c.sube });
     else if ('baja' in c) ev.push({ t: 'baja' });
     else if ('esperar' in c) ev.push({ t: 'esperar', ms: c.esperar });
+    else if ('estatua' in c) ev.push({ t: 'estatua', ids: c.estatua });
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
     else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
   }

@@ -13,7 +13,8 @@ import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
-interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
+interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean;
+  /** De piedra (petrificado): p = cuánto (0..1), giro en radianes, centro (cx, cy) y escala fijados por la animación de caída. */ piedra?: { p: number; giro: number; cx: number; cy: number; e: number; dx: number } }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
@@ -158,7 +159,62 @@ export class Juego {
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra en el fondo
     if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
-    this.actores.set(a.id, ac); return ac;
+    this.actores.set(a.id, ac);
+    if (a.piedra && this.estado && cumple(this.estado, a.piedra.si)) this.yaEstatua(ac, a); // raccord: al volver siguen en el suelo
+    return ac;
+  }
+  // ------------------------------------------------------------ estatuas (gárgolas petrificadas que caen de sus repisas)
+  /** Centro de la figura girada `giro` para que su punto más bajo toque el suelo en `suelo` (caja del dibujo, no de la celda). */
+  private centroApoyado(a: Actor, giro: number, e: number, suelo: number) {
+    const m = this.marco(a), w = a.sp.fw * e, h = a.sp.fh * e, s = Math.sin(giro), c = Math.cos(giro); let bajo = -Infinity;
+    for (const x of [(m.l - 0.5) * w, (m.r - 0.5) * w]) for (const y of [(m.t - 0.5) * h, 0.5 * h]) bajo = Math.max(bajo, x * s + y * c);
+    return suelo - bajo;
+  }
+  /** Medio ancho de la figura girada (para que Elio la rodee). */
+  private medioAncho(a: Actor, giro: number, e: number) {
+    const m = this.marco(a), w = a.sp.fw * e, h = a.sp.fh * e, s = Math.sin(giro), c = Math.cos(giro); let mx = 0;
+    for (const x of [(m.l - 0.5) * w, (m.r - 0.5) * w]) for (const y of [(m.t - 0.5) * h, 0.5 * h]) mx = Math.max(mx, Math.abs(x * c - y * s));
+    return mx;
+  }
+  private yaEstatua(ac: Actor, d: ActorDef) {
+    const q = d.piedra!, e = this.escalaEn(q.y) * (ac.escala ?? 1) * ac.zoom, giro = (q.giro * Math.PI) / 180;
+    ac.x = q.x; ac.y = q.y; ac.base = q.y; ac.hablando = false; ac.sp.piedra = 1;
+    ac.piedra = { p: 1, giro, cx: q.x, cy: this.centroApoyado(ac, giro, e, q.y), e, dx: 0 };
+  }
+  /** Fotogramas que avanzan con el reloj del juego: cada función recibe dt y devuelve true al terminar. */
+  private animaciones: ((dt: number) => boolean)[] = [];
+  private anima(f: (dt: number) => boolean) { if (this.rapido) { f(1e9); return Promise.resolve(); } return new Promise<void>((res) => this.animaciones.push((dt) => { const fin = f(dt); if (fin) res(); return fin; })); }
+  private temblor = 0;
+  /** Se vuelven de piedra desde los pies, se tambalean y caen al suelo; golpe, polvo y temblor. Quedan como estatuas. */
+  private async estatuas(ids: string[]) {
+    const lista = ids.map((id) => [this.actores.get(id), this.pantalla.actores?.find((x) => x.id === id)] as const).filter((v): v is [Actor, ActorDef] => !!v[0] && !!v[1]?.piedra);
+    if (this.rapido) { for (const [ac, d] of lista) this.yaEstatua(ac, d); return; }
+    this.audio.toca('piedra');
+    await Promise.all(lista.map(([ac, d], k) => this.caeEstatua(ac, d, k * 0.45)));
+  }
+  private caeEstatua(ac: Actor, d: ActorDef, retraso: number) {
+    const q = d.piedra!, e0 = this.escalaEn(ac.y) * (ac.escala ?? 1) * ac.zoom, e1 = this.escalaEn(q.y) * (ac.escala ?? 1) * ac.zoom;
+    const giroF = (q.giro * Math.PI) / 180, lado = Math.sign(q.giro || q.x - ac.x || 1), giroAire = lado * Math.min(Math.abs(giroF), 0.5);
+    const cx0 = ac.x, cy0 = ac.y - (ac.sp.fh * e0) / 2, G = 560;
+    const cyAire = this.centroApoyado(ac, giroAire, e1, q.y), T = Math.sqrt((2 * Math.max(4, cyAire - cy0)) / G);
+    const vuelca = Math.abs(giroF - giroAire) > 0.05, TP = 1.0, TT = 0.5, TV = 0.42;
+    ac.hablando = false; ac.piedra = { p: 0, giro: 0, cx: cx0, cy: cy0, e: e0, dx: 0 }; const pz = ac.piedra;
+    let t = -retraso, golpe = false, fin = false;
+    return this.anima((dt) => {
+      if (dt > 1e8) { this.yaEstatua(ac, d); return true; }
+      t += Math.min(dt, 0.05); if (t < 0) return false;
+      if (t < TP) { pz.p = t / TP; pz.dx = t > TP * 0.55 ? Math.sin(t * 70) * 0.35 : 0; } // la piedra sube desde los pies; tiembla al cerrarse
+      else if (t < TP + TT) { const k = (t - TP) / TT; pz.p = 1; pz.dx = 0; pz.giro = lado * (Math.sin(k * Math.PI * 2) * 0.05 + k * k * 0.12); } // se tambalea en la repisa y se inclina
+      else if (t < TP + TT + T) { const k = (t - TP - TT) / T, g0 = lado * 0.12; pz.e = e0 + (e1 - e0) * k; pz.giro = g0 + (giroAire - g0) * k; pz.cx = cx0 + (q.x - cx0) * k; pz.cy = cy0 + 0.5 * G * (t - TP - TT) ** 2; ac.base = 500; }
+      else {
+        if (!golpe) { golpe = true; pz.e = e1; pz.giro = giroAire; pz.cx = q.x; pz.cy = cyAire; ac.base = q.y; this.audio.toca('derrumbe'); this.temblor = Math.max(this.temblor, 2.2); this.fx.estallido(q.x, q.y, this.medioAncho(ac, giroAire, e1) * 1.6, 1); }
+        const k = Math.min(1, (t - TP - TT - T) / TV);
+        if (vuelca && k < 1) { pz.giro = giroAire + (giroF - giroAire) * k * k; pz.cy = this.centroApoyado(ac, pz.giro, e1, q.y); pz.cx = q.x + lado * 3 * k * k; }
+        else if (!fin) { fin = true; this.yaEstatua(ac, d); if (vuelca) { this.audio.toca('sello'); this.temblor = Math.max(this.temblor, 1.2); this.fx.estallido(q.x + lado * this.medioAncho(ac, giroF, e1) * 0.5, q.y, this.medioAncho(ac, giroF, e1), 0.6); } }
+        if (fin && t > TP + TT + T + TV + 0.6) return true; // deja asentarse el polvo antes de seguir
+      }
+      return false;
+    });
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
   /** Colores del fondo y luz de los personajes bajo una luz de estado (Pantalla.luces); null = la luz normal de la pantalla. */
@@ -281,6 +337,7 @@ export class Juego {
       else if (e.t === 'sube') await this.sube(e.pts);
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
+      else if (e.t === 'estatua') await this.estatuas(e.ids);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
@@ -374,7 +431,7 @@ export class Juego {
   private andar(x: number, y: number, instantaneo = false): Promise<boolean> {
     this.finRuta?.(false); this.finRuta = null;
     const destino = this.cam.cercano(x, y);
-    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { id: o.id, x: o.x, y: o.y, rx: 11 * e, ry: 4 * e }; });
+    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { id: o.id, x: o.x, y: o.y, rx: o.piedra ? Math.max(11 * e, this.medioAncho(o, o.piedra.giro, o.piedra.e) * 0.9) : 11 * e, ry: 4 * e }; });
     const ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
     if (this.sonda) this.sonda('ruta', { desde: [this.elio.x, this.elio.y], pedido: [x, y], destino, ruta, ...this.cam.revisa([this.elio.x, this.elio.y], ruta) });
     if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
@@ -735,7 +792,10 @@ export class Juego {
     if (el.anim === 'coger') { const an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; if (an?.una && el.t > an.n / (an.fps ?? 12)) el.anim = 'quieto'; }
     // tras un rato quieto de lado, Elio se vuelve hacia el jugador
     el.an.quieto = el.anim === 'quieto' && !el.hablando && !this.ocupado && (el.dir === 'der' || el.dir === 'izq') ? el.an.quieto + dt : 0; if (el.an.quieto > 7) { el.dir = 'abajo'; el.an.vEst -= 0.3; }
+    this.animaciones = this.animaciones.filter((f) => !f(dt));
+    this.temblor = Math.max(0, this.temblor - dt * 6); this.r.sacudida = this.temblor > 0.05 ? [Math.sin(this.ahora * 71) * this.temblor * 0.5, Math.sin(this.ahora * 53 + 1) * this.temblor] : [0, 0];
     for (const a of this.actores.values()) {
+      if (a.piedra) { const z = a.piedra, an = a.anims.quieto ?? Object.values(a.anims)[0]; a.sp.cuadro(an.col ?? 0, an.fila); a.sp.deforma(0, 1, 0); a.sp.piedra = z.p; a.sp.ponGirado(z.cx + z.dx, z.cy, a.base ?? a.y, z.e, z.giro); continue; } // estatua: quieta, de piedra
       a.t += dt; const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y)); let nombre: string, espejo = false;
       if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
       else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }

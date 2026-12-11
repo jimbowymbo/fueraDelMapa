@@ -8,7 +8,7 @@ export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
-uniform sampler2D tEscena; uniform float uAA; uniform float uPre; uniform highp sampler3D tCubo; uniform vec2 uFil; in vec2 vL; out vec4 color;
+uniform sampler2D tEscena; uniform float uAA; uniform float uPre; uniform highp sampler3D tCubo; uniform vec2 uFil; uniform float uPiedra; in vec2 vL; out vec4 color;
 // uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
 float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
   if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
@@ -16,8 +16,15 @@ float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5
   if (uLp > 0.5) i = floor(texture(tLp, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5); // luz de la pantalla sobre personajes y objetos (sin salir de la paleta)
   return i; }
 vec3 pal(float i){ return texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; }
+// Petrificado (uPiedra 0..1): la piedra sube desde los pies con un frente irregular y un filo claro; dentro, el color se vuelve
+// gris piedra según su luz. Se lleva al color más parecido de la paleta de la pantalla con el cubo: no sale de los 256 colores.
+vec3 piedra(vec3 c){ float hh = 1.0 - vL.y, lim = uPiedra * 1.25 - 0.12 + 0.035 * sin(vL.x * 47.0) + 0.02 * sin(vL.x * 113.0 + 1.3);
+  if (hh > lim) return c; float L = dot(c, vec3(0.299, 0.587, 0.114));
+  vec3 s = mix(vec3(0.20, 0.19, 0.18), vec3(0.72, 0.69, 0.64), smoothstep(0.04, 0.85, L));
+  return hh > lim - 0.035 && uPiedra < 0.999 ? min(vec3(1.0), s * 1.35 + 0.08) : s; }
+vec3 aPaleta(vec3 c){ return pal(floor(texture(tCubo, c * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5)); }
 void main(){ float i = indice(vL);
-  if (uAA < 0.5 || uPre > 0.5) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; } // en la pasada previa, sin filtrar
+  if (uAA < 0.5 || uPre > 0.5) { if (i < 0.5) discard; color = vec4(uPiedra > 0.0 && uPre < 0.5 ? aPaleta(piedra(pal(i))) : pal(i), 1.0); return; } // en la pasada previa, sin filtrar
   // Personajes filtrados sin salir de la paleta: 3x3 muestras dentro de cada píxel de pantalla (al escalar, una sola muestra
   // dejaba las líneas en escalera). La media se lleva al color más parecido de la paleta de la pantalla con el cubo tCubo
   // (Render.cubo). En el borde, además, se mezcla con el fondo que el personaje tiene detrás en ese momento.
@@ -25,7 +32,7 @@ void main(){ float i = indice(vL);
   vec2 d = fwidth(vL) * uFil.x; float n = 0.0, w = 0.0; vec3 suma = vec3(0.0), mn = vec3(1.0), mx = vec3(0.0); bool igual = true; vec2 fuera = vec2(0.0);
   for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float j = (a == 0 && b == 0) ? i : indice(vL + d * vec2(float(a), float(b))), p = float((2 - abs(a)) * (2 - abs(b)));
     if (j > 0.5) { vec3 c = pal(j); n += 1.0; w += p; suma += c * p; mn = min(mn, c); mx = max(mx, c); } else fuera += vec2(float(a), float(b)); if (j != i) igual = false; }
-  if (igual) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; }
+  if (igual) { if (i < 0.5) discard; color = vec4(uPiedra > 0.0 ? aPaleta(piedra(pal(i))) : pal(i), 1.0); return; }
   float cob = w / 16.0; if (cob < 0.3) discard;
   vec3 m = suma / w;
   // realce de nitidez (máscara de enfoque): compara con un anillo de 4 muestras a un píxel y separa la media de él
@@ -36,6 +43,7 @@ void main(){ float i = indice(vL);
   // (Render.pinta). Si el centro es del personaje, se mira un píxel y medio hacia fuera, donde ya no está él.
   if (n < 8.5) { vec2 o = i > 0.5 ? normalize(fuera + vec2(1e-4)) * 1.5 : vec2(0.0); o.y = -o.y; // la y de vL baja; la de la pantalla sube
     vec3 tras = texelFetch(tEscena, ivec2(gl_FragCoord.xy + o), 0).rgb; m = mix(tras, m, min(1.0, cob * 1.2)); } // algo más de personaje que de fondo
+  if (uPiedra > 0.0) m = piedra(m);
   float q = floor(texture(tCubo, m * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5);
   color = vec4(pal(q), 1.0); }`;
 // Sombra a los pies: oscurece lo que hay detrás (pasada previa) con una elipse suave y lo lleva al color más parecido de la paleta.
@@ -86,7 +94,7 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 },
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 },
         ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
@@ -108,8 +116,15 @@ export class Sprite {
   pon(x: number, y: number, orden: number, escala = 1, espejo = false) {
     if (this.niveles.length) this.eligeNivel(escala);
     this.malla.scale.set(Math.max(1, Math.round(this.fw * escala * K)) / K, Math.max(1, Math.round(this.fh * escala * K)) / K, 1);
-    this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0;
+    this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0; this.malla.rotation.z = 0;
   }
+  /** Como pon, pero girado `giro` radianes alrededor del centro de la celda (cx, cy); para estatuas que caen. */
+  ponGirado(cx: number, cy: number, orden: number, escala: number, giro: number) {
+    this.pon(0, 0, orden, escala); const w = this.malla.scale.x / 2, h = this.malla.scale.y / 2, c = Math.cos(giro), s = Math.sin(giro);
+    this.malla.position.set(cx - (w * c - h * s), cy - (w * s + h * c), 0); this.malla.rotation.z = giro;
+  }
+  /** 0 = color normal, 1 = toda de piedra (la piedra sube desde los pies). */
+  set piedra(v: number) { this.mat.uniforms.uPiedra.value = v; }
   /** Inclinación (anchos de fotograma en la cabeza), estirado vertical y respiración (fracción del alto que baja el pecho). */
   deforma(inc: number, est: number, resp: number) { (this.mat.uniforms.uDef.value as THREE.Vector3).set(inc, est, resp); }
   /** Zonas animadas de un fondo (máximo 8); rect en unidades lógicas. */
@@ -315,7 +330,12 @@ export class Render {
     if (this.brillo < 1 || this.tinte[0] < 1 || this.tinte[1] < 1 || this.tinte[2] < 1) for (let i = 0; i < 256; i++) for (let c = 0; c < 3; c++) this.pal[i * 4 + c] = Math.round(this.pal[i * 4 + c] * this.brillo * this.tinte[c]);
     this.texPaleta.needsUpdate = true;
   }
+  /** Temblor de la cámara (lógicos), p. ej. cuando cae algo pesado. Se redondea a la rejilla de 1280x800. */
+  sacudida: [number, number] = [0, 0];
   pinta(escena: THREE.Scene = this.escena) {
+    const [sx, sy] = this.sacudida, z = sx || sy ? 1 / (1 - 2 * Math.max(Math.abs(sx) / ANCHO, Math.abs(sy) / ALTO) - 0.004) : 1; // un pelo de zum: el temblor no deja ver bordes negros
+    if (this.cam.zoom !== z) { this.cam.zoom = z; this.cam.updateProjectionMatrix(); }
+    this.cam.position.set(Math.round(sx * K) / K, Math.round(sy * K) / K, 0);
     if (escena === this.escena && this.suaviza && this.conPaleta.size) { // pasada previa (sin filtro, sin sombras ni interfaz)
       const ocultos: THREE.Object3D[] = []; for (const o of this.sinPrevia) if (o.visible) { o.visible = false; ocultos.push(o); }
       this.uPre.value = 1; this.gl.setRenderTarget(this.rtPre); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam); this.uPre.value = 0;
