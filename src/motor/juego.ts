@@ -640,7 +640,8 @@ export class Juego {
   private topeMenu() { const pg = this.pergamino(); return Math.round((pg?.fondo ?? 172) - (this.menu().length * this.filaMenu() + 16)); }
   private xMenu() { return this.pergamino()?.cx ?? 160; }
   private yMenu(i: number) { return (this.pergamino() ? this.topeMenu() + 9 : this.modo === 'titulo' ? 92 : 62) + i * this.filaMenu(); }
-  private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
+  /** Opción del menú bajo el dedo o el ratón. Las franjas de toque ocupan la fila entera, sin huecos entre opciones. */
+  private enMenu() { const f = this.filaMenu(), y0 = (i: number) => this.yMenu(i) + 5.5 - f / 2; return this.menu().findIndex((_m, i) => this.raton.y >= y0(i) && this.raton.y < y0(i) + f && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
   private bajoRaton(): Punto | null {
     let mejor: Punto | null = null, area = Infinity;
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
@@ -662,7 +663,9 @@ export class Juego {
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
   private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * this.porFila(); return col < this.porFila() && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
-  private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
+  /** Alto de cada opción de diálogo: 11 con ratón; 16 en táctil, para acertar con el dedo (unos 33 px CSS en un Pixel 6). */
+  private filaDlg() { return this.tactil ? 16 : 11; }
+  private opcionBajoRaton() { const o = this.opciones(), f = this.filaDlg(), y0 = ALTO - o.length * f - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0 + 2) / f); return i >= 0 && i < o.length ? o[i].i : -1; }
 
   private eventos() {
     const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) this.tactil = false; const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
@@ -831,7 +834,8 @@ export class Juego {
     const c = this.capa, u = this.ui; c.limpia(); const mg = this.r.margen, arriba = () => { c.dx = mg.x * K; c.dy = mg.y * K; }, abajo = () => { c.dx = 0; c.dy = -mg.y * K; }, centro = () => { c.dx = c.dy = 0; }; if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
     // en táctil los cursores (mano, botas, lupa, flechas...) solo se ven mientras el dedo toca y un momento después
     const oculto = () => this.tactil && !this.toque && this.ahora > this.cursorHasta;
-    const cursor = (n: string) => { if (oculto()) return; const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
+    // y la mano (usar / coger) no se pinta nunca en táctil: tapaba la opción bajo el dedo en los menús y diálogos (Jimbo, 11 dic)
+    const cursor = (n: string) => { if (oculto() || (this.tactil && (n === 'usar' || n === 'coger'))) return; const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
     if (this.modo === 'carga') return;
     if (this.modo === 'intro') {
       abajo(); const it = this.intro_; if (it) { const h = it.lineas.length * 11 + 10, y = ALTO - h; c.rect(0, y, ANCHO, h, u.negro); c.rect(0, y, ANCHO, 1, u.gris); it.lineas.forEach((l, i) => c.centrado(l, 160, y + 6 + i * 11, u.blanco)); }
@@ -898,7 +902,7 @@ export class Juego {
     if (this.cartel) { if (this.cartelAbajo) abajo(); const h = this.cartel.length * 13 + 16, x = this.cartelAbajo ? 10 : 30, an = this.cartelAbajo ? 300 : 260, y = this.cartelAbajo ? 196 - h : 100 - h / 2; c.rect(x, y, an, h, u.negro); c.marco(x, y, an, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, y + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); }
     arriba(); if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 40, u.verde);
     const ops = this.opciones();
-    abajo(); if (ops.length) { const y0 = ALTO - ops.length * 11 - 3, sel = this.opcionBajoRaton(); c.rect(0, y0 - 2, ANCHO, ALTO - y0 + 2, u.negro); ops.forEach((o, k) => c.texto(this.T(o.o.texto), 6, y0 + k * 11, o.i === sel ? u.amarillo : u.cian, 1, false)); centro(); cursor('usar'); return; }
+    abajo(); if (ops.length) { const f = this.filaDlg(), y0 = ALTO - ops.length * f - 3, sel = this.opcionBajoRaton(); c.rect(0, y0 - 2, ANCHO, ALTO - y0 + 2, u.negro); ops.forEach((o, k) => c.texto(this.T(o.o.texto), 6, y0 + k * f + Math.round((f - 11) / 2), o.i === sel ? u.amarillo : u.cian, 1, false)); centro(); cursor('usar'); return; }
     centro(); if (this.ocupado) { this.ctx = null; return; } // sin cursor mientras corre una escena
     if (this.ctx) { this.dibujaCtx(); return; }
     const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
