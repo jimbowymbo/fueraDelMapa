@@ -12,9 +12,10 @@ export type Cmd =
   | { primerplano: string }
   | { muerte: string }
   | { anim: string }
-  | { sube: [number, number, number][] } // Elio sube por puntos (x, y, escala total) sin mirar el suelo pisable
+  | { sube: Paso[] } // Elio sube por puntos (x, y, escala total[, orden de dibujo]) sin mirar el suelo pisable
   | { baja: true } // deshace la última subida
   | { esperar: number }
+  | { estatua: string[] } // los actores se vuelven de piedra y caen a su sitio de estatua (ActorDef.piedra)
   | { cartel: string }
   | { fin: true | string };
 export interface Punto {
@@ -24,13 +25,16 @@ export interface Punto {
   /** Salida: hacia dónde apunta la flecha (si falta, se deduce de la posición). */ flecha?: 'izq' | 'der' | 'arriba' | 'abajo';
   mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
 }
-export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number }
+export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number;
+  /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
   capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number };
   entradas: Record<string, { x: number; y: number; dir: Dir }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number }[];
+  /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
+  luces?: { si: string; luz: number[] }[];
 }
 export interface Objeto { nombre: string; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]> }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
@@ -49,7 +53,7 @@ export type Evento =
   | { t: 'inv'; inv: string[] } | { t: 'refrescar'; vars: Record<string, boolean> }
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
-  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: [number, number, number][] } | { t: 'baja' } | { t: 'esperar'; ms: number }
+  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] }
   | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
@@ -57,3 +61,6 @@ export type Accion =
   | { t: 'combinar'; a: string; b: string }
   | { t: 'mirarObj'; obj: string }
   | { t: 'opcion'; i: number };
+
+/** Punto de una subida por escalera: x, y, escala total y, opcional, el orden de dibujo (y del pie que tapa o no tapa a Elio). */
+export type Paso = [number, number, number, number?];

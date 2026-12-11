@@ -8,7 +8,7 @@ export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
-uniform sampler2D tEscena; uniform float uAA; uniform float uPre; uniform highp sampler3D tCubo; uniform vec2 uFil; in vec2 vL; out vec4 color;
+uniform sampler2D tEscena; uniform float uAA; uniform float uPre; uniform highp sampler3D tCubo; uniform vec2 uFil; uniform float uPiedra; in vec2 vL; out vec4 color;
 // uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
 float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
   if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
@@ -16,8 +16,15 @@ float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5
   if (uLp > 0.5) i = floor(texture(tLp, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5); // luz de la pantalla sobre personajes y objetos (sin salir de la paleta)
   return i; }
 vec3 pal(float i){ return texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; }
+// Petrificado (uPiedra 0..1): la piedra sube desde los pies con un frente irregular y un filo claro; dentro, el color se vuelve
+// gris piedra según su luz. Se lleva al color más parecido de la paleta de la pantalla con el cubo: no sale de los 256 colores.
+vec3 piedra(vec3 c){ float hh = 1.0 - vL.y, lim = uPiedra * 1.25 - 0.12 + 0.035 * sin(vL.x * 47.0) + 0.02 * sin(vL.x * 113.0 + 1.3);
+  if (hh > lim) return c; float L = dot(c, vec3(0.299, 0.587, 0.114));
+  vec3 s = mix(vec3(0.20, 0.19, 0.18), vec3(0.72, 0.69, 0.64), smoothstep(0.04, 0.85, L));
+  return hh > lim - 0.035 && uPiedra < 0.999 ? min(vec3(1.0), s * 1.35 + 0.08) : s; }
+vec3 aPaleta(vec3 c){ return pal(floor(texture(tCubo, c * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5)); }
 void main(){ float i = indice(vL);
-  if (uAA < 0.5 || uPre > 0.5) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; } // en la pasada previa, sin filtrar
+  if (uAA < 0.5 || uPre > 0.5) { if (i < 0.5) discard; color = vec4(uPiedra > 0.0 && uPre < 0.5 ? aPaleta(piedra(pal(i))) : pal(i), 1.0); return; } // en la pasada previa, sin filtrar
   // Personajes filtrados sin salir de la paleta: 3x3 muestras dentro de cada píxel de pantalla (al escalar, una sola muestra
   // dejaba las líneas en escalera). La media se lleva al color más parecido de la paleta de la pantalla con el cubo tCubo
   // (Render.cubo). En el borde, además, se mezcla con el fondo que el personaje tiene detrás en ese momento.
@@ -25,7 +32,7 @@ void main(){ float i = indice(vL);
   vec2 d = fwidth(vL) * uFil.x; float n = 0.0, w = 0.0; vec3 suma = vec3(0.0), mn = vec3(1.0), mx = vec3(0.0); bool igual = true; vec2 fuera = vec2(0.0);
   for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { float j = (a == 0 && b == 0) ? i : indice(vL + d * vec2(float(a), float(b))), p = float((2 - abs(a)) * (2 - abs(b)));
     if (j > 0.5) { vec3 c = pal(j); n += 1.0; w += p; suma += c * p; mn = min(mn, c); mx = max(mx, c); } else fuera += vec2(float(a), float(b)); if (j != i) igual = false; }
-  if (igual) { if (i < 0.5) discard; color = vec4(pal(i), 1.0); return; }
+  if (igual) { if (i < 0.5) discard; color = vec4(uPiedra > 0.0 ? aPaleta(piedra(pal(i))) : pal(i), 1.0); return; }
   float cob = w / 16.0; if (cob < 0.3) discard;
   vec3 m = suma / w;
   // realce de nitidez (máscara de enfoque): compara con un anillo de 4 muestras a un píxel y separa la media de él
@@ -36,6 +43,7 @@ void main(){ float i = indice(vL);
   // (Render.pinta). Si el centro es del personaje, se mira un píxel y medio hacia fuera, donde ya no está él.
   if (n < 8.5) { vec2 o = i > 0.5 ? normalize(fuera + vec2(1e-4)) * 1.5 : vec2(0.0); o.y = -o.y; // la y de vL baja; la de la pantalla sube
     vec3 tras = texelFetch(tEscena, ivec2(gl_FragCoord.xy + o), 0).rgb; m = mix(tras, m, min(1.0, cob * 1.2)); } // algo más de personaje que de fondo
+  if (uPiedra > 0.0) m = piedra(m);
   float q = floor(texture(tCubo, m * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5);
   color = vec4(pal(q), 1.0); }`;
 // Sombra a los pies: oscurece lo que hay detrás (pasada previa) con una elipse suave y lo lleva al color más parecido de la paleta.
@@ -47,12 +55,14 @@ void main(){ if (uPre > 0.5) discard; vec2 q = (vL - 0.5) * 2.0; float r = dot(q
   float k = floor(texture(tCubo, c * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5); color = vec4(pal(k), 1.0); }`;
 // Fondo con zonas animadas: desplaza la lectura de índices (agua, cosas que cuelgan, hierba y llamas, banderas) y aclara con trama
 // los alrededores de las luces usando una tabla índice->índice más claro de la propia paleta de la pantalla. No sale de los 256 colores.
-const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
+const FRAG_F = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLut; uniform sampler2D tMov; uniform vec4 uRect; uniform vec4 uZ[8]; uniform vec4 uP[8]; uniform float uT; in vec2 vL; out vec4 color;
 float b2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); } float b4(vec2 a){ return b2(0.5 * a) * 0.25 + b2(a); }
+// tMov (mascara-efectos.ts): lo que puede moverse en las zonas; un píxel solo se desplaza si él y el que lee lo son
+bool mueve(vec2 p){ return texture(tMov, clamp(p, 0.0, 1.0)).r > 0.5; }
 bool esAgua(vec2 p){ float i = floor(texture(tIdx, uRect.xy + p * uRect.zw).r * 255.0 + 0.5); vec3 c = texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb; return c.b > c.r + 0.03 && c.b > c.g - 0.06; }
 void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0, dL = 0.0;
   for (int k = 0; k < 8; k++) { float tp = uP[k].x; if (tp < 0.5) continue; vec4 r = uZ[k]; vec2 q = (vL - r.xy) / r.zw; float a = uP[k].y, v = uP[k].z, ph = uP[k].w;
-    if (tp > 4.5 && tp < 5.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.62 + 0.22 * sin(uT * 9.0 * v + ph) + 0.16 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
+    if (tp > 4.5 && tp < 5.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.8 + 0.12 * sin(uT * 9.0 * v + ph) + 0.08 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
     if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) continue;
     float bx = smoothstep(0.0, 0.15, q.x) * smoothstep(0.0, 0.15, 1.0 - q.x), by = smoothstep(0.0, 0.15, q.y) * smoothstep(0.0, 0.15, 1.0 - q.y);
     if (tp < 1.5) dA += a * bx * by * (sin(vL.y * 330.0 + uT * 2.2 * v + ph) + 0.6 * sin(vL.y * 137.0 - uT * 1.4 * v));
@@ -61,11 +71,12 @@ void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0, dL = 0.0;
     else if (tp < 3.5) uv.x += a * (1.0 - q.y) * smoothstep(0.0, 0.3, q.y) * bx * (sin(uT * 1.3 * v + ph + vL.x * 18.0) + 0.5 * sin(uT * 2.9 * v + vL.x * 41.0));
     else uv.y += a * q.x * by * sin(q.x * 7.0 - uT * 5.0 * v + ph);
   }
+  if (uv != vL && !(mueve(vL) && mueve(uv))) uv = vL; // cosas que cuelgan, hierba, llamas y banderas
   // el agua solo ondula lo que es agua (azulado) y solo con agua: la valla o la hierba de delante no se deforman
-  uv.x += dL; // la lava ondula entera (no es azulada, así que no pasa por esAgua)
-  if (dA != 0.0 && esAgua(clamp(uv, 0.0, 1.0)) && esAgua(clamp(uv + vec2(dA, 0.0), 0.0, 1.0))) uv.x += dA;
+  if (dL != 0.0 && mueve(uv) && mueve(uv + vec2(dL, 0.0))) uv.x += dL; // la lava no es azulada, así que no pasa por esAgua
+  if (dA != 0.0 && mueve(uv) && mueve(uv + vec2(dA, 0.0)) && esAgua(clamp(uv, 0.0, 1.0)) && esAgua(clamp(uv + vec2(dA, 0.0), 0.0, 1.0))) uv.x += dA;
   float i = floor(texture(tIdx, uRect.xy + clamp(uv, 0.0, 1.0) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard;
-  if (luz > b4(floor(gl_FragCoord.xy / 2.0)) * 0.94 + 0.03) i = floor(texture(tLut, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
+  if (luz > b4(floor(gl_FragCoord.xy)) * 0.94 + 0.03) i = floor(texture(tLut, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
   color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 export interface Zona { tipo: number; rect: [number, number, number, number]; amp: number; vel: number; fase: number }
 const VERT_P = `in vec3 position; in vec2 uv; out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
@@ -83,8 +94,8 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 },
-        ...(fondo ? { tLut: { value: r.texLut }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 },
+        ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
   }
@@ -105,12 +116,21 @@ export class Sprite {
   pon(x: number, y: number, orden: number, escala = 1, espejo = false) {
     if (this.niveles.length) this.eligeNivel(escala);
     this.malla.scale.set(Math.max(1, Math.round(this.fw * escala * K)) / K, Math.max(1, Math.round(this.fh * escala * K)) / K, 1);
-    this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0;
+    this.malla.position.set(Math.round(x * K) / K, Math.round(y * K) / K, 0); this.malla.renderOrder = orden; this.mat.uniforms.uFlip.value = espejo ? 1 : 0; this.malla.rotation.z = 0;
   }
+  /** Como pon, pero girado `giro` radianes alrededor del centro de la celda (cx, cy); para estatuas que caen. */
+  ponGirado(cx: number, cy: number, orden: number, escala: number, giro: number) {
+    this.pon(0, 0, orden, escala); const w = this.malla.scale.x / 2, h = this.malla.scale.y / 2, c = Math.cos(giro), s = Math.sin(giro);
+    this.malla.position.set(cx - (w * c - h * s), cy - (w * s + h * c), 0); this.malla.rotation.z = giro;
+  }
+  /** 0 = color normal, 1 = toda de piedra (la piedra sube desde los pies). */
+  set piedra(v: number) { this.mat.uniforms.uPiedra.value = v; }
   /** Inclinación (anchos de fotograma en la cabeza), estirado vertical y respiración (fracción del alto que baja el pecho). */
   deforma(inc: number, est: number, resp: number) { (this.mat.uniforms.uDef.value as THREE.Vector3).set(inc, est, resp); }
   /** Zonas animadas de un fondo (máximo 8); rect en unidades lógicas. */
   zonas(z: Zona[]) { const Z = this.mat.uniforms.uZ.value as THREE.Vector4[], P = this.mat.uniforms.uP.value as THREE.Vector4[]; for (let k = 0; k < 8; k++) { const q = z[k]; if (q) { Z[k].set(q.rect[0] / ANCHO, q.rect[1] / ALTO, q.rect[2] / ANCHO, q.rect[3] / ALTO); P[k].set(q.tipo, q.tipo === 5 ? q.amp : q.amp / (q.tipo === 4 ? ALTO : ANCHO), q.vel, q.fase); } else P[k].set(0, 0, 0, 0); } }
+  /** Máscara de lo que puede moverse (PW x PH, 255 = sí); null = todo el rectángulo de cada zona. */
+  mascara(d: Uint8Array | null) { const u = this.mat.uniforms.tMov; if (!u) return; if (u.value !== this.r.texMovTodo) (u.value as THREE.DataTexture).dispose(); u.value = d ? this.r.texR8(d, PW, PH) : this.r.texMovTodo; }
   tiempo(t: number) { if (this.mat.uniforms.uT) this.mat.uniforms.uT.value = t; }
   /** Personajes y objetos de escena: reciben la luz de la pantalla (tabla de Render.luzPersonajes). */
   set iluminado(v: boolean) { if (!this.pl) this.mat.uniforms.uLp.value = v ? 1 : 0; }
@@ -200,6 +220,9 @@ export class Render {
     t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.flipY = false; t.unpackAlignment = 1; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
     return t;
   }
+  /** Textura de un canal (para máscaras); y la de «todo se mueve». */
+  texR8(d: Uint8Array, w: number, h: number) { return this.textura(d, w, h, THREE.RedFormat); }
+  texMovTodo = this.textura(new Uint8Array([255]), 1, 1, THREE.RedFormat);
   texIndices(img: Imagen) { let t = this.texturas.get(img); if (!t) { t = this.textura(img.d, img.w, img.h, THREE.RedFormat); this.texturas.set(img, t); } return t; }
   /** Fondo con zonas animadas. */
   /** Fondo de la pantalla actual: los personajes mezclan su contorno con él (Sprite con paleta propia). */
@@ -307,7 +330,12 @@ export class Render {
     if (this.brillo < 1 || this.tinte[0] < 1 || this.tinte[1] < 1 || this.tinte[2] < 1) for (let i = 0; i < 256; i++) for (let c = 0; c < 3; c++) this.pal[i * 4 + c] = Math.round(this.pal[i * 4 + c] * this.brillo * this.tinte[c]);
     this.texPaleta.needsUpdate = true;
   }
+  /** Temblor de la cámara (lógicos), p. ej. cuando cae algo pesado. Se redondea a la rejilla de 1280x800. */
+  sacudida: [number, number] = [0, 0];
   pinta(escena: THREE.Scene = this.escena) {
+    const [sx, sy] = this.sacudida, z = sx || sy ? 1 / (1 - 2 * Math.max(Math.abs(sx) / ANCHO, Math.abs(sy) / ALTO) - 0.004) : 1; // un pelo de zum: el temblor no deja ver bordes negros
+    if (this.cam.zoom !== z) { this.cam.zoom = z; this.cam.updateProjectionMatrix(); }
+    this.cam.position.set(Math.round(sx * K) / K, Math.round(sy * K) / K, 0);
     if (escena === this.escena && this.suaviza && this.conPaleta.size) { // pasada previa (sin filtro, sin sombras ni interfaz)
       const ocultos: THREE.Object3D[] = []; for (const o of this.sinPrevia) if (o.visible) { o.visible = false; ocultos.push(o); }
       this.uPre.value = 1; this.gl.setRenderTarget(this.rtPre); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam); this.uPre.value = 0;
