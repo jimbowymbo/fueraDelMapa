@@ -193,7 +193,8 @@
    "arte": "pnj_perro",
    "x": 230,
    "y": 165,
-   "color": 252
+   "color": 252,
+   "escala": 1.62
   }
  ],
  "luz": [

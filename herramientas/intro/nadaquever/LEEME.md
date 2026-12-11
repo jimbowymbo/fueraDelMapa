@@ -1,4 +1,4 @@
-# Panel 5 de la intro: Nadaquever igual que en el juego
+# Panel 6 de la intro (antes 5; el 11 dic se añadió la viñeta 2): Nadaquever igual que en el juego
 
 1. `nb3.py salida.png prompt1.txt fondo_plaza.png fondo_molino.png fondo_mojon.png` (fondos del juego en RGB): vista general con los edificios de la plaza, el molino y el mojón.
 2. `nb3.py salida2.png prompt2.txt salida.png`: solo luz de amanecer.

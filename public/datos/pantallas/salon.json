@@ -39,15 +39,16 @@
   {
    "id": "vera",
    "arte": "pnj_vera_salon",
-   "x": 82,
-   "y": 146,
-   "color": 253
+   "x": 108,
+   "y": 168,
+   "color": 253,
+   "escala": 0.5036
   },
   {
    "id": "posadero",
    "arte": "pnj_posadero_salon",
-   "x": 268,
-   "y": 166,
+   "x": 282,
+   "y": 142,
    "color": 254
   }
  ],
@@ -56,14 +57,14 @@
    "id": "vera",
    "nombre": "salon.vera.nombre",
    "rect": [
-    68,
-    55,
-    27,
-    91
+    96,
+    95,
+    48,
+    73
    ],
    "ir": [
-    50,
-    146
+    74,
+    170
    ],
    "cursor": "hablar",
    "mirar": [
@@ -105,14 +106,14 @@
    "id": "posadero",
    "nombre": "salon.posadero.nombre",
    "rect": [
-    247,
-    71,
-    41,
-    95
+    258,
+    50,
+    50,
+    68
    ],
    "ir": [
     234,
-    166
+    160
    ],
    "cursor": "hablar",
    "mirar": [
@@ -187,8 +188,8 @@
     108
    ],
    "ir": [
-    114,
-    166
+    162,
+    172
    ],
    "cursor": "mirar",
    "mirar": [
@@ -291,7 +292,7 @@
   0.675
  ],
  "capas": [
-  "capa_salon_o0",
-  "capa_salon_x_mesa"
+  "capa_salon_x_mesa",
+  "capa_salon_x_barra"
  ]
 }

@@ -136,10 +136,10 @@
    "id": "ascensor",
    "nombre": "mercado_muertos.ascensor.nombre",
    "rect": [
-    238,
-    70,
-    45,
-    85
+    222,
+    48,
+    60,
+    110
    ],
    "ir": [
     262,

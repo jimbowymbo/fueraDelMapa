@@ -41,10 +41,10 @@
  "decorado": [
   {
    "arte": "e_estatua",
-   "x": 138,
-   "y": 55,
+   "x": 64,
+   "y": 58,
    "si": "!fulgencio_reducido",
-   "base": 140
+   "base": 143
   }
  ],
  "puntos": [
@@ -52,13 +52,13 @@
    "id": "estatua",
    "nombre": "claro.estatua.nombre",
    "rect": [
-    138,
-    55,
-    50,
-    62
+    70,
+    60,
+    54,
+    80
    ],
    "ir": [
-    166,
+    112,
     150
    ],
    "cursor": "mirar",
@@ -142,13 +142,13 @@
    "id": "pedestal",
    "nombre": "claro.pedestal.nombre",
    "rect": [
-    152,
-    118,
-    46,
-    22
+    135,
+    113,
+    56,
+    32
    ],
    "ir": [
-    170,
+    165,
     150
    ],
    "cursor": "mirar",
@@ -158,19 +158,19 @@
     }
    ],
    "dir": "arriba",
-   "si": "fulgencio_reducido"
+   "si": "sello_cogido"
   },
   {
    "id": "sello",
    "nombre": "claro.sello.nombre",
    "rect": [
-    108,
-    128,
-    20,
-    20
+    150,
+    96,
+    22,
+    22
    ],
    "ir": [
-    138,
+    160,
     150
    ],
    "cursor": "coger",
@@ -196,26 +196,26 @@
      "decir": "claro.17"
     }
    ],
-   "dir": "der",
+   "dir": "arriba",
    "si": "!sello_cogido",
    "sprite": {
     "arte": "e_sello",
-    "x": 109,
-    "y": 129,
-    "base": 160
+    "x": 153,
+    "y": 98,
+    "base": 140
    }
   },
   {
    "id": "compania",
    "nombre": "claro.compania.nombre",
    "rect": [
-    178,
-    52,
+    196,
     62,
-    95
+    36,
+    76
    ],
    "ir": [
-    202,
+    214,
     150
    ],
    "cursor": "mirar",
@@ -227,27 +227,6 @@
    "usar": [
     {
      "decir": "claro.19"
-    }
-   ],
-   "dir": "arriba"
-  },
-  {
-   "id": "compania2",
-   "nombre": "claro.compania2.nombre",
-   "rect": [
-    237,
-    82,
-    30,
-    65
-   ],
-   "ir": [
-    250,
-    154
-   ],
-   "cursor": "mirar",
-   "mirar": [
-    {
-     "decir": "claro.20"
     }
    ],
    "dir": "arriba"
@@ -321,9 +300,6 @@
   0.791
  ],
  "capas": [
-  "capa_claro_o0",
-  "capa_claro_o1",
-  "capa_claro_o2",
-  "capa_claro_o3"
+  "capa_claro_o2"
  ]
 }
