@@ -7,7 +7,7 @@ import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
 import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
-import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
+import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
@@ -135,7 +135,7 @@ export class Juego {
     this.r.paletaFondo(this.man.fondo_inicio.pal); const s = this.r.sprite(this.img('fondo_inicio')); s.pon(0, 0, -1); this.escena.push(s);
   }
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
-    this.subida = null; this.tramoEsc = null;
+    this.subida = null; this.tramoEsc = null; this.ordenEsc = null;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
@@ -304,8 +304,10 @@ export class Juego {
     if (ac) ac.hablando = false; this.bocadillo = null;
   }
   /** Subidas por escaleras dibujadas: Elio recorre los puntos (x, y, escala total) fuera del suelo pisable y se hace pequeño arriba. */
-  private subida: [number, number, number][] | null = null; private tramoEsc: { a: [number, number, number]; b: [number, number, number] } | null = null;
-  private async recorre(pts: [number, number, number][]) {
+  private subida: Paso[] | null = null; private tramoEsc: { a: Paso; b: Paso } | null = null;
+  /** Orden de dibujo de Elio mientras está en una escalera (subiendo, arriba o bajando): el 4.º número de un punto, o la y del pie. */
+  private ordenEsc: number | null = null;
+  private async recorre(pts: Paso[]) {
     const el = this.elio;
     for (let i = 1; i < pts.length; i++) {
       this.tramoEsc = { a: pts[i - 1], b: pts[i] }; this.ruta = [[pts[i][0], pts[i][1]]];
@@ -313,15 +315,15 @@ export class Juego {
     }
     this.tramoEsc = null; el.anim = 'quieto';
   }
-  private async sube(pts: [number, number, number][]) {
-    const el = this.elio, ini: [number, number, number] = [el.x, el.y, this.escalaEn(el.y) * (el.escala ?? 1)];
-    this.subida = [ini, ...pts]; if (this.rapido) return;
+  private async sube(pts: Paso[]) {
+    const el = this.elio, ini: Paso = [el.x, el.y, this.escalaEn(el.y) * (el.escala ?? 1)];
+    this.subida = [ini, ...pts]; this.ordenEsc = pts.find((p) => p[3] !== undefined)?.[3] ?? el.y; if (this.rapido) return;
     await this.recorre(this.subida);
   }
   private async baja() {
     const s = this.subida; this.subida = null; if (!s) return;
     if (!this.rapido) await this.recorre([...s].reverse());
-    const el = this.elio; el.x = s[0][0]; el.y = s[0][1]; el.escala = undefined; el.dir = 'abajo';
+    this.ordenEsc = null; const el = this.elio; el.x = s[0][0]; el.y = s[0][1]; el.escala = undefined; el.dir = 'abajo';
   }
   private async representa(ev: Evento[]) {
     for (const e of ev) {
@@ -801,10 +803,10 @@ export class Juego {
       if (a === el && an.ciclo) a.an.fase += recorrido / (an.ciclo * e);
       const cuadro = fotograma(a.an, an, nombre, a.t, dt, a.hablando);
       a.sp.cuadro((an.col ?? 0) + cuadro, an.fila);
-      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a === el && this.subida ? this.subida[0][1] : a.base ?? a.y, e, espejo); }
+      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y, e, espejo); }
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
-      if (a.sombra) { const m = this.marco(a), an = a.sp.fw * e * (m.r - m.l) * 0.85; a.sombra.pon(a.x, a.y, an, Math.max(1.5, an * 0.26), (a === el && this.subida ? this.subida[0][1] : a.base ?? a.y) - 0.01); a.sombra.visible = a.sp.malla.visible; }
+      if (a.sombra) { const m = this.marco(a), an = a.sp.fw * e * (m.r - m.l) * 0.85; a.sombra.pon(a.x, a.y, an, Math.max(1.5, an * 0.26), (a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y) - 0.01); a.sombra.visible = a.sp.malla.visible; }
     }
     if (this.cred && !this.cred.listo) { const c = this.cred; c.s = Math.min(c.max, c.s + dt * (this.apretado ? 90 : 15)); if (c.s >= c.max) c.listo = this.ahora; }
     if (this.cred?.listo && this.ahora - this.cred.listo > 15) this.cierraCreditos();
