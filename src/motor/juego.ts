@@ -7,13 +7,14 @@ import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
 import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
-import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Punto } from '../logica/tipos';
+import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
-interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean }
+interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean;
+  /** De piedra (petrificado): p = cuánto (0..1), giro en radianes, centro (cx, cy) y escala fijados por la animación de caída. */ piedra?: { p: number; giro: number; cx: number; cy: number; e: number; dx: number } }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
 
@@ -25,6 +26,9 @@ function flechaSalida(p: Punto): string {
   const [x, y, w, h] = p.rect;
   if (x <= 4 && w <= 90) return 'salir_izq'; if (x + w >= 316 && w <= 90) return 'salir'; if (y + h >= 196 && h <= 50) return 'salir_abajo'; return 'salir_arriba';
 }
+/** ¿Mirar cambia el estado (pone variables, da objetos…) además de hablar? Una salida así abre en táctil el menú mirar / salir:
+ *  si el toque la cruzara sin más, no habría forma de mirarla (umbral: «bajar» pone borde_visto, que pide el peón). */
+const mirarCambia = (cs: Punto['mirar']): boolean => cs.some((c) => 'entonces' in c ? mirarCambia(c.entonces) || mirarCambia(c.sino ?? []) : !('decir' in c));
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
@@ -33,8 +37,8 @@ export class Juego {
   modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' | 'creditos' = 'carga'; ocupado = false; rapido = false;
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
   sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
-  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string }[] = [];
-  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null;
+  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string; aparece?: boolean }[] = []; private apariciones: { sp: Sprite; t: number }[] = [];
+  private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null; private luzClave = -1;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
   private acto: { num: string; nombre: string; ilustrada?: boolean } | null = null;
   private esperas: Espera[] = []; private bocadillo: { lineas: string[]; x: number; y: number; color: number } | null = null;
@@ -131,14 +135,14 @@ export class Juego {
     this.r.paletaFondo(this.man.fondo_inicio.pal); const s = this.r.sprite(this.img('fondo_inicio')); s.pon(0, 0, -1); this.escena.push(s);
   }
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
-    this.subida = null; this.tramoEsc = null;
+    this.subida = null; this.tramoEsc = null; this.ordenEsc = null;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
-    this.r.paletaFondo(this.man[p.fondo]?.pal); this.r.luzPersonajes(p.luz); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.man[p.fondo]?.pal, l); this.fxClave = null;
+    this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, l); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
-    for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si });
+    for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si, aparece: d.aparece });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) { const ac = this.creaActor(a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
@@ -155,10 +159,73 @@ export class Juego {
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra en el fondo
     if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
-    this.actores.set(a.id, ac); return ac;
+    this.actores.set(a.id, ac);
+    if (a.piedra && this.estado && cumple(this.estado, a.piedra.si)) this.yaEstatua(ac, a); // raccord: al volver siguen en el suelo
+    return ac;
+  }
+  // ------------------------------------------------------------ estatuas (gárgolas petrificadas que caen de sus repisas)
+  /** Centro de la figura girada `giro` para que su punto más bajo toque el suelo en `suelo` (caja del dibujo, no de la celda). */
+  private centroApoyado(a: Actor, giro: number, e: number, suelo: number) {
+    const m = this.marco(a), w = a.sp.fw * e, h = a.sp.fh * e, s = Math.sin(giro), c = Math.cos(giro); let bajo = -Infinity;
+    for (const x of [(m.l - 0.5) * w, (m.r - 0.5) * w]) for (const y of [(m.t - 0.5) * h, 0.5 * h]) bajo = Math.max(bajo, x * s + y * c);
+    return suelo - bajo;
+  }
+  /** Medio ancho de la figura girada (para que Elio la rodee). */
+  private medioAncho(a: Actor, giro: number, e: number) {
+    const m = this.marco(a), w = a.sp.fw * e, h = a.sp.fh * e, s = Math.sin(giro), c = Math.cos(giro); let mx = 0;
+    for (const x of [(m.l - 0.5) * w, (m.r - 0.5) * w]) for (const y of [(m.t - 0.5) * h, 0.5 * h]) mx = Math.max(mx, Math.abs(x * c - y * s));
+    return mx;
+  }
+  private yaEstatua(ac: Actor, d: ActorDef) {
+    const q = d.piedra!, e = this.escalaEn(q.y) * (ac.escala ?? 1) * ac.zoom, giro = (q.giro * Math.PI) / 180;
+    ac.x = q.x; ac.y = q.y; ac.base = q.y; ac.hablando = false; ac.sp.piedra = 1;
+    ac.piedra = { p: 1, giro, cx: q.x, cy: this.centroApoyado(ac, giro, e, q.y), e, dx: 0 };
+  }
+  /** Fotogramas que avanzan con el reloj del juego: cada función recibe dt y devuelve true al terminar. */
+  private animaciones: ((dt: number) => boolean)[] = [];
+  private anima(f: (dt: number) => boolean) { if (this.rapido) { f(1e9); return Promise.resolve(); } return new Promise<void>((res) => this.animaciones.push((dt) => { const fin = f(dt); if (fin) res(); return fin; })); }
+  private temblor = 0;
+  /** Se vuelven de piedra desde los pies, se tambalean y caen al suelo; golpe, polvo y temblor. Quedan como estatuas. */
+  private async estatuas(ids: string[]) {
+    const lista = ids.map((id) => [this.actores.get(id), this.pantalla.actores?.find((x) => x.id === id)] as const).filter((v): v is [Actor, ActorDef] => !!v[0] && !!v[1]?.piedra);
+    if (this.rapido) { for (const [ac, d] of lista) this.yaEstatua(ac, d); return; }
+    this.audio.toca('piedra');
+    await Promise.all(lista.map(([ac, d], k) => this.caeEstatua(ac, d, k * 0.45)));
+  }
+  private caeEstatua(ac: Actor, d: ActorDef, retraso: number) {
+    const q = d.piedra!, e0 = this.escalaEn(ac.y) * (ac.escala ?? 1) * ac.zoom, e1 = this.escalaEn(q.y) * (ac.escala ?? 1) * ac.zoom;
+    const giroF = (q.giro * Math.PI) / 180, lado = Math.sign(q.giro || q.x - ac.x || 1), giroAire = lado * Math.min(Math.abs(giroF), 0.5);
+    const cx0 = ac.x, cy0 = ac.y - (ac.sp.fh * e0) / 2, G = 560;
+    const cyAire = this.centroApoyado(ac, giroAire, e1, q.y), T = Math.sqrt((2 * Math.max(4, cyAire - cy0)) / G);
+    const vuelca = Math.abs(giroF - giroAire) > 0.05, TP = 1.0, TT = 0.5, TV = 0.42;
+    ac.hablando = false; ac.piedra = { p: 0, giro: 0, cx: cx0, cy: cy0, e: e0, dx: 0 }; const pz = ac.piedra;
+    let t = -retraso, golpe = false, fin = false;
+    return this.anima((dt) => {
+      if (dt > 1e8) { this.yaEstatua(ac, d); return true; }
+      t += Math.min(dt, 0.05); if (t < 0) return false;
+      if (t < TP) { pz.p = t / TP; pz.dx = t > TP * 0.55 ? Math.sin(t * 70) * 0.35 : 0; } // la piedra sube desde los pies; tiembla al cerrarse
+      else if (t < TP + TT) { const k = (t - TP) / TT; pz.p = 1; pz.dx = 0; pz.giro = lado * (Math.sin(k * Math.PI * 2) * 0.05 + k * k * 0.12); } // se tambalea en la repisa y se inclina
+      else if (t < TP + TT + T) { const k = (t - TP - TT) / T, g0 = lado * 0.12; pz.e = e0 + (e1 - e0) * k; pz.giro = g0 + (giroAire - g0) * k; pz.cx = cx0 + (q.x - cx0) * k; pz.cy = cy0 + 0.5 * G * (t - TP - TT) ** 2; ac.base = 500; }
+      else {
+        if (!golpe) { golpe = true; pz.e = e1; pz.giro = giroAire; pz.cx = q.x; pz.cy = cyAire; ac.base = q.y; this.audio.toca('derrumbe'); this.temblor = Math.max(this.temblor, 2.2); this.fx.estallido(q.x, q.y, this.medioAncho(ac, giroAire, e1) * 1.6, 1); }
+        const k = Math.min(1, (t - TP - TT - T) / TV);
+        if (vuelca && k < 1) { pz.giro = giroAire + (giroF - giroAire) * k * k; pz.cy = this.centroApoyado(ac, pz.giro, e1, q.y); pz.cx = q.x + lado * 3 * k * k; }
+        else if (!fin) { fin = true; this.yaEstatua(ac, d); if (vuelca) { this.audio.toca('sello'); this.temblor = Math.max(this.temblor, 1.2); this.fx.estallido(q.x + lado * this.medioAncho(ac, giroF, e1) * 0.5, q.y, this.medioAncho(ac, giroF, e1), 0.6); } }
+        if (fin && t > TP + TT + T + TV + 0.6) return true; // deja asentarse el polvo antes de seguir
+      }
+      return false;
+    });
   }
   private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) c.sp.visible = cumple(s, c.si); const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
+  /** Colores del fondo y luz de los personajes bajo una luz de estado (Pantalla.luces); null = la luz normal de la pantalla. */
+  private palLuz: number[][] | undefined;
+  private aplicaLuz(p: Pantalla, m: number[] | null) {
+    const pal = this.man[p.fondo]?.pal as number[][] | undefined, l = p.luz ?? [1, 1, 1];
+    this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
+    this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
+  }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
+    const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
   private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
   private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
 
@@ -237,8 +304,10 @@ export class Juego {
     if (ac) ac.hablando = false; this.bocadillo = null;
   }
   /** Subidas por escaleras dibujadas: Elio recorre los puntos (x, y, escala total) fuera del suelo pisable y se hace pequeño arriba. */
-  private subida: [number, number, number][] | null = null; private tramoEsc: { a: [number, number, number]; b: [number, number, number] } | null = null;
-  private async recorre(pts: [number, number, number][]) {
+  private subida: Paso[] | null = null; private tramoEsc: { a: Paso; b: Paso } | null = null;
+  /** Orden de dibujo de Elio mientras está en una escalera (subiendo, arriba o bajando): el 4.º número de un punto, o la y del pie. */
+  private ordenEsc: number | null = null;
+  private async recorre(pts: Paso[]) {
     const el = this.elio;
     for (let i = 1; i < pts.length; i++) {
       this.tramoEsc = { a: pts[i - 1], b: pts[i] }; this.ruta = [[pts[i][0], pts[i][1]]];
@@ -246,15 +315,15 @@ export class Juego {
     }
     this.tramoEsc = null; el.anim = 'quieto';
   }
-  private async sube(pts: [number, number, number][]) {
-    const el = this.elio, ini: [number, number, number] = [el.x, el.y, this.escalaEn(el.y) * (el.escala ?? 1)];
-    this.subida = [ini, ...pts]; if (this.rapido) return;
+  private async sube(pts: Paso[]) {
+    const el = this.elio, ini: Paso = [el.x, el.y, this.escalaEn(el.y) * (el.escala ?? 1)];
+    this.subida = [ini, ...pts]; this.ordenEsc = pts.find((p) => p[3] !== undefined)?.[3] ?? el.y; if (this.rapido) return;
     await this.recorre(this.subida);
   }
   private async baja() {
     const s = this.subida; this.subida = null; if (!s) return;
     if (!this.rapido) await this.recorre([...s].reverse());
-    const el = this.elio; el.x = s[0][0]; el.y = s[0][1]; el.escala = undefined; el.dir = 'abajo';
+    this.ordenEsc = null; const el = this.elio; el.x = s[0][0]; el.y = s[0][1]; el.escala = undefined; el.dir = 'abajo';
   }
   private async representa(ev: Evento[]) {
     for (const e of ev) {
@@ -268,6 +337,7 @@ export class Juego {
       else if (e.t === 'sube') await this.sube(e.pts);
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
+      else if (e.t === 'estatua') await this.estatuas(e.ids);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
@@ -361,7 +431,7 @@ export class Juego {
   private andar(x: number, y: number, instantaneo = false): Promise<boolean> {
     this.finRuta?.(false); this.finRuta = null;
     const destino = this.cam.cercano(x, y);
-    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { id: o.id, x: o.x, y: o.y, rx: 11 * e, ry: 4 * e }; });
+    this.cam.obstaculos = [...this.actores.values()].filter((o) => o !== this.elio && o.sp.malla.visible && this.cam.pisable(o.x, o.y)).map((o) => { const e = this.escalaEn(o.y) * (o.pintado ? o.escala ?? 1 : 1); return { id: o.id, x: o.x, y: o.y, rx: o.piedra ? Math.max(11 * e, this.medioAncho(o, o.piedra.giro, o.piedra.e) * 0.9) : 11 * e, ry: 4 * e }; });
     const ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
     if (this.sonda) this.sonda('ruta', { desde: [this.elio.x, this.elio.y], pedido: [x, y], destino, ruta, ...this.cam.revisa([this.elio.x, this.elio.y], ruta) });
     if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
@@ -640,9 +710,13 @@ export class Juego {
       if (o) { this.abreCtx(this.T(this.datos.objetos[o].nombre), [{ ico: 'mirar', f: () => void this.ejecuta({ t: 'mirarObj', obj: o }) }, { ico: 'usar', f: () => { this.llevando = o; } }], this.altoBolsa() + this.r.margen.y + 14); return; }
       const p = !this.enBolsa() && !['menu', 'pista', 'ver', 'mapa'].some((b) => this.enBoton(b)) ? this.bajoRaton() : null;
       if (p && p.usar && p.cursor !== 'salir') { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: p.cursor === 'mirar' ? 'usar' : p.cursor, f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; }
+      if (p && this.abreMenuAlTocar(p)) { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: flechaSalida(p), f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; } // salida cuyo mirar cambia algo
     }
     this.izquierdo(); this.suelta();
   }
+  /** En táctil, ¿tocar este punto abre el menú mirar / acción? Sí si tiene acción, salvo las salidas, que se cruzan al tocar
+   *  (se miran manteniendo pulsado), a menos que mirarlas cambie algo. */
+  abreMenuAlTocar(p: Punto) { return !!p.usar && (p.cursor !== 'salir' || mirarCambia(p.mirar)); }
   private abreCtx(nombre: string, ops: { ico: string; f: () => void }[], bajo?: number) { this.ctx = { x: this.raton.x, y: this.raton.y, bajo, nombre, ops }; }
   /** Menú de toque: solo los iconos de las acciones sobre una caja translúcida de bordes redondeados, sin rótulos, encima del dedo (o debajo si no caben).
    *  Cada icono tiene una zona de toque de BW_CTX×24 lógicos (unos 45×50 px CSS en un Pixel 6), mayor que lo dibujado. */
@@ -701,6 +775,7 @@ export class Juego {
     // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
 
     this.ahora += dt; this.dtFx = dt;
+    if (this.apariciones.length) { for (const a of this.apariciones) { a.t += dt; a.sp.aparece = Math.min(1, a.t / 2.4); } this.apariciones = this.apariciones.filter((a) => a.t < 2.4); }
     this.audio.sigue({ dialogo: this.modo === 'juego' && !!this.estado?.dlg, tapado: this.modo === 'menu' || (this.modo === 'juego' && this.bolsa) }); // música adaptativa
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
     // movimiento del protagonista: arranca y frena con suavidad, y el ciclo de andar avanza con la distancia recorrida (los pies no patinan)
@@ -718,7 +793,10 @@ export class Juego {
     if (el.anim === 'coger') { const an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; if (an?.una && el.t > an.n / (an.fps ?? 12)) el.anim = 'quieto'; }
     // tras un rato quieto de lado, Elio se vuelve hacia el jugador
     el.an.quieto = el.anim === 'quieto' && !el.hablando && !this.ocupado && (el.dir === 'der' || el.dir === 'izq') ? el.an.quieto + dt : 0; if (el.an.quieto > 7) { el.dir = 'abajo'; el.an.vEst -= 0.3; }
+    this.animaciones = this.animaciones.filter((f) => !f(dt));
+    this.temblor = Math.max(0, this.temblor - dt * 6); this.r.sacudida = this.temblor > 0.05 ? [Math.sin(this.ahora * 71) * this.temblor * 0.5, Math.sin(this.ahora * 53 + 1) * this.temblor] : [0, 0];
     for (const a of this.actores.values()) {
+      if (a.piedra) { const z = a.piedra, an = a.anims.quieto ?? Object.values(a.anims)[0]; a.sp.cuadro(an.col ?? 0, an.fila); a.sp.deforma(0, 1, 0); a.sp.piedra = z.p; a.sp.ponGirado(z.cx + z.dx, z.cy, a.base ?? a.y, z.e, z.giro); continue; } // estatua: quieta, de piedra
       a.t += dt; const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y)); let nombre: string, espejo = false;
       if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
       else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }
@@ -726,10 +804,10 @@ export class Juego {
       if (a === el && an.ciclo) a.an.fase += recorrido / (an.ciclo * e);
       const cuadro = fotograma(a.an, an, nombre, a.t, dt, a.hablando);
       a.sp.cuadro((an.col ?? 0) + cuadro, an.fila);
-      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a === el && this.subida ? this.subida[0][1] : a.base ?? a.y, e, espejo); }
+      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y, e, espejo); }
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
-      if (a.sombra) { const m = this.marco(a), an = a.sp.fw * e * (m.r - m.l) * 0.85; a.sombra.pon(a.x, a.y, an, Math.max(1.5, an * 0.26), (a === el && this.subida ? this.subida[0][1] : a.base ?? a.y) - 0.01); a.sombra.visible = a.sp.malla.visible; }
+      if (a.sombra) { const m = this.marco(a), an = a.sp.fw * e * (m.r - m.l) * 0.85; a.sombra.pon(a.x, a.y, an, Math.max(1.5, an * 0.26), (a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y) - 0.01); a.sombra.visible = a.sp.malla.visible; }
     }
     if (this.cred && !this.cred.listo) { const c = this.cred; c.s = Math.min(c.max, c.s + dt * (this.apretado ? 90 : 15)); if (c.s >= c.max) c.listo = this.ahora; }
     if (this.cred?.listo && this.ahora - this.cred.listo > 15) this.cierraCreditos();

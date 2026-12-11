@@ -12,8 +12,8 @@
  },
  "entradas": {
   "laboratorio": {
-   "x": 52,
-   "y": 162,
+   "x": 96,
+   "y": 178,
    "dir": "abajo"
   }
  },
@@ -173,14 +173,14 @@
    "id": "salida",
    "nombre": "observatorio.salida.nombre",
    "rect": [
-    15,
-    50,
-    75,
-    110
+    26,
+    120,
+    90,
+    55
    ],
    "ir": [
-    52,
-    162
+    96,
+    178
    ],
    "cursor": "salir",
    "mirar": [
@@ -226,7 +226,6 @@
   0.801
  ],
  "capas": [
-  "capa_observatorio_o0",
   "capa_observatorio_x_telescopio"
  ]
 }

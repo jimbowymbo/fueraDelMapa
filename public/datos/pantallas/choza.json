@@ -5,15 +5,15 @@
  "mascara": "mascara_cienaga",
  "musica": "cienaga",
  "escala": {
-  "y0": 148,
-  "e0": 1.196,
+  "y0": 140,
+  "e0": 0.72,
   "y1": 198,
-  "e1": 1.363
+  "e1": 1.36
  },
  "entradas": {
   "pasarelas": {
    "x": 155,
-   "y": 194,
+   "y": 192,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "bruja",
    "nombre": "choza.bruja.nombre",
    "rect": [
-    94,
-    97,
-    31,
-    59
+    116,
+    107,
+    17,
+    34
    ],
    "ir": [
-    128,
-    156
+    142,
+    142
    ],
    "cursor": "hablar",
    "mirar": [
@@ -99,8 +99,8 @@
     80
    ],
    "ir": [
-    56,
-    148
+    152,
+    137
    ],
    "cursor": "mirar",
    "mirar": [
@@ -120,8 +120,8 @@
     35
    ],
    "ir": [
-    226,
-    148
+    165,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -129,7 +129,7 @@
      "decir": "choza.9"
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "vuelta",
@@ -142,7 +142,7 @@
    ],
    "ir": [
     155,
-    199
+    197
    ],
    "cursor": "salir",
    "mirar": [
@@ -162,8 +162,8 @@
   {
    "id": "bruja",
    "arte": "pnj_bruja_choza",
-   "x": 110,
-   "y": 156,
+   "x": 124,
+   "y": 141,
    "color": 252
   }
  ],
