@@ -32,7 +32,7 @@ export interface Pantalla {
   capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number };
   entradas: Record<string, { x: number; y: number; dir: Dir }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
-  decorado?: { arte: string; x: number; y: number; si?: string; base?: number }[];
+  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
