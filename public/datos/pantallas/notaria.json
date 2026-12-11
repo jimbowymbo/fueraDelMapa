@@ -204,6 +204,10 @@
   {
    "id": "liche",
    "arte": "pnj_liche_notaria",
+   "arteSi": {
+    "si": "notario_tramite",
+    "arte": "pnj_liche_notaria_sinllave"
+   },
    "x": 175,
    "y": 147,
    "color": 254

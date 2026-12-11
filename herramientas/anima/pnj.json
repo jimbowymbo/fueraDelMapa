@@ -603,5 +603,9 @@
 "liche_notaria": {
 "ojos": false,
 "respira": 0
+},
+"liche_notaria_sinllave": {
+"ojos": false,
+"respira": 0
 }
 }
