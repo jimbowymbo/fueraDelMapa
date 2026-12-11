@@ -21,8 +21,8 @@ for i in ids:
         d = ImageDraw.Draw(m)
         if isinstance(r, dict): d.polygon([(x * K, y * K) for x, y in r['pol']], fill=v)
         else: x, y, w, h = r[:4]; d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=v)
-    for r in ANADIDOS.get(i, []): zona(r, 255)
-    for r in RECORTES.get(i, []): zona(r, 0)  # muebles pintados dentro del suelo, rocas, lava...
+    for z in ANADIDOS.get(i, []): zona(z, 255)
+    for z in RECORTES.get(i, []): zona(z, 0)  # muebles pintados dentro del suelo, rocas, lava...
     C = 4  # la rejilla de caminos del motor mira el centro de cada celda de 4x4
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
     def cerca(x, y):  # el punto pisable más próximo
