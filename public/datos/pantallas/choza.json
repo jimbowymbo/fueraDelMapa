@@ -13,7 +13,7 @@
  "entradas": {
   "pasarelas": {
    "x": 155,
-   "y": 194,
+   "y": 192,
    "dir": "der"
   }
  },
@@ -22,14 +22,14 @@
    "id": "bruja",
    "nombre": "choza.bruja.nombre",
    "rect": [
-    94,
-    97,
+    91,
+    83,
     31,
     59
    ],
    "ir": [
-    128,
-    156
+    124,
+    142
    ],
    "cursor": "hablar",
    "mirar": [
@@ -99,8 +99,8 @@
     80
    ],
    "ir": [
-    56,
-    148
+    140,
+    138
    ],
    "cursor": "mirar",
    "mirar": [
@@ -120,8 +120,8 @@
     35
    ],
    "ir": [
-    226,
-    148
+    165,
+    140
    ],
    "cursor": "mirar",
    "mirar": [
@@ -129,7 +129,7 @@
      "decir": "choza.9"
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "vuelta",
@@ -142,7 +142,7 @@
    ],
    "ir": [
     155,
-    199
+    197
    ],
    "cursor": "salir",
    "mirar": [
@@ -162,8 +162,8 @@
   {
    "id": "bruja",
    "arte": "pnj_bruja_choza",
-   "x": 110,
-   "y": 156,
+   "x": 106,
+   "y": 142,
    "color": 252
   }
  ],
