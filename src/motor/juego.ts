@@ -216,7 +216,9 @@ export class Juego {
       return false;
     });
   }
-  private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
+  /** Escala a la altura y: recta de (y0, e0) a (y1, e1); con «tramos» ([[y, e], ...] entre y0 e y1) va por tramos rectos (fondos cuya perspectiva no es una sola recta). */
+  private escalaEn(y: number) { const e = this.pantalla.escala, P: [number, number][] = [[e.y0, e.e0], ...(e.tramos ?? []), [e.y1, e.e1]];
+    if (y <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [ya, ea] = P[i - 1], [yb, eb] = P[i]; return ea + (eb - ea) * ((y - ya) / Math.max(1e-6, yb - ya)); } return P[P.length - 1][1]; }
   /** Colores del fondo y luz de los personajes bajo una luz de estado (Pantalla.luces); null = la luz normal de la pantalla. */
   private palLuz: number[][] | undefined;
   private aplicaLuz(p: Pantalla, m: number[] | null) {
