@@ -1577,7 +1577,14 @@
   ]
  ],
  "calabozos": [],
- "espejos_destino": [],
+ "espejos_destino": [
+  [
+   0,
+   150,
+   72,
+   30
+  ]
+ ],
  "alcantarillas": [
   [
    10,
@@ -1722,12 +1729,5 @@
    73
   ]
  ],
- "mesa": [
-  [
-   230,
-   182,
-   38,
-   12
-  ]
- ]
+ "mesa": []
 }

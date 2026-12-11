@@ -12,9 +12,9 @@
  },
  "entradas": {
   "mesa": {
-   "x": 58,
-   "y": 154,
-   "dir": "der"
+   "x": 262,
+   "y": 156,
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -94,14 +94,14 @@
    "id": "salir",
    "nombre": "cubilete.salir.nombre",
    "rect": [
-    46,
-    24,
-    26,
-    128
+    248,
+    100,
+    42,
+    55
    ],
    "ir": [
-    58,
-    154
+    266,
+    156
    ],
    "cursor": "salir",
    "mirar": [
@@ -114,12 +114,28 @@
      "ir": "mesa"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   }
  ],
  "luz": [
   1.05,
   0.954,
   0.884
+ ],
+ "alEntrar": [
+  {
+   "si": "!chiste_cubilete",
+   "entonces": [
+    {
+     "set": "chiste_cubilete"
+    },
+    {
+     "decir": "cubilete.7"
+    },
+    {
+     "decir": "cubilete.8"
+    }
+   ]
+  }
  ]
 }

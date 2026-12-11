@@ -12,8 +12,8 @@
  },
  "entradas": {
   "ascensor": {
-   "x": 18,
-   "y": 162,
+   "x": 82,
+   "y": 166,
    "dir": "der"
   },
   "antecamara": {
@@ -145,14 +145,14 @@
    "id": "ascensor",
    "nombre": "espejos_destino.ascensor.nombre",
    "rect": [
+    10,
     0,
-    75,
-    35,
-    85
+    62,
+    172
    ],
    "ir": [
-    18,
-    162
+    82,
+    166
    ],
    "cursor": "salir",
    "mirar": [
@@ -165,7 +165,7 @@
      "ir": "ascensor"
     }
    ],
-   "dir": "abajo"
+   "dir": "izq"
   }
  ],
  "luz": [
