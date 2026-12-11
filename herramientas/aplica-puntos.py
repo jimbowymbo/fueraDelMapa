@@ -17,8 +17,12 @@ for i in ids:
     m = Image.new('L', (320 * K, 200 * K), 0); d = ImageDraw.Draw(m)
     for pol in r.get('pisable', []): d.polygon([(x * K, y * K) for x, y in pol], fill=255)
     m = m.filter(ImageFilter.MaxFilter(4 * K + 1))  # ensancha 2 px lógicos: une polígonos que solo se tocan por un borde
-    for x, y, w, h in ANADIDOS.get(i, []): ImageDraw.Draw(m).rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=255)
-    for x, y, w, h in RECORTES.get(i, []): d = ImageDraw.Draw(m); d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=0)  # muebles pintados dentro del suelo
+    def zona(r, v):  # [x,y,w,h] o {"pol": [[x,y], ...]} (lógicas)
+        d = ImageDraw.Draw(m)
+        if isinstance(r, dict): d.polygon([(x * K, y * K) for x, y in r['pol']], fill=v)
+        else: x, y, w, h = r[:4]; d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=v)
+    for r in ANADIDOS.get(i, []): zona(r, 255)
+    for r in RECORTES.get(i, []): zona(r, 0)  # muebles pintados dentro del suelo, rocas, lava...
     C = 4  # la rejilla de caminos del motor mira el centro de cada celda de 4x4
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
     def cerca(x, y):  # el punto pisable más próximo
