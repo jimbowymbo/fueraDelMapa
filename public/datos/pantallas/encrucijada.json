@@ -12,13 +12,13 @@
  },
  "entradas": {
   "mojon": {
-   "x": 30,
-   "y": 117,
+   "x": 14,
+   "y": 94,
    "dir": "der"
   },
   "puente": {
-   "x": 277,
-   "y": 107,
+   "x": 286,
+   "y": 90,
    "dir": "izq"
   }
  },
@@ -43,14 +43,14 @@
    "id": "poste",
    "nombre": "encrucijada.poste.nombre",
    "rect": [
-    125,
-    25,
-    58,
-    92
+    120,
+    22,
+    63,
+    88
    ],
    "ir": [
     154,
-    119
+    118
    ],
    "cursor": "mirar",
    "mirar": [
@@ -99,13 +99,13 @@
    "nombre": "encrucijada.cuervo.nombre",
    "rect": [
     148,
-    11,
+    13,
     14,
     13
    ],
    "ir": [
-    218,
-    102
+    186,
+    122
    ],
    "cursor": "hablar",
    "mirar": [
@@ -121,20 +121,20 @@
      "decir": "encrucijada.10"
     }
    ],
-   "dir": "arriba"
+   "dir": "izq"
   },
   {
    "id": "piedra",
    "nombre": "encrucijada.piedra.nombre",
    "rect": [
-    255,
+    245,
     115,
-    58,
-    42
+    65,
+    37
    ],
    "ir": [
-    279,
-    164
+    236,
+    146
    ],
    "cursor": "mirar",
    "mirar": [
@@ -142,20 +142,20 @@
      "decir": "encrucijada.11"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "camino_norte",
    "nombre": "encrucijada.camino_norte.nombre",
    "rect": [
-    235,
-    75,
-    85,
-    30
+    255,
+    55,
+    65,
+    45
    ],
    "ir": [
-    277,
-    107
+    286,
+    84
    ],
    "cursor": "salir",
    "mirar": [
@@ -185,13 +185,13 @@
    "nombre": "encrucijada.camino_oeste.nombre",
    "rect": [
     0,
-    80,
-    60,
-    35
+    45,
+    90,
+    57
    ],
    "ir": [
-    30,
-    117
+    6,
+    94
    ],
    "cursor": "salir",
    "mirar": [
@@ -205,6 +205,35 @@
     }
    ],
    "dir": "izq"
+  },
+  {
+   "id": "camino_sur",
+   "nombre": "encrucijada.camino_sur.nombre",
+   "rect": [
+    90,
+    178,
+    170,
+    22
+   ],
+   "ir": [
+    170,
+    170
+   ],
+   "cursor": "salir",
+   "mirar": [
+    {
+     "decir": "encrucijada.16"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "encrucijada.17"
+    },
+    {
+     "decir": "encrucijada.18"
+    }
+   ],
+   "dir": "abajo"
   }
  ],
  "luz": [
@@ -216,7 +245,7 @@
   {
    "arte": "e_cuervo",
    "x": 148,
-   "y": 11
+   "y": 13.25
   }
  ]
 }
