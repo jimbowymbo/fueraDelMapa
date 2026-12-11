@@ -607,5 +607,43 @@
 "liche_notaria_sinllave": {
 "ojos": false,
 "respira": 0
+},
+"vera_salon": {
+"ojos": [
+[
+210,
+43,
+3,
+3.5
+]
+],
+"fijo": true,
+"respira": 0,
+"cabeza_zona": [
+[
+185,
+0
+],
+[
+296,
+0
+],
+[
+296,
+84
+],
+[
+240,
+82
+],
+[
+214,
+72
+],
+[
+185,
+62
+]
+]
 }
 }

@@ -79,7 +79,7 @@
   "pantalla": "salon",
   "semilla": 77,
   "espejo": false,
-  "pose": "Three-quarter view facing the viewer's left. She stands with arms crossed over her chest, weight on one leg, hip cocked, confident amused smirk, her sword still at her belt. (rehecha 9 dic: pies, cadera, pecho y cara hacia el mismo lado)"
+  "pose": "Sentada en el extremo izquierdo del banco delantero, de perfil hacia la izquierda, con una jarra de peltre en las manos (11 dic: nano-banana-3 sobre un recorte del fondo + la misma figura sobre magenta; fuentes en juego/vera-sentada/). Escala 1:1 con el fondo, actor.escala = 1/escala(168)."
  },
  "posadero_salon": {
   "pnj": "posadero",
