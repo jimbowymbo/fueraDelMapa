@@ -46,7 +46,7 @@ export class Juego {
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
   private resaltar = false; private verHasta = 0; private toque: { t: number; x: number; y: number; largo: boolean; obj: string | null; movido: boolean } | null = null;
   /** Menú de toque (pantallas táctiles): al tocar algo se elige entre mirarlo y usarlo/cogerlo/hablar. */
-  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private finVisto = false;
+  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private sinBotas = false; private finVisto = false;
 
   /** Pantalla de carga (index.html): avisa de cada archivo que llega mientras arranca, con sus bytes. */
   alTraer: ((u: string, bytes: number) => void) | null = null;
@@ -435,7 +435,7 @@ export class Juego {
     const ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
     if (this.sonda) this.sonda('ruta', { desde: [this.elio.x, this.elio.y], pedido: [x, y], destino, ruta, ...this.cam.revisa([this.elio.x, this.elio.y], ruta) });
     if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
-    this.ruta = ruta;
+    this.ruta = ruta; if (ruta.length) this.sinBotas = true; // las botas se esconden en cuanto Elio echa a andar, hasta que se mueva el ratón o se toque otra vez
     if (!this.ruta.length) return Promise.resolve(Math.hypot(this.elio.x - destino[0], this.elio.y - destino[1]) < 6);
     return new Promise((res) => (this.finRuta = res));
   }
@@ -668,7 +668,7 @@ export class Juego {
   private opcionBajoRaton() { const o = this.opciones(), f = this.filaDlg(), y0 = ALTO - o.length * f - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0 + 2) / f); return i >= 0 && i < o.length ? o[i].i : -1; }
 
   private eventos() {
-    const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) this.tactil = false; const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
+    const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) { this.tactil = false; this.sinBotas = false; } const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('mousemove', mueve);
     addEventListener('contextmenu', (e) => e.preventDefault());
     addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); this.apretado = e.button === 0; if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
@@ -690,7 +690,7 @@ export class Juego {
     // empezar sobre un objeto de la bolsa = arrastrarlo. Se cancelan los eventos de ratón que el navegador simula.
     const pos = (t: Touch) => { const p = this.r.aJuego(t.clientX, t.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
+      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; this.sinBotas = false; pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
       const obj = this.modo === 'juego' && !this.ocupado && !this.ctx && !this.llevando ? this.objBajoRaton() : null, q = (this.toque = { t: this.ahora, x: this.raton.x, y: this.raton.y, largo: false as boolean, obj, movido: false as boolean });
       if (!obj && !this.ctx) setTimeout(() => { if (this.toque === q && !q.largo && !q.movido) { q.largo = true; this.derecho(); } }, 500);
     }, { passive: false });
@@ -917,7 +917,7 @@ export class Juego {
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('mapa')) { rotulo = this.T('ui.mapa'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
-    else cursor('andar');
+    else if (!this.sinBotas) cursor('andar');
     if (oculto()) rotulo = '';
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
   }
