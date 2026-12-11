@@ -13,7 +13,7 @@ import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
-interface Actor { sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean;
+interface Actor { arte: string; sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean;
   /** De piedra (petrificado): p = cuánto (0..1), giro en radianes, centro (cx, cy) y escala fijados por la animación de caída. */ piedra?: { p: number; giro: number; cx: number; cy: number; e: number; dx: number } }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
@@ -46,7 +46,7 @@ export class Juego {
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
   private resaltar = false; private verHasta = 0; private toque: { t: number; x: number; y: number; largo: boolean; obj: string | null; movido: boolean } | null = null;
   /** Menú de toque (pantallas táctiles): al tocar algo se elige entre mirarlo y usarlo/cogerlo/hablar. */
-  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private finVisto = false;
+  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private sinBotas = false; private finVisto = false;
 
   /** Pantalla de carga (index.html): avisa de cada archivo que llega mientras arranca, con sus bytes. */
   alTraer: ((u: string, bytes: number) => void) | null = null;
@@ -144,7 +144,7 @@ export class Juego {
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si, aparece: d.aparece });
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
-    for (const a of p.actores ?? []) { const ac = this.creaActor(a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
+    for (const a of p.actores ?? []) { const ac = this.creaActor(this.estado && a.arteSi && cumple(this.estado, a.arteSi.si) ? { ...a, arte: a.arteSi.arte } : a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
     this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
     this.r.reparte(); // colores de los personajes y objetos de esta pantalla, con su luz
@@ -155,7 +155,7 @@ export class Juego {
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, a.arte); this.escena.push(sp);
     for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
-    const ac: Actor = { id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
+    const ac: Actor = { arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra en el fondo
     if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
@@ -216,7 +216,9 @@ export class Juego {
       return false;
     });
   }
-  private escalaEn(y: number) { const e = this.pantalla.escala, t = Math.max(0, Math.min(1, (y - e.y0) / (e.y1 - e.y0))); return e.e0 + (e.e1 - e.e0) * t; }
+  /** Escala a la altura y: recta de (y0, e0) a (y1, e1); con «tramos» ([[y, e], ...] entre y0 e y1) va por tramos rectos (fondos cuya perspectiva no es una sola recta). */
+  private escalaEn(y: number) { const e = this.pantalla.escala, P: [number, number][] = [[e.y0, e.e0], ...(e.tramos ?? []), [e.y1, e.e1]];
+    if (y <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [ya, ea] = P[i - 1], [yb, eb] = P[i]; return ea + (eb - ea) * ((y - ya) / Math.max(1e-6, yb - ya)); } return P[P.length - 1][1]; }
   /** Colores del fondo y luz de los personajes bajo una luz de estado (Pantalla.luces); null = la luz normal de la pantalla. */
   private palLuz: number[][] | undefined;
   private aplicaLuz(p: Pantalla, m: number[] | null) {
@@ -224,8 +226,22 @@ export class Juego {
     this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
     this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
   }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; this.cambiaHojas(s); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
     const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
+  /** Actores con `arteSi`: si la condición cambió, la misma figura pasa a la otra hoja en el sitio (posición, dirección y habla se conservan). */
+  private cambiaHojas(s: Parameters<typeof cumple>[0]) {
+    let cambio = false;
+    for (const a of this.pantalla.actores ?? []) {
+      const ac = a.arteSi && this.actores.get(a.id); if (!ac || !a.arteSi) continue;
+      const quiere = cumple(s, a.arteSi.si) ? a.arteSi.arte : a.arte; if (quiere === ac.arte || !this.man[quiere]) continue;
+      const m = this.man[quiere], viejo = ac.sp, sp = this.r.sprite(this.img(quiere), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, quiere);
+      for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
+      sp.visible = viejo.malla.visible; sp.escalaVista = this.escalaEn(ac.y) * (ac.escala ?? 1) * (m.zoom ?? 1); viejo.quita(); this.escena = this.escena.map((x) => (x === viejo ? sp : x));
+      for (const c of this.condicionales) if (c.sp === viejo) c.sp = sp;
+      Object.assign(ac, { arte: quiere, sp, anims: m.anims, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado() }); cambio = true;
+    }
+    if (cambio) this.r.reparte();
+  }
   private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
   private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
 
@@ -263,7 +279,7 @@ export class Juego {
   /** Márgenes transparentes de la figura en reposo (fracciones de la celda): arriba, izquierda y derecha. Así la caja es la del dibujo y no la de la celda. */
   private marcos = new Map<string, { t: number; l: number; r: number }>();
   private marco(a: Actor) {
-    const arte = a === this.elio ? 'elio' : this.pantalla.actores?.find((x) => x.id === a.id)?.arte ?? ''; let m = this.marcos.get(arte); if (m) return m;
+    const arte = a.arte; let m = this.marcos.get(arte); if (m) return m;
     m = { t: 0.08, l: 0.22, r: 0.78 }; const img = this.imgs.get(arte), man = this.man[arte];
     if (img && man) {
       const an = man.anims ?? {}, q = an.quieto ?? an.quieto_abajo ?? Object.values(an)[0] ?? { col: 0, fila: 0 }, cw = man.fw * K, ch = man.fh * K, x0 = (q.col ?? 0) * cw, y0 = (q.fila ?? 0) * ch;
@@ -435,7 +451,7 @@ export class Juego {
     const ruta = this.cam.camino([this.elio.x, this.elio.y], destino);
     if (this.sonda) this.sonda('ruta', { desde: [this.elio.x, this.elio.y], pedido: [x, y], destino, ruta, ...this.cam.revisa([this.elio.x, this.elio.y], ruta) });
     if (instantaneo || this.rapido) { this.elio.x = destino[0]; this.elio.y = destino[1]; this.ruta = []; return Promise.resolve(true); }
-    this.ruta = ruta;
+    this.ruta = ruta; if (ruta.length) this.sinBotas = true; // las botas se esconden en cuanto Elio echa a andar, hasta que se mueva el ratón o se toque otra vez
     if (!this.ruta.length) return Promise.resolve(Math.hypot(this.elio.x - destino[0], this.elio.y - destino[1]) < 6);
     return new Promise((res) => (this.finRuta = res));
   }
@@ -454,7 +470,7 @@ export class Juego {
     const act = [...this.actores.values()].filter((o) => o.sp.malla.visible).map((o) => ({ id: o.id, arte: this.actorArte(o), x: o.x, y: o.y, dir: o.dir, caja: this.cajaActor(o), pisa: this.cam.pisable(o.x, o.y), fijo: o.fijo }));
     return { pantalla: this.pantalla.id, escala: this.pantalla.escala, act, puntos: this.puntos().map((p) => ({ id: p.id, rect: p.rect, ir: p.ir, cursor: p.cursor, flecha: p.cursor === 'salir' ? flechaSalida(p) : null, pisa: this.cam.pisable(p.ir[0], p.ir[1]) })) };
   }
-  private actorArte(o: Actor) { return this.pantalla.actores?.find((a) => a.id === o.id)?.arte ?? (o === this.elio ? 'elio' : ''); }
+  private actorArte(o: Actor) { return o.arte; }
   // ------------------------------------------------------------ menú de depuración (oculto)
   /** Estados de la partida resuelta: el de la llegada a cada pantalla (primera vez) y el de antes de cada paso. */
   private sol: { pasos: Accion[]; antes: { estado: Estado; desde: string | null }[]; llegada: Record<string, number> } | null = null;
@@ -640,7 +656,8 @@ export class Juego {
   private topeMenu() { const pg = this.pergamino(); return Math.round((pg?.fondo ?? 172) - (this.menu().length * this.filaMenu() + 16)); }
   private xMenu() { return this.pergamino()?.cx ?? 160; }
   private yMenu(i: number) { return (this.pergamino() ? this.topeMenu() + 9 : this.modo === 'titulo' ? 92 : 62) + i * this.filaMenu(); }
-  private enMenu() { return this.menu().findIndex((_m, i) => this.raton.y >= this.yMenu(i) - 2 && this.raton.y < this.yMenu(i) + 13 && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
+  /** Opción del menú bajo el dedo o el ratón. Las franjas de toque ocupan la fila entera, sin huecos entre opciones. */
+  private enMenu() { const f = this.filaMenu(), y0 = (i: number) => this.yMenu(i) + 5.5 - f / 2; return this.menu().findIndex((_m, i) => this.raton.y >= y0(i) && this.raton.y < y0(i) + f && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
   private bajoRaton(): Punto | null {
     let mejor: Punto | null = null, area = Infinity;
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
@@ -662,10 +679,12 @@ export class Juego {
   private enBolsa() { const q = this.ui0(); return q.x < 20 && q.y < 20; }
   private objBajoRaton(): string | null { const q = this.ui0(); if (!this.bolsa || q.y >= this.altoBolsa() - 1 || q.x < 22) return null; const col = Math.floor((q.x - 22) / 18), i = col + Math.max(0, Math.floor((q.y - 3) / 18)) * this.porFila(); return col < this.porFila() && i < this.vista.inv.length ? this.vista.inv[i] : null; }
   private opciones() { return this.estado.dlg && !this.ocupado ? opcionesVisibles(this.datos, this.estado) : []; }
-  private opcionBajoRaton() { const o = this.opciones(), y0 = ALTO - o.length * 11 - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0) / 11); return i >= 0 && i < o.length ? o[i].i : -1; }
+  /** Alto de cada opción de diálogo: 11 con ratón; 16 en táctil, para acertar con el dedo (unos 33 px CSS en un Pixel 6). */
+  private filaDlg() { return this.tactil ? 16 : 11; }
+  private opcionBajoRaton() { const o = this.opciones(), f = this.filaDlg(), y0 = ALTO - o.length * f - 3; const i = Math.floor((this.raton.y + this.r.margen.y - y0 + 2) / f); return i >= 0 && i < o.length ? o[i].i : -1; }
 
   private eventos() {
-    const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) this.tactil = false; const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
+    const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) { this.tactil = false; this.sinBotas = false; } const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('mousemove', mueve);
     addEventListener('contextmenu', (e) => e.preventDefault());
     addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); this.apretado = e.button === 0; if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
@@ -687,7 +706,7 @@ export class Juego {
     // empezar sobre un objeto de la bolsa = arrastrarlo. Se cancelan los eventos de ratón que el navegador simula.
     const pos = (t: Touch) => { const p = this.r.aJuego(t.clientX, t.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
+      if (e.touches.length !== 1) return; e.preventDefault(); this.tactil = true; this.sinBotas = false; pos(e.touches[0]); this.audio.arranca(); this.apretado = true;
       const obj = this.modo === 'juego' && !this.ocupado && !this.ctx && !this.llevando ? this.objBajoRaton() : null, q = (this.toque = { t: this.ahora, x: this.raton.x, y: this.raton.y, largo: false as boolean, obj, movido: false as boolean });
       if (!obj && !this.ctx) setTimeout(() => { if (this.toque === q && !q.largo && !q.movido) { q.largo = true; this.derecho(); } }, 500);
     }, { passive: false });
@@ -831,7 +850,8 @@ export class Juego {
     const c = this.capa, u = this.ui; c.limpia(); const mg = this.r.margen, arriba = () => { c.dx = mg.x * K; c.dy = mg.y * K; }, abajo = () => { c.dx = 0; c.dy = -mg.y * K; }, centro = () => { c.dx = c.dy = 0; }; if (this.modo === 'juego' && !this.primerPlano) this.fx.pinta(c, this.dtFx);
     // en táctil los cursores (mano, botas, lupa, flechas...) solo se ven mientras el dedo toca y un momento después
     const oculto = () => this.tactil && !this.toque && this.ahora > this.cursorHasta;
-    const cursor = (n: string) => { if (oculto()) return; const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
+    // y la mano (usar / coger) no se pinta nunca en táctil: tapaba la opción bajo el dedo en los menús y diálogos (Jimbo, 11 dic)
+    const cursor = (n: string) => { if (oculto() || (this.tactil && (n === 'usar' || n === 'coger'))) return; const pt = this.man.cursores.punta?.[n] ?? [0, 0]; c.copia(this.img('cursores'), this.man.cursores.indice[n] * 16, 0, 16, 16, this.raton.x - pt[0], this.raton.y - pt[1]); };
     if (this.modo === 'carga') return;
     if (this.modo === 'intro') {
       abajo(); const it = this.intro_; if (it) { const h = it.lineas.length * 11 + 10, y = ALTO - h; c.rect(0, y, ANCHO, h, u.negro); c.rect(0, y, ANCHO, 1, u.gris); it.lineas.forEach((l, i) => c.centrado(l, 160, y + 6 + i * 11, u.blanco)); }
@@ -898,7 +918,7 @@ export class Juego {
     if (this.cartel) { if (this.cartelAbajo) abajo(); const h = this.cartel.length * 13 + 16, x = this.cartelAbajo ? 10 : 30, an = this.cartelAbajo ? 300 : 260, y = this.cartelAbajo ? 196 - h : 100 - h / 2; c.rect(x, y, an, h, u.negro); c.marco(x, y, an, h, u.amarillo); this.cartel.forEach((l, i) => c.centrado(l, 160, y + 9 + i * 13, i === 0 ? u.amarillo : u.blanco)); }
     arriba(); if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 40, u.verde);
     const ops = this.opciones();
-    abajo(); if (ops.length) { const y0 = ALTO - ops.length * 11 - 3, sel = this.opcionBajoRaton(); c.rect(0, y0 - 2, ANCHO, ALTO - y0 + 2, u.negro); ops.forEach((o, k) => c.texto(this.T(o.o.texto), 6, y0 + k * 11, o.i === sel ? u.amarillo : u.cian, 1, false)); centro(); cursor('usar'); return; }
+    abajo(); if (ops.length) { const f = this.filaDlg(), y0 = ALTO - ops.length * f - 3, sel = this.opcionBajoRaton(); c.rect(0, y0 - 2, ANCHO, ALTO - y0 + 2, u.negro); ops.forEach((o, k) => c.texto(this.T(o.o.texto), 6, y0 + k * f + Math.round((f - 11) / 2), o.i === sel ? u.amarillo : u.cian, 1, false)); centro(); cursor('usar'); return; }
     centro(); if (this.ocupado) { this.ctx = null; return; } // sin cursor mientras corre una escena
     if (this.ctx) { this.dibujaCtx(); return; }
     const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
@@ -913,7 +933,7 @@ export class Juego {
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('mapa')) { rotulo = this.T('ui.mapa'); cursor('usar'); }
     else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
-    else cursor('andar');
+    else if (!this.sinBotas) cursor('andar');
     if (oculto()) rotulo = '';
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
   }

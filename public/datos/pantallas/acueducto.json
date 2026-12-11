@@ -5,10 +5,16 @@
  "mascara": "mascara_acueducto",
  "musica": "ciudadela",
  "escala": {
-  "y0": 128,
-  "e0": 0.851,
+  "y0": 126,
+  "e0": 0.3,
   "y1": 172,
-  "e1": 1.418
+  "e1": 1.418,
+  "tramos": [
+   [
+    150,
+    1.135
+   ]
+  ]
  },
  "entradas": {
   "plaza_relojes": {
@@ -28,7 +34,7 @@
   },
   "taller_dados": {
    "x": 162,
-   "y": 134,
+   "y": 130,
    "dir": "abajo"
   }
  },
@@ -37,14 +43,14 @@
    "id": "valvula",
    "nombre": "acueducto.valvula.nombre",
    "rect": [
-    115,
-    25,
-    40,
-    40
+    111,
+    121,
+    16,
+    17
    ],
    "ir": [
-    146,
-    126
+    134,
+    153
    ],
    "cursor": "usar",
    "mirar": [
@@ -79,7 +85,7 @@
      ]
     }
    ],
-   "dir": "arriba"
+   "dir": "izq"
   },
   {
    "id": "tuberia",
@@ -87,11 +93,11 @@
    "rect": [
     85,
     25,
-    30,
+    26,
     140
    ],
    "ir": [
-    102,
+    98,
     166
    ],
    "cursor": "mirar",
@@ -252,7 +258,7 @@
    ],
    "ir": [
     162,
-    142
+    128
    ],
    "cursor": "salir",
    "mirar": [
@@ -272,5 +278,8 @@
   0.798,
   0.758,
   0.758
+ ],
+ "capas": [
+  "capa_acueducto_x_barandilla"
  ]
 }

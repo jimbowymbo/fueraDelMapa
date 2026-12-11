@@ -26,10 +26,11 @@ export interface Punto {
   mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
 }
 export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number;
+  /** Otra hoja mientras se cumple `si` (p. ej. el Notario sin la llave del archivo); cambia en el acto, sin salir de la pantalla. */ arteSi?: { si: string; arte: string };
   /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
-  capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number };
+  capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number; tramos?: [number, number][] };
   entradas: Record<string, { x: number; y: number; dir: Dir }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador

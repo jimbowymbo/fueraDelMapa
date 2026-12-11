@@ -361,5 +361,13 @@
   "semilla": 1209,
   "espejo": false,
   "pose": "Three-quarter view turned towards the viewer's left, as if looking at an anvil to her left. She rests a heavy blacksmith hammer on her shoulder with one hand, the other hand on her hip, weight on one leg, relaxed confident stance."
+ },
+ "liche_notaria_sinllave": {
+  "pnj": "liche",
+  "pantalla": "notaria",
+  "semilla": 1209,
+  "espejo": false,
+  "pose": "Three-quarter view facing the viewer's left. The lich holds up an unrolled scroll in one hand and points at it with a bony finger of the other hand, smug.",
+  "nota": "Mismo Notario sin la llave grande del archivo (tras darla, notario_tramite). Lámina = la de liche_notaria con la llave borrada por código."
  }
 }

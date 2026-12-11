@@ -21,8 +21,8 @@ for i in ids:
         d = ImageDraw.Draw(m)
         if isinstance(r, dict): d.polygon([(x * K, y * K) for x, y in r['pol']], fill=v)
         else: x, y, w, h = r[:4]; d.rectangle([x * K, y * K, (x + w) * K - 1, (y + h) * K - 1], fill=v)
-    for r in ANADIDOS.get(i, []): zona(r, 255)
-    for r in RECORTES.get(i, []): zona(r, 0)  # muebles pintados dentro del suelo, rocas, lava...
+    for z in ANADIDOS.get(i, []): zona(z, 255)
+    for z in RECORTES.get(i, []): zona(z, 0)  # muebles pintados dentro del suelo, rocas, lava...
     C = 4  # la rejilla de caminos del motor mira el centro de cada celda de 4x4
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0
     def cerca(x, y):  # el punto pisable más próximo
@@ -62,7 +62,7 @@ for i in ids:
         p['escala'] = {'y0': e['y0'], 'e0': round(min(1.9, e0), 3), 'y1': e['y1'], 'e1': round(min(1.9, max(e0, e1)), 3)}
     if i in ESC.get('manual', {}): p['escala'] = ESC['manual'][i]  # medida a mano: manda sobre la estimada
     # el punto de un PNJ (mismo id, o el id del actor empieza por el del punto) cubre su figura y Elio se pone a su lado
-    es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
+    es = p['escala']; esc = lambda y: (lambda E, y: (lambda P: P[0][1] if y <= P[0][0] else next((a[1] + (b[1] - a[1]) * (y - a[0]) / max(1e-6, b[0] - a[0]) for a, b in zip(P, P[1:]) if y <= b[0]), P[-1][1]))([[E['y0'], E['e0']]] + E.get('tramos', []) + [[E['y1'], E['e1']]]))(es, y)  # con «tramos», por tramos rectos
     for a in p.get('actores', []):
         exacto = any(q['cursor'] == 'hablar' and q['id'] == a['id'] for q in p['puntos'])
         for q in p['puntos']:

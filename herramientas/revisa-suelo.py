@@ -34,8 +34,8 @@ def lab(rgb):
     M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]); xyz = x @ M.T / np.array([0.9505, 1, 1.089])
     f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
-def esc(p, y):
-    e = p['escala']; return e['e0'] + (e['e1'] - e['e0']) * max(0, min(1, (y - e['y0']) / max(1, e['y1'] - e['y0'])))
+def esc(p, y):  # con «tramos», por tramos rectos
+    return (lambda E, y: (lambda P: P[0][1] if y <= P[0][0] else next((a[1] + (b[1] - a[1]) * (y - a[0]) / max(1e-6, b[0] - a[0]) for a, b in zip(P, P[1:]) if y <= b[0]), P[-1][1]))([[E['y0'], E['e0']]] + E.get('tramos', []) + [[E['y1'], E['e1']]]))(p['escala'], y)
 def destino(q):
     s = json.dumps(q.get('usar', []))
     for k in P:

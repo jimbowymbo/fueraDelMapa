@@ -11,7 +11,7 @@ for i in ids:
     if not A: continue
     m = Image.open(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png')).convert('L')
     pisa = lambda x, y: 0 <= x < 320 and 0 <= y < 200 and m.getpixel((int((x // C * C + C / 2) * K), int((y // C * C + C / 2) * K))) > 0 and m.getpixel((min(1279, round(x * K)), min(799, round(y * K)))) > 0
-    e = p['escala']; esc = lambda y: e['e0'] + (e['e1'] - e['e0']) * max(0, min(1, (y - e['y0']) / (e['y1'] - e['y0'])))
+    e = p['escala']; esc = lambda y: (lambda E, y: (lambda P: P[0][1] if y <= P[0][0] else next((a[1] + (b[1] - a[1]) * (y - a[0]) / max(1e-6, b[0] - a[0]) for a, b in zip(P, P[1:]) if y <= b[0]), P[-1][1]))([[E['y0'], E['e0']]] + E.get('tramos', []) + [[E['y1'], E['e1']]]))(e, y)  # con «tramos», por tramos rectos
     cambios = []
     for q in p['puntos']:
         a = A.get(q['id'])
