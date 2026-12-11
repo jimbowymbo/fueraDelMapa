@@ -9,7 +9,7 @@ import cv2
 from malla import tr, suave, Capa
 
 aqui = os.path.dirname(os.path.abspath(__file__)); raiz = os.path.join(aqui, '..', '..'); src = os.path.join(raiz, 'arte-manual', 'rgba-src'); orig = os.path.join(aqui, 'fuentes', 'pnj'); K = 4
-AJ = json.load(open(os.path.join(aqui, 'pnj.json')))  # ajustes a mano: {id: {ojos: [[cx, cy, rx, ry], ...] | false, cabeza: false, cuello: fracción, giro: grados}}
+AJ = json.load(open(os.path.join(aqui, 'pnj.json')))  # ajustes a mano: {id: {ojos: [[cx, cy, rx, ry], ...] | false, cabeza: false, cuello: fracción, giro: grados, fijo: true, cabeza_zona: [[x, y], ...]}}
 MARGEN = 12  # píxeles reales añadidos a cada lado y arriba para que quepa la cabeza ladeada
 
 
@@ -81,13 +81,19 @@ def proceso(i, rev=None):
     # esqueleto mínimo: cuerpo y cabeza (todo lo que queda por encima del cuello, cerca del eje de la cara)
     cuello = y0 + aj['cuello'] * alto if 'cuello' in aj else min(by1 + alto * 0.045, y0 + alto * 0.45); YY, XX = np.mgrid[0:H2, 0:W2].astype(np.float32)
     cab = suave(cuello + alto * 0.02, cuello - alto * 0.02, YY) * (1 - suave(alto * 0.2, alto * 0.3, np.abs(XX - bcx)))
+    if 'cabeza_zona' in aj:  # polígono (coordenadas de la hoja original) que limita la cabeza: deja fuera el atrezo que queda detrás (respaldo del sillón)
+        z = np.zeros((H2, W2), np.uint8); cv2.fillPoly(z, [np.array(aj['cabeza_zona'], np.int32) + MARGEN], 255)
+        cab = cab * cv2.GaussianBlur(z.astype(np.float32) / 255, (0, 0), 3)
     if aj.get('cabeza') is False: cab = cab * 0
+    fijo = aj.get('fijo', False)  # sentado con atrezo propio (sillón, banqueta, taburete) o sobre un asiento del fondo: el cuerpo no se ladea
     giro = aj.get('giro', 3.5 if (sum(map(ord, i)) % 2) else -3.5); pie = (W2 / 2, H2)
     def pose(im, p, boca_abre):
         k = Capa(im, celda=4); k.pesos({'cuerpo': 1 - cab, 'cabeza': cab})
-        R = tr(pie, 0, sy=1 + 0.012 * p, ciz=-0.012 * p * np.sign(giro)); C = R @ tr((bcx, cuello), giro * p - 0.6 * boca_abre * np.sign(giro), dy=-1.5 * p - 0.9 * boca_abre)
+        R = tr(pie, 0) if fijo else tr(pie, 0, sy=1 + 0.012 * p, ciz=-0.012 * p * np.sign(giro)); C = R @ tr((bcx, cuello), giro * p - 0.6 * boca_abre * np.sign(giro), dy=-1.5 * p - 0.9 * boca_abre)
         l = np.zeros((H2, W2, 4), np.float32); k.dibuja({'cuerpo': R, 'cabeza': C}, l); al = l[..., 3:4]
-        return np.dstack([np.where(al > 1, l[..., :3] / np.maximum(al, 1) * 255, 0), al])
+        r = np.dstack([np.where(al > 1, l[..., :3] / np.maximum(al, 1) * 255, 0), al])
+        if fijo: r = np.where((cab < 0.01)[..., None], im, r)  # lo que no es cabeza queda idéntico al píxel: muebles y cuerpo quietos
+        return r
     if hay_boca: bocas = [a, media, b]
     else:
         bocas = [a, a.copy(), a.copy()]
