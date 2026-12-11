@@ -71,7 +71,7 @@ try {
     } else if (a.t === 'opcion') {
       const k = await ev<number>(`window.__fdm.opciones().findIndex((o) => o.i === ${a.i})`), n = await ev<number>('window.__fdm.opciones().length');
       if (k < 0) { fallo(`paso ${i}: la opción ${a.i} no está a la vista`); continue; }
-      const mgy = await ev<number>('window.__fdm.r.margen.y'); await toca(40, 200 - n * 11 - 3 + k * 11 + 5 - mgy);
+      const mgy = await ev<number>('window.__fdm.r.margen.y'); const f = await ev<number>('window.__fdm.filaDlg()'); await toca(40, 200 - n * f - 3 + k * f + Math.round(f / 2) - mgy);
     }
     await p.waitForTimeout(100); await libre();
     const despues = await ev<string>('JSON.stringify([window.__fdm.estado.vars, window.__fdm.estado.inv, window.__fdm.estado.pantalla, window.__fdm.estado.dlg, window.__dichas])');
