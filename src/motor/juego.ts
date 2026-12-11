@@ -32,7 +32,7 @@ const mirarCambia = (cs: Punto['mirar']): boolean => cs.some((c) => 'entonces' i
 export class Juego {
   r!: Render; capa!: Capa2D; spCapa!: Sprite; audio!: Audio; datos!: Datos;
   private man: Record<string, any> = {}; private imgs = new Map<string, Imagen>(); private textos: Record<string, Record<string, string>> = {};
-  private hablantes: Record<string, number> = {}; private ui: Record<string, number> = {};
+  private hablantes: Record<string, number> = {}; private ui: Record<string, number> = {}; private paleta: number[][] = [];
   idioma = 'es'; estado!: Estado; private vista = { inv: [] as string[], vars: {} as Record<string, boolean> };
   modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' | 'creditos' = 'carga'; ocupado = false; rapido = false;
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
@@ -75,7 +75,7 @@ export class Juego {
     const [man, pal, juego, objetos, es, en, audio] = await Promise.all([json('arte/manifiesto.json'), json('arte/paleta.json'), json('datos/juego.json'), json('datos/objetos.json'), json('datos/textos/es.json'), json('datos/textos/en.json'), json('datos/audio.json')]);
     this.datosFx = await json('datos/efectos.json').catch(() => ({}));
     this.pistasPropias = await json('datos/pistas.json').catch(() => ({}));
-    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui;
+    this.man = man; this.textos = { es, en }; this.hablantes = juego.hablantes; this.ui = pal.ui; this.paleta = pal.colores;
     this.datos = { inicio: juego.inicio, genericos: juego.genericos, objetos, pantallas: {}, dialogos: {} };
     await Promise.all([
       ...juego.pantallas.map(async (p: string) => (this.datos.pantallas[p] = await json(`datos/pantallas/${p}.json`))),
@@ -837,10 +837,13 @@ export class Juego {
   }
   /** Color de la hoja del menú en pergamino (tinta, oro…), o el de reserva si la hoja no está. */
   private colorMenu(k: string, d: number) { const tu = this.man.menu_ui; if (!tu) return d; const im = this.img('menu_ui'), r = (tu.indice as Record<string, number[]>)[k]; return r ? im.d[(r[1] * K + 1) * im.w + r[0] * K + 1] : d; }
-  /** Icono fijo de la interfaz (bolsa y botones de arriba) con un contorno negro de 1 píxel real, como en las aventuras VGA: sin él,
+  /** Icono fijo de la interfaz (bolsa y botones de arriba) con un contorno marrón muy oscuro de 1 píxel real: sin él,
    *  el borde se perdía sobre fondos claros, sobre todo al escalar la imagen a pantallas que no miden 1280x800 (móvil, 1080p).
-   *  Con 2 píxeles o con la tinta marrón del menú tapaba el hueco entre el asa y la bolsa (Jimbo, 11 dic). */
-  private iconoUI(im: Imagen, i: number, x: number, y: number) { this.capa.silueta(im, i * 16, 0, 16, 16, x, y, this.ui.negro, 1); this.capa.copia(im, i * 16, 0, 16, 16, x, y); }
+   *  Jimbo eligió el marrón oscuro entre negro, sombra y borde interior (11 dic); con 2 píxeles se tapaba el hueco del asa. */
+  private iconoUI(im: Imagen, i: number, x: number, y: number) { this.capa.silueta(im, i * 16, 0, 16, 16, x, y, this.marronOscuro(), 1); this.capa.copia(im, i * 16, 0, 16, 16, x, y); }
+  /** Marrón casi negro del bloque fijo de la paleta (160..207, el de la interfaz), buscado una vez: el índice cambia si se rehace el arte. */
+  private contornoUI = -1;
+  private marronOscuro() { if (this.contornoUI >= 0) return this.contornoUI; const P = this.paleta; let m = this.ui.negro, d = 1e9; for (let k = 160; k < 208; k++) { const q = P[k]; if (!q) continue; const e = (q[0] - 50) ** 2 + (q[1] - 27) ** 2 + (q[2] - 13) ** 2; if (e < d) { d = e; m = k; } } return (this.contornoUI = m); }
   /** Menú de toque: cada icono con un contorno fino de tinta (dorado el que está bajo el dedo), para leerse sobre cualquier fondo sin taparlo. */
   private dibujaCtx() {
     const c = this.capa, u = this.ui, cx = this.ctx!, sel = this.ctxBajoRaton(), cur = this.img('cursores');
