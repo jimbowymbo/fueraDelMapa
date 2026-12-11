@@ -1,0 +1,6 @@
+Edit image 1 only in its right part, along the dirt road that leaves the village to the right and climbs between the hedge fence and the golden wheat field (the area to the right of the house with the balcony, roughly the right third of the picture, from the road up to the trees on the hill). Everything else in image 1 must stay exactly the same, pixel for pixel: the sky, hills, river, mill, the three houses, the well, the square, the left road and the foreground.
+In that area, a short way up the road, add the place shown in image 2, small and seen from far away, in the same dawn light and cartoon style as image 1:
+- the two houses of image 2, exactly as drawn there: a half-timbered house with a dark grey slate roof and a stone chimney on one side of the road, and a white plastered house with a green-grey slate roof, a stone chimney and a small wooden porch on the other side;
+- across the road between them, the CLOSED red-and-white striped barrier pole of image 2 on its thick wooden post, blocking the road;
+- next to the barrier, the plain grey rounded stone boundary marker of image 2, standing at the edge of the golden wheat field, and the small twisted tree behind it.
+No people, no guard, no boy. No text, letters or symbols anywhere.
