@@ -22,14 +22,14 @@
    "id": "mecanismo",
    "nombre": "bajo_mesa.mecanismo.nombre",
    "rect": [
-    128,
-    68,
-    66,
-    62
+    136,
+    110,
+    48,
+    28
    ],
    "ir": [
     160,
-    162
+    152
    ],
    "cursor": "mirar",
    "mirar": [
