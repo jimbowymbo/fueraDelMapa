@@ -18,7 +18,7 @@ def revisa(i, arregla):
                     for a, b in ((x + dx, y + dy), (x + dy, y + dx)):
                         if pisa(a, b): return [a // C * C + C // 2, b // C * C + C // 2]
         return [x, y]
-    es = p['escala']; esc = lambda y: es['e0'] + (es['e1'] - es['e0']) * max(0, min(1, (y - es['y0']) / max(1, es['y1'] - es['y0'])))
+    es = p['escala']; esc = lambda y: (lambda E, y: (lambda P: P[0][1] if y <= P[0][0] else next((a[1] + (b[1] - a[1]) * (y - a[0]) / max(1e-6, b[0] - a[0]) for a, b in zip(P, P[1:]) if y <= b[0]), P[-1][1]))([[E['y0'], E['e0']]] + E.get('tramos', []) + [[E['y1'], E['e1']]]))(es, y)  # con «tramos», por tramos rectos
     for a in p.get('actores', []):
         if 'base' in a and a['base'] < a['y'] - 10: cambios.append(f"{a['id']}: quito base {a['base']}"); a.pop('base')
         exacto = any(q['cursor'] == 'hablar' and q['id'] == a['id'] for q in p['puntos'])

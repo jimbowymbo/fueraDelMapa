@@ -37,7 +37,7 @@ function revisaPantalla(f: any, img: string) {
   const elio = f.act.find((a: any) => a.id === 'elio'); if (!elio) return;
   const hE = elio.caja[3] - elio.caja[1]; alturas.push({ pantalla: f.pantalla, elio: hE, y: elio.y });
   if (!elio.pisa) anota({ tipo: 'Elio aparece fuera del suelo', grave: true, paso, pantalla: f.pantalla, texto: `Entra en (${Math.round(elio.x)}, ${Math.round(elio.y)}), que no es suelo pisable: puede verse flotando o encima de un mueble.`, img, marcas: [elio.caja.map(Math.round).map((v: number, i: number) => (i < 2 ? v : v - elio.caja[i - 2])) as Marca] }, 'entra-' + f.pantalla + Math.round(elio.x));
-  const e0 = f.escala, esc = (y: number) => e0.e0 + (e0.e1 - e0.e0) * Math.max(0, Math.min(1, (y - e0.y0) / (e0.y1 - e0.y0)));
+  const e0 = f.escala, esc = (y: number) => { const P: number[][] = [[e0.y0, e0.e0], ...(e0.tramos ?? []), [e0.y1, e0.e1]]; if (y <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (y <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (y - P[i - 1][0]) / Math.max(1e-6, P[i][0] - P[i - 1][0]); return P[P.length - 1][1]; };
   for (const a of f.act) {
     if (a.id === 'elio') continue;
     const h = a.caja[3] - a.caja[1], hEaqui = hE * esc(a.y) / esc(elio.y), r = h / hEaqui;
@@ -115,7 +115,7 @@ const refs: Record<string, { que: string; ybase: number; alto: number; m: number
 const vistoAlto = new Set<string>();
 for (const a of alturas) {
   if (vistoAlto.has(a.pantalla)) continue; const f = pantallas[a.pantalla]?.foto; if (!f) continue;
-  const e0 = f.escala, esc = (y: number) => e0.e0 + (e0.e1 - e0.e0) * Math.max(0, Math.min(1, (y - e0.y0) / (e0.y1 - e0.y0)));
+  const e0 = f.escala, esc = (y: number) => { const P: number[][] = [[e0.y0, e0.e0], ...(e0.tramos ?? []), [e0.y1, e0.e1]]; if (y <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (y <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (y - P[i - 1][0]) / Math.max(1e-6, P[i][0] - P[i - 1][0]); return P[P.length - 1][1]; };
   const cerca = (refs[a.pantalla] ?? []).filter((r) => Math.abs(r.ybase - a.y) < 30); if (!cerca.length) continue; vistoAlto.add(a.pantalla);
   const esperado = cerca.map((r) => ((1.7 / r.m) * r.alto * esc(a.y)) / esc(r.ybase)), media = esperado.reduce((x, y) => x + y, 0) / esperado.length, r = a.elio / media;
   if (r < 0.78 || r > 1.6) anota({ tipo: 'Elio muy pequeño o muy grande', grave: r < 0.65, paso: pantallas[a.pantalla].paso, pantalla: a.pantalla, texto: `Elio mide ${Math.round(a.elio)} px; por ${cerca.map((c) => c.que).join(' y ')} (de altura conocida) debería medir unos ${Math.round(media)} (×${r.toFixed(2)}).`, img: pantallas[a.pantalla].img, marcas: [] }, 'alto-' + a.pantalla);

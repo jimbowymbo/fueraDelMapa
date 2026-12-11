@@ -29,7 +29,7 @@ export interface ActorDef { id: string; arte: string; x: number; y: number; colo
   /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
-  capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number };
+  capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number; tramos?: [number, number][] };
   entradas: Record<string, { x: number; y: number; dir: Dir }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador

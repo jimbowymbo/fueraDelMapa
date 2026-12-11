@@ -17,7 +17,7 @@ for i in ids:
     m = np.array(Image.open(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png')).convert('L').resize((320, 200), Image.NEAREST)) > 0
     e = p['escala']; ys, xs = np.nonzero(m); acc = []
     for x, y in zip(xs[::3], ys[::3]):
-        h = 53 * (e['e0'] + (e['e1'] - e['e0']) * min(1, max(0, (y - e['y0']) / (e['y1'] - e['y0']))))  # alto de Elio ahí
+        h = 53 * (lambda E, y: (lambda P: P[0][1] if y <= P[0][0] else next((a[1] + (b[1] - a[1]) * (y - a[0]) / max(1e-6, b[0] - a[0]) for a, b in zip(P, P[1:]) if y <= b[0]), P[-1][1]))([[E['y0'], E['e0']]] + E.get('tramos', []) + [[E['y1'], E['e1']]]))(e, y)  # alto de Elio ahí
         for f in (0.35, 0.6, 0.85):  # piernas, pecho, cabeza
             yy = int(y - h * f)
             if 0 <= yy < 200: acc.append(rgb[yy * 4:yy * 4 + 4, x * 4:x * 4 + 4].reshape(-1, 3).mean(0))
