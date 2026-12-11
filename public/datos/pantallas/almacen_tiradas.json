@@ -113,10 +113,10 @@
    "id": "salir",
    "nombre": "almacen_tiradas.salir.nombre",
    "rect": [
-    40,
-    0,
-    60,
-    150
+    45,
+    30,
+    52,
+    122
    ],
    "ir": [
     70,

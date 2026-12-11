@@ -17,7 +17,7 @@
    "dir": "abajo"
   },
   "torre_lirio": {
-   "x": 138,
+   "x": 214,
    "y": 154,
    "dir": "abajo"
   }
@@ -136,14 +136,14 @@
    "id": "torre",
    "nombre": "biblio_rota.torre.nombre",
    "rect": [
-    190,
+    188,
     10,
-    25,
-    75
+    40,
+    140
    ],
    "ir": [
-    138,
-    154
+    214,
+    152
    ],
    "cursor": "salir",
    "mirar": [
