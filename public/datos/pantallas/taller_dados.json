@@ -28,8 +28,8 @@
     70
    ],
    "ir": [
-    190,
-    158
+    172,
+    160
    ],
    "cursor": "usar",
    "mirar": [
@@ -86,8 +86,8 @@
     90
    ],
    "ir": [
-    134,
-    138
+    122,
+    146
    ],
    "cursor": "mirar",
    "mirar": [
@@ -95,7 +95,7 @@
      "decir": "taller_dados.5"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "salir",
@@ -130,6 +130,7 @@
   0.845
  ],
  "capas": [
-  "capa_taller_dados_x_banco"
+  "capa_taller_dados_x_banco",
+  "capa_taller_dados_x_pedestal"
  ]
 }

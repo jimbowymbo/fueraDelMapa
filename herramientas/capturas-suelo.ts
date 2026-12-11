@@ -1,6 +1,6 @@
 // Capturas dentro del juego para revisar dónde pisa Elio: entra por una salida, anda a un sitio o sube una escalera.
 // Uso: npx tsx herramientas/capturas-suelo.ts <carpeta_salida> <casos.json> [carpeta_dist]
-// casos.json: [{"n": "nombre", "p": "pantalla", "desde": "vecina"?, "elio": [x,y]?, "anda": [[x,y], ...]? (va al punto pisable más cercano), "ruta": [x,y]? y "f": fracción (se queda a esa altura del camino), "dir"?, "raton": [x,y]? (dónde dejar el cursor; [-50,-50] lo saca de la foto), "punto": "id del punto con «sube»"?, "ms": espera antes de la foto}]
+// casos.json: [{"n": "nombre", "p": "pantalla", "desde": "vecina"?, "elio": [x,y]?, "anda": [[x,y], ...]? (va al punto pisable más cercano), "ruta": [x,y]? y "f": fracción (se queda a esa altura del camino), "dir"?, "raton": [x,y]? (dónde dejar el cursor; [-50,-50] lo saca de la foto), "punto": "id del punto con «sube»"?, "ms": espera antes de la foto, "previa": pantalla donde empezar y "vars": {variable: valor} para entrar sin lo de alEntrar (p. ej. la pantalla de acto)}]
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome', ar
 try { const p = await nav.newPage({ viewport: { width: 1280, height: 800 } }); await p.addInitScript('window.__name = (f) => f'); p.on('pageerror', (e) => console.error(String(e)));
   await p.goto('http://localhost:4193/'); await p.waitForFunction('window.__fdm', null, { timeout: 30000 });
   for (const c of casos) {
-    await p.evaluate((c) => { const j = (window as any).__fdm; j.rapido = true; j.nueva(c.p); if (c.desde) j.montaPantalla(c.p, c.desde); if (c.elio) { j.elio.x = c.elio[0]; j.elio.y = c.elio[1]; } j.rapido = false; j.ocupado = false; }, c);
+    await p.evaluate((c) => { const j = (window as any).__fdm; j.rapido = true; if (c.previa) { j.nueva(c.previa); Object.assign(j.estado.vars, c.vars ?? {}); j.estado = { ...j.estado, pantalla: c.p }; j.montaPantalla(c.p, c.desde ?? null); } else { j.nueva(c.p); if (c.desde) j.montaPantalla(c.p, c.desde); } if (c.elio) { j.elio.x = c.elio[0]; j.elio.y = c.elio[1]; } j.rapido = false; j.ocupado = false; }, c);
     await p.waitForTimeout(700);
     await p.evaluate(async (c) => { const j = (window as any).__fdm;
       for (const [x, y] of c.anda ?? []) await j.andar(x, y, true); // al sitio más cercano pisable, sin andar (en el navegador sin GPU la hoja de andar tarda en cargar)

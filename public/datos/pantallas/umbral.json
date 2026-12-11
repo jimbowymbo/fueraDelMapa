@@ -17,8 +17,8 @@
    "dir": "der"
   },
   "casilla_salida": {
-   "x": 166,
-   "y": 114,
+   "x": 165,
+   "y": 108,
    "dir": "abajo"
   }
  },
@@ -88,8 +88,8 @@
     75
    ],
    "ir": [
-    158,
-    110
+    165,
+    108
    ],
    "cursor": "usar",
    "mirar": [
@@ -588,6 +588,7 @@
   "capa_umbral_o1",
   "capa_umbral_o2",
   "capa_umbral_o3",
-  "capa_umbral_o4"
+  "capa_umbral_o4",
+  "capa_umbral_x_cordon"
  ]
 }
