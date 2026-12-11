@@ -68,7 +68,8 @@ for i in ids:
         for q in p['puntos']:
             if q['cursor'] == 'hablar' and (q['id'] == a['id'] or (not exacto and a['id'].startswith(q['id']))):
                 h = int(48 * (a.get('escala') or esc(a['y']))); w = max(14, h // 2); q['rect'] = [int(a['x'] - w / 2), a['y'] - h, w, h]
-                lado = -1 if a['x'] > 160 else 1; q['ir'] = [int(v) for v in cerca(a['x'] + lado * (w // 2 + 10), a['y'])]; q['dir'] = 'der' if lado < 0 else 'izq'
+                lado = -1 if a['x'] > 160 else 1
+                if q['id'] not in r.get('ir', {}): q['ir'] = [int(v) for v in cerca(a['x'] + lado * (w // 2 + 10), a['y'])]; q['dir'] = 'der' if lado < 0 else 'izq'  # el ir puesto a mano en la fuente manda
     if r.get('pisable'): m.save(os.path.join(raiz, 'arte-manual', p['mascara'] + '.png'))
     json.dump(p, open(ruta, 'w'), ensure_ascii=False, indent=1)
     print(i, '; '.join(avisos) if avisos else 'bien')
