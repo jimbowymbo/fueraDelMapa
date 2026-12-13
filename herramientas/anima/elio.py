@@ -118,7 +118,7 @@ class Atuendo:
         # perfil (mira a la derecha; se ve su lado derecho): capa tras la espalda; escudo en el brazo lejano, asomando por delante y por detrás
         self.p_capa = capa_colgante([(214, 262), (252, 262), (232, 842), (112, 846)], 0.82, 330, 840)
         self.p_broche = broche([((228, 266), (268, 286))], (268, 287), 8)
-        self.p_escudo = Capa(en_lamina(rev, ESC_SRC, [(168, 432), (338, 432), (338, 662), (168, 662)], 0.85)); self.p_escudo.pesos({'e': 1.0})
+        self.p_escudo = Capa(en_lamina(rev, ESC_SRC, [(212, 428), (382, 428), (382, 660), (212, 660)], 0.9)); self.p_escudo.pesos({'e': 1.0})
         # frente: la capa cuelga detrás (se ve su forro, más oscuro); escudo embrazado en el brazo izquierdo de Elio (derecha de la pantalla)
         self.f_capa = capa_colgante([(172, 294), (334, 294), (414, 812), (92, 812)], 0.72, 360, 812)
         self.f_broche = broche([((200, 268), (253, 290)), ((306, 268), (253, 290))], (253, 291), 12)

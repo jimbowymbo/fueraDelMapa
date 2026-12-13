@@ -791,7 +791,7 @@ export class Juego {
   private sobreEscena() {
     const p = this.bajoRaton();
     if (this.llevando) {
-      if (this.sobreElio()) { const obj = this.llevando; this.llevando = null; void this.ejecuta({ t: 'elio', obj }); return; } // ponerse algo, copiar una pose...
+      if (!p && this.sobreElio()) { const obj = this.llevando; this.llevando = null; void this.ejecuta({ t: 'elio', obj }); return; } // ponerse algo, copiar una pose... (un punto activo debajo manda)
       if (p) { const obj = this.llevando; this.llevando = null; void this.sobrePunto(p, { t: 'con', obj, punto: p.id }); } else if (this.ui0().y > this.altoBolsa()) this.llevando = null; return; }
     if (p) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: p.usar ? 'usar' : 'mirar' });
     else { this.ficha++; void this.andar(this.raton.x, this.raton.y); this.bolsa = false; }
@@ -958,7 +958,7 @@ export class Juego {
     if (this.ctx) { this.dibujaCtx(); return; }
     const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
     if (this.llevando) {
-      const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : !o && this.sobreElio() ? this.T('ui.elio') : p ? this.T(p.nombre) : '';
+      const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : p ? this.T(p.nombre) : !o && this.sobreElio() ? this.T('ui.elio') : '';
       rotulo = sobre ? this.T('ui.usar_con', n, sobre) : n;
       c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[this.llevando].icono] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
     } else if (o) { rotulo = this.T(this.datos.objetos[o].nombre); cursor('coger'); }

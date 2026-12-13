@@ -68,7 +68,7 @@ try {
       const q = await enObjeto(a.b); if (!q) { fallo(`paso ${i}: no está ${a.b}`); continue; } await toca(q[0], q[1]);
     } else if (a.t === 'elio') { // ponerse algo: el objeto de la bolsa, «usar», y tocar a Elio
       if (!(await tocaObjeto(a.obj))) continue; if (!(await eligeCtx(1))) { fallo(`paso ${i}: sin menú sobre ${a.obj}`); continue; }
-      const q = await ev<number[] | null>(`(() => { const j = window.__fdm, [x0, y0, x1, y1] = j.cajaActor(j.elio), r0 = j.raton; let res = null; for (let y = Math.round(y1 - 4); y > y0 && !res; y -= 2) { j.raton = { x: Math.round((x0 + x1) / 2), y }; if (j.sobreElio()) res = [j.raton.x, y]; } j.raton = r0; return res; })()`);
+      const q = await ev<number[] | null>(`(() => { const j = window.__fdm, [x0, y0, x1, y1] = j.cajaActor(j.elio), r0 = j.raton; let res = null; for (let y = Math.round(y1 - 4); y > y0 && !res; y -= 2) { j.raton = { x: Math.round((x0 + x1) / 2), y }; if (j.sobreElio() && !j.bajoRaton()) res = [j.raton.x, y]; } j.raton = r0; return res; })()`);
       if (!q) { fallo(`paso ${i}: no se puede tocar a Elio`); continue; } await toca(q[0], q[1]);
     } else if (a.t === 'mirarObj') {
       if (!(await tocaObjeto(a.obj))) continue; if (!(await eligeCtx(0))) { fallo(`paso ${i}: sin menú sobre ${a.obj}`); continue; }

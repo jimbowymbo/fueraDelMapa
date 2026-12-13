@@ -35,9 +35,13 @@ export function fotograma(s: EstadoAnim, an: Anim, nombre: string, t: number, dt
 
 /** Muelles y respiración. `acel` es el cambio de velocidad (fracción de la de crucero por segundo) en el sentido de la marcha. */
 export function deforma(s: EstadoAnim, dt: number, acel: number, lateral: boolean, andando: boolean, respira: number): [number, number, number] {
-  const objetivo = lateral ? -0.011 * acel : 0;
-  s.vInc += (-190 * (s.inc - objetivo) - 15 * s.vInc) * dt; s.inc += s.vInc * dt;
-  s.vEst += (-260 * (s.est - 1) - 17 * s.vEst) * dt; s.est = Math.max(0.9, Math.min(1.1, s.est + s.vEst * dt));
+  const objetivo = lateral ? Math.max(-0.05, Math.min(0.05, -0.011 * acel)) : 0;
+  // en pasos de como mucho 1/120 s: con fotogramas lentos (móvil cargado, navegador sin GPU) el muelle explotaba y la figura desaparecía
+  const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+  for (let k = 0; k < n; k++) {
+    s.vInc += (-190 * (s.inc - objetivo) - 15 * s.vInc) * h; s.inc = Math.max(-0.08, Math.min(0.08, s.inc + s.vInc * h));
+    s.vEst += (-260 * (s.est - 1) - 17 * s.vEst) * h; s.est = Math.max(0.9, Math.min(1.1, s.est + s.vEst * h));
+  }
   s.resp += dt * s.ritmo * (andando ? 0 : 1);
   void respira; return [s.inc, s.est, 0]; // sin respiración: a Jimbo le parecía que los personajes se estiraban y encogían
 }
