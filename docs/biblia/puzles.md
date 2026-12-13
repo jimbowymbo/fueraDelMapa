@@ -22,28 +22,28 @@
 | P203 | El sapo del aprendiz | 19 | P201, O23 | O24 | Poner el tarro dentro del yelmo de saldo donde se esconde |
 | P204 | La contraseña de la puerta | 29 | O24 | | Devolver el sapo al aprendiz en la taberna a cambio de la contraseña del día |
 | P205 | Cartografiar la escalera imposible | 30 | P204, O01, O08, O25 | | Marcar peldaños con tiza, dibujar la escalera y añadir en el mapa el rellano que falta |
-| P206 | El libro que muerde | 31 | P205, O05 | | Trabarle las tapas con el atizador para leer la receta |
+| P206 | El libro que muerde | 31 | P205 | | Encajarle entre las tapas el tomo del reglamento de los estantes para leer la receta |
 | P207 | Polvo revelador | 32 | P206, O26, O27, O28 | O29 | Sal y agua bendita en el frasco, según la receta |
-| P208 | Donde no hay nada | 33 | P207, O01 | O30 | El polvo descubre la puerta; apuntar el telescopio a Nadaquever con el mapa propio |
-| P209 | Profecías de saldo | 34 | P201, O01, O08 | O31 | Pagar al profeta con un mapa de dónde estará mañana |
+| P208 | Donde no hay nada | 33 | P207, O81 | O30 | El polvo descubre la puerta; apuntar el telescopio a Nadaquever casando el horizonte con la acuarela de Orsolo |
+| P209 | Profecías de saldo | 34 | P201 | O31 | El profeta quiere saber dónde estará mañana: su propio cartel dice que lleva cuarenta años en el mismo escalón |
 | P210 | Agua bendita | 35 | O26 | O28 | Llenar el frasco en la pila |
 | P211 | Los caracoles del sacristán | 36 | O27 | O33 | Cercar las lechugas con sal; el sacristán agradecido suelta la llave |
-| P212 | El badajo de la cripta | 37 | O33, O32 | O34 | Con la vela se ve que el tope de la puerta es el badajo |
-| P213 | El milagro del campanario | 38 | O34, O16, O31 | O35 | Colgar el badajo y atar la cuerda a la veleta: la campana suena «sin mano humana»; la profecía de saldo lo acredita como milagro anunciado |
+| P212 | El badajo de la cripta | 37 | O33, O32, O09 | O34 | Encender con la vela el candelabro junto a la puerta: el tope es el badajo; cambiarlo por el pan duro (duro y pesado) |
+| P213 | El milagro del campanario | 38 | O34, O16, O31 | O35 | Colgar el badajo y atar la cuerda a la veleta (queda dibujada, sin viento); al dar la profecía a Benigno sopla una racha y la campana suena por primera vez: milagro anunciado |
 | P214 | El botón que no abrocha | 39 | P201 | O36 | El pícaro del muelle no dice dónde está la Cofradía: enseña su botón que no abrocha nada. Hay que relacionarlo con la mercería «El Botón Suelto» y pedir «un botón que no abroche»; la mercera regala un dedal |
-| P215 | El plano de las alcantarillas | 40 | P214, O32, O01, O08 | | Ir dibujando el laberinto a la luz de la vela |
-| P216 | Tres unos | 42 | P215, O14 | | La cerradura de prueba se abre sacando tres unos seguidos |
-| P217 | Lo que nadie echa de menos | 28 | P216, O16 | O38 | Bajar por la carbonera desde los tejados y llevarse copias rosas |
+| P215 | El plano de las alcantarillas | 40 | P214, O32 | | Encender las antorchas con la vela y seguir el túnel marcado con el botón de la Cofradía |
+| P216 | Tres unos | 42 | P215, O36 | | La cerradura de prueba tiene una ratonera dentro («Sin trampas (ja)»): con el dedal se giran a mano los tres dados hasta el uno |
+| P217 | Lo que nadie echa de menos | 28 | P216, O17 | O38 | Bajar por la carbonera desde los tejados sentado en la mochila, como en un trineo, y llevarse copias rosas |
 | P218 | El aval robado | 41 | P217 | O37 | Entregar las copias a Doña Sisa |
 | P219 | La póliza | 20 | P202 | O40 | Declararse cartógrafo abarata el riesgo; se firma una cláusula sobre tesoros hallados |
 | P220 | El examen escrito | 25 | P202, O21 | | Las respuestas correctas son los malos consejos de Fulgencio |
-| P221 | El golem de prácticas | 27 | P202, O02, O05 | | Cambiarle con el atizador el papel de la boca por uno que diga «ríndete» |
+| P221 | El golem de prácticas | 27 | P202, O02 | | Tirarle por la rendija del cubo una papeleta que diga «ríndete»: obedece lo que mastica |
 | P222 | El expediente completo | 23 | P220, P221, O39, O38, O30, O35, O37, O40 | | Entregar formulario, copia rosa, tres avales y póliza |
 | P223 | La impugnación de Vera | 26 | P222, O18, O29 | O41 | El polvo revela en el contrato que el porteador porta también cargas y dignidades |
 | P224 | La entrega del mapa | 24 | P223, O03 | O45 | El registrador abre el tubo: Giro 1 |
 | P225 | Tinta oficial | 24 | P224 | O42 | Opcional. Cogerla mientras el registrador archiva tres copias en tres armarios |
 | P226 | La lente del faro | 44 | P201, O07 | O43 | Limpiar la lente con vinagre; el farero presta el compás |
-| P227 | Triangular las Cerraduras | 16 | P224, O43, O01, O03 | | Mapa verdadero y compás sobre el cuaderno: aparece el Cruce |
+| P227 | Triangular las Cerraduras | 16 | P224, O43, O03 | | Compás sobre el mapa verdadero de Orsolo: aparece el Cruce |
 | P301 | La pértiga del barquero | 48 | P227, O41 | O46 | Requisar con la licencia el asta de bandera del Gremio |
 | P302 | La senda que no está | 46 | P227, O03, O11, O29 | | Polvo y lupa sobre el mapa verdadero muestran la senda; dibujarla |
 | P303 | Héroe con séquito | 58 | P227, O41, O21 | | Presentar a la estatuilla como séquito |
@@ -51,11 +51,11 @@
 | P311 | El viajero perdido | 52 | P310, O23, O01 | O47 | Sostener el mapa del revés: los fatuos acuden a los perdidos y uno entra en el tarro |
 | P312 | La lágrima del héroe | 51 | P310, O36, O21 | O49 | Opcional. Contar a Fulgencio que su estatua de la plaza es ahora de Vera; recoger la lágrima en el dedal y cambiarla por sales |
 | P313 | Nadie importante | 53 | P310, O13 | | El salvoconducto de un pueblo que no sale en los mapas convence a las ranas |
-| P314 | El cofre de la barca | 55 | P310, O16, O46 | O50, O51 | Izarlo con cuerda y asta |
+| P314 | El cofre de la barca | 55 | P310, O79 | O50, O51, O80 | El barquero regala el gancho de su bichero; con él, el cabo del cabrestante iza el cofre (cincel, catalejo y rezón roto) |
 | P315 | Las tres esclusas | 56 | P313, O47 | | Abrirlas en el orden del canto de las ranas, a la luz del fatuo |
 | P316 | Algo propio | 57 | P315, P104, O01 | O52 | Dejar en la Cerradura la hoja del primer mapa |
-| P320 | El plano de los túneles | 59 | P303, O01, O08, O43 | | Medir los ecos con el compás y dibujar los túneles |
-| P321 | El garfio | 60 | P320, O05 | O56 | La herrera dobla el atizador como muestra gratuita |
+| P320 | El plano de los túneles | 59 | P303, O01, O08, O43 | | Ir dibujando el laberinto a la luz de la vela (versión antigua; ver P215) |
+| P321 | El garfio | 60 | P314, O80 | O56 | La herrera repara el rezón de la Compañía: garfio con cabo |
 | P322 | La moneda que falta | 62 | P303, O09 | O53 | Sustituir por pan duro la moneda que calza la mesa |
 | P323 | El inventario de Doña Ascua | 64 | P303, O53 | O54 | Con la moneda cuadra el inventario; la dragona firma y deja cera de escama |
 | P324 | El cambio de agujas | 61 | P320 | | Ordenar las agujas según el plano. Montar sin freno es la muerte 3 |
@@ -71,7 +71,7 @@
 | P336 | Las constelaciones | 74 | P335, O01, O08 | | Dibujar el cielo y alinear los tres espejos. Mirar el espejo de lo que pudo ser es la muerte 5 |
 | P337 | No lo sé | 75 | P336, P333 | O60 | A «¿quién escribió la profecía?» se responde «no lo sé» |
 | P340 | La tercera llave gira | 46 | O52, O57, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
-| P401 | El descenso | 76 | P340, O16, O56 | | Cuerda y garfio |
+| P401 | El descenso | 76 | P340, O56 | | Clavar el rezón reparado en el saliente y bajar por su cabo |
 | P402 | Los muertos viajan facturados | 77 | P401, O21 | | El barquero esqueleto solo lleva muertos y su equipaje: Fulgencio, archivado en piedra, cuenta como difunto y Elio viaja como su equipaje de mano |
 | P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora del retrato de la Compañía: abre la Notaría |
 | P404 | Recuerdos por impresos | 89 | P402, O10 | O63 | Pagar con la caja de recuerdos |

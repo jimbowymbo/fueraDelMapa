@@ -6,18 +6,18 @@
 | O02 | Pluma | 1 | inicial | |
 | O03 | Mapa sellado de Orsolo | 1 | P101 | El único mapa verdadero |
 | O04 | Tintero vacío | 1 | libre | |
-| O05 | Atizador | 3 | libre | En P321 se convierte en garfio |
+| O05 | Atizador | 3 | Saca la bota de la rueda y se queda doblado entre las palas | En P321 se convierte en garfio |
 | O06 | Hollín | 3 | libre | |
 | O07 | Vinagre | 3 | libre | La botella no se gasta |
 | O08 | Tinta | 1 | P102 | No se agota |
-| O09 | Pan duro de Nadaquever | 3 | libre | Duro como una moneda enana |
+| O09 | Pan duro de Nadaquever | 3 | Duro y pesado: sustituye al badajo como tope de la cripta | Duro como una moneda enana |
 | O10 | Caja de recuerdos de Orsolo | 6 | P103 | Moneda de cambio entre los no muertos |
 | O11 | Lupa | 6 | P103 | |
 | O12 | Insignia de la Compañía del Alba Tardía | 6 | P103 | |
 | O13 | Salvoconducto de Nadaquever | 5 | P105 | Acredita que Elio no es nadie |
-| O14 | Dado trucado | 3 | P106 | Siempre saca un uno; clave de la tercera vía |
+| O14 | Dado trucado | 3 | Siempre saca un uno; el trol y la tercera vía | Siempre saca un uno; clave de la tercera vía |
 | O15 | Bota vieja | 4 | P107 | |
-| O16 | Cuerda | 4 | P107 | Siempre se recupera |
+| O16 | Cuerda | 4 | Se queda atada de la veleta a la campana | Siempre se recupera |
 | O17 | Mochila de porteador | 10 | P111 | Justifica el inventario |
 | O18 | Contrato de porteo | 10 | P111 | Explica el traspaso de la Marca |
 | O19 | Escudo de gala | 10 | P111 | Pulido como un espejo |
@@ -56,7 +56,7 @@
 | O53 | Moneda enana | 62 | P322 | |
 | O54 | Cera de escama de dragón | 64 | P323 | |
 | O55 | Muelle de reloj | 65 | P325 | |
-| O56 | Garfio | 60 | P321 | El atizador doblado |
+| O56 | Garfio | 60 | El rezón de la Compañía reparado, con su cabo | El atizador doblado |
 | O57 | Pasador de la Montaña | 66 | P327 | |
 | O58 | Máscara de teatro | 71 | P333 | |
 | O59 | Lente élfica | 72 | P334 | |
@@ -78,3 +78,7 @@
 | O75 | Dado preparado | 103 | P507 | Dado trucado con aspecto de dado de los Árbitros |
 | O76 | Impreso de cesión de Marca | 100 | P504 | Por triplicado, cómo no |
 | O77 | Vale por un café | 97 | P509 | Se cobra al pasar por la Salida |
+| O78 | Tomo del reglamento del Gremio | 31 | libre | Traba al libro que muerde |
+| O79 | Gancho de bichero | 48 | P301 | Regalo del barquero |
+| O80 | Rezón con cabo (roto) | 55 | P314 | Lo repara la herrera (P321) |
+| O81 | Acuarela de Nadaquever | 6 | P103 | La pintó Orsolo; dice que un paisaje no es un mapa |
