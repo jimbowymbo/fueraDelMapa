@@ -73,7 +73,7 @@
     }
    ],
    "con": {
-    "cuerda": [
+    "gancho": [
      {
       "si": "cofre_atado",
       "entonces": [
@@ -89,17 +89,15 @@
         "decir": "barca.7"
        },
        {
+        "quitar": "gancho"
+       },
+       {
         "set": "cofre_atado"
        },
        {
         "sonido": "coger"
        }
       ]
-     }
-    ],
-    "atizador": [
-     {
-      "decir": "barca.8"
      }
     ]
    },
@@ -153,6 +151,9 @@
         },
         {
          "dar": "catalejo_roto"
+        },
+        {
+         "dar": "rezon"
         },
         {
          "decir": "barca.12"

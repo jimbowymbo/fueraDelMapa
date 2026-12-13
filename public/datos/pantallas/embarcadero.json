@@ -63,16 +63,17 @@
       "set": "barquero_ok"
      },
      {
+      "dar": "gancho"
+     },
+     {
+      "decir": "embarcadero.gancho",
+      "quien": "barquero"
+     },
+     {
       "sonido": "coger"
      },
      {
       "decir": "embarcadero.4",
-      "quien": "barquero"
-     }
-    ],
-    "atizador": [
-     {
-      "decir": "embarcadero.5",
       "quien": "barquero"
      }
     ],

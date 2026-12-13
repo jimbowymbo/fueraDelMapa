@@ -34,18 +34,38 @@
    "cursor": "usar",
    "mirar": [
     {
-     "si": "badajo_colgado",
+     "si": "campana_suena",
      "entonces": [
       {
-       "decir": "campanario.1"
+       "decir": "campanario.1b"
       }
      ],
      "sino": [
       {
-       "set": "campana_muda"
-      },
-      {
-       "decir": "campanario.2"
+       "si": "cuerda_veleta",
+       "entonces": [
+        {
+         "decir": "campanario.1c"
+        }
+       ],
+       "sino": [
+        {
+         "si": "badajo_colgado",
+         "entonces": [
+          {
+           "decir": "campanario.1"
+          }
+         ],
+         "sino": [
+          {
+           "set": "campana_muda"
+          },
+          {
+           "decir": "campanario.2"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -60,18 +80,28 @@
      ],
      "sino": [
       {
-       "si": "badajo_colgado",
+       "si": "cuerda_veleta",
        "entonces": [
         {
-         "decir": "campanario.4"
+         "decir": "campanario.4b"
         }
        ],
        "sino": [
         {
-         "set": "campana_muda"
-        },
-        {
-         "decir": "campanario.5"
+         "si": "badajo_colgado",
+         "entonces": [
+          {
+           "decir": "campanario.4"
+          }
+         ],
+         "sino": [
+          {
+           "set": "campana_muda"
+          },
+          {
+           "decir": "campanario.5"
+          }
+         ]
         }
        ]
       }
@@ -141,7 +171,7 @@
    "con": {
     "cuerda": [
      {
-      "si": "campana_suena",
+      "si": "cuerda_veleta",
       "entonces": [
        {
         "decir": "campanario.11"
@@ -155,19 +185,16 @@
           "anim": "coger"
          },
          {
+          "quitar": "cuerda"
+         },
+         {
+          "set": "cuerda_veleta"
+         },
+         {
           "decir": "campanario.12"
          },
          {
-          "sonido": "campana"
-         },
-         {
           "decir": "campanario.13"
-         },
-         {
-          "set": "campana_suena"
-         },
-         {
-          "decir": "campanario.14"
          }
         ],
         "sino": [
@@ -249,6 +276,13 @@
    "x": 137,
    "y": 63,
    "si": "badajo_colgado",
+   "base": 0
+  },
+  {
+   "arte": "capa_campanario_cuerda",
+   "x": 50,
+   "y": 37,
+   "si": "cuerda_veleta",
    "base": 0
   }
  ]

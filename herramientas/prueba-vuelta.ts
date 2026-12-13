@@ -8,7 +8,9 @@ let s: Estado = estadoInicial(datos); entrarInicial(datos, s);
 const alcanzables = (s0: Estado) => {
   const vistos = new Set([s0.pantalla]); const cola = [s0];
   while (cola.length) { const u = cola.shift()!;
-    for (const p of puntosVisibles(datos, u)) { const r = aplicar(datos, u, { t: 'punto', id: p.id, modo: 'usar' }).estado;
+    for (const p of puntosVisibles(datos, u)) { const r0 = aplicar(datos, u, { t: 'punto', id: p.id, modo: 'usar' }).estado;
+      // una charla que salta sola al entrar (alEntrar) no impide seguir andando cuando acaba
+      const r = r0.dlg && r0.pantalla !== u.pantalla && !p.usar?.some((c) => 'dialogo' in c) ? { ...r0, dlg: null } as Estado : r0;
       if (!r.dlg && r.pantalla !== u.pantalla && !vistos.has(r.pantalla)) { vistos.add(r.pantalla); cola.push(r); } } }
   return vistos;
 };

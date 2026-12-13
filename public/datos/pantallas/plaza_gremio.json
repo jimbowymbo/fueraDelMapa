@@ -349,6 +349,14 @@
    "y": 160,
    "color": 253,
    "si": "!impugnado&!vera_fuera"
+  },
+  {
+   "id": "vera_e",
+   "arte": "pnj_vera_calabozos",
+   "x": 205,
+   "y": 160,
+   "color": 253,
+   "si": "giro1&!vera_escalinata_fin"
   }
  ],
  "alEntrar": [
@@ -379,6 +387,24 @@
    "entonces": [
     {
      "set": "vera_fuera"
+    }
+   ]
+  },
+  {
+   "si": "giro1&!vera_escalinata",
+   "entonces": [
+    {
+     "set": "vera_escalinata"
+    },
+    {
+     "decir": "registro.vera_sale"
+    },
+    {
+     "decir": "registro.9",
+     "quien": "vera_e"
+    },
+    {
+     "dialogo": "giro"
     }
    ]
   }

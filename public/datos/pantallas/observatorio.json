@@ -79,7 +79,22 @@
     }
    ],
    "con": {
+    "mapa_sellado": [
+     {
+      "decir": "observatorio.9"
+     }
+    ],
+    "lupa": [
+     {
+      "decir": "observatorio.10"
+     }
+    ],
     "cuaderno": [
+     {
+      "decir": "observatorio.cuaderno"
+     }
+    ],
+    "acuarela": [
      {
       "si": "aval_torre_dado",
       "entonces": [
@@ -110,18 +125,15 @@
        },
        {
         "sonido": "coger"
+       },
+       {
+        "decir": "observatorio.queda",
+        "quien": "custodia"
+       },
+       {
+        "quitar": "acuarela"
        }
       ]
-     }
-    ],
-    "mapa_sellado": [
-     {
-      "decir": "observatorio.9"
-     }
-    ],
-    "lupa": [
-     {
-      "decir": "observatorio.10"
      }
     ]
    },

@@ -19,6 +19,75 @@
  },
  "puntos": [
   {
+   "id": "velas",
+   "nombre": "cripta.velas.nombre",
+   "rect": [
+    120,
+    78,
+    20,
+    84
+   ],
+   "ir": [
+    134,
+    174
+   ],
+   "cursor": "usar",
+   "dir": "izq",
+   "mirar": [
+    {
+     "si": "cripta_luz",
+     "entonces": [
+      {
+       "decir": "cripta.velas1"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cripta.velas2"
+      }
+     ]
+    }
+   ],
+   "usar": [
+    {
+     "si": "cripta_luz",
+     "entonces": [
+      {
+       "decir": "cripta.velas3"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cripta.velas4"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "vela": [
+     {
+      "si": "cripta_luz",
+      "entonces": [
+       {
+        "decir": "cripta.9"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "set": "cripta_luz"
+       },
+       {
+        "decir": "cripta.6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "tope",
    "nombre": "cripta.tope.nombre",
    "rect": [
@@ -34,71 +103,43 @@
    "cursor": "coger",
    "mirar": [
     {
-     "si": "cripta_luz",
-     "entonces": [
-      {
-       "decir": "cripta.1"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "cripta.2"
-      }
-     ]
+     "decir": "cripta.1"
     }
    ],
    "usar": [
     {
-     "si": "cripta_luz",
-     "entonces": [
-      {
-       "anim": "coger"
-      },
-      {
-       "dar": "badajo"
-      },
-      {
-       "set": "badajo_cogido"
-      },
-      {
-       "sonido": "coger"
-      },
-      {
-       "decir": "cripta.3"
-      },
-      {
-       "quitar": "pan"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "cripta.4"
-      }
-     ]
+     "decir": "cripta.4"
     }
    ],
    "con": {
+    "pan": [
+     {
+      "anim": "coger"
+     },
+     {
+      "quitar": "pan"
+     },
+     {
+      "dar": "badajo"
+     },
+     {
+      "set": "badajo_cogido"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "cripta.3"
+     }
+    ],
     "vela": [
      {
-      "si": "cripta_luz",
-      "entonces": [
-       {
-        "decir": "cripta.5"
-       }
-      ],
-      "sino": [
-       {
-        "decir": "cripta.6"
-       },
-       {
-        "set": "cripta_luz"
-       }
-      ]
+      "decir": "cripta.5"
      }
     ]
    },
    "dir": "arriba",
-   "si": "!badajo_cogido"
+   "si": "cripta_luz&!badajo_cogido"
   },
   {
    "id": "oscuridad",
@@ -141,9 +182,6 @@
       "sino": [
        {
         "decir": "cripta.10"
-       },
-       {
-        "set": "cripta_luz"
        }
       ]
      }
@@ -161,8 +199,8 @@
     82
    ],
    "ir": [
-    260,
-    172
+    256,
+    190
    ],
    "cursor": "mirar",
    "mirar": [
@@ -237,16 +275,29 @@
    "x": 56,
    "y": 113,
    "base": 121,
-   "si": "!badajo_cogido"
+   "si": "cripta_luz&!badajo_cogido"
+  },
+  {
+   "arte": "capa_cripta_candelabro",
+   "x": 117,
+   "y": 80,
+   "base": 160
+  },
+  {
+   "arte": "capa_cripta_llamas",
+   "x": 117,
+   "y": 80,
+   "si": "cripta_luz",
+   "base": 161
   }
  ],
  "luces": [
   {
    "si": "!cripta_luz",
    "luz": [
-    0.32,
-    0.33,
-    0.42
+    0.17,
+    0.17,
+    0.23
    ]
   }
  ]

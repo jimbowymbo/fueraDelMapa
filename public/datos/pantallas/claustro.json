@@ -124,7 +124,20 @@
         "sonido": "coger"
        },
        {
-        "decir": "claustro.11"
+        "si": "tiene:polvo",
+        "entonces": [
+         {
+          "quitar": "sal"
+         },
+         {
+          "decir": "claustro.sal_fin"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "claustro.11"
+         }
+        ]
        }
       ]
      }

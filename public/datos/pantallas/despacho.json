@@ -61,6 +61,22 @@
          "quien": "colegiado"
         },
         {
+         "sonido": "puerta"
+        },
+        {
+         "camina": "vera",
+         "desde": [
+          40,
+          141
+         ],
+         "x": 130,
+         "y": 152,
+         "arte": "pnj_vera_pasarelas"
+        },
+        {
+         "set": "vera_despacho"
+        },
+        {
          "decir": "despacho.5",
          "quien": "vera"
         },
@@ -119,11 +135,27 @@
             "dar": "licencia"
            },
            {
-            "set": "licenciado"
-           },
-           {
             "decir": "despacho.13",
             "quien": "vera"
+           },
+           {
+            "decir": "despacho.vera_sale",
+            "quien": "vera"
+           },
+           {
+            "camina": "vera",
+            "x": 40,
+            "y": 141,
+            "arte": "pnj_vera_pasarelas"
+           },
+           {
+            "sonido": "puerta"
+           },
+           {
+            "set": "vera_sale_despacho"
+           },
+           {
+            "set": "licenciado"
            }
           ],
           "sino": [
@@ -263,11 +295,12 @@
   },
   {
    "id": "vera",
-   "arte": "pnj_vera_despacho",
+   "arte": "pnj_vera_plaza_gremio",
    "x": 130,
    "y": 152,
    "color": 253,
-   "si": "impugnado&!licenciado"
+   "si": "vera_despacho&!vera_sale_despacho",
+   "espejo": true
   }
  ],
  "luz": [

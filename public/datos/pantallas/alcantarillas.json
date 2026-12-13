@@ -39,40 +39,70 @@
    "cursor": "usar",
    "mirar": [
     {
-     "si": "alc_mapa",
+     "decir": "alcantarillas.3"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "alcantarillas.5"
+    }
+   ],
+   "con": {
+    "vela": [
+     {
+      "decir": "alcantarillas.6"
+     }
+    ],
+    "tiza": [
+     {
+      "decir": "alcantarillas.12"
+     }
+    ]
+   },
+   "dir": "arriba",
+   "si": "!alc_luz"
+  },
+  {
+   "id": "antorchas",
+   "nombre": "alcantarillas.antorchas.nombre",
+   "rect": [
+    238,
+    46,
+    78,
+    32
+   ],
+   "ir": [
+    255,
+    128
+   ],
+   "cursor": "usar",
+   "dir": "der",
+   "mirar": [
+    {
+     "si": "alc_luz",
      "entonces": [
       {
-       "decir": "alcantarillas.1"
+       "decir": "alcantarillas.ant1"
       }
      ],
      "sino": [
       {
-       "si": "alc_luz",
-       "entonces": [
-        {
-         "decir": "alcantarillas.2"
-        }
-       ],
-       "sino": [
-        {
-         "decir": "alcantarillas.3"
-        }
-       ]
+       "decir": "alcantarillas.ant2"
       }
      ]
     }
    ],
    "usar": [
     {
-     "si": "alc_mapa",
+     "si": "alc_luz",
      "entonces": [
       {
-       "decir": "alcantarillas.4"
+       "decir": "alcantarillas.ant3"
       }
      ],
      "sino": [
       {
-       "decir": "alcantarillas.5"
+       "decir": "alcantarillas.ant4"
       }
      ]
     }
@@ -83,10 +113,16 @@
       "si": "alc_luz",
       "entonces": [
        {
-        "decir": "alcantarillas.6"
+        "decir": "alcantarillas.ant5"
        }
       ],
       "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "quitar": "vela"
+       },
        {
         "decir": "alcantarillas.7"
        },
@@ -95,48 +131,8 @@
        }
       ]
      }
-    ],
-    "cuaderno": [
-     {
-      "si": "alc_mapa",
-      "entonces": [
-       {
-        "decir": "alcantarillas.8"
-       }
-      ],
-      "sino": [
-       {
-        "si": "alc_luz",
-        "entonces": [
-         {
-          "sonido": "pluma"
-         },
-         {
-          "decir": "alcantarillas.9"
-         },
-         {
-          "decir": "alcantarillas.10"
-         },
-         {
-          "set": "alc_mapa"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "alcantarillas.11"
-         }
-        ]
-       }
-      ]
-     }
-    ],
-    "tiza": [
-     {
-      "decir": "alcantarillas.12"
-     }
     ]
-   },
-   "dir": "arriba"
+   }
   },
   {
    "id": "guardapelo",
@@ -204,6 +200,100 @@
    ],
    "dir": "der",
    "si": "alc_luz"
+  },
+  {
+   "id": "tunel_pez",
+   "nombre": "alcantarillas.tunel_pez.nombre",
+   "rect": [
+    89,
+    60,
+    56,
+    62
+   ],
+   "ir": [
+    117,
+    128
+   ],
+   "cursor": "usar",
+   "dir": "arriba",
+   "si": "alc_luz",
+   "mirar": [
+    {
+     "decir": "alcantarillas.marca_pez"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "alcantarillas.entra_pez"
+    }
+   ]
+  },
+  {
+   "id": "tunel_llave",
+   "nombre": "alcantarillas.tunel_llave.nombre",
+   "rect": [
+    147,
+    62,
+    45,
+    60
+   ],
+   "ir": [
+    170,
+    128
+   ],
+   "cursor": "usar",
+   "dir": "arriba",
+   "si": "alc_luz",
+   "mirar": [
+    {
+     "decir": "alcantarillas.marca_llave"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "alcantarillas.entra_llave"
+    }
+   ]
+  },
+  {
+   "id": "tunel_boton",
+   "nombre": "alcantarillas.tunel_boton.nombre",
+   "rect": [
+    194,
+    66,
+    34,
+    56
+   ],
+   "ir": [
+    211,
+    128
+   ],
+   "cursor": "usar",
+   "dir": "arriba",
+   "si": "alc_luz",
+   "mirar": [
+    {
+     "decir": "alcantarillas.marca_boton"
+    }
+   ],
+   "usar": [
+    {
+     "si": "alc_mapa",
+     "entonces": [
+      {
+       "decir": "alcantarillas.4"
+      }
+     ],
+     "sino": [
+      {
+       "set": "alc_mapa"
+      },
+      {
+       "decir": "alcantarillas.entra_boton"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "p_cofradia",
@@ -279,6 +369,27 @@
    "x": 0,
    "y": 16,
    "si": "!alc_luz",
+   "base": 0
+  },
+  {
+   "arte": "capa_alcantarillas_marca_pez",
+   "x": 113,
+   "y": 54,
+   "si": "alc_luz",
+   "base": 0
+  },
+  {
+   "arte": "capa_alcantarillas_marca_llave",
+   "x": 166,
+   "y": 58,
+   "si": "alc_luz",
+   "base": 0
+  },
+  {
+   "arte": "capa_alcantarillas_marca_boton",
+   "x": 208,
+   "y": 61,
+   "si": "alc_luz",
    "base": 0
   }
  ],

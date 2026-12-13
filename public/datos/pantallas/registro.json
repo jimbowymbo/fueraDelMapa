@@ -96,16 +96,6 @@
          },
          {
           "decir": "registro.8"
-         },
-         {
-          "decir": "registro.vera_sale"
-         },
-         {
-          "decir": "registro.9",
-          "quien": "vera"
-         },
-         {
-          "dialogo": "giro"
          }
         ],
         "sino": [

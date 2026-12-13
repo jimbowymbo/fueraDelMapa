@@ -1,6 +1,6 @@
 [
  ["usa", "grieta"],
- ["con", "garfio", "saliente"], ["con", "cuerda", "saliente"], ["usa", "descenso"],
+ ["con", "garfio", "saliente"], ["usa", "descenso"],
  ["usa", "esqueleto"], ["op", "Me lleva"], ["op", "factura"], ["op", "Nada, gracias"],
  ["con", "fulgencio", "esqueleto"], ["usa", "barca"],
  ["usa", "gargola"], ["op", "Vengo a ver"], ["op", "Adiós"], ["usa", "puerta"],

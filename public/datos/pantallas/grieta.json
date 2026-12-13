@@ -90,42 +90,14 @@
         "set": "garfio_clavado"
        },
        {
+        "set": "cuerda_atada"
+       },
+       {
         "decir": "grieta.6"
-       }
-      ]
-     }
-    ],
-    "cuerda": [
-     {
-      "si": "cuerda_atada",
-      "entonces": [
+       },
        {
-        "decir": "grieta.7"
-       }
-      ],
-      "sino": [
-       {
-        "si": "garfio_clavado",
-        "entonces": [
-         {
-          "anim": "coger"
-         },
-         {
-          "set": "cuerda_atada"
-         },
-         {
-          "decir": "grieta.8"
-         },
-         {
-          "decir": "grieta.9",
-          "quien": "fulgencio"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "grieta.10"
-         }
-        ]
+        "decir": "grieta.9",
+        "quien": "fulgencio"
        }
       ]
      }

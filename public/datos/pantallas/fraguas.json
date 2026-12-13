@@ -48,7 +48,19 @@
     }
    ],
    "con": {
-    "atizador": [
+    "cincel": [
+     {
+      "decir": "fraguas.5",
+      "quien": "herrera"
+     }
+    ],
+    "dado": [
+     {
+      "decir": "fraguas.6",
+      "quien": "herrera"
+     }
+    ],
+    "rezon": [
      {
       "decir": "fraguas.2"
      },
@@ -60,25 +72,13 @@
       "sonido": "sello"
      },
      {
-      "quitar": "atizador"
+      "quitar": "rezon"
      },
      {
       "dar": "garfio"
      },
      {
       "decir": "fraguas.4",
-      "quien": "herrera"
-     }
-    ],
-    "cincel": [
-     {
-      "decir": "fraguas.5",
-      "quien": "herrera"
-     }
-    ],
-    "dado": [
-     {
-      "decir": "fraguas.6",
       "quien": "herrera"
      }
     ]
