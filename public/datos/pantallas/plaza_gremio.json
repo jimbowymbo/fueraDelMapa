@@ -395,12 +395,9 @@
    ]
   },
   {
-   "si": "giro1&!vera_escalinata",
+   "si": "giro1&!vera_escalinata_fin",
    "entonces": [
-    {
-     "set": "vera_escalinata"
-    },
-    {
+        {
      "decir": "registro.vera_sale"
     },
     {

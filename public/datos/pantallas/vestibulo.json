@@ -123,6 +123,13 @@
       "quien": "funcionario"
      },
      {
+      "decir": "vestibulo.15b",
+      "quien": "funcionario"
+     },
+     {
+      "set": "sabe_avales"
+     },
+     {
       "quitar": "turno_9"
      },
      {

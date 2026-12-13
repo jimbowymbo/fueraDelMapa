@@ -36,7 +36,7 @@ Chrome está en `/usr/bin/google-chrome`; las pruebas usan `playwright-core`. En
 - `public/datos/textos/es.json` y `en.json`: TODOS los textos, por clave. Cada clave nueva va en los dos idiomas (el verificador lo exige).
 - `public/datos/mundo.json` (+ `src/logica/mundo.ts`): comentarios de PNJ según lo hecho, muertes recordadas y epílogo.
 - `public/datos/pistas.json` (claves = `claveMeta` del paso) + `src/logica/pistas.ts`: sistema de pistas (botón «?» / tecla H).
-- `public/datos/solucion.json`: solución completa como lista de acciones. Los índices de `opcion` son la posición cruda en el nodo: **añade opciones nuevas al final del nodo** o se desplazan los pasos. Desde el paso «usa grieta» (321) se genera con `herramientas/plan-solucion.json` → `DESDE=321 ESCRIBE=1 npx tsx herramientas/escribe-solucion.ts`.
+- `public/datos/solucion.json`: solución completa como lista de acciones. Los índices de `opcion` son la posición cruda en el nodo: **añade opciones nuevas al final del nodo** o se desplazan los pasos. Desde el paso «usa grieta» (325) se genera con `herramientas/plan-solucion.json` → `DESDE=325 ESCRIBE=1 npx tsx herramientas/escribe-solucion.ts`.
 - `public/datos/juego.json`: hablantes, inicio; `mapa.json`: mapa del cuaderno; `musica.json`, `audio.json`, `efectos.json`.
 - `src/logica/`: reglas puras (`logica.ts`: `aplicar`, `acciones`, `cumple`), compartidas por navegador, verificador y jugador automático.
 - `src/motor/juego.ts`: el juego en el navegador (interfaz, diálogos, pistas, depuración). `render.ts`, `caminos.ts`, `anim.ts`, `audio.ts`.

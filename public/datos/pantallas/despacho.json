@@ -74,7 +74,7 @@
          "arte": "pnj_vera_pasarelas"
         },
         {
-         "set": "vera_despacho"
+         "set": "impugnado"
         },
         {
          "decir": "despacho.5",
@@ -90,9 +90,6 @@
         {
          "decir": "despacho.8",
          "quien": "colegiado"
-        },
-        {
-         "set": "impugnado"
         }
        ]
       }
@@ -150,9 +147,6 @@
            },
            {
             "sonido": "puerta"
-           },
-           {
-            "set": "vera_sale_despacho"
            },
            {
             "set": "licenciado"
@@ -299,7 +293,7 @@
    "x": 130,
    "y": 152,
    "color": 253,
-   "si": "vera_despacho&!vera_sale_despacho",
+   "si": "impugnado&!licenciado",
    "espejo": true
   }
  ],
