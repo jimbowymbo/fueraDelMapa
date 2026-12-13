@@ -185,5 +185,34 @@
    "si": "tiza_cogida",
    "base": 0
   }
+ ],
+ "alEntrar": [
+  {
+   "si": "llegada&!consejos_fulgencio",
+   "entonces": [
+    {
+     "set": "consejos_fulgencio"
+    },
+    {
+     "decir": "examenes.7",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "objF.1",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "objF.2",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "objF.3",
+     "quien": "fulgencio"
+    },
+    {
+     "decir": "objF.4"
+    }
+   ]
+  }
  ]
 }

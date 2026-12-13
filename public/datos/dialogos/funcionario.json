@@ -34,9 +34,6 @@
      {
       "decir": "funD.6",
       "quien": "funcionario"
-     },
-     {
-      "set": "sabe_avales"
      }
     ],
     "si": "sabe_licencia"
