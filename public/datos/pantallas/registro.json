@@ -144,7 +144,7 @@
    ],
    "ir": [
     90,
-    150
+    157
    ],
    "cursor": "mirar",
    "mirar": [
@@ -158,14 +158,14 @@
    "id": "tinta_oficial",
    "nombre": "registro.tinta_oficial.nombre",
    "rect": [
-    123,
-    114,
-    8,
-    10
+    119,
+    112,
+    13,
+    13
    ],
    "ir": [
-    102,
-    154
+    106,
+    160
    ],
    "cursor": "coger",
    "mirar": [
