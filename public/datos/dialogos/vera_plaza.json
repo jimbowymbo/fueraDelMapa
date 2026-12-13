@@ -15,9 +15,6 @@
      {
       "decir": "veraP.3",
       "quien": "vera"
-     },
-     {
-      "set": "hablo_vera_plaza"
      }
     ],
     "unaVez": true
@@ -31,9 +28,6 @@
      },
      {
       "decir": "veraP.5"
-     },
-     {
-      "set": "hablo_vera_plaza"
      }
     ],
     "unaVez": true
@@ -54,9 +48,6 @@
      },
      {
       "set": "sabe_avales"
-     },
-     {
-      "set": "hablo_vera_plaza"
      }
     ],
     "si": "sabe_licencia"
@@ -67,9 +58,6 @@
      {
       "decir": "veraP.9",
       "quien": "vera"
-     },
-     {
-      "set": "hablo_vera_plaza"
      }
     ],
     "ir": "fin"

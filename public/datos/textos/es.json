@@ -3354,7 +3354,6 @@
  "objG.24b": "La carta de Orsolo, abierta. Una sola línea: «Sabía que la abrirías. Sigue hasta el Cruce».",
  "obj.mapa_sellado.nombre2": "mapa de Orsolo",
  "obj.8b": "El mapa del maese, ya sin lacre. Tres Cerraduras y un pueblo que no sale en ningún otro mapa: el mío.",
- "septima.3b": "Me han contado lo del sapo. Un aprendiz que devuelve lo que encuentra. Siéntate, Borrón.",
  "practicas.tira": "Enrollo la papeleta, apunto a la rendija del cubo y... dentro. El gólem deja de mascar.",
  "practicas.lee": "PELEA... RÍNDETE... RÍNDETE GANA.",
  "practicas.blanco": "Una papeleta en blanco no le dice nada. A un gólem hay que decirle las cosas por escrito.",
@@ -3412,5 +3411,6 @@
  "alcaldeD.op.5": "(Enseñarle mi mapa de Nadaquever.)",
  "islote.cuaderno": "Con el cuaderno en la mano parezco justo lo que soy: alguien que sabe dónde está.",
  "cerradura1.cuaderno": "El cuaderno entero no. Me pide algo propio, no todo lo que tengo.",
- "casilla_salida.cuaderno": "La flecha no lee mapas. Es una flecha: lo suyo es que la pisen."
+ "casilla_salida.cuaderno": "La flecha no lee mapas. Es una flecha: lo suyo es que la pisen.",
+ "plaza_gremio.19": "Y tú, el del mapa. No te pierdo de vista, Borrón."
 }

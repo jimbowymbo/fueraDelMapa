@@ -3354,7 +3354,6 @@
  "objG.24b": "Orsolo's letter, opened. Just one line: \"I knew you would open it. Go on to the Crossing\".",
  "obj.mapa_sellado.nombre2": "Orsolo's map",
  "obj.8b": "The master's map, unsealed now. Three Locks and a village that isn't on any other map: mine.",
- "septima.3b": "I heard about the toad. An apprentice who returns what he finds. Sit down, Blot.",
  "practicas.tira": "I roll up the slip, aim for the slot in the bucket and... in it goes. The golem stops chewing.",
  "practicas.lee": "FIGHT... SURRENDER... SURRENDER WINS.",
  "practicas.blanco": "A blank slip tells him nothing. With a golem, you have to put things in writing.",
@@ -3412,5 +3411,6 @@
  "alcaldeD.op.5": "(Show him my map of Nowt-to-See.)",
  "islote.cuaderno": "With the notebook in my hand I look exactly like what I am: someone who knows where he is.",
  "cerradura1.cuaderno": "Not the whole notebook. It asks for something of my own, not everything I have.",
- "casilla_salida.cuaderno": "The arrow does not read maps. It is an arrow: its job is to be stepped on."
+ "casilla_salida.cuaderno": "The arrow does not read maps. It is an arrow: its job is to be stepped on.",
+ "plaza_gremio.19": "And you, the one with the map. I've got my eye on you, Blot."
 }
