@@ -127,6 +127,37 @@
    "si": "!impugnado&!vera_fuera"
   },
   {
+   "id": "vera_e",
+   "nombre": "plaza_gremio.vera.nombre",
+   "rect": [
+    194,
+    100,
+    22,
+    60
+   ],
+   "ir": [
+    184,
+    160
+   ],
+   "cursor": "hablar",
+   "dir": "der",
+   "si": "giro1&!vera_escalinata_fin",
+   "mirar": [
+    {
+     "decir": "registro.vera_sale"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "registro.9",
+     "quien": "vera_e"
+    },
+    {
+     "dialogo": "giro"
+    }
+   ]
+  },
+  {
    "id": "gremio",
    "nombre": "plaza_gremio.gremio.nombre",
    "rect": [
@@ -391,21 +422,6 @@
     {
      "decir": "plaza_gremio.19",
      "quien": "vera"
-    }
-   ]
-  },
-  {
-   "si": "giro1&!vera_escalinata_fin",
-   "entonces": [
-        {
-     "decir": "registro.vera_sale"
-    },
-    {
-     "decir": "registro.9",
-     "quien": "vera_e"
-    },
-    {
-     "dialogo": "giro"
     }
    ]
   }
