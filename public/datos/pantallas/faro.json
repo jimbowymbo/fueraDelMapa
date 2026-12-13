@@ -55,7 +55,7 @@
    ],
    "ir": [
     162,
-    146
+    158
    ],
    "cursor": "usar",
    "mirar": [
@@ -128,8 +128,8 @@
     45
    ],
    "ir": [
-    242,
-    170
+    198,
+    166
    ],
    "cursor": "mirar",
    "mirar": [
@@ -137,7 +137,7 @@
      "decir": "faro.9"
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "salida",
