@@ -52,47 +52,47 @@
     154,
     118
    ],
-   "cursor": "mirar",
+   "cursor": "usar",
    "mirar": [
     {
      "decir": "encrucijada.3"
     }
    ],
    "con": {
-    "cuaderno": [
-     {
-      "si": "ruta_copiada",
-      "entonces": [
-       {
-        "decir": "encrucijada.4"
-       }
-      ],
-      "sino": [
-       {
-        "anim": "coger"
-       },
-       {
-        "set": "ruta_copiada"
-       },
-       {
-        "sonido": "pluma"
-       },
-       {
-        "decir": "encrucijada.5"
-       },
-       {
-        "decir": "encrucijada.6"
-       }
-      ]
-     }
-    ],
     "lupa": [
      {
       "decir": "encrucijada.7"
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "arriba",
+   "usar": [
+    {
+     "si": "ruta_copiada",
+     "entonces": [
+      {
+       "decir": "encrucijada.4"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "set": "ruta_copiada"
+      },
+      {
+       "sonido": "pluma"
+      },
+      {
+       "decir": "encrucijada.5"
+      },
+      {
+       "decir": "encrucijada.6"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "cuervo",

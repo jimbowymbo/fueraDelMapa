@@ -1,13 +1,13 @@
 | ID | Objeto | Se obtiene | Se usa en | Notas |
 | --- | --- | --- | --- | --- |
-| O01 | Cuaderno de mapas de Elio | 1, inicial | P104 (2), P109 (8), P205 (30), P311 (52), P316 (57), P320 (59), P336 (74), P419 (95), P509 (97) | El mapa: viaje rápido y puzles de dibujo |
+| O01 | Cuaderno de mapas de Elio | 1, El mapa y el viaje rápido; como objeto, tablón y Tronera | P104 (2), P419 (95) | El mapa: viaje rápido y puzles de dibujo |
 | O02 | Pluma | 1, inicial | P111 (10), P221 (27), P405 (80) |  |
 | O03 | Mapa sellado de Orsolo | 1, P101 | P224 (24), P227 (16), P302 (46) | El único mapa verdadero |
 | O04 | Tintero vacío | 1, libre | P102 (1) |  |
 | O05 | Atizador | 3, Saca la bota de la rueda y se queda doblado entre las palas | P107 (4) | En P321 se convierte en garfio |
 | O06 | Hollín | 3, libre | P102 (1) |  |
 | O07 | Vinagre | 3, libre | P102 (1), P226 (44) | La botella no se gasta |
-| O08 | Tinta | 1, P102 | P104 (2), P105 (5), P109 (8), P111 (10), P113 (12), P205 (30), P320 (59), P336 (74), P405 (80), P419 (95) | No se agota |
+| O08 | Tinta | 1, P102 | P104 (2), P105 (5), P111 (10), P113 (12), P405 (80), P419 (95) | No se agota |
 | O09 | Pan duro de Nadaquever | 3, Duro y pesado: sustituye al badajo como tope de la cripta | P212 (37), P322 (62) | Duro como una moneda enana |
 | O10 | Caja de recuerdos de Orsolo | 6, P103 | P404 (89) | Moneda de cambio entre los no muertos |
 | O11 | Lupa | 6, P103 | P110 (9), P302 (46), P327 (66), P406 (81), P504 (100) |  |
@@ -80,3 +80,4 @@
 | O79 | Gancho de bichero | 48, P301 | P314 (55) | Regalo del barquero |
 | O80 | Rezón con cabo (roto) | 55, P314 | P321 (60) | Lo repara la herrera (P321) |
 | O81 | Acuarela de Nadaquever | 6, P103 | P208 (33) | La pintó Orsolo; dice que un paisaje no es un mapa |
+| O82 | Hoja del mapa de Nadaquever | 2, P104 | P105 (5), P316 (57) | Se queda en la Primera Cerradura |

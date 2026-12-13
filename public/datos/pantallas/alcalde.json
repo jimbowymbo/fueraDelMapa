@@ -69,63 +69,68 @@
       "si": "mapa_dibujado",
       "entonces": [
        {
-        "si": "alcalde_convencido",
-        "entonces": [
-         {
-          "decir": "alcalde.5",
-          "quien": "alcalde"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "alcalde.6",
-          "quien": "alcalde"
-         },
-         {
-          "decir": "alcalde.7",
-          "quien": "alcalde"
-         },
-         {
-          "set": "alcalde_convencido"
-         },
-         {
-          "si": "tampon_ok",
-          "entonces": [
-           {
-            "sonido": "sello"
-           },
-           {
-            "decir": "alcalde.1",
-            "quien": "alcalde"
-           },
-           {
-            "dar": "salvoconducto"
-           },
-           {
-            "set": "salvo_dado"
-           },
-           {
-            "decir": "alcalde.2"
-           },
-           {
-            "decir": "alcalde.3",
-            "quien": "alcalde"
-           }
-          ],
-          "sino": [
-           {
-            "decir": "alcalde.8",
-            "quien": "alcalde"
-           }
-          ]
-         }
-        ]
+        "decir": "alcalde.cuaderno"
        }
       ],
       "sino": [
        {
         "decir": "alcalde.9",
         "quien": "alcalde"
+       }
+      ]
+     }
+    ],
+    "mapa_nadaquever": [
+     {
+      "si": "alcalde_convencido",
+      "entonces": [
+       {
+        "decir": "alcalde.5",
+        "quien": "alcalde"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "alcalde.6",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "alcalde.7",
+        "quien": "alcalde"
+       },
+       {
+        "set": "alcalde_convencido"
+       },
+       {
+        "si": "tampon_ok",
+        "entonces": [
+         {
+          "sonido": "sello"
+         },
+         {
+          "decir": "alcalde.1",
+          "quien": "alcalde"
+         },
+         {
+          "dar": "salvoconducto"
+         },
+         {
+          "set": "salvo_dado"
+         },
+         {
+          "decir": "alcalde.2"
+         },
+         {
+          "decir": "alcalde.3",
+          "quien": "alcalde"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "alcalde.8",
+          "quien": "alcalde"
+         }
+        ]
        }
       ]
      }

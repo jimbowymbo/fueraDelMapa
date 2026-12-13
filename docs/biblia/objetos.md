@@ -2,7 +2,7 @@
 
 | ID | Objeto | Pantalla | Vía | Notas |
 | --- | --- | --- | --- | --- |
-| O01 | Cuaderno de mapas de Elio | 1 | inicial | El mapa: viaje rápido y puzles de dibujo |
+| O01 | Cuaderno de mapas de Elio | 1 | El mapa y el viaje rápido; como objeto, tablón y Tronera | El mapa: viaje rápido y puzles de dibujo |
 | O02 | Pluma | 1 | inicial | |
 | O03 | Mapa sellado de Orsolo | 1 | P101 | El único mapa verdadero |
 | O04 | Tintero vacío | 1 | libre | |
@@ -82,3 +82,4 @@
 | O79 | Gancho de bichero | 48 | P301 | Regalo del barquero |
 | O80 | Rezón con cabo (roto) | 55 | P314 | Lo repara la herrera (P321) |
 | O81 | Acuarela de Nadaquever | 6 | P103 | La pintó Orsolo; dice que un paisaje no es un mapa |
+| O82 | Hoja del mapa de Nadaquever | 2 | P104 | Se queda en la Primera Cerradura |

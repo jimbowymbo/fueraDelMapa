@@ -64,10 +64,10 @@
    ],
    "usar": [
     {
-     "si": "ecos_medidos",
+     "si": "tuneles_dibujados",
      "entonces": [
       {
-       "decir": "gran_escalera.3"
+       "decir": "gran_escalera.9"
       }
      ],
      "sino": [
@@ -86,10 +86,10 @@
    "con": {
     "compas": [
      {
-      "si": "ecos_medidos",
+      "si": "tuneles_dibujados",
       "entonces": [
        {
-        "decir": "gran_escalera.7"
+        "decir": "gran_escalera.9"
        }
       ],
       "sino": [
@@ -104,40 +104,15 @@
        },
        {
         "sonido": "pluma"
-       }
-      ]
-     }
-    ],
-    "cuaderno": [
-     {
-      "si": "tuneles_dibujados",
-      "entonces": [
+       },
        {
-        "decir": "gran_escalera.9"
-       }
-      ],
-      "sino": [
+        "decir": "gran_escalera.10"
+       },
        {
-        "si": "ecos_medidos",
-        "entonces": [
-         {
-          "sonido": "pluma"
-         },
-         {
-          "decir": "gran_escalera.10"
-         },
-         {
-          "set": "tuneles_dibujados"
-         },
-         {
-          "decir": "gran_escalera.11"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "gran_escalera.12"
-         }
-        ]
+        "set": "tuneles_dibujados"
+       },
+       {
+        "decir": "gran_escalera.11"
        }
       ]
      }

@@ -1639,5 +1639,17 @@
     "decir": "obj.acuarela"
    }
   ]
+ },
+ "mapa_nadaquever": {
+  "nombre": "obj.mapa_nadaquever.nombre",
+  "icono": "mapa_nadaquever",
+  "mirar": [
+   {
+    "primerplano": "pp_mapa_nadaquever"
+   },
+   {
+    "decir": "obj.mapa_nadaquever"
+   }
+  ]
  }
 }

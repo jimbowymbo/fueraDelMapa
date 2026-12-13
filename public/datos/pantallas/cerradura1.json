@@ -66,43 +66,6 @@
     }
    ],
    "con": {
-    "cuaderno": [
-     {
-      "si": "tiene:llave_cienaga",
-      "entonces": [
-       {
-        "decir": "cerradura1.6"
-       }
-      ],
-      "sino": [
-       {
-        "anim": "coger"
-       },
-       {
-        "decir": "cerradura1.7"
-       },
-       {
-        "decir": "cerradura1.8"
-       },
-       {
-        "sonido": "campana"
-       },
-       {
-        "dar": "llave_cienaga"
-       },
-       {
-        "set": "cerradura1_abierta"
-       },
-       {
-        "decir": "cerradura1.9"
-       },
-       {
-        "decir": "cerradura1.10",
-        "quien": "fulgencio"
-       }
-      ]
-     }
-    ],
     "mapa_sellado": [
      {
       "decir": "cerradura1.11"
@@ -147,6 +110,51 @@
     "pluma": [
      {
       "decir": "cerradura1.21"
+     }
+    ],
+    "mapa_nadaquever": [
+     {
+      "si": "tiene:llave_cienaga",
+      "entonces": [
+       {
+        "decir": "cerradura1.6"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "quitar": "mapa_nadaquever"
+       },
+       {
+        "decir": "cerradura1.7"
+       },
+       {
+        "decir": "cerradura1.8"
+       },
+       {
+        "sonido": "campana"
+       },
+       {
+        "dar": "llave_cienaga"
+       },
+       {
+        "set": "cerradura1_abierta"
+       },
+       {
+        "decir": "cerradura1.9"
+       },
+       {
+        "decir": "cerradura1.10",
+        "quien": "fulgencio"
+       }
+      ]
+     }
+    ],
+    "cuaderno": [
+     {
+      "decir": "cerradura1.cuaderno"
      }
     ]
    },
