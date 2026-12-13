@@ -353,6 +353,14 @@
  ],
  "alEntrar": [
   {
+   "si": "vista_plaza_gremio",
+   "entonces": [
+    {
+     "set": "vera_fuera"
+    }
+   ]
+  },
+  {
    "si": "!vista_plaza_gremio",
    "entonces": [
     {
@@ -371,14 +379,10 @@
     },
     {
      "decir": "plaza_gremio.18"
-    }
-   ]
-  },
-  {
-   "si": "hablo_vera_plaza",
-   "entonces": [
+    },
     {
-     "set": "vera_fuera"
+     "decir": "plaza_gremio.19",
+     "quien": "vera"
     }
    ]
   }

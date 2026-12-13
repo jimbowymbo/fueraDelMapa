@@ -62,20 +62,15 @@
       "set": "contrasena"
      },
      {
-      "si": "hablo_vera_plaza",
-      "entonces": [
-       {
-        "decir": "septima.3",
-        "quien": "vera"
-       },
-       {
-        "decir": "septima.4",
-        "quien": "vera"
-       },
-       {
-        "dialogo": "tregua"
-       }
-      ]
+      "decir": "septima.3",
+      "quien": "vera"
+     },
+     {
+      "decir": "septima.4",
+      "quien": "vera"
+     },
+     {
+      "dialogo": "tregua"
      }
     ],
     "tarro": [
@@ -108,41 +103,23 @@
    ],
    "usar": [
     {
-     "si": "sapo_devuelto&!v1_favor&!v1_contra",
+     "si": "sapo_devuelto",
      "entonces": [
       {
-       "decir": "septima.3b",
+       "decir": "septima.8",
        "quien": "vera"
-      },
-      {
-       "decir": "septima.4",
-       "quien": "vera"
-      },
-      {
-       "dialogo": "tregua"
       }
      ],
      "sino": [
       {
-       "si": "sapo_devuelto",
-       "entonces": [
-        {
-         "decir": "septima.8",
-         "quien": "vera"
-        }
-       ],
-       "sino": [
-        {
-         "decir": "septima.9",
-         "quien": "vera"
-        }
-       ]
+       "decir": "septima.9",
+       "quien": "vera"
       }
      ]
     }
    ],
    "dir": "der",
-   "si": "hablo_vera_plaza&!impugnado"
+   "si": "!impugnado"
   },
   {
    "id": "tarro",
@@ -251,7 +228,7 @@
    "x": 225,
    "y": 165,
    "color": 253,
-   "si": "hablo_vera_plaza&!impugnado"
+   "si": "!impugnado"
   }
  ],
  "luz": [
