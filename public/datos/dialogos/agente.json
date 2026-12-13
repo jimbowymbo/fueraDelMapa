@@ -10,7 +10,7 @@
       "quien": "agente"
      }
     ],
-    "si": "!tiene:formulario&!poliza_firmada"
+    "si": "sabe_avales&!tiene:formulario&!poliza_firmada"
    },
    {
     "texto": "ageD.op.2",

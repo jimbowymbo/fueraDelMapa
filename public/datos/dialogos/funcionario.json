@@ -15,6 +15,9 @@
      {
       "decir": "funD.3",
       "quien": "funcionario"
+     },
+     {
+      "set": "sabe_licencia"
      }
     ]
    },
@@ -31,8 +34,12 @@
      {
       "decir": "funD.6",
       "quien": "funcionario"
+     },
+     {
+      "set": "sabe_avales"
      }
-    ]
+    ],
+    "si": "sabe_licencia"
    },
    {
     "texto": "funD.op.3",

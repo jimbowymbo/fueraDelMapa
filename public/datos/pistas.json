@@ -329,10 +329,10 @@
  },
  "muelle|picaro#1": {
   "es": [
-   "Tres avales: Templo, Torre y una Cofradía que no existe. Alguien del muelle sabrá dónde no existe."
+   "Tres avales: Templo, Torre y una Cofradía que no existe. Lo que no existe no se anuncia, pero alguien en el muelle vive de eso."
   ],
   "en": [
-   "Three references: Temple, Tower and a Brotherhood that does not exist. Someone on the docks will know where it does not exist."
+   "Three references: Temple, Tower and a Brotherhood that doesn't exist. What doesn't exist doesn't advertise, but someone on the docks makes a living from it."
   ]
  },
  "muelle|sal": {
@@ -409,10 +409,10 @@
  },
  "practicas|tablon": {
   "es": [
-   "El gólem obedece al papel que lleva en la boca. Del tablón salen papeletas del mismo tamaño."
+   "El gólem obedece al papel que masca por la rendija. En el tablón hay papeletas que cabrían por ahí."
   ],
   "en": [
-   "The golem obeys the paper in its mouth. The board has slips exactly that size."
+   "The golem obeys the paper it chews through its slot. The board has slips that would fit through there."
   ]
  },
  "practicas|pluma+papeleta": {
@@ -585,10 +585,10 @@
  },
  "merceria|mercera#1": {
   "es": [
-   "El pícaro del muelle te dijo exactamente qué pedir en la mercería."
+   "El pícaro lleva un botón que no abrocha nada. Aquí venden botones."
   ],
   "en": [
-   "The rogue on the docks told you exactly what to ask for at the haberdashery."
+   "The rogue wears a button that doesn't fasten anything. They sell buttons here."
   ]
  },
  "alcantarillas|vela>tuneles": {

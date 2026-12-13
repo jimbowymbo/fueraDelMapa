@@ -151,7 +151,17 @@
    "cursor": "mirar",
    "mirar": [
     {
-     "decir": "porteria.10"
+     "si": "sabe_pisos",
+     "entonces": [
+      {
+       "decir": "porteria.10"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "porteria.10b"
+      }
+     ]
     }
    ],
    "dir": "arriba"

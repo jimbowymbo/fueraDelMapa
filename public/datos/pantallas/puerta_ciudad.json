@@ -136,6 +136,9 @@
       {
        "decir": "puerta_ciudad.11",
        "quien": "aduanero"
+      },
+      {
+       "set": "aduana_pide_clase"
       }
      ]
     }

@@ -11,6 +11,9 @@
      },
      {
       "decir": "esqD.2"
+     },
+     {
+      "set": "esq_factura"
      }
     ]
    },
@@ -22,7 +25,7 @@
       "quien": "esqueleto"
      }
     ],
-    "si": "!facturado"
+    "si": "esq_factura&!facturado"
    },
    {
     "texto": "esqD.op.3",

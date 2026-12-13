@@ -20,7 +20,7 @@
       "quien": "vendedor"
      }
     ],
-    "si": "!sapo_cogido"
+    "si": "yelmo_mirado&!sapo_cogido"
    },
    {
     "texto": "venD.op.3",

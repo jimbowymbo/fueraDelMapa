@@ -12,6 +12,9 @@
      {
       "decir": "ranD.2",
       "quien": "rana"
+     },
+     {
+      "set": "ranas_pide"
      }
     ],
     "si": "!ranas_paso"
@@ -24,7 +27,7 @@
       "quien": "rana"
      }
     ],
-    "si": "!ranas_paso",
+    "si": "ranas_pide&!ranas_paso",
     "unaVez": true
    },
    {

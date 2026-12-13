@@ -20,7 +20,7 @@
  "puntos": [
   {
    "id": "libro",
-   "nombre": "biblioteca.libro.nombre",
+   "nombre": "biblioteca.libro.nombre0",
    "rect": [
     105,
     92,
@@ -56,6 +56,9 @@
       }
      ],
      "sino": [
+      {
+       "set": "libro_mordio"
+      },
       {
        "decir": "biblioteca.4"
       },
@@ -100,7 +103,11 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "arriba",
+   "nombreSi": {
+    "si": "libro_mordio",
+    "nombre": "biblioteca.libro.nombre"
+   }
   },
   {
    "id": "estantes",

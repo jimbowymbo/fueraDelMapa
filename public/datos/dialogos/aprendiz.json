@@ -26,9 +26,12 @@
      {
       "decir": "aprD.4",
       "quien": "aprendiz"
+     },
+     {
+      "set": "sabe_pisos"
      }
     ],
-    "si": "!sapo_devuelto"
+    "si": "pide_contrasena&!sapo_devuelto"
    },
    {
     "texto": "aprD.op.3",

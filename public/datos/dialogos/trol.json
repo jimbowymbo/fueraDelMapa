@@ -15,6 +15,9 @@
      {
       "decir": "trolD.3",
       "quien": "trol"
+     },
+     {
+      "set": "trol_tarifa"
      }
     ],
     "unaVez": true
@@ -34,7 +37,7 @@
       "quien": "trol"
      }
     ],
-    "si": "!trol_pagado"
+    "si": "trol_tarifa&!trol_pagado"
    },
    {
     "texto": "trolD.op.3",

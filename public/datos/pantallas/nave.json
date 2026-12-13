@@ -90,6 +90,9 @@
        {
         "decir": "nave.5",
         "quien": "benigno"
+       },
+       {
+        "set": "campana_muda"
        }
       ]
      }
@@ -263,6 +266,9 @@
      "sino": [
       {
        "decir": "nave.18"
+      },
+      {
+       "set": "cripta_cerrada"
       }
      ]
     }

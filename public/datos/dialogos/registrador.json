@@ -12,6 +12,9 @@
      {
       "decir": "regD.2",
       "quien": "registrador"
+     },
+     {
+      "set": "sabe_licencia"
      }
     ],
     "si": "!giro1"

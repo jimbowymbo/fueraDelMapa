@@ -17,7 +17,7 @@
       "quien": "benigno"
      }
     ],
-    "si": "!aval_templo_dado"
+    "si": "sabe_avales&!aval_templo_dado"
    },
    {
     "texto": "benD.op.2",
@@ -27,7 +27,7 @@
       "quien": "benigno"
      }
     ],
-    "si": "!campana_suena"
+    "si": "campana_muda&!campana_suena"
    },
    {
     "texto": "benD.op.3",
@@ -37,7 +37,7 @@
       "quien": "benigno"
      }
     ],
-    "si": "!cripta_abierta"
+    "si": "cripta_cerrada&!cripta_abierta"
    },
    {
     "texto": "benD.op.4",

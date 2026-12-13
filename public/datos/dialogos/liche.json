@@ -22,6 +22,9 @@
      {
       "decir": "licD.r2",
       "quien": "liche"
+     },
+     {
+      "set": "sabe_recurso"
      }
     ]
    },

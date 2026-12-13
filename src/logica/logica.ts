@@ -13,6 +13,8 @@ export function cumple(s: Estado, cond?: string): boolean {
     return neg ? !v : v;
   });
 }
+/** Clave del nombre que se muestra según el estado (campo `nombreSi` de puntos y objetos). */
+export const nombreDe = (s: Estado, x: { nombre: string; nombreSi?: { si: string; nombre: string } }) => (x.nombreSi && cumple(s, x.nombreSi.si) ? x.nombreSi.nombre : x.nombre);
 /** Variable con la que se recuerda una muerte: «desfiladero.muerte» → muerte_desfiladero. */
 export const varMuerte = (clave: string) => 'muerte_' + clave.split('.')[0];
 class Muerte extends Error { constructor(public clave: string) { super('muerte'); } }

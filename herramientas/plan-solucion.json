@@ -1,7 +1,7 @@
 [
  ["usa", "grieta"],
  ["con", "garfio", "saliente"], ["con", "cuerda", "saliente"], ["usa", "descenso"],
- ["usa", "esqueleto"], ["op", "factura"], ["op", "Nada, gracias"],
+ ["usa", "esqueleto"], ["op", "Me lleva"], ["op", "factura"], ["op", "Nada, gracias"],
  ["con", "fulgencio", "esqueleto"], ["usa", "barca"],
  ["usa", "gargola"], ["op", "Vengo a ver"], ["op", "Adiós"], ["usa", "puerta"],
  ["ve", "cuartel"], ["con", "insignia", "taquilla"], ["comb", "carta_blanco", "polvo"],

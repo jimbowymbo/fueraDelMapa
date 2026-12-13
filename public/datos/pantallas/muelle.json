@@ -180,6 +180,9 @@
    "mirar": [
     {
      "decir": "muelle.9"
+    },
+    {
+     "set": "luz_vista"
     }
    ],
    "usar": [

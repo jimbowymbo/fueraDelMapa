@@ -10,7 +10,7 @@
       "quien": "farero"
      }
     ],
-    "si": "!lente_limpia"
+    "si": "luz_vista&!lente_limpia"
    },
    {
     "texto": "farD.op.2",

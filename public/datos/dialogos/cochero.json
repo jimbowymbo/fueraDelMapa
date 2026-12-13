@@ -234,7 +234,8 @@
       "decir": "cochD.5",
       "quien": "cochero"
      }
-    ]
+    ],
+    "si": "cochero_explica"
    },
    {
     "texto": "cochD.op.5",
@@ -243,7 +244,8 @@
       "decir": "cochD.7",
       "quien": "cochero"
      }
-    ]
+    ],
+    "si": "cochero_explica"
    },
    {
     "texto": "cochD.op.4",

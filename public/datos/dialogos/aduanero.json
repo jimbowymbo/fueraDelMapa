@@ -15,6 +15,12 @@
      {
       "decir": "aduD.3",
       "quien": "aduanero"
+     },
+     {
+      "set": "aduana_pide_clase"
+     },
+     {
+      "set": "sabe_licencia"
      }
     ],
     "unaVez": true
@@ -26,7 +32,8 @@
       "decir": "aduD.4",
       "quien": "aduanero"
      }
-    ]
+    ],
+    "si": "aduana_pide_clase"
    },
    {
     "texto": "aduD.op.3",

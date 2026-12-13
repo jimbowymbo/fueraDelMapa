@@ -68,7 +68,7 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
   for (const a of p.actores ?? []) { arte(a.arte, pid); cond(a.si, pid); }
   for (const d of p.decorado ?? []) { arte(d.arte, pid); cond(d.si, pid); }
   for (const q of p.puntos) {
-    const donde = `${pid}/${q.id}`; txt(q.nombre, donde); cond(q.si, donde); cmds(q.mirar, donde); cmds(q.usar ?? [], donde);
+    const donde = `${pid}/${q.id}`; txt(q.nombre, donde); if (q.nombreSi) { txt(q.nombreSi.nombre, donde); cond(q.nombreSi.si, donde); } cond(q.si, donde); cmds(q.mirar, donde); cmds(q.usar ?? [], donde);
     for (const [o, l] of Object.entries(q.con ?? {})) { if (!datos.objetos[o]) err.push(`objeto desconocido ${o} (${donde})`); cmds(l, donde); }
     if (q.sprite) arte(q.sprite.arte, donde);
     if (pisable && !pisable(q.ir[0], q.ir[1])) err.push(`${donde}: el punto de destino (${q.ir}) no es pisable`);
@@ -77,7 +77,7 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
 }
 // cada cambio de pantalla necesita su punto de entrada
 for (const [pid, p] of Object.entries(datos.pantallas)) { const s = JSON.stringify(p); for (const m of s.matchAll(/"ir":"(\w+)"/g)) if (datos.pantallas[m[1]] && !datos.pantallas[m[1]].entradas[pid]) err.push(`${m[1]} no tiene entrada desde ${pid}`); }
-for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); cmds(o.mirar, oid); cmds(o.elio ?? [], oid); if (man && man.iconos.indice[o.icono] === undefined) err.push(`icono desconocido ${o.icono}`); for (const [b, l] of Object.entries(o.con ?? {})) { if (!datos.objetos[b]) err.push(`objeto desconocido ${b} (${oid})`); cmds(l, oid); } }
+for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); if (o.nombreSi) { txt(o.nombreSi.nombre, oid); cond(o.nombreSi.si, oid); } cmds(o.mirar, oid); cmds(o.elio ?? [], oid); if (man && man.iconos.indice[o.icono] === undefined) err.push(`icono desconocido ${o.icono}`); for (const [b, l] of Object.entries(o.con ?? {})) { if (!datos.objetos[b]) err.push(`objeto desconocido ${b} (${oid})`); cmds(l, oid); } }
 for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) n.forEach((o, i) => { const donde = `${did}/${nid}/${i}`; txt(o.texto, donde); cond(o.si, donde); cmds(o.hacer, donde); if (o.ir && o.ir !== 'fin' && !d.nodos[o.ir]) err.push(`${donde}: nodo desconocido ${o.ir}`); });
 [...juego.genericos.noFunciona, ...juego.genericos.nadaQueHacer].forEach((k: string) => txt(k, 'genéricos'));
 for (const v of vars.leidas) if (!vars.escritas.has(v)) err.push(`variable ${v} se lee pero nunca se escribe`);
