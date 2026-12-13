@@ -148,10 +148,10 @@
    "id": "veleta",
    "nombre": "campanario.veleta.nombre",
    "rect": [
-    45,
+    42,
     25,
-    22,
-    25
+    26,
+    45
    ],
    "ir": [
     98,
