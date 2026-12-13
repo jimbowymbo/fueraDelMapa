@@ -28,7 +28,7 @@ const manifiesto: Record<string, any> = {};
 // Un fondo pintado se entrega en arte-manual/ como fondo_<id>.png (índices 1..159) y fondo_<id>.pal.json (sus colores).
 const BG_N = 159, FIJO0 = 160, FIJO_N = 48, DIN0 = FIJO0 + FIJO_N, DIN_N = 248 - DIN0;
 /** Hojas pintadas con paleta propia (personajes y objetos de escena); el resto de lo pintado va al bloque fijo. */
-const propia = (id: string) => id === 'elio' || id.startsWith('pnj_') || id.startsWith('e_');
+const propia = (id: string) => id === 'elio' || id.startsWith('elio_') || id.startsWith('pnj_') || id.startsWith('e_');
 const PAL0 = PALETA.map((c) => [...c]);
 const pend: { id: string; l: Lienzo; extra: Record<string, unknown> }[] = [];
 function guarda(id: string, l: Lienzo, extra: Record<string, unknown> = {}) { pend.push({ id, l, extra }); }

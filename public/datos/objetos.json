@@ -426,6 +426,40 @@
    {
     "decir": "objB.7"
    }
+  ],
+  "elio": [
+   {
+    "si": "llegada",
+    "entonces": [
+     {
+      "decir": "objB.esc3"
+     }
+    ],
+    "sino": [
+     {
+      "si": "lleva_escudo",
+      "entonces": [
+       {
+        "decir": "objB.esc2"
+       }
+      ],
+      "sino": [
+       {
+        "anim": "coger"
+       },
+       {
+        "set": "lleva_escudo"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "decir": "objB.esc1"
+       }
+      ]
+     }
+    ]
+   }
   ]
  },
  "sello": {
@@ -497,7 +531,7 @@
       "si": "fulgencio_habla",
       "entonces": [
        {
-        "si": "pose_heroe",
+        "si": "llegada",
         "entonces": [
          {
           "decir": "objB.12",
@@ -506,26 +540,48 @@
         ],
         "sino": [
          {
-          "si": "lleva_capa",
+          "si": "lleva_escudo&lleva_capa&pose_heroe",
           "entonces": [
            {
-            "decir": "objB.13",
+            "decir": "objB.21",
             "quien": "fulgencio"
            }
           ],
           "sino": [
            {
-            "si": "tiene:capa",
+            "si": "!lleva_capa",
             "entonces": [
              {
-              "decir": "objB.14",
-              "quien": "fulgencio"
+              "si": "tiene:capa",
+              "entonces": [
+               {
+                "decir": "objB.14",
+                "quien": "fulgencio"
+               }
+              ],
+              "sino": [
+               {
+                "decir": "objB.15",
+                "quien": "fulgencio"
+               }
+              ]
              }
             ],
             "sino": [
              {
-              "decir": "objB.15",
-              "quien": "fulgencio"
+              "si": "!lleva_escudo",
+              "entonces": [
+               {
+                "decir": "objB.22",
+                "quien": "fulgencio"
+               }
+              ],
+              "sino": [
+               {
+                "decir": "objB.13",
+                "quien": "fulgencio"
+               }
+              ]
              }
             ]
            }
@@ -539,6 +595,33 @@
         "decir": "objB.16"
        }
       ]
+     }
+    ]
+   }
+  ],
+  "elio": [
+   {
+    "si": "pose_heroe",
+    "entonces": [
+     {
+      "decir": "objB.pose2"
+     }
+    ],
+    "sino": [
+     {
+      "decir": "objB.pose1"
+     },
+     {
+      "si": "fulgencio_habla",
+      "entonces": [
+       {
+        "decir": "patio.14",
+        "quien": "fulgencio"
+       }
+      ]
+     },
+     {
+      "set": "pose_heroe"
      }
     ]
    }
@@ -1472,6 +1555,20 @@
   "mirar": [
    {
     "decir": "objB.20"
+   }
+  ],
+  "elio": [
+   {
+    "anim": "coger"
+   },
+   {
+    "quitar": "capa"
+   },
+   {
+    "set": "lleva_capa"
+   },
+   {
+    "decir": "patio.12"
    }
   ]
  }

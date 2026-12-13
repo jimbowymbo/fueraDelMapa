@@ -77,7 +77,7 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
 }
 // cada cambio de pantalla necesita su punto de entrada
 for (const [pid, p] of Object.entries(datos.pantallas)) { const s = JSON.stringify(p); for (const m of s.matchAll(/"ir":"(\w+)"/g)) if (datos.pantallas[m[1]] && !datos.pantallas[m[1]].entradas[pid]) err.push(`${m[1]} no tiene entrada desde ${pid}`); }
-for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); cmds(o.mirar, oid); if (man && man.iconos.indice[o.icono] === undefined) err.push(`icono desconocido ${o.icono}`); for (const [b, l] of Object.entries(o.con ?? {})) { if (!datos.objetos[b]) err.push(`objeto desconocido ${b} (${oid})`); cmds(l, oid); } }
+for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); cmds(o.mirar, oid); cmds(o.elio ?? [], oid); if (man && man.iconos.indice[o.icono] === undefined) err.push(`icono desconocido ${o.icono}`); for (const [b, l] of Object.entries(o.con ?? {})) { if (!datos.objetos[b]) err.push(`objeto desconocido ${b} (${oid})`); cmds(l, oid); } }
 for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) n.forEach((o, i) => { const donde = `${did}/${nid}/${i}`; txt(o.texto, donde); cond(o.si, donde); cmds(o.hacer, donde); if (o.ir && o.ir !== 'fin' && !d.nodos[o.ir]) err.push(`${donde}: nodo desconocido ${o.ir}`); });
 [...juego.genericos.noFunciona, ...juego.genericos.nadaQueHacer].forEach((k: string) => txt(k, 'genéricos'));
 for (const v of vars.leidas) if (!vars.escritas.has(v)) err.push(`variable ${v} se lee pero nunca se escribe`);
@@ -105,7 +105,7 @@ const inerte = (l: Cmd[]): boolean => l.every(inerteC);
   for (let cambios = 1; cambios;) {
     cambios = 0;
     for (const p of Object.values(datos.pantallas)) { cambios += pasa(p.alEntrar ?? []); for (const q of p.puntos) { const ls = [q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})]; cambios += marca(q.si, !ls.every(inerte)); for (const l of ls) cambios += pasa(l); } }
-    for (const o of Object.values(datos.objetos)) for (const l of [o.mirar, ...Object.values(o.con ?? {})]) cambios += pasa(l);
+    for (const o of Object.values(datos.objetos)) for (const l of [o.mirar, o.elio ?? [], ...Object.values(o.con ?? {})]) cambios += pasa(l);
     for (const d of Object.values(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) for (const o of n) { cambios += marca(o.si, !inerte(o.hacer) || (o.ir ?? nid) !== nid); cambios += pasa(o.hacer); }
   } }
 // Un diálogo entero es inerte si ninguna opción cambia nada y todo nodo tiene una salida incondicional: abrirlo no altera el juego.
@@ -127,7 +127,7 @@ function estatico(l: Cmd[], dueno: string) {
   }
 }
 for (const [pid, p] of Object.entries(datos.pantallas)) { estatico(p.alEntrar ?? [], 'e:' + pid); for (const q of p.puntos) { const d = `p:${pid}/${q.id}`, listas = [q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})]; listas.forEach((l) => estatico(l, d)); for (const t of terminos(q.si)) { apunta(mencionan, t.f, d); if (t.neg && !listas.every(inerte)) apunta(negados, t.f, d); } } }
-for (const [oid, o] of Object.entries(datos.objetos)) { estatico(o.mirar, 'o:' + oid); for (const l of Object.values(o.con ?? {})) estatico(l, 'o:' + oid); }
+for (const [oid, o] of Object.entries(datos.objetos)) { estatico(o.mirar, 'o:' + oid); estatico(o.elio ?? [], 'o:' + oid); for (const l of Object.values(o.con ?? {})) estatico(l, 'o:' + oid); }
 for (const [did, d] of Object.entries(datos.dialogos)) for (const n of Object.values(d.nodos)) for (const o of n) { estatico(o.hacer, 'd:' + did); for (const t of terminos(o.si)) { apunta(mencionan, t.f, 'd:' + did); if (t.neg && !inerte(o.hacer)) apunta(negados, t.f, 'd:' + did); } }
 const soloDe = (m: Map<string, Set<string>>, f: string, dueno: string) => { const s = m.get(f); return !s || [...s].every((x) => x === dueno); };
 const contiene = (l: Cmd[], k: string): boolean => l.some((c) => k in c || ('si' in c && (contiene(c.entonces, k) || contiene(c.sino ?? [], k))));
@@ -141,7 +141,7 @@ interface Cand { a: Accion; l: Cmd[]; dueno: string; pide: string[]; guarda?: st
 const cand = (a: Accion, l: Cmd[] | undefined, dueno: string, pide: string[], guarda?: string): Cand[] => (l && !quieta(l) ? [{ a, l, dueno, pide, guarda, apta: false, mueve: contiene(l, 'ir') }] : []);
 const candPant = new Map<string, Cand[]>(), candObj: Cand[] = [];
 for (const [pid, p] of Object.entries(datos.pantallas)) candPant.set(pid, p.puntos.flatMap((q) => { const d = `p:${pid}/${q.id}`; return [...cand({ t: 'punto', id: q.id, modo: 'usar' }, q.usar, d, [], q.si), ...cand({ t: 'punto', id: q.id, modo: 'mirar' }, q.mirar, d, [], q.si), ...Object.entries(q.con ?? {}).flatMap(([o, l]) => cand({ t: 'con', obj: o, punto: q.id }, l, d, [o], q.si))]; }));
-for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t: 'mirarObj', obj: oid }, o.mirar, 'o:' + oid, [oid])); for (const [b, l] of Object.entries(o.con ?? {})) candObj.push(...cand({ t: 'combinar', a: oid < b ? oid : b, b: oid < b ? b : oid }, l, 'o:' + oid, [oid, b])); }
+for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t: 'mirarObj', obj: oid }, o.mirar, 'o:' + oid, [oid]), ...cand({ t: 'elio', obj: oid }, o.elio, 'o:' + oid, [oid])); for (const [b, l] of Object.entries(o.con ?? {})) candObj.push(...cand({ t: 'combinar', a: oid < b ? oid : b, b: oid < b ? b : oid }, l, 'o:' + oid, [oid, b])); }
 // Una acción es ávida si solo añade cosas, o si lo que gasta no sirve para nada más, y nadie puede estropearla ni depende de que no se haga.
 { const todas = [...candPant.values()].flat().concat(candObj), txt = new Map<Cmd[], string>(); const js = (l: Cmd[]) => { let t = txt.get(l); if (!t) { t = JSON.stringify(l); txt.set(l, t); } return t; };
   const quita = (l: Cmd[]): string[] => l.flatMap((c) => ('quitar' in c ? [c.quitar] : 'si' in c ? [...quita(c.entonces), ...quita(c.sino ?? [])] : []));
@@ -205,7 +205,7 @@ if (INICIO_ETAPA) {
   const recorre = (l: Cmd[]): void => { for (const c of l) { if ('si' in c) { if (!inerte(c.entonces) || !inerte(c.sino ?? [])) lee(c.si); recorre(c.entonces); recorre(c.sino ?? []); } else if ('ir' in c && !pv.has(c.ir)) { pv.add(c.ir); colaP.push(c.ir); } else if ('dialogo' in c && !dv.has(c.dialogo)) { dv.add(c.dialogo); for (const ops of Object.values(datos.dialogos[c.dialogo].nodos)) for (const o of ops) { lee(o.si); recorre(o.hacer); } } } };
   pv.add(INICIO_ETAPA);
   while (colaP.length) { const p = datos.pantallas[colaP.pop()!]; recorre(p.alEntrar ?? []); for (const q of p.puntos) { if (![q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})].every(inerte)) lee(q.si); recorre(q.mirar); recorre(q.usar ?? []); for (const l of Object.values(q.con ?? {})) recorre(l); } for (const a of p.actores ?? []) lee(a.si); for (const d of p.decorado ?? []) lee(d.si); }
-  for (const o of Object.values(datos.objetos)) { recorre(o.mirar); for (const l of Object.values(o.con ?? {})) recorre(l); }
+  for (const o of Object.values(datos.objetos)) { recorre(o.mirar); recorre(o.elio ?? []); for (const l of Object.values(o.con ?? {})) recorre(l); }
   const fl = llegadas(ETAPA - 1), partes = existsSync(fl) ? [fl] : readdirSync(dirname(fl)).filter((f) => f.startsWith(basename(fl) + '.')).map((f) => join(dirname(fl), f));
   // Formato de llegadas: lista de estados, o {estados, combos} (cada estado vale con cualquiera de las combinaciones de variables)
   const crudo = partes.map((f) => JSON.parse(readFileSync(f, 'utf8')) as Estado[] | { estados: Estado[]; combos: Record<string, boolean>[] });

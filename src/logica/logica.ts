@@ -67,6 +67,7 @@ function usos(d: Datos): Map<string, Uso[]> {
   }
   for (const [a, ob] of Object.entries(d.objetos)) {
     pon(a, { cmds: ob.mirar }); conds(ob.mirar, undefined);
+    if (ob.elio) { pon(a, { cmds: ob.elio }); conds(ob.elio, undefined); }
     for (const [b, cmds] of Object.entries(ob.con ?? {})) { pon(a, { guarda: 'tiene:' + b, cmds }); pon(b, { guarda: 'tiene:' + a, cmds }); conds(cmds, undefined); }
   }
   for (const dl of Object.values(d.dialogos)) {
@@ -82,7 +83,7 @@ function dadores(d: Datos) {
   let r = daCache.get(d); if (r) return r; r = [];
   const mira = (cmds: Cmd[] | undefined, g: string | undefined) => { for (const c of cmds ?? []) { if ('dar' in c) r!.push({ guarda: g, obj: c.dar }); else if ('si' in c) { mira(c.entonces, [g, c.si].filter(Boolean).join('&')); mira(c.sino, g); } } };
   for (const p of Object.values(d.pantallas)) { mira(p.alEntrar, undefined); for (const q of p.puntos) { mira(q.mirar, q.si); mira(q.usar, q.si); for (const c of Object.values(q.con ?? {})) mira(c, q.si); } }
-  for (const ob of Object.values(d.objetos)) { mira(ob.mirar, undefined); for (const c of Object.values(ob.con ?? {})) mira(c, undefined); }
+  for (const ob of Object.values(d.objetos)) { mira(ob.mirar, undefined); mira(ob.elio, undefined); for (const c of Object.values(ob.con ?? {})) mira(c, undefined); }
   for (const dl of Object.values(d.dialogos)) for (const n of Object.values(dl.nodos)) for (const o of n) mira(o.hacer, o.si);
   daCache.set(d, r); return r;
 }
@@ -143,6 +144,9 @@ export function aplicar(d: Datos, s0: Estado, a: Accion, poda = true): { estado:
     } else if (a.t === 'combinar') {
       if (!s.inv.includes(a.a) || !s.inv.includes(a.b) || a.a === a.b) return { estado: s0, eventos: [] };
       const g = d.objetos[a.a].con?.[a.b] ?? d.objetos[a.b].con?.[a.a]; if (g) ejecutar(d, s, g, ev); else generico(d.genericos.noFunciona, s, ev);
+    } else if (a.t === 'elio') {
+      if (!s.inv.includes(a.obj)) return { estado: s0, eventos: [] };
+      const g = d.objetos[a.obj].elio; if (g) ejecutar(d, s, g, ev); else generico(d.genericos.noFunciona, s, ev);
     } else if (a.t === 'mirarObj') { if (!s.inv.includes(a.obj)) return { estado: s0, eventos: [] }; ejecutar(d, s, d.objetos[a.obj].mirar, ev); }
   } catch (e) {
     // La muerte deja el estado intacto, salvo el recuerdo (muerte_<pantalla>) que leen las reacciones de los PNJ.
@@ -157,7 +161,7 @@ export function acciones(d: Datos, s: Estado): Accion[] {
   if (s.dlg) return opcionesVisibles(d, s).map(({ i }) => ({ t: 'opcion', i }) as Accion);
   const r: Accion[] = [];
   for (const p of puntosVisibles(d, s)) { r.push({ t: 'punto', id: p.id, modo: 'mirar' }); if (p.usar) r.push({ t: 'punto', id: p.id, modo: 'usar' }); for (const o of s.inv) if (p.con?.[o]) r.push({ t: 'con', obj: o, punto: p.id }); }
-  for (const a of s.inv) { r.push({ t: 'mirarObj', obj: a }); for (const b of s.inv) if (a < b && (d.objetos[a].con?.[b] || d.objetos[b].con?.[a])) r.push({ t: 'combinar', a, b }); }
+  for (const a of s.inv) { r.push({ t: 'mirarObj', obj: a }); if (d.objetos[a].elio) r.push({ t: 'elio', obj: a }); for (const b of s.inv) if (a < b && (d.objetos[a].con?.[b] || d.objetos[b].con?.[a])) r.push({ t: 'combinar', a, b }); }
   return r;
 }
 /** Clave canónica del estado, sin el contador de frases genéricas. */
