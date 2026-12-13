@@ -19,7 +19,7 @@ export function analiza(d: Datos, pasos: Accion[]): Meta[] {
   });
   return metas;
 }
-const necesita = (a: Accion, m?: Meta): string[] => (a.t === 'con' ? [a.obj] : a.t === 'combinar' ? [a.a, a.b] : a.t === 'mirarObj' ? [a.obj] : a.t === 'opcion' && m?.abre ? necesita(m.abre.a) : []);
+const necesita = (a: Accion, m?: Meta): string[] => (a.t === 'con' ? [a.obj] : a.t === 'combinar' ? [a.a, a.b] : a.t === 'mirarObj' || a.t === 'elio' ? [a.obj] : a.t === 'opcion' && m?.abre ? necesita(m.abre.a) : []);
 /** Siguiente paso que le falta al jugador (null si ya no queda nada). */
 export function objetivo(metas: Meta[], s: Estado): Meta | null {
   const m = metas.find((x) => x.vars.length && !x.vars.every((v) => s.vars[v])); if (!m) return null;
@@ -31,4 +31,4 @@ export function objetivo(metas: Meta[], s: Estado): Meta | null {
   return resuelve(m, 0);
 }
 /** Clave estable de un objetivo (para el texto propio en pistas.json y para recordar qué nivel de pista se ha visto). */
-export const claveMeta = (m: Meta) => `${m.pant}|${m.a.t === 'punto' ? m.a.id : m.a.t === 'con' ? m.a.obj + '>' + m.a.punto : m.a.t === 'combinar' ? m.a.a + '+' + m.a.b : m.a.t === 'mirarObj' ? 'mirar:' + m.a.obj : (m.abre?.punto ?? '?') + '#' + m.a.i}`;
+export const claveMeta = (m: Meta) => `${m.pant}|${m.a.t === 'punto' ? m.a.id : m.a.t === 'con' ? m.a.obj + '>' + m.a.punto : m.a.t === 'combinar' ? m.a.a + '+' + m.a.b : m.a.t === 'mirarObj' ? 'mirar:' + m.a.obj : m.a.t === 'elio' ? m.a.obj + '>elio' : (m.abre?.punto ?? '?') + '#' + m.a.i}`;

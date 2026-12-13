@@ -89,6 +89,7 @@ export class Juego {
     if (!todo) {
       for (const p of Object.values(this.datos.pantallas)) for (const id of this.fondosDe(p.id)) this.perezosos.add(id);
       for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_') || id.startsWith('fondo_acto')) this.perezosos.add(id);
+      for (const id of ['elio_capa', 'elio_escudo', 'elio_capa_escudo']) for (const x of this.hojasDe(id)) this.perezosos.add(x);
       for (const id of [...this.fondosDe('mojon'), ...this.fondosDe(estadoInicial(this.datos).pantalla)]) this.perezosos.delete(id);
     }
     const ya = Object.keys(man).filter((id) => !this.perezosos.has(id));
@@ -146,12 +147,24 @@ export class Juego {
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) { const ac = this.creaActor(this.estado && a.arteSi && cumple(this.estado, a.arteSi.si) ? { ...a, arte: a.arteSi.arte } : a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
-    this.elio = this.creaActor({ id: 'elio', arte: 'elio', x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
+    this.elio = this.creaActor({ id: 'elio', arte: this.arteElio(), x: e.x, y: e.y, color: this.hablantes.elio }, false); this.elio.dir = e.dir;
     this.r.reparte(); // colores de los personajes y objetos de esta pantalla, con su luz
     this.ruta = []; this.refresca(); this.audio.musica(p.musica ?? null, p.id);
   }
   /** Hojas pintadas con paleta propia: pasan al bloque dinámico (Elio pesa más: está en todas las pantallas). */
-  private conPaleta(s: Sprite, arte: string) { const m = this.man[arte]; if (m?.pintado && m.pal) s.paleta(m.pal, arte === 'elio' ? 2 : 1); }
+  private conPaleta(s: Sprite, arte: string) { const m = this.man[arte]; if (m?.pintado && m.pal) s.paleta(m.pal, arte.startsWith('elio') ? 2 : 1); }
+  /** Hoja de Elio según lo que lleva puesto (capa y escudo de héroe, hasta que sube a la diligencia). Las hojas vestidas se traen
+   *  cuando hacen falta; mientras llegan, la de siempre. */
+  private arteElio(): string {
+    const v = this.vista?.vars ?? this.estado?.vars ?? {}, viste = !v.llegada;
+    const id = 'elio' + (viste && v.lleva_capa ? '_capa' : '') + (viste && v.lleva_escudo ? '_escudo' : '');
+    if (id === 'elio' || !this.man[id]) return 'elio';
+    const faltan = this.hojasDe(id).filter((x) => !this.imgs.has(x));
+    if (faltan.length) { void this.asegura(faltan).then(() => this.refresca()).catch(() => {}); return 'elio'; }
+    return id;
+  }
+  /** Una hoja y sus versiones reducidas. */
+  private hojasDe(id: string): string[] { return [id, ...((this.man[id]?.niveles ?? []) as [number, string][]).map(([, n]) => n)]; }
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, a.arte); this.escena.push(sp);
     for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
@@ -231,9 +244,11 @@ export class Juego {
   /** Actores con `arteSi`: si la condición cambió, la misma figura pasa a la otra hoja en el sitio (posición, dirección y habla se conservan). */
   private cambiaHojas(s: Parameters<typeof cumple>[0]) {
     let cambio = false;
-    for (const a of this.pantalla.actores ?? []) {
-      const ac = a.arteSi && this.actores.get(a.id); if (!ac || !a.arteSi) continue;
-      const quiere = cumple(s, a.arteSi.si) ? a.arteSi.arte : a.arte; if (quiere === ac.arte || !this.man[quiere]) continue;
+    const pares: [Actor, string][] = [];
+    for (const a of this.pantalla.actores ?? []) { const ac = a.arteSi && this.actores.get(a.id); if (ac && a.arteSi) pares.push([ac, cumple(s, a.arteSi.si) ? a.arteSi.arte : a.arte]); }
+    if (this.elio && this.actores.get('elio') === this.elio) pares.push([this.elio, this.arteElio()]); // vestido de héroe: capa y escudo
+    for (const [ac, quiere] of pares) {
+      if (quiere === ac.arte || !this.man[quiere]) continue;
       const m = this.man[quiere], viejo = ac.sp, sp = this.r.sprite(this.img(quiere), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, quiere);
       for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
       sp.visible = viejo.malla.visible; sp.escalaVista = this.escalaEn(ac.y) * (ac.escala ?? 1) * (m.zoom ?? 1); viejo.quita(); this.escena = this.escena.map((x) => (x === viejo ? sp : x));
@@ -349,7 +364,11 @@ export class Juego {
       else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); this.visitadas.add(e.pantalla); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
-      else if (e.t === 'anim') { const el = this.elio, an = el.anims['coger_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = 'coger'; el.t = 0; await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
+      else if (e.t === 'anim' && e.id === 'quieto') this.elio.anim = 'quieto';
+      else if (e.t === 'anim') { // coger, o la pose de héroe (que se queda puesta hasta que anda o un «anim: quieto»)
+        const el = this.elio; if (e.id !== 'coger' && el.dir === 'arriba') el.dir = 'abajo';
+        const an = el.anims[e.id + '_' + (el.dir === 'izq' ? 'der' : el.dir)]; el.anim = an ? e.id : 'coger'; el.t = 0;
+        await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
       else if (e.t === 'sube') await this.sube(e.pts);
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
@@ -554,8 +573,9 @@ export class Juego {
     else if (a.t === 'con') { tipo = 'con'; n = [no(a.obj), np(m.pant, a.punto)]; }
     else if (a.t === 'combinar') { tipo = 'combinar'; n = [no(a.a), no(a.b)]; }
     else if (a.t === 'mirarObj') { tipo = 'mirarObj'; n = [no(a.obj)]; }
+    else if (a.t === 'elio') { tipo = 'elio'; n = [no(a.obj)]; }
     else { const ab = m.abre; tipo = ab?.a.t === 'con' ? 'opcion_con' : 'opcion'; n = ab?.a.t === 'con' ? [no(ab.a.obj), np(ab.pant, ab.punto), this.T(m.opcion ?? '').replace(/^[«"“]+|[»"”]+$/g, '').replace(/\.$/, '')] : [ab ? np(ab.pant, ab.punto) : '?', this.T(m.opcion ?? '').replace(/^[«"“]+|[»"”]+$/g, '').replace(/\.$/, '')]; }
-    const aqui = m.pant === this.estado.pantalla || tipo === 'combinar' || tipo === 'mirarObj';
+    const aqui = m.pant === this.estado.pantalla || tipo === 'combinar' || tipo === 'mirarObj' || tipo === 'elio';
     const may = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     if (nivel === 1) return aqui ? may(this.T('pista.v.' + tipo, ...n)) : this.T('pista.v.lejos', lugar);
     const acc = this.T('pista.acc.' + tipo, ...n);
@@ -658,6 +678,11 @@ export class Juego {
   private yMenu(i: number) { return (this.pergamino() ? this.topeMenu() + 9 : this.modo === 'titulo' ? 92 : 62) + i * this.filaMenu(); }
   /** Opción del menú bajo el dedo o el ratón. Las franjas de toque ocupan la fila entera, sin huecos entre opciones. */
   private enMenu() { const f = this.filaMenu(), y0 = (i: number) => this.yMenu(i) + 5.5 - f / 2; return this.menu().findIndex((_m, i) => this.raton.y >= y0(i) && this.raton.y < y0(i) + f && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
+  /** El ratón o el dedo está sobre la figura de Elio (para usar un objeto con él mismo). */
+  sobreElio(): boolean {
+    if (!this.elio?.sp.malla.visible || this.enBolsa() || (this.bolsa && this.ui0().y < this.altoBolsa())) return false;
+    const [x0, y0, x1, y1] = this.cajaActor(this.elio); return this.raton.x >= x0 && this.raton.x <= x1 && this.raton.y >= y0 && this.raton.y <= y1;
+  }
   private bajoRaton(): Punto | null {
     let mejor: Punto | null = null, area = Infinity;
     for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
@@ -765,7 +790,9 @@ export class Juego {
   }
   private sobreEscena() {
     const p = this.bajoRaton();
-    if (this.llevando) { if (p) { const obj = this.llevando; this.llevando = null; void this.sobrePunto(p, { t: 'con', obj, punto: p.id }); } else if (this.ui0().y > this.altoBolsa()) this.llevando = null; return; }
+    if (this.llevando) {
+      if (this.sobreElio()) { const obj = this.llevando; this.llevando = null; void this.ejecuta({ t: 'elio', obj }); return; } // ponerse algo, copiar una pose...
+      if (p) { const obj = this.llevando; this.llevando = null; void this.sobrePunto(p, { t: 'con', obj, punto: p.id }); } else if (this.ui0().y > this.altoBolsa()) this.llevando = null; return; }
     if (p) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: p.usar ? 'usar' : 'mirar' });
     else { this.ficha++; void this.andar(this.raton.x, this.raton.y); this.bolsa = false; }
   }
@@ -774,7 +801,7 @@ export class Juego {
     const pu = this.pulsado; this.pulsado = null;
     if (!pu || this.llevando !== pu.obj || this.ocupado || Math.hypot(this.raton.x - pu.x, this.raton.y - pu.y) < 6) return;
     const o = this.objBajoRaton();
-    if (o && o !== pu.obj) { this.llevando = null; void this.ejecuta({ t: 'combinar', a: pu.obj, b: o }); } else if (!o && this.bajoRaton()) this.sobreEscena();
+    if (o && o !== pu.obj) { this.llevando = null; void this.ejecuta({ t: 'combinar', a: pu.obj, b: o }); } else if (!o && (this.bajoRaton() || this.sobreElio())) this.sobreEscena();
   }
   private derecho() {
     if (this.modo === 'intro') { this.saltarIntro = true; this.salta(); return; }
@@ -931,7 +958,7 @@ export class Juego {
     if (this.ctx) { this.dibujaCtx(); return; }
     const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
     if (this.llevando) {
-      const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : p ? this.T(p.nombre) : '';
+      const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : !o && this.sobreElio() ? this.T('ui.elio') : p ? this.T(p.nombre) : '';
       rotulo = sobre ? this.T('ui.usar_con', n, sobre) : n;
       c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[this.llevando].icono] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
     } else if (o) { rotulo = this.T(this.datos.objetos[o].nombre); cursor('coger'); }

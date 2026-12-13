@@ -37,7 +37,8 @@ export interface Pantalla {
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
-export interface Objeto { nombre: string; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]> }
+export interface Objeto { nombre: string; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]>;
+  /** Usar el objeto sobre el propio Elio (ponerse la capa, embrazar el escudo, copiar la pose de la estatuilla). */ elio?: Cmd[] }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
 export interface Dialogo { inicio: string; nodos: Record<string, Opcion[]> }
 export interface Datos {
@@ -61,6 +62,7 @@ export type Accion =
   | { t: 'con'; obj: string; punto: string }
   | { t: 'combinar'; a: string; b: string }
   | { t: 'mirarObj'; obj: string }
+  | { t: 'elio'; obj: string }
   | { t: 'opcion'; i: number };
 
 /** Punto de una subida por escalera: x, y, escala total y, opcional, el orden de dibujo (y del pie que tapa o no tapa a Elio). */

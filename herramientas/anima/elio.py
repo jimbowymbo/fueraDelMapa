@@ -57,6 +57,86 @@ def boca(im, c, rx, ry, dientes=False, recorte=None):
 def lienzo(): return np.zeros((2 * FH, 2 * FW, 4), np.float32)
 
 
+# ------------------------------------------------------------------ atuendo de héroe (capa y escudo), por código
+# La capa y el escudo salen de sus propios iconos (fuentes/atuendo, los mismos dibujos que en la bolsa) llevados con una
+# perspectiva a su sitio en cada lámina y colgados de los huesos: así se ven iguales en todas las vistas y fotogramas.
+ATUENDO = set()  # 'capa', 'escudo': lo que lleva puesto la hoja que se está generando
+ATU = os.path.join(aqui, 'fuentes', 'atuendo')
+CAPA_SRC = [(190, 120), (322, 120), (464, 465), (47, 465)]  # trapecio de la capa en su icono, sin el cuello dorado
+ESC_SRC = [(91, 49), (419, 49), (419, 464), (91, 464)]
+
+
+def _icono(nombre):
+    im = carga(os.path.join(ATU, nombre + '.png')); return im
+
+
+def reverso_escudo():
+    """Cara interior del escudo: la misma silueta, chapa oscura, canto claro y dos correas de cuero."""
+    im = _icono('escudo'); a = (im[..., 3] > 127).astype(np.uint8)
+    out = np.zeros_like(im); out[..., 3] = im[..., 3]
+    canto = a - cv2.erode(a, np.ones((3, 3), np.uint8), iterations=16); borde = a - cv2.erode(a, np.ones((3, 3), np.uint8), iterations=5)
+    yy = np.mgrid[0:im.shape[0], 0:im.shape[1]][0].astype(np.float32); sombra = 0.75 + 0.25 * (1 - yy / im.shape[0])
+    out[..., :3] = np.array([86, 88, 98], np.float32) * sombra[..., None]
+    out[..., :3] = np.where(canto[..., None] > 0, np.array([150, 156, 168], np.float32), out[..., :3])
+    for y0 in (170, 300):
+        banda = (yy >= y0) & (yy < y0 + 34) & (a > 0) & (canto == 0)
+        out[..., :3] = np.where(banda[..., None], np.array([112, 70, 40], np.float32), out[..., :3])
+        for y1 in (y0, y0 + 31): out[..., :3] = np.where(((yy >= y1) & (yy < y1 + 3) & (a > 0) & (canto == 0))[..., None], np.array([60, 36, 22], np.float32), out[..., :3])
+    out[..., :3] = np.where(borde[..., None] > 0, np.array([34, 34, 40], np.float32), out[..., :3])
+    return out
+
+
+def en_lamina(im, src, dst, tinte=1.0, forma=(1024, 512)):
+    """Lleva el cuadrilátero src del icono al cuadrilátero dst de la lámina (RGBA 0..255, alfa recto)."""
+    M = cv2.getPerspectiveTransform(np.float32(src), np.float32(dst)); a = im[..., 3:4] / 255.0
+    pre = np.dstack([im[..., :3] * a, im[..., 3:4]]).astype(np.float32)
+    w = cv2.warpPerspective(pre, M, (forma[1], forma[0]), flags=cv2.INTER_AREA if False else cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    al = w[..., 3:4]; rgb = np.where(al > 1, w[..., :3] / np.maximum(al, 1) * 255, 0) * tinte
+    return np.dstack([np.clip(rgb, 0, 255), al]).astype(np.float32)
+
+
+def capa_colgante(dst, tinte, y_arriba, y_abajo):
+    """Capa con dos huesos: «capa_a» (hombros, va con el torso) y «capa_b» (el vuelo de abajo, que se mece)."""
+    im = _icono('capa').copy(); im[:CAPA_SRC[0][1] + 6, :, 3] = 0  # sin el cuello dorado del icono (la perspectiva lo llevaría por encima)
+    c = Capa(en_lamina(im, CAPA_SRC, dst, tinte)); b = suave(y_arriba, y_abajo, YY); c.pesos({'capa_a': 1 - b, 'capa_b': b}); return c
+
+
+def broche(cordones, centro, r):
+    """Cordón rojo de la capa y broche dorado, en la lámina (va encima del cuerpo, cogido al torso)."""
+    im = np.zeros((1024, 512, 4), np.float32); rgb = np.zeros((1024, 512, 3), np.uint8); m = np.zeros((1024, 512), np.uint8)
+    for a_, b_ in cordones:
+        cv2.line(m, a_, b_, 255, 15, cv2.LINE_AA); cv2.line(rgb, a_, b_, LINEA, 15, cv2.LINE_AA); cv2.line(rgb, a_, b_, (190, 40, 36), 9, cv2.LINE_AA)
+    cv2.circle(m, centro, r + 3, 255, -1, cv2.LINE_AA); cv2.circle(rgb, centro, r + 3, LINEA, -1, cv2.LINE_AA); cv2.circle(rgb, centro, r, (226, 176, 40), -1, cv2.LINE_AA)
+    cv2.circle(rgb, (centro[0] - r // 3, centro[1] - r // 3), max(2, r // 3), (255, 236, 150), -1, cv2.LINE_AA)
+    im[..., :3] = rgb; im[..., 3] = m; k = Capa(im); k.pesos({'t': 1.0}); return k
+
+
+class Atuendo:
+    """Piezas de cada vista, ya colocadas en su lámina."""
+    def __init__(self):
+        esc, rev = _icono('escudo'), reverso_escudo()
+        # perfil (mira a la derecha; se ve su lado derecho): capa tras la espalda; escudo en el brazo lejano, asomando por delante y por detrás
+        self.p_capa = capa_colgante([(214, 262), (252, 262), (232, 842), (112, 846)], 0.82, 330, 840)
+        self.p_broche = broche([((228, 266), (268, 286))], (268, 287), 8)
+        self.p_escudo = Capa(en_lamina(rev, ESC_SRC, [(168, 432), (338, 432), (338, 662), (168, 662)], 0.85)); self.p_escudo.pesos({'e': 1.0})
+        # frente: la capa cuelga detrás (se ve su forro, más oscuro); escudo embrazado en el brazo izquierdo de Elio (derecha de la pantalla)
+        self.f_capa = capa_colgante([(172, 294), (334, 294), (414, 812), (92, 812)], 0.72, 360, 812)
+        self.f_broche = broche([((200, 268), (253, 290)), ((306, 268), (253, 290))], (253, 291), 12)
+        self.f_escudo = Capa(en_lamina(esc, ESC_SRC, [(296, 432), (462, 432), (462, 660), (296, 660)])); self.f_escudo.pesos({'e': 1.0})
+        # espalda: la capa tapa la espalda; el escudo, por dentro, en el brazo izquierdo (izquierda de la pantalla)
+        self.e_capa = capa_colgante([(176, 266), (340, 266), (418, 818), (98, 818)], 1.0, 340, 818)
+        self.e_escudo = Capa(en_lamina(rev, ESC_SRC, [(46, 436), (212, 436), (212, 664), (46, 664)])); self.e_escudo.pesos({'e': 1.0})
+
+
+AT = None
+
+
+def atuendo():
+    global AT
+    if AT is None: AT = Atuendo()
+    return AT
+
+
 # ------------------------------------------------------------------ perfil
 class Perfil:
     CAD, ROD, TOB = np.array([245., 600.]), np.array([240., 765.]), np.array([243., 905.])
@@ -117,10 +197,14 @@ class Perfil:
         """piernas: [(tobillo, ángulo de pie) lejana, cercana] en coordenadas de lámina; por defecto, de pie."""
         V = vista(cx, self.suelo); l = lienzo(); cad = self.CAD + np.array([p.get('dx', 0), p.get('dy', 0)])
         piernas = piernas or [(self.TOB + np.array([-6., -3.]), 0), (self.TOB, 0)]
+        cu = self.cuerpo(p); R = cu['torso']
+        if 'capa' in ATUENDO: atuendo().p_capa.dibuja({'capa_a': V @ R, 'capa_b': V @ R @ tr((232, 300), p.get('capa', 0))}, l)
+        if 'escudo' in ATUENDO: atuendo().p_escudo.dibuja({'e': V @ R @ tr((238, 318), p.get('brazo_lejos', -p.get('brazo', 0)))}, l)
         for i, (tob, ang) in enumerate(piernas):
             m = self.pata(cad + (np.array([-5., -3.]) if i == 0 else 0), np.asarray(tob, float), ang)
             self.pierna.dibuja({k: V @ M for k, M in m.items()}, l, tinte=0.66 if i == 0 else 1.0)
-        self.cara(p.get('ojos', 0), p.get('boca', 0)).dibuja({k: V @ M for k, M in self.cuerpo(p).items()}, l)
+        self.cara(p.get('ojos', 0), p.get('boca', 0)).dibuja({k: V @ M for k, M in cu.items()}, l)
+        if 'capa' in ATUENDO: atuendo().p_broche.dibuja({'t': V @ R}, l)
         return a_cuadro(l, FW, FH)
 
     # ---- andar
@@ -144,7 +228,7 @@ class Perfil:
         bote = 19 + 11 * cos(2 * (t - 0.085)); v = sen(2 * (t - 0.15))
         p = {'dy': bote, 'inclina': 3 + 1.6 * v, 'sy': 1 - 0.022 * cos(2 * (t - 0.085)), 'cabeza': -1.2 * v - 1.5 * cos(2 * (t - 0.2)), 'cab_dy': 2.5 * cos(2 * (t - 0.17)),
              'pelo': 3.5 * cos(2 * (t - 0.24)), 'pelo_dy': 5 * cos(2 * (t - 0.24)), 'brazo': 11 * cos(t - 0.04), 'bolsa': -3 * sen(t - 0.1) , 'bolsa_dy': 7 * cos(2 * (t - 0.22)),
-             'etiqueta': 17 * sen(t - 0.22) + 6 * sen(2 * (t - 0.1))}
+             'etiqueta': 17 * sen(t - 0.22) + 6 * sen(2 * (t - 0.1)), 'capa': 7 + 2.5 * sen(2 * (t - 0.12))}
         cerca, lejos = self.pisada(t), self.pisada(t + 0.5)
         return self.cuadro(p, [(lejos[0] + np.array([-6., -3.]), lejos[1]), cerca])
 
@@ -197,7 +281,14 @@ class Frontal:
             q = pies[k]; cad0, rod0, tob0 = [np.array(c[x][k], float) for x in ('cad', 'rod', 'tob')]; cad = punto(R, cad0); tob = tob0 + np.array([q.get('dx', 0), q.get('dy', 0)])
             r = (rod0[1] - cad0[1]) / (tob0[1] - cad0[1]); rod = cad + (tob - cad) * r + np.array([(-1 if k == 0 else 1) * q.get('abre', 0), -q.get('rodilla', 0)])
             m['muslo_' + n] = seg(cad0, rod0, cad, rod); m['esp_' + n] = seg(rod0, tob0, rod, tob); s_ = q.get('s', 1); m['pie_' + n] = tr(tuple(tob0), 0, sx=s_, sy=s_ * q.get('sy', 1), dx=tob[0] - tob0[0], dy=tob[1] - tob0[1])
-        l = lienzo(); self.cara(g('ojos', 0), g('boca', 0)).dibuja({k: V @ M for k, M in m.items()}, l); return a_cuadro(l, FW, FH)
+        l = lienzo(); at = atuendo() if ATUENDO else None; frente = c['sentido'] == 1
+        capa_m = {'capa_a': V @ R, 'capa_b': V @ R @ tr((xm, 300), g('capa', 0), sy=g('capa_sy', 1))}
+        if 'capa' in ATUENDO and frente: at.f_capa.dibuja(capa_m, l)
+        self.cara(g('ojos', 0), g('boca', 0)).dibuja({k: V @ M for k, M in m.items()}, l)
+        if 'capa' in ATUENDO and frente: at.f_broche.dibuja({'t': V @ R}, l)
+        if 'capa' in ATUENDO and not frente: at.e_capa.dibuja(capa_m, l)
+        if 'escudo' in ATUENDO: (at.f_escudo if frente else at.e_escudo).dibuja({'e': V @ (m['brazo_d'] if frente else m['brazo_i'])}, l)
+        return a_cuadro(l, FW, FH)
 
     def pisada(self, f):
         s = self.c['sentido']; f %= 1.0
@@ -209,7 +300,8 @@ class Frontal:
         m = self.c['mano_bolsa']; ai, ad = (0.4, 1.0) if m == 0 else (1.0, 0.4); s = self.c['sentido']
         p = {'dy': 15 + 9 * cos(2 * (t - 0.085)), 'dx': -10 * sen(t - 0.02), 'inclina': -1.8 * sen(t - 0.04), 'sy': 1 - 0.022 * cos(2 * (t - 0.085)), 'cabeza': 1.5 * sen(t - 0.1), 'cab_dy': 2.5 * cos(2 * (t - 0.17)),
              'pelo_dy': 5 * cos(2 * (t - 0.24)), 'pelo_sy': 1 - 0.03 * cos(2 * (t - 0.24)), 'bolsa_dy': 7 * cos(2 * (t - 0.22)), 'bolsa': 1.2 * sen(t - 0.15),
-             'brazo_i': -3 * ai * cos(t - 0.04), 'brazo_i_sy': 1 - 0.07 * ai * s * cos(t - 0.04), 'brazo_d': -3 * ad * cos(t - 0.04), 'brazo_d_sy': 1 + 0.07 * ad * s * cos(t - 0.04)}
+             'brazo_i': -3 * ai * cos(t - 0.04), 'brazo_i_sy': 1 - 0.07 * ai * s * cos(t - 0.04), 'brazo_d': -3 * ad * cos(t - 0.04), 'brazo_d_sy': 1 + 0.07 * ad * s * cos(t - 0.04),
+             'capa': 1.6 * sen(t - 0.2), 'capa_sy': 1 - 0.015 * cos(2 * (t - 0.2))}
         return self.cuadro(p, [self.pisada(t), self.pisada(t + 0.5)])
 
 
@@ -223,7 +315,12 @@ class Coger:
     def cuadro(self, inclina=0, brazo=0, largo=1.0, cabeza=0, sy=1.0, dy=0):
         V = vista(232, self.suelo); R = tr((235, self.suelo - 5), inclina, sy=sy, dy=dy)
         m = {'cuerpo': R, 'brazo': R @ tr((232, 335), brazo, sx=largo), 'cabeza': R @ tr((250, 246), cabeza)}
-        l = lienzo(); self.capa.dibuja({k: V @ M for k, M in m.items()}, l); return a_cuadro(l, FW, FH)
+        l = lienzo(); at = atuendo() if ATUENDO else None
+        if 'capa' in ATUENDO: at.p_capa.dibuja({'capa_a': V @ R, 'capa_b': V @ R @ tr((232, 300), -inclina * 0.6)}, l)
+        if 'escudo' in ATUENDO: at.p_escudo.dibuja({'e': V @ R}, l)
+        self.capa.dibuja({k: V @ M for k, M in m.items()}, l)
+        if 'capa' in ATUENDO: at.p_broche.dibuja({'t': V @ R}, l)
+        return a_cuadro(l, FW, FH)
 
 
 def tira(cuadros, ruta, fondo=(90, 90, 110), por_fila=8, z=1):
@@ -235,8 +332,7 @@ def tira(cuadros, ruta, fondo=(90, 90, 110), por_fila=8, z=1):
     cv2.imwrite(ruta, out)
 
 
-if __name__ == '__main__':
-    rev = sys.argv[1] if len(sys.argv) > 1 else None
+def genera(nombre, rev=None):
     P, Fr, Es, Co = Perfil(), Frontal(FRENTE), Frontal(ESPALDA), Coger()
     A = {}
     A['andar_der'] = [P.andar(k / 16) for k in range(16)]
@@ -260,16 +356,23 @@ if __name__ == '__main__':
         return V.cuadro({'dy': 30 * k, 'sy': 1 - 0.04 * k, b: sg * 26 * k, b + '_sy': 1 - 0.16 * k, 'cabeza': -sg * 5 * k, 'cab_dy': 5 * k, 'pelo_dy': -4 * k, 'inclina': -sg * 2.5 * k, 'bolsa_dy': -5 * k})
     A['coger_abajo'] = [agacha(Fr, 1, 0, True), agacha(Fr, 1, 0.55), agacha(Fr, 1, 1.12), agacha(Fr, 1, 1.0), agacha(Fr, 1, 0.5), agacha(Fr, 1, -0.06)]
     A['coger_arriba'] = [agacha(Es, 0, 0, True), agacha(Es, 0, 0.55), agacha(Es, 0, 1.12), agacha(Es, 0, 1.0), agacha(Es, 0, 0.5), agacha(Es, 0, -0.06)]
+    # pose de héroe (la de Don Fulgencio, delante del cochero): se planta, saca pecho, alza el mentón y abre los pies
+    def pose_p(k): return P.cuadro({'inclina': -6 * k, 'sy': 1 + 0.025 * k, 'dy': 4 * k, 'cabeza': -13 * k, 'cab_dy': -3 * k, 'mand': -3 * k, 'brazo': -14 * k, 'bolsa': 3 * k, 'capa': 6 * k, 'brazo_lejos': 8 * k},
+                                   [(P.TOB + np.array([-6. - 70 * k, -3.]), 0), (P.TOB + np.array([62 * k, 0.]), 0)])
+    def pose_f(k): return Fr.cuadro({'sy': 1 + 0.025 * k, 'dy': 6 * k, 'cab_dy': -7 * k, 'cabeza': 6 * k, 'pelo_dy': -3 * k, 'brazo_d': -12 * k, 'brazo_i': 9 * k, 'inclina': -1.5 * k, 'capa': -2 * k},
+                                    [{'dx': -38 * k, 'abre': 10 * k}, {'dx': 38 * k, 'abre': 10 * k}])
+    A['pose_der'] = [pose_p(k) for k in (0.35, 0.75, 1.1, 1.0)]
+    A['pose_abajo'] = [pose_f(k) for k in (0.35, 0.75, 1.1, 1.0)]
     if rev:
         os.makedirs(rev, exist_ok=True)
-        for k, v in A.items(): tira(v, os.path.join(rev, k + '.png'))
+        for k, v in A.items(): tira(v, os.path.join(rev, nombre + '_' + k + '.png'))
     # hoja: 16 columnas
-    filas = [['andar_der'], ['andar_abajo', 'quieto_abajo'], ['andar_arriba', 'quieto_arriba'], ['quieto_der', 'hablar_der'], ['hablar_abajo', 'coger_abajo'], ['coger_der', 'coger_arriba']]
+    filas = [['andar_der'], ['andar_abajo', 'quieto_abajo'], ['andar_arriba', 'quieto_arriba'], ['quieto_der', 'hablar_der'], ['hablar_abajo', 'coger_abajo'], ['coger_der', 'coger_arriba'], ['pose_der', 'pose_abajo']]
     hoja = np.zeros((FH * len(filas), FW * 16, 4), np.float32); anims = {}
     ciclo = 4 * Perfil.ZANCADA * E / 2 / K  # avance por ciclo en unidades lógicas del fotograma
     extra = {'andar_der': {'ciclo': round(ciclo, 2)}, 'andar_abajo': {'ciclo': round(ciclo * 0.8, 2)}, 'andar_arriba': {'ciclo': round(ciclo * 0.8, 2)},
              'quieto_der': {'parpadeo': True}, 'quieto_abajo': {'parpadeo': True}, 'hablar_der': {'bocas': 4}, 'hablar_abajo': {'bocas': 4},
-             'coger_der': {'fps': 14, 'una': True, 'clave': 4}, 'coger_abajo': {'fps': 13, 'una': True, 'clave': 3}, 'coger_arriba': {'fps': 13, 'una': True, 'clave': 3}}
+             'coger_der': {'fps': 14, 'una': True, 'clave': 4}, 'pose_der': {'fps': 10, 'una': True, 'clave': 3}, 'pose_abajo': {'fps': 10, 'una': True, 'clave': 3}, 'coger_abajo': {'fps': 13, 'una': True, 'clave': 3}, 'coger_arriba': {'fps': 13, 'una': True, 'clave': 3}}
     for j, fila in enumerate(filas):
         col = 0
         for n in fila:
@@ -277,6 +380,13 @@ if __name__ == '__main__':
             anims[n] = {'fila': j, 'col': col - len(A[n]), 'n': len(A[n]), **extra.get(n, {})}
     anims['hablar_arriba'] = {**anims['quieto_arriba']}
     hoja[..., 3] = np.where(hoja[..., 3] > 127, 255, 0); dest = os.path.join(raiz, 'arte-manual', 'rgba-src'); os.makedirs(dest, exist_ok=True)
-    cv2.imwrite(os.path.join(dest, 'elio.png'), cv2.cvtColor(hoja.astype(np.uint8), cv2.COLOR_RGBA2BGRA))
-    json.dump({'fw': FW // K, 'fh': FH // K, 'zoom': round(48 / ALTO, 4), 'respira': 0.012, 'anims': anims}, open(os.path.join(dest, 'elio.json'), 'w'))
-    print('elio', FW // K, 'x', FH // K, 'lógicos;', sum(len(v) for v in A.values()), 'fotogramas')
+    cv2.imwrite(os.path.join(dest, nombre + '.png'), cv2.cvtColor(hoja.astype(np.uint8), cv2.COLOR_RGBA2BGRA))
+    json.dump({'fw': FW // K, 'fh': FH // K, 'zoom': round(48 / ALTO, 4), 'respira': 0.012, 'anims': anims}, open(os.path.join(dest, nombre + '.json'), 'w'))
+    print(nombre, FW // K, 'x', FH // K, 'lógicos;', sum(len(v) for v in A.values()), 'fotogramas')
+
+
+# Hojas: Elio tal cual y vestido de héroe (capa, escudo o ambos). El motor elige la hoja según lleve puesta cada cosa.
+VARIANTES = {'elio': set(), 'elio_capa': {'capa'}, 'elio_escudo': {'escudo'}, 'elio_capa_escudo': {'capa', 'escudo'}}
+if __name__ == '__main__':
+    rev = sys.argv[1] if len(sys.argv) > 1 else None; solo = sys.argv[2:] or list(VARIANTES)
+    for n in solo: ATUENDO.clear(); ATUENDO.update(VARIANTES[n]); genera(n, rev)

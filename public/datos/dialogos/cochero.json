@@ -16,15 +16,214 @@
     "texto": "cochD.op.2",
     "hacer": [
      {
-      "decir": "cochD.2",
-      "quien": "cochero"
-     },
-     {
-      "decir": "cochD.3"
-     },
-     {
-      "decir": "cochD.4",
-      "quien": "cochero"
+      "si": "cochero_explica",
+      "entonces": [
+       {
+        "si": "pose_heroe",
+        "entonces": [
+         {
+          "decir": "patio.13"
+         },
+         {
+          "anim": "pose"
+         }
+        ]
+       },
+       {
+        "si": "lleva_escudo&lleva_capa&pose_heroe",
+        "entonces": [
+         {
+          "decir": "patio.1"
+         },
+         {
+          "decir": "patio.2",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.3"
+         },
+         {
+          "decir": "patio.4",
+          "quien": "cochero"
+         },
+         {
+          "decir": "patio.escudo_guardo"
+         },
+         {
+          "anim": "quieto"
+         },
+         {
+          "decir": "patio.5",
+          "quien": "fulgencio"
+         },
+         {
+          "sonido": "rueda"
+         },
+         {
+          "set": "llegada"
+         },
+         {
+          "ir": "puerta_ciudad"
+         }
+        ],
+        "sino": [
+         {
+          "si": "!lleva_escudo",
+          "entonces": [
+           {
+            "decir": "patio.falta_escudo",
+            "quien": "cochero"
+           }
+          ],
+          "sino": [
+           {
+            "si": "!lleva_capa",
+            "entonces": [
+             {
+              "si": "tiene:capa",
+              "entonces": [
+               {
+                "decir": "patio.falta_capa_bolsa",
+                "quien": "cochero"
+               }
+              ],
+              "sino": [
+               {
+                "decir": "patio.falta_capa",
+                "quien": "cochero"
+               }
+              ]
+             }
+            ],
+            "sino": [
+             {
+              "decir": "patio.falta_cara",
+              "quien": "cochero"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "anim": "quieto"
+         }
+        ]
+       }
+      ],
+      "sino": [
+       {
+        "si": "lleva_escudo&lleva_capa&pose_heroe",
+        "entonces": [
+         {
+          "si": "pose_heroe",
+          "entonces": [
+           {
+            "decir": "patio.13"
+           },
+           {
+            "anim": "pose"
+           }
+          ]
+         },
+         {
+          "si": "lleva_escudo&lleva_capa&pose_heroe",
+          "entonces": [
+           {
+            "decir": "patio.1"
+           },
+           {
+            "decir": "patio.2",
+            "quien": "cochero"
+           },
+           {
+            "decir": "patio.3"
+           },
+           {
+            "decir": "patio.4",
+            "quien": "cochero"
+           },
+           {
+            "decir": "patio.escudo_guardo"
+           },
+           {
+            "anim": "quieto"
+           },
+           {
+            "decir": "patio.5",
+            "quien": "fulgencio"
+           },
+           {
+            "sonido": "rueda"
+           },
+           {
+            "set": "llegada"
+           },
+           {
+            "ir": "puerta_ciudad"
+           }
+          ],
+          "sino": [
+           {
+            "si": "!lleva_escudo",
+            "entonces": [
+             {
+              "decir": "patio.falta_escudo",
+              "quien": "cochero"
+             }
+            ],
+            "sino": [
+             {
+              "si": "!lleva_capa",
+              "entonces": [
+               {
+                "si": "tiene:capa",
+                "entonces": [
+                 {
+                  "decir": "patio.falta_capa_bolsa",
+                  "quien": "cochero"
+                 }
+                ],
+                "sino": [
+                 {
+                  "decir": "patio.falta_capa",
+                  "quien": "cochero"
+                 }
+                ]
+               }
+              ],
+              "sino": [
+               {
+                "decir": "patio.falta_cara",
+                "quien": "cochero"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "anim": "quieto"
+           }
+          ]
+         }
+        ],
+        "sino": [
+         {
+          "decir": "cochD.2",
+          "quien": "cochero"
+         },
+         {
+          "decir": "cochD.3"
+         },
+         {
+          "decir": "cochD.4",
+          "quien": "cochero"
+         },
+         {
+          "set": "cochero_explica"
+         }
+        ]
+       }
+      ]
      }
     ]
    },

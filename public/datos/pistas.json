@@ -265,34 +265,42 @@
  },
  "bodega|equipaje": {
   "es": [
-   "El cochero quiere capa. Los héroes que no volvieron dejaron sus baúles aquí abajo."
+   "El cochero quiere capa. ¿Quién guardaría el equipaje de un héroe que salió a por un dragón y no volvió?"
   ],
   "en": [
-   "The coachman wants a cape. The heroes who never came back left their trunks down here."
+   "The coachman wants a cape. Who would keep the luggage of a hero who went off after a dragon and never came back?"
   ]
  },
- "patio|escudo>cochero": {
+ "patio|escudo>elio": {
   "es": [
-   "El cochero reconoce a un héroe a simple vista: escudo, capa y cara de héroe. Escudo ya tienes. Enséñaselo."
+   "El cochero reconoce a un héroe a simple vista. Y un escudo dentro de la bolsa no se ve."
   ],
   "en": [
-   "The coachman can spot a hero at a glance: shield, cape and a hero's face. You already have a shield. Show it to him."
+   "The coachman can spot a hero at a glance. And nobody can see a shield inside a bag."
   ]
  },
- "patio|capa>cochero": {
+ "patio|capa>elio": {
   "es": [
-   "Una capa en la bolsa no impresiona a nadie. Hay que ponérsela delante del cochero."
+   "Una capa doblada no impresiona a nadie. Las capas se llevan puestas."
   ],
   "en": [
-   "A cape in a bag impresses nobody. Put it on in front of the coachman."
+   "A folded cape impresses nobody. Capes are meant to be worn."
   ]
  },
- "patio|fulgencio>cochero": {
+ "patio|fulgencio>elio": {
   "es": [
-   "Cara de héroe: mano en la cintura y mentón arriba, como las estatuas. En la bolsa llevas una estatua de héroe. Cópiala delante del cochero."
+   "Cara de héroe: como las estatuas. Llevas una estatua de héroe en la bolsa; apréndete su pose."
   ],
   "en": [
-   "A hero's face: hand on hip, chin up, like the statues. There's a hero's statue in your bag. Copy it in front of the coachman."
+   "A hero's face: like the statues. You carry a hero's statue in your bag. Learn its pose."
+  ]
+ },
+ "patio|cochero#1": {
+  "es": [
+   "Vas vestido de héroe y sabes posar. Ahora deja que el cochero te vea."
+  ],
+  "en": [
+   "You are dressed as a hero and you know how to pose. Now let the coachman see you."
   ]
  },
  "puerta_ciudad|contrato>aduanero": {
