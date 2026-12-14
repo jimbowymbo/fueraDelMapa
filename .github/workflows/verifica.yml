@@ -12,6 +12,9 @@ on:
       ejecucion:
         description: 'Id de la ejecución de la que tomar las llegadas (solo si desde > 1)'
         default: ''
+      volcado:
+        description: 'Diagnóstico: con n, la etapa 4 vuelca la frecuencia de cada variable en las semillas cuando hay más de n estados y termina'
+        default: ''
 
 permissions:
   contents: read
@@ -78,4 +81,4 @@ jobs:
       - run: npm ci && npm run arte
       - uses: actions/download-artifact@v4
         with: { name: llegadas-3, path: /tmp, run-id: '${{ inputs.ejecucion || github.run_id }}', github-token: '${{ github.token }}' }
-      - run: ETAPA=4 PASEOS=400 TRAZA=1 npx tsx herramientas/verifica.ts
+      - run: ETAPA=4 PASEOS=400 TRAZA=1 VOLCADO='${{ inputs.volcado }}' npx tsx herramientas/verifica.ts
