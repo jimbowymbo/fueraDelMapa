@@ -1,6 +1,6 @@
 [
  ["usa", "grieta"],
- ["con", "garfio", "saliente"], ["con", "cuerda", "saliente"], ["usa", "descenso"],
+ ["con", "garfio", "saliente"], ["usa", "descenso"],
  ["usa", "esqueleto"], ["op", "Me lleva"], ["op", "factura"], ["op", "Nada, gracias"],
  ["con", "fulgencio", "esqueleto"], ["usa", "barca"],
  ["usa", "gargola"], ["op", "Vengo a ver"], ["op", "Adiós"], ["usa", "puerta"],
@@ -23,7 +23,7 @@
  ["con", "cuaderno", "escalera"], ["usa", "escalera"],
  ["mira", "bajar"], ["usa", "peon"], ["op", "gusta"], ["op", "vuelta"], ["usa", "cartas"],
  ["ve", "sala_espera"], ["usa", "atril"], ["ve", "almacen_tiradas"], ["con", "ficha", "mostrador"],
- ["ve", "casilla_salida"], ["con", "cuaderno", "flecha"],
+ ["ve", "casilla_salida"], ["usa", "flecha"],
  ["ve", "pasillo_reglas"], ["con", "lupa", "regla"], ["usa", "norma"], ["op", "ceder"], ["op", "Adiós"],
  ["comb", "vale_cafe", "cincel"], ["usa", "arbitros"], ["con", "ficha", "tanteo"],
  ["ve", "balcon_mundo"], ["usa", "orsolo"], ["op", "no está en el tablero"], ["op", "Luego"],

@@ -70,7 +70,12 @@
     }
    ],
    "con": {
-    "atizador": [
+    "pan": [
+     {
+      "decir": "biblioteca.10"
+     }
+    ],
+    "tomo": [
      {
       "si": "receta_leida",
       "entonces": [
@@ -86,6 +91,9 @@
         "decir": "biblioteca.7"
        },
        {
+        "quitar": "tomo"
+       },
+       {
         "decir": "biblioteca.8"
        },
        {
@@ -95,11 +103,6 @@
         "decir": "biblioteca.9"
        }
       ]
-     }
-    ],
-    "pan": [
-     {
-      "decir": "biblioteca.10"
      }
     ]
    },
@@ -130,7 +133,29 @@
    ],
    "usar": [
     {
-     "decir": "biblioteca.12"
+     "si": "tomo_cogido",
+     "entonces": [
+      {
+       "decir": "biblioteca.12"
+      }
+     ],
+     "sino": [
+      {
+       "anim": "coger"
+      },
+      {
+       "dar": "tomo"
+      },
+      {
+       "set": "tomo_cogido"
+      },
+      {
+       "sonido": "coger"
+      },
+      {
+       "decir": "biblioteca.tomo"
+      }
+     ]
     }
    ],
    "dir": "arriba"

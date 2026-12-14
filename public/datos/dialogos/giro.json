@@ -10,7 +10,23 @@
      },
      {
       "decir": "giroD.1",
-      "quien": "vera"
+      "quien": "vera_e"
+     },
+     {
+      "decir": "giroD.adios",
+      "quien": "vera_e"
+     },
+     {
+      "camina": "vera_e",
+      "x": 292,
+      "y": 160,
+      "arte": "pnj_vera_pasarelas"
+     },
+     {
+      "sonido": "puerta"
+     },
+     {
+      "set": "vera_giro_fin"
      }
     ],
     "ir": "o1"
@@ -23,7 +39,23 @@
      },
      {
       "decir": "giroD.2",
-      "quien": "vera"
+      "quien": "vera_e"
+     },
+     {
+      "decir": "giroD.adios",
+      "quien": "vera_e"
+     },
+     {
+      "camina": "vera_e",
+      "x": 292,
+      "y": 160,
+      "arte": "pnj_vera_pasarelas"
+     },
+     {
+      "sonido": "puerta"
+     },
+     {
+      "set": "vera_giro_fin"
      }
     ],
     "ir": "o1"

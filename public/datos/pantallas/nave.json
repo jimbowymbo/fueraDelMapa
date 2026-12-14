@@ -60,8 +60,24 @@
    "con": {
     "profecia": [
      {
-      "si": "campana_suena",
+      "si": "cuerda_veleta",
       "entonces": [
+       {
+        "decir": "nave.0",
+        "quien": "benigno"
+       },
+       {
+        "decir": "nave.0b"
+       },
+       {
+        "esperar": 900
+       },
+       {
+        "sonido": "campanada"
+       },
+       {
+        "decir": "nave.0c"
+       },
        {
         "decir": "nave.1",
         "quien": "benigno"
@@ -81,6 +97,9 @@
        },
        {
         "set": "aval_templo_dado"
+       },
+       {
+        "set": "campana_suena"
        },
        {
         "sonido": "sello"

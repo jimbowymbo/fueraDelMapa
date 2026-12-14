@@ -242,7 +242,7 @@
    ],
    "usar": [
     {
-     "si": "tiene:garfio&tiene:cuerda",
+     "si": "tiene:garfio",
      "entonces": [
       {
        "si": "!acto4",

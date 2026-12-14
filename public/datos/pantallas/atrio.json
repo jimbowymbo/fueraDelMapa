@@ -40,6 +40,9 @@
    "mirar": [
     {
      "decir": "atrio.1"
+    },
+    {
+     "set": "cartel_profeta"
     }
    ],
    "usar": [
@@ -50,34 +53,8 @@
    "con": {
     "cuaderno": [
      {
-      "si": "profecia_dada",
-      "entonces": [
-       {
-        "decir": "atrio.2",
-        "quien": "profeta"
-       }
-      ],
-      "sino": [
-       {
-        "sonido": "pluma"
-       },
-       {
-        "decir": "atrio.3"
-       },
-       {
-        "decir": "atrio.4",
-        "quien": "profeta"
-       },
-       {
-        "dar": "profecia"
-       },
-       {
-        "set": "profecia_dada"
-       },
-       {
-        "sonido": "coger"
-       }
-      ]
+      "decir": "atrio.2",
+      "quien": "profeta"
      }
     ],
     "dado": [

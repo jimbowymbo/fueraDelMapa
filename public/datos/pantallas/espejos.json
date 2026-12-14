@@ -48,32 +48,17 @@
      "sino": [
       {
        "decir": "espejos.2"
+      },
+      {
+       "decir": "espejos.4"
+      },
+      {
+       "set": "cielo_dibujado"
       }
      ]
     }
    ],
    "con": {
-    "cuaderno": [
-     {
-      "si": "cielo_dibujado",
-      "entonces": [
-       {
-        "decir": "espejos.3"
-       }
-      ],
-      "sino": [
-       {
-        "sonido": "pluma"
-       },
-       {
-        "decir": "espejos.4"
-       },
-       {
-        "set": "cielo_dibujado"
-       }
-      ]
-     }
-    ],
     "compas": [
      {
       "decir": "espejos.5"

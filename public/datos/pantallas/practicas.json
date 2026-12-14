@@ -72,7 +72,7 @@
     }
    ],
    "con": {
-    "atizador": [
+    "papeleta_rindete": [
      {
       "si": "golem_vencido",
       "entonces": [
@@ -82,48 +82,42 @@
       ],
       "sino": [
        {
-        "si": "tiene:papeleta_rindete",
-        "entonces": [
-         {
-          "anim": "coger"
-         },
-         {
-          "decir": "practicas.6"
-         },
-         {
-          "quitar": "papeleta_rindete"
-         },
-         {
-          "set": "golem_vencido"
-         },
-         {
-          "sonido": "sello"
-         },
-         {
-          "decir": "practicas.7",
-          "quien": "golem"
-         },
-         {
-          "decir": "practicas.8"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "practicas.9"
-         }
-        ]
+        "anim": "coger"
+       },
+       {
+        "decir": "practicas.tira"
+       },
+       {
+        "quitar": "papeleta_rindete"
+       },
+       {
+        "sonido": "sello"
+       },
+       {
+        "decir": "practicas.lee",
+        "quien": "golem"
+       },
+       {
+        "set": "golem_vencido"
+       },
+       {
+        "decir": "practicas.7",
+        "quien": "golem"
+       },
+       {
+        "decir": "practicas.8"
        }
       ]
-     }
-    ],
-    "papeleta_rindete": [
-     {
-      "decir": "practicas.10"
      }
     ],
     "pan": [
      {
       "decir": "practicas.11"
+     }
+    ],
+    "papeleta": [
+     {
+      "decir": "practicas.blanco"
      }
     ]
    },

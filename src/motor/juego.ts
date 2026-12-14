@@ -13,7 +13,7 @@ import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
-interface Actor { arte: string; sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean;
+interface Actor { arte: string; sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean; voltea?: boolean; bote?: number;
   /** De piedra (petrificado): p = cuánto (0..1), giro en radianes, centro (cx, cy) y escala fijados por la animación de caída. */ piedra?: { p: number; giro: number; cx: number; cy: number; e: number; dx: number } }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
@@ -168,7 +168,7 @@ export class Juego {
   private creaActor(a: ActorDef, fijo = true): Actor {
     const m = this.man[a.arte], sp = this.r.sprite(this.img(a.arte), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, a.arte); this.escena.push(sp);
     for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
-    const ac: Actor = { arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
+    const ac: Actor = { voltea: a.espejo, arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra en el fondo
     if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_funcionario$/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
@@ -247,15 +247,31 @@ export class Juego {
     const pares: [Actor, string][] = [];
     for (const a of this.pantalla.actores ?? []) { const ac = a.arteSi && this.actores.get(a.id); if (ac && a.arteSi) pares.push([ac, cumple(s, a.arteSi.si) ? a.arteSi.arte : a.arte]); }
     if (this.elio && this.actores.get('elio') === this.elio) pares.push([this.elio, this.arteElio()]); // vestido de héroe: capa y escudo
-    for (const [ac, quiere] of pares) {
-      if (quiere === ac.arte || !this.man[quiere]) continue;
-      const m = this.man[quiere], viejo = ac.sp, sp = this.r.sprite(this.img(quiere), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, quiere);
-      for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
-      sp.visible = viejo.malla.visible; sp.escalaVista = this.escalaEn(ac.y) * (ac.escala ?? 1) * (m.zoom ?? 1); viejo.quita(); this.escena = this.escena.map((x) => (x === viejo ? sp : x));
-      for (const c of this.condicionales) if (c.sp === viejo) c.sp = sp;
-      Object.assign(ac, { arte: quiere, sp, anims: m.anims, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado() }); cambio = true;
-    }
+    for (const [ac, quiere] of pares) { if (quiere === ac.arte || !this.man[quiere]) continue; this.ponHoja(ac, quiere); cambio = true; }
     if (cambio) this.r.reparte();
+  }
+  /** La misma figura pasa a otra hoja en el sitio (posición, dirección y habla se conservan). */
+  private ponHoja(ac: Actor, quiere: string) {
+    const m = this.man[quiere], viejo = ac.sp, sp = this.r.sprite(this.img(quiere), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, quiere);
+    for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
+    sp.visible = viejo.malla.visible; sp.escalaVista = this.escalaEn(ac.y) * (ac.escala ?? 1) * (m.zoom ?? 1); viejo.quita(); this.escena = this.escena.map((x) => (x === viejo ? sp : x));
+    for (const c of this.condicionales) if (c.sp === viejo) c.sp = sp;
+    Object.assign(ac, { arte: quiere, sp, anims: m.anims, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado() });
+  }
+  /** Un PNJ cruza andando hasta (x, y), con la hoja de andar si la hay, un bote al paso y mirando hacia donde va (las hojas de PNJ miran a la izquierda).
+   *  Al llegar recupera su hoja y su orientación de siempre; si entra por una puerta, aparece en «desde». */
+  private async camina(id: string, x: number, y: number, desde?: [number, number], arte?: string) {
+    const ac = this.actores.get(id); if (!ac) return;
+    const hoja = ac.arte, voltea = ac.voltea, def = this.pantalla.actores?.find((a) => a.id === id);
+    if (desde) { ac.x = desde[0]; ac.y = desde[1]; }
+    if (arte && this.man[arte] && arte !== hoja) { await this.asegura(this.hojasDe(arte)).catch(() => {}); if (this.imgs.has(arte)) { this.ponHoja(ac, arte); this.r.reparte(); } }
+    ac.sp.visible = true; if (ac.sombra) ac.sombra.visible = true;
+    const x0 = ac.x, y0 = ac.y, dist = Math.hypot(x - x0, y - y0), v = 40, T = dist / v; let t = 0;
+    ac.voltea = x > x0;
+    await this.anima((dt) => { t = Math.min(T, t + dt); const f = T ? t / T : 1; ac.x = x0 + (x - x0) * f; ac.y = y0 + (y - y0) * f; ac.bote = t < T ? Math.abs(Math.sin(t * Math.PI * 2.4)) * 1.6 : 0; return t >= T; });
+    ac.bote = 0;
+    if (ac.arte !== hoja) { this.ponHoja(ac, hoja); this.r.reparte(); }
+    ac.voltea = def && Math.hypot((def.x ?? x) - x, (def.y ?? y) - y) < 3 ? def.espejo : x > x0;
   }
   private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
   private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
@@ -330,6 +346,7 @@ export class Juego {
     const pos = this.sitioTexto(ac, an, alto);
     this.bocadillo = { lineas, x: pos[0], y: pos[1], color: this.hablantes[quien] ?? this.ui.blanco };
     if (ac) ac.hablando = true;
+    if (ac && ac !== this.elio && ac.sp.malla.visible && this.elio && this.elio.anim !== 'andar' && Math.abs(ac.x - this.elio.x) > 6) this.elio.dir = ac.x > this.elio.x ? 'der' : 'izq'; // Elio mira a quien le habla
     if (this.sonda) await this.sonda('decir', { quien, clave, texto: t, caja: [pos[0] - an / 2, pos[1], an, alto], tapa: pos[2], caras: [...this.actores.values()].filter((o) => o.sp.malla.visible).map((o) => ({ id: o.id, caja: this.cajaActor(o) })) });
     await this.espera(Math.max(1400, t.length * 65));
     if (ac) ac.hablando = false; this.bocadillo = null;
@@ -373,6 +390,7 @@ export class Juego {
       else if (e.t === 'baja') await this.baja();
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'estatua') await this.estatuas(e.ids);
+      else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
@@ -844,13 +862,13 @@ export class Juego {
     for (const a of this.actores.values()) {
       if (a.piedra) { const z = a.piedra, an = a.anims.quieto ?? Object.values(a.anims)[0]; a.sp.cuadro(an.col ?? 0, an.fila); a.sp.deforma(0, 1, 0); a.sp.piedra = z.p; a.sp.ponGirado(z.cx + z.dx, z.cy, a.base ?? a.y, z.e, z.giro); continue; } // estatua: quieta, de piedra
       a.t += dt; const e = a.pintado ? this.escalaEn(a.y) * (a.escala ?? 1) * a.zoom : (a.escala ?? this.escalaEn(a.y)); let nombre: string, espejo = false;
-      if (a.fijo) nombre = a.hablando ? 'hablar' : 'quieto';
+      if (a.fijo) { nombre = a.hablando ? 'hablar' : 'quieto'; espejo = !!a.voltea; }
       else { const d = a.dir === 'izq' ? 'der' : a.dir; espejo = a.dir === 'izq'; nombre = (a.hablando ? 'hablar' : a.anim) + '_' + d; }
       const an: Anim = a.anims[nombre] ?? Object.values(a.anims)[0];
       if (a === el && an.ciclo) a.an.fase += recorrido / (an.ciclo * e);
       const cuadro = fotograma(a.an, an, nombre, a.t, dt, a.hablando);
       a.sp.cuadro((an.col ?? 0) + cuadro, an.fila);
-      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e, a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y, e, espejo); }
+      if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e - (a.bote ?? 0), a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y, e, espejo); }
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
       if (a.sombra) { const m = this.marco(a), an = a.sp.fw * e * (m.r - m.l) * 0.85; a.sombra.pon(a.x, a.y, an, Math.max(1.5, an * 0.26), (a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y) - 0.01); a.sombra.visible = a.sp.malla.visible; }

@@ -135,12 +135,12 @@
    "The boot is where an arm cannot reach. Something long and iron could."
   ]
  },
- "alcalde|cuaderno>alcalde": {
+ "alcalde|alcalde#4": {
   "es": [
-   "El alcalde no sella la salida de un sitio que no consta en ningún mapa. ¿Tienes un mapa donde conste?"
+   "El alcalde no sella la salida de un sitio que no consta en ningún mapa. Tú has hecho uno, y te lo llevas encima."
   ],
   "en": [
-   "The mayor will not stamp an exit from a place on no map. Do you have a map where it is on record?"
+   "The mayor will not stamp an exit from a place on no map. You have made one, and you carry it with you."
   ]
  },
  "alcalde|tinta>tampon": {
@@ -159,7 +159,7 @@
    "Baldo only wants a piece of paper. And the mayor gave you one."
   ]
  },
- "encrucijada|cuaderno>poste": {
+ "encrucijada|poste": {
   "es": [
    "Un cartógrafo copia lo que ve. Ese poste sabe por dónde se va."
   ],
@@ -423,14 +423,6 @@
    "A blank slip gives no orders. Write the one that suits you."
   ]
  },
- "practicas|atizador>golem": {
-  "es": [
-   "Para cambiarle el papel hay que llegar a la boca sin que te alcance. Algo largo."
-  ],
-  "en": [
-   "To swap the paper you must reach its mouth without it reaching you. Something long."
-  ]
- },
  "callejon|agente#2": {
   "es": [
    "La póliza depende del riesgo de tu oficio. Di la verdad: no eres héroe todavía."
@@ -449,26 +441,10 @@
  },
  "escalera|tiza>peldanos": {
   "es": [
-   "No se puede dibujar lo que no se puede contar. Habría que marcar los peldaños."
+   "Todos los peldaños parecen iguales. Si estuvieran numerados, se vería cuál sobra o cuál falta."
   ],
   "en": [
-   "You cannot draw what you cannot count. The steps need marking."
-  ]
- },
- "escalera|cuaderno>peldanos": {
-  "es": [
-   "Con los peldaños numerados, un plano mostraría lo que falta."
-  ],
-  "en": [
-   "With the steps numbered, a plan would show what is missing."
-  ]
- },
- "biblioteca|atizador>libro": {
-  "es": [
-   "El libro muerde. Hay que mantenerle las tapas abiertas con algo que no sean tus dedos."
-  ],
-  "en": [
-   "The book bites. You need to hold its covers open with something other than your fingers."
+   "All the steps look the same. If they were numbered, you would see which one is extra or missing."
   ]
  },
  "laboratorio|frasco": {
@@ -477,14 +453,6 @@
   ],
   "en": [
    "The recipe calls for a laboratory flask. You are in a laboratory."
-  ]
- },
- "atrio|cuaderno>profeta": {
-  "es": [
-   "El profeta no quiere dinero: quiere saber dónde estará mañana. Eso no se adivina; se dibuja."
-  ],
-  "en": [
-   "The prophet does not want money: he wants to know where he will be tomorrow. That is not foretold; it is drawn."
   ]
  },
  "nave|frasco>pila": {
@@ -519,22 +487,6 @@
    "The crypt lock is waiting for a key. The sacristan gave you one."
   ]
  },
- "cripta|vela>tope": {
-  "es": [
-   "A oscuras, ese tope parece una piedra. Con luz se vería qué es."
-  ],
-  "en": [
-   "In the dark, that doorstop looks like a stone. With light you would see what it is."
-  ]
- },
- "cripta|tope": {
-  "es": [
-   "El sacristán bajó el badajo a la cripta «para una cosa». Esa cosa sujeta una puerta."
-  ],
-  "en": [
-   "The sacristan took the clapper down to the crypt \"for a thing\". That thing is holding a door."
-  ]
- },
  "campanario|badajo>campana": {
   "es": [
    "Una campana sin badajo es un sombrero. Llevas el badajo."
@@ -548,15 +500,15 @@
    "La profecía dice que sonará «sin mano humana». Aquí arriba hay algo que se mueve solo con el viento."
   ],
   "en": [
-   "The prophecy says it will ring \"with no human hand\". Up here something moves on its own with the wind."
+   "The prophecy says it will ring \"with no human hand\". Up here there is something the wind moves on its own."
   ]
  },
  "nave|profecia>benigno": {
   "es": [
-   "Milagro certificado: imposible y anunciado antes por profecía sellada. La campana ya sonó sola, y tienes una profecía sellada que lo anunciaba."
+   "Milagro certificado: imposible y anunciado antes por profecía sellada. Llévale la profecía a quien certifica milagros, cuando todo esté listo arriba."
   ],
   "en": [
-   "Certified miracle: impossible, and announced beforehand by a sealed prophecy. The bell has rung by itself, and you hold a sealed prophecy that said so."
+   "A certified miracle: impossible and announced beforehand by a sealed prophecy. Take the prophecy to whoever certifies miracles once everything is ready up above."
   ]
  },
  "nave|agua_bendita+sal": {
@@ -575,14 +527,6 @@
    "In a lab full of clutter, an empty wall is the odd thing. The powder makes the hidden visible."
   ]
  },
- "observatorio|cuaderno>telescopio": {
-  "es": [
-   "La custodia avala a quien le enseñe algo que no haya visto. Nunca ha visto lo que no sale en los mapas. ¿Conoces algún sitio así?"
-  ],
-  "en": [
-   "The custodian vouches for whoever shows her something she has never seen. She has never seen what is not on maps. Know any place like that?"
-  ]
- },
  "merceria|mercera#1": {
   "es": [
    "El pícaro lleva un botón que no abrocha nada. Aquí venden botones."
@@ -591,44 +535,12 @@
    "The rogue wears a button that doesn't fasten anything. They sell buttons here."
   ]
  },
- "alcantarillas|vela>tuneles": {
-  "es": [
-   "Negro sobre negro. Sin luz no hay plano posible."
-  ],
-  "en": [
-   "Black on black. Without light there is no map."
-  ]
- },
- "alcantarillas|cuaderno>tuneles": {
-  "es": [
-   "Un laberinto es un mapa que nadie ha hecho todavía. Eres cartógrafo."
-  ],
-  "en": [
-   "A maze is a map nobody has drawn yet. You are a cartographer."
-  ]
- },
- "camara|dado>cerradura": {
-  "es": [
-   "Tres unos seguidos. ¿Quién saca unos sin esfuerzo?"
-  ],
-  "en": [
-   "Three ones in a row. Who rolls ones without trying?"
-  ]
- },
  "cofradia|sisa#1": {
   "es": [
    "Sisa querrá saber que has superado su prueba antes de encargarte nada."
   ],
   "en": [
    "Sisa will want to hear you passed her test before she gives you a job."
-  ]
- },
- "tejados|cuerda>carbonera": {
-  "es": [
-   "Sisa lo dijo: por la carbonera, y hará falta cuerda."
-  ],
-  "en": [
-   "Sisa said it: down the coal chute, and you will need rope."
   ]
  },
  "sotano|copias": {
@@ -693,14 +605,6 @@
   ],
   "en": [
    "The registrar is very busy filing his upset. That official ink might be useful one day."
-  ]
- },
- "plaza_gremio|compas+cuaderno": {
-  "es": [
-   "El mapa verdadero marca tres Cerraduras. Con un instrumento que mide de verdad podrías ver dónde se cruzan sus líneas."
-  ],
-  "en": [
-   "The true map marks three Locks. With an instrument that truly measures, you could see where their lines cross."
   ]
  },
  "cruce3|mapa_sellado+polvo": {
@@ -783,12 +687,12 @@
    "You have what Granny Silt asked for."
   ]
  },
- "islote|cuaderno>fatuos": {
+ "islote|fatuos": {
   "es": [
-   "Los fatuos solo se acercan a los perdidos. ¿Cómo parecería perdido un cartógrafo?"
+   "Los fatuos solo se acercan a los perdidos. Huyen de cualquiera que camine con rumbo."
   ],
   "en": [
-   "Will-o'-the-wisps only come to the lost. How would a cartographer look lost?"
+   "Will-o'-the-wisps only come to the lost. They flee anyone who walks with purpose."
   ]
  },
  "islote|caja>fatuos": {
@@ -797,14 +701,6 @@
   ],
   "en": [
    "They trust you now. You need something with a lid one would want to climb into. The box from the attic is empty."
-  ]
- },
- "barca|cuerda>cofre": {
-  "es": [
-   "El cofre no sale a mano. La barca tiene un cabrestante; falta unir una cosa con la otra."
-  ],
-  "en": [
-   "The chest will not come up by hand. The boat has a winch; you need to connect the two."
   ]
  },
  "barca|cabrestante": {
@@ -847,12 +743,12 @@
    "Remember the frog song: fat, thin, middle. The order matters."
   ]
  },
- "cerradura1|cuaderno>cerradura": {
+ "cerradura1|mapa_nadaquever>cerradura": {
   "es": [
-   "«Deja algo propio.» Espadas y coronas no sirvieron. ¿Qué es tuyo de verdad, hecho por ti?"
+   "«Deja algo propio.» Casi todo lo que llevas es prestado. ¿Qué has hecho tú, con tus manos?"
   ],
   "en": [
-   "\"Leave something of your own.\" Swords and crowns did not work. What is truly yours, made by you?"
+   "\"Leave something of your own.\" Almost everything you carry is borrowed. What have you made, with your own hands?"
   ]
  },
  "puerta_honda|fulgencio>portero": {
@@ -869,14 +765,6 @@
   ],
   "en": [
    "Each tunnel sends the echo back with a different delay. That can be measured."
-  ]
- },
- "gran_escalera|cuaderno>pozo": {
-  "es": [
-   "Con los ecos medidos, ya se puede hacer el plano."
-  ],
-  "en": [
-   "With the echoes measured, you can draw the plan."
   ]
  },
  "comedor|copias>mesa": {
@@ -901,14 +789,6 @@
   ],
   "en": [
    "Dame Ember does not guard the treasure: she audits it. And she has been one coin short for thirty years."
-  ]
- },
- "fraguas|atizador>herrera": {
-  "es": [
-   "A la herrera le encantan los encargos pequeños de hierro honrado. Ese atizador ha visto mucho mundo."
-  ],
-  "en": [
-   "The smith loves small jobs in honest iron. That poker has seen a lot of the world."
   ]
  },
  "mina|palanca": {
@@ -991,20 +871,20 @@
    "The sun does not reach the mirror because the tower is in the way. It needs catching and bouncing."
   ]
  },
- "espejos|cuaderno>cielo": {
+ "espejos|cielo": {
   "es": [
-   "Las estrellas élficas no son las tuyas. Un cartógrafo las dibujaría antes de nada."
+   "Las estrellas élficas no son las tuyas. Merece la pena fijarse en ellas antes de tocar los espejos."
   ],
   "en": [
-   "Elven stars are not the ones you know. A cartographer would draw them first."
+   "Elven stars are not the ones you know. They are worth a close look before you touch the mirrors."
   ]
  },
  "espejos|espejos": {
   "es": [
-   "Cada espejo tiene una figura en el marco, y tu dibujo del cielo dice adónde apunta cada una."
+   "Cada espejo tiene una figura en el marco, y el cielo dice adónde apunta cada una."
   ],
   "en": [
-   "Each mirror has a figure on its frame, and your drawing of the sky says where each one points."
+   "Each mirror has a figure on its frame, and the sky says where each one points."
   ]
  },
  "cerradura3|cerradura#3": {
@@ -1033,18 +913,10 @@
  },
  "grieta|garfio>saliente": {
   "es": [
-   "La roca es lisa: una cuerda sola no se sujeta. Hace falta algo que se clave. Una herrera enana te dobló algo así."
+   "La roca es lisa. Hace falta algo que se clave y de lo que colgarse."
   ],
   "en": [
-   "The rock is smooth: a rope alone will not hold. You need something that bites. A dwarf smith bent you something like that."
-  ]
- },
- "grieta|cuerda>saliente": {
-  "es": [
-   "El garfio ya está clavado. Ahora, algo que cuelgue de él."
-  ],
-  "en": [
-   "The hook is in. Now something to hang from it."
+   "The rock is smooth. You need something that bites into it and something to hang from."
   ]
  },
  "lago_negro|fulgencio>esqueleto": {
@@ -1377,12 +1249,12 @@
    "The stairs go up to the Table. Nobody is watching now."
   ]
  },
- "casilla_salida|cuaderno>flecha": {
+ "casilla_salida|flecha": {
   "es": [
-   "«Cobre al pasar.» Cobra quien ha dado la vuelta entera al tablero. Tú la has dado, a pie, y lo tienes todo dibujado."
+   "«Cobre al pasar.» Cobra quien ha dado la vuelta entera al tablero. Tú la has dado, a pie."
   ],
   "en": [
-   "\"Collect on passing.\" Whoever has gone all the way round the board gets paid. You have, on foot, and you drew all of it."
+   "\"Collect on passing.\" Whoever has gone all the way round the board gets paid. You have, on foot."
   ]
  },
  "pasillo_reglas|vale_cafe+cincel": {
@@ -1399,6 +1271,134 @@
   ],
   "en": [
    "\"No entry. Except with coffee.\" And on their break, not just any coffee will do."
+  ]
+ },
+ "practicas|papeleta_rindete>golem": {
+  "es": [
+   "El gólem obedece a lo que mastica. Si cambia el papel, cambia la orden."
+  ],
+  "en": [
+   "The golem obeys whatever it chews. Change the paper, change the order."
+  ]
+ },
+ "biblioteca|estantes": {
+  "es": [
+   "Un libro que muerde se entretiene con algo duro y gordo entre los dientes. Mejor eso que tus dedos."
+  ],
+  "en": [
+   "A biting book gets busy with something hard and fat between its teeth. Better that than your fingers."
+  ]
+ },
+ "biblioteca|tomo>libro": {
+  "es": [
+   "Lo que no aguantan tus dedos lo aguantan novecientas páginas de normativa."
+  ],
+  "en": [
+   "What your fingers cannot take, nine hundred pages of regulations can."
+  ]
+ },
+ "atrio|profeta": {
+  "es": [
+   "Un profeta que lleva toda la vida en el mismo sitio quizá lo tenga escrito en alguna parte."
+  ],
+  "en": [
+   "A prophet who has spent his whole life in the same spot may have it written down somewhere."
+  ]
+ },
+ "atrio|profeta#4": {
+  "es": [
+   "Lo que el profeta no se atreve a adivinar ya lo anuncia él mismo. Léeselo."
+  ],
+  "en": [
+   "What the prophet dares not foretell, he already advertises himself. Read it back to him."
+  ]
+ },
+ "cripta|vela>velas": {
+  "es": [
+   "Una vela sola alumbra poco. Varias, bastante más."
+  ],
+  "en": [
+   "One candle gives little light. Several give a lot more."
+  ]
+ },
+ "cripta|pan>tope": {
+  "es": [
+   "Si quitas el tope, la puerta se cierra. Algo igual de duro y pesado podría ocupar su lugar."
+  ],
+  "en": [
+   "Take the doorstop and the door closes. Something just as hard and heavy could take its place."
+  ]
+ },
+ "observatorio|acuarela>telescopio": {
+  "es": [
+   "La custodia avala a quien le enseñe algo que nunca ha visto. Para apuntar a un sitio hay que saber qué aspecto tiene desde lejos."
+  ],
+  "en": [
+   "The custodian vouches for anyone who shows her something she has never seen. To aim at a place you need to know what it looks like from afar."
+  ]
+ },
+ "alcantarillas|vela>antorchas": {
+  "es": [
+   "Negro sobre negro. Los túneles de los ladrones no se recorren a ciegas: alguien dejó con qué alumbrarse."
+  ],
+  "en": [
+   "Black on black. Thieves do not walk their tunnels blind: someone left a way to light them."
+  ]
+ },
+ "alcantarillas|tunel_boton": {
+  "es": [
+   "Los ladrones marcan sus caminos con su propia señal. Ya la has visto antes."
+  ],
+  "en": [
+   "Thieves mark their paths with their own sign. You have seen it before."
+  ]
+ },
+ "camara|cerradura": {
+  "es": [
+   "«Sin trampas (ja).» Ese «ja» avisa de algo."
+  ],
+  "en": [
+   "\"No cheating (ha).\" That \"ha\" is a warning."
+  ]
+ },
+ "camara|dedal>cerradura": {
+  "es": [
+   "La cerradura muerde a quien la toca. Alguien te regaló algo para proteger los dedos."
+  ],
+  "en": [
+   "The lock bites whoever touches it. Someone gave you something to protect your fingers."
+  ]
+ },
+ "tejados|mochila>carbonera": {
+  "es": [
+   "Bajar por un tobogán de hollín es fácil; frenar, no. Algo blando y resistente debajo ayudaría."
+  ],
+  "en": [
+   "Going down a soot slide is easy; stopping is not. Something soft and sturdy underneath would help."
+  ]
+ },
+ "plaza_gremio|compas+mapa_sellado": {
+  "es": [
+   "El mapa verdadero marca tres Cerraduras. Con un instrumento que mide de verdad podrías ver dónde se cruzan sus líneas."
+  ],
+  "en": [
+   "The true map marks three Locks. With an instrument that truly measures, you could see where their lines cross."
+  ]
+ },
+ "barca|gancho>cofre": {
+  "es": [
+   "El cofre no sale a mano. El cabrestante tiene cabo, pero le falta con qué agarrar."
+  ],
+  "en": [
+   "The chest will not come up by hand. The winch has a line, but nothing to grab with."
+  ]
+ },
+ "fraguas|rezon>herrera": {
+  "es": [
+   "A la herrera le encantan los encargos pequeños. Ese rezón roto es trabajo enano."
+  ],
+  "en": [
+   "The smith loves small jobs. That broken grapnel is dwarven work."
   ]
  }
 }

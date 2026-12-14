@@ -143,44 +143,16 @@
         "decir": "escalera.5"
        },
        {
+        "decir": "escalera.6"
+       },
+       {
         "set": "peldanos"
        },
        {
-        "decir": "escalera.6"
-       }
-      ]
-     }
-    ],
-    "cuaderno": [
-     {
-      "si": "escalera_dibujada",
-      "entonces": [
+        "set": "escalera_dibujada"
+       },
        {
-        "decir": "escalera.7"
-       }
-      ],
-      "sino": [
-       {
-        "si": "peldanos",
-        "entonces": [
-         {
-          "sonido": "pluma"
-         },
-         {
-          "decir": "escalera.8"
-         },
-         {
-          "decir": "escalera.9"
-         },
-         {
-          "set": "escalera_dibujada"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "escalera.10"
-         }
-        ]
+        "decir": "escalera.9"
        }
       ]
      }
