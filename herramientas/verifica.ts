@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
+import { createHash } from 'node:crypto';
 import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial, varMuerte } from '../src/logica/logica';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 import { analiza, claveMeta } from '../src/logica/pistas';
@@ -155,15 +156,17 @@ for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t
   } }
 const posible = (u: Estado, c: Cand) => c.pide.every((o) => u.inv.includes(o)) && cumple(u, c.guarda);
 // b) pantallas alcanzables sin cambiar nada
+/** Claves de 16 caracteres en lugar de cadenas de varios KB: el espacio de estados de la etapa 4 no cabía en memoria. */
+const huella = (t: string) => createHash('md5').update(t).digest('latin1');
 const cacheCierre = new Map<string, string[]>();
 function cierre(s: Estado, hk = hechosK(s)): string[] {
-  const ck = s.pantalla + '|' + hk; const ya = cacheCierre.get(ck); if (ya) return ya;
+  const ck = huella(s.pantalla + '|' + hk); const ya = cacheCierre.get(ck); if (ya) return ya;
   const vistas = new Set([s.pantalla]), cola = [s.pantalla];
   while (cola.length) {
     const u = en(s, cola.pop()!);
     for (const c of candPant.get(u.pantalla)!) { if (!c.mueve || !posible(u, c)) continue; const t = aplicar(datos, u, c.a).estado; if (!t.dlg && t.pantalla !== u.pantalla && !vistas.has(t.pantalla) && hechosK(t) === hk) { vistas.add(t.pantalla); cola.push(t.pantalla); } }
   }
-  const r = [...vistas].sort(); cacheCierre.set(ck, r); return r;
+  const r = [...vistas].sort(); if (cacheCierre.size > 400_000) cacheCierre.clear(); cacheCierre.set(ck, r); return r;
 }
 /** Pantallas alcanzables andando aunque al entrar cambie algo (p. ej. un «alEntrar» que marca una variable): descarta falsos «sin vuelta». */
 function cierreLibre(s: Estado): Set<string> {
@@ -190,10 +193,10 @@ function satura(s: Estado): Estado {
   return s;
 }
 const cacheNormal = new Map<string, Estado>(); const pasivas = new Set<string>();
-const normal = (s0: Estado) => { let s = s0; if (pasivas.size && Object.keys(s.vars).some((v) => pasivas.has(v))) { s = { ...s, vars: { ...s.vars } }; for (const v of pasivas) delete s.vars[v]; } const k = reducida(s); let r = cacheNormal.get(k); if (!r) { r = canon(satura(s)); if (cacheNormal.size > 300_000) cacheNormal.clear(); cacheNormal.set(k, r); } return r; };
+const normal = (s0: Estado) => { let s = s0; if (pasivas.size && Object.keys(s.vars).some((v) => pasivas.has(v))) { s = { ...s, vars: { ...s.vars } }; for (const v of pasivas) delete s.vars[v]; } const k = huella(reducida(s)); let r = cacheNormal.get(k); if (!r) { r = canon(satura(s)); if (cacheNormal.size > 300_000) cacheNormal.clear(); cacheNormal.set(k, r); } return r; };
 const s0 = estadoInicial(datos); entrarInicial(datos, s0);
 const ids = new Map<string, number>(); const est: Estado[] = []; const fin: number[] = []; const predL: number[][] = [];
-const alta = (s: Estado) => { const k = reducida(s); let i = ids.get(k); if (i === undefined) { i = est.length; ids.set(k, i); est.push(s); predL.push([]); if (s.vars.fin_porcion) fin.push(i); } return i; };
+const alta = (s: Estado) => { const k = huella(reducida(s)); let i = ids.get(k); if (i === undefined) { i = est.length; ids.set(k, i); est.push(s); predL.push([]); if (s.vars.fin_porcion) fin.push(i); } return i; };
 // Variables «pasivas» de la etapa: no se leen (para algo que cambie el juego) en nada que la etapa alcance (pantallas y diálogos a los que se
 // llega desde su inicio; objetos, todos). No cambian lo que se puede hacer, así que se quitan de las semillas para explorar
 // una sola vez cada combinación útil, y se vuelven a poner en las llegadas que se guardan para la etapa siguiente.
@@ -216,7 +219,7 @@ if (INICIO_ETAPA) {
   const combos = new Map<string, Record<string, boolean>>();
   const unicas = new Map<string, Estado>();
   for (const e of semillas) { const c: Record<string, boolean> = {}; for (const v of pasivas) if (e.vars[v]) { c[v] = true; delete e.vars[v]; } combos.set(JSON.stringify(Object.keys(c).sort()), c);
-    delete e.vars.fin_porcion; e.pantalla = INICIO_ETAPA; entrarInicial(datos, e); const n = normal(e); unicas.set(reducida(n), n); }
+    delete e.vars.fin_porcion; e.pantalla = INICIO_ETAPA; entrarInicial(datos, e); const n = normal(e); unicas.set(huella(reducida(n)), n); }
   // PARTE=k/n: esta ejecución explora solo una de cada n semillas (para repartir la etapa entre varios procesos)
   [...unicas.values()].forEach((e, i) => { if (!PARTE || PARTE[0].includes(i % PARTE[1])) alta(e); });
   pasivasCombos = [...combos.values()];
@@ -269,7 +272,7 @@ let paseos = 0, fuera = 0; const muestras: number[] = [];
       const ac = acciones(datos, s); if (!ac.length) break;
       let r = s; for (let k = 0; k < 8; k++) { r = aplicar(datos, s, ac[Math.floor(rnd() * ac.length)]).estado; if (reducida(r) !== reducida(s)) break; }
       s = r;
-      if (i % 20 === 0 && !s.dlg && !s.vars.fin_porcion) { const n = normal(s); if (!ids.has(reducida(n))) fuera++; muestras.push(alta(n)); }
+      if (i % 20 === 0 && !s.dlg && !s.vars.fin_porcion) { const n = normal(s); if (!ids.has(huella(reducida(n)))) fuera++; muestras.push(alta(n)); }
     }
   }
   expande(nReducido); }

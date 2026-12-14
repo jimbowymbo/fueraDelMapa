@@ -69,11 +69,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: llegadas-3, path: /tmp/fdm-llegadas-3.json, retention-days: 30 }
 
+  # La etapa 4 arranca con ~100.000 semillas (cada combinación de decisiones de las etapas anteriores): en un solo proceso necesita >13 GB y más de 6 h.
+  # Se reparte en 16 partes (PARTE=k/16: una de cada 16 semillas) que corren a la vez; cada una comprueba su parte entera (estados sin salida, contraste al azar).
   etapa4:
     needs: etapa3
     if: ${{ always() && (needs.etapa3.result == 'success' || (needs.etapa3.result == 'skipped' && inputs.desde == '4')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -81,4 +87,4 @@ jobs:
       - run: npm ci && npm run arte
       - uses: actions/download-artifact@v4
         with: { name: llegadas-3, path: /tmp, run-id: '${{ inputs.ejecucion || github.run_id }}', github-token: '${{ github.token }}' }
-      - run: ETAPA=4 PASEOS=400 TRAZA=1 VOLCADO='${{ inputs.volcado }}' npx tsx herramientas/verifica.ts
+      - run: ETAPA=4 PARTE=${{ matrix.parte }}/16 PASEOS=25 TRAZA=1 VOLCADO='${{ inputs.volcado }}' npx tsx herramientas/verifica.ts
