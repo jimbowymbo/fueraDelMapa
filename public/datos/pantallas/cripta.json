@@ -22,10 +22,10 @@
    "id": "velas",
    "nombre": "cripta.velas.nombre",
    "rect": [
-    120,
-    78,
-    20,
-    84
+    124,
+    84,
+    24,
+    78
    ],
    "ir": [
     134,
@@ -278,17 +278,11 @@
    "si": "cripta_luz&!badajo_cogido"
   },
   {
-   "arte": "capa_cripta_candelabro",
-   "x": 117,
-   "y": 80,
-   "base": 160
-  },
-  {
    "arte": "capa_cripta_llamas",
-   "x": 117,
-   "y": 80,
+   "x": 127,
+   "y": 87,
    "si": "cripta_luz",
-   "base": 161
+   "base": 0
   }
  ],
  "luces": [
