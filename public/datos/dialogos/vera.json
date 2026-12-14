@@ -15,6 +15,9 @@
      {
       "decir": "veraD.3",
       "quien": "vera"
+     },
+     {
+      "set": "vera_conocida"
      }
     ],
     "unaVez": true

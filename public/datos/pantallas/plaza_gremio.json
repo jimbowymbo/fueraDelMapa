@@ -124,7 +124,7 @@
     }
    ],
    "dir": "der",
-   "si": "!impugnado"
+   "si": "!impugnado&!vera_fuera"
   },
   {
    "id": "gremio",
@@ -348,10 +348,18 @@
    "x": 205,
    "y": 160,
    "color": 253,
-   "si": "!impugnado"
+   "si": "!impugnado&!vera_fuera"
   }
  ],
  "alEntrar": [
+  {
+   "si": "vista_plaza_gremio",
+   "entonces": [
+    {
+     "set": "vera_fuera"
+    }
+   ]
+  },
   {
    "si": "!vista_plaza_gremio",
    "entonces": [
@@ -371,6 +379,10 @@
     },
     {
      "decir": "plaza_gremio.18"
+    },
+    {
+     "decir": "plaza_gremio.19",
+     "quien": "vera"
     }
    ]
   }

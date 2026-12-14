@@ -42,6 +42,9 @@
      ],
      "sino": [
       {
+       "set": "campana_muda"
+      },
+      {
        "decir": "campanario.2"
       }
      ]
@@ -64,6 +67,9 @@
         }
        ],
        "sino": [
+        {
+         "set": "campana_muda"
+        },
         {
          "decir": "campanario.5"
         }

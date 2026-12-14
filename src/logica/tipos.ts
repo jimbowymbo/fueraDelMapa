@@ -19,7 +19,7 @@ export type Cmd =
   | { cartel: string }
   | { fin: true | string };
 export interface Punto {
-  id: string; nombre: string; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
+  id: string; nombre: string; /** Otro nombre mientras se cumple la condición (p. ej. «desconocida» → «Vera Alcotán» al presentarse). */ nombreSi?: { si: string; nombre: string }; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
   cursor: 'mirar' | 'coger' | 'hablar' | 'usar' | 'salir';
   si?: string; sprite?: { arte: string; x: number; y: number; base?: number };
   /** Salida: hacia dónde apunta la flecha (si falta, se deduce de la posición). */ flecha?: 'izq' | 'der' | 'arriba' | 'abajo';
@@ -37,7 +37,7 @@ export interface Pantalla {
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
-export interface Objeto { nombre: string; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]>;
+export interface Objeto { nombre: string; nombreSi?: { si: string; nombre: string }; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]>;
   /** Usar el objeto sobre el propio Elio (ponerse la capa, embrazar el escudo, copiar la pose de la estatuilla). */ elio?: Cmd[] }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
 export interface Dialogo { inicio: string; nodos: Record<string, Opcion[]> }

@@ -65,9 +65,23 @@
   "icono": "mapa_sellado",
   "mirar": [
    {
-    "decir": "obj.8"
+    "si": "giro1",
+    "entonces": [
+     {
+      "decir": "obj.8b"
+     }
+    ],
+    "sino": [
+     {
+      "decir": "obj.8"
+     }
+    ]
    }
-  ]
+  ],
+  "nombreSi": {
+   "si": "giro1",
+   "nombre": "obj.mapa_sellado.nombre2"
+  }
  },
  "tintero": {
   "nombre": "obj.tintero.nombre",
@@ -994,9 +1008,23 @@
   "icono": "carta_orsolo",
   "mirar": [
    {
-    "decir": "objG.24"
+    "si": "o1_contra",
+    "entonces": [
+     {
+      "decir": "objG.24b"
+     }
+    ],
+    "sino": [
+     {
+      "decir": "objG.24"
+     }
+    ]
    }
-  ]
+  ],
+  "nombreSi": {
+   "si": "o1_contra",
+   "nombre": "obj.carta_orsolo.nombre2"
+  }
  },
  "tinta_registro": {
   "nombre": "obj.tinta_registro.nombre",

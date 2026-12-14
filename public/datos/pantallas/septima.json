@@ -118,7 +118,8 @@
      ]
     }
    ],
-   "dir": "der"
+   "dir": "der",
+   "si": "!impugnado"
   },
   {
    "id": "tarro",
@@ -226,7 +227,8 @@
    "arte": "pnj_vera_septima",
    "x": 225,
    "y": 165,
-   "color": 253
+   "color": 253,
+   "si": "!impugnado"
   }
  ],
  "luz": [

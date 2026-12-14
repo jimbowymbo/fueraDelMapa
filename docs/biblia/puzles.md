@@ -30,7 +30,7 @@
 | P211 | Los caracoles del sacristán | 36 | O27 | O33 | Cercar las lechugas con sal; el sacristán agradecido suelta la llave |
 | P212 | El badajo de la cripta | 37 | O33, O32 | O34 | Con la vela se ve que el tope de la puerta es el badajo |
 | P213 | El milagro del campanario | 38 | O34, O16, O31 | O35 | Colgar el badajo y atar la cuerda a la veleta: la campana suena «sin mano humana»; la profecía de saldo lo acredita como milagro anunciado |
-| P214 | El botón que no abrocha | 39 | P201 | O36 | Pedir en la mercería lo que dice el pícaro del muelle; la mercera regala un dedal |
+| P214 | El botón que no abrocha | 39 | P201 | O36 | El pícaro del muelle no dice dónde está la Cofradía: enseña su botón que no abrocha nada. Hay que relacionarlo con la mercería «El Botón Suelto» y pedir «un botón que no abroche»; la mercera regala un dedal |
 | P215 | El plano de las alcantarillas | 40 | P214, O32, O01, O08 | | Ir dibujando el laberinto a la luz de la vela |
 | P216 | Tres unos | 42 | P215, O14 | | La cerradura de prueba se abre sacando tres unos seguidos |
 | P217 | Lo que nadie echa de menos | 28 | P216, O16 | O38 | Bajar por la carbonera desde los tejados y llevarse copias rosas |

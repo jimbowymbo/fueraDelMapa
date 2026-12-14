@@ -42,7 +42,8 @@
    "x": 108,
    "y": 168,
    "color": 253,
-   "escala": 0.5036
+   "escala": 0.5036,
+   "si": "!vista_plaza_gremio"
   },
   {
    "id": "posadero",
@@ -100,7 +101,12 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "der",
+   "nombreSi": {
+    "si": "vera_conocida",
+    "nombre": "salon.vera.nombre2"
+   },
+   "si": "!vista_plaza_gremio"
   },
   {
    "id": "posadero",

@@ -17,7 +17,7 @@
       "quien": "custodia"
      }
     ],
-    "si": "!aval_torre_dado"
+    "si": "sabe_avales&!aval_torre_dado"
    },
    {
     "texto": "cusD.op.2",

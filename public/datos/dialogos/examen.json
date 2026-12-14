@@ -30,7 +30,8 @@
       "decir": "exaD.3",
       "quien": "examinador"
      }
-    ]
+    ],
+    "si": "!examen_aprobado"
    },
    {
     "texto": "exaD.op.4",
@@ -72,7 +73,8 @@
       "quien": "examinador"
      }
     ],
-    "ir": "p2"
+    "ir": "p2",
+    "si": "consejos_fulgencio"
    },
    {
     "texto": "exaD.op.8",
@@ -94,7 +96,8 @@
       "quien": "examinador"
      }
     ],
-    "ir": "p3"
+    "ir": "p3",
+    "si": "consejos_fulgencio"
    },
    {
     "texto": "exaD.op.10",
@@ -155,7 +158,8 @@
       "decir": "exaD.15"
      }
     ],
-    "ir": "fin"
+    "ir": "fin",
+    "si": "consejos_fulgencio"
    }
   ]
  }

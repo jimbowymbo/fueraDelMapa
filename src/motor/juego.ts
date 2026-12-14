@@ -6,7 +6,7 @@ import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
-import { aplicar, clave, cumple, entrarInicial, estadoInicial, opcionesVisibles } from '../logica/logica';
+import { aplicar, clave, cumple, entrarInicial, estadoInicial, nombreDe, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
@@ -566,7 +566,7 @@ export class Juego {
     const propio = this.pistasPropias[k]?.[this.idioma] ?? [], n0 = (this.pistaNivel[k] = (this.pistaNivel[k] ?? 0) + 1);
     if (n0 <= propio.length) return propio[n0 - 1];
     const nivel = n0 - propio.length;
-    const punto = (pant: string, id: string) => d.pantallas[pant].puntos.find((p) => p.id === id), np = (pant: string, id: string) => { const p = punto(pant, id); return p ? this.T(p.nombre) : id; };
+    const punto = (pant: string, id: string) => d.pantallas[pant].puntos.find((p) => p.id === id), np = (pant: string, id: string) => { const p = punto(pant, id); return p ? this.T(nombreDe(this.estado, p)) : id; };
     const no = (o: string) => this.T(d.objetos[o]?.nombre ?? o), lugar = this.T(d.pantallas[m.pant].nombre);
     let tipo: string, n: string[];
     if (a.t === 'punto') { tipo = a.modo === 'mirar' ? 'mirar' : punto(m.pant, a.id)?.cursor ?? 'usar'; n = [np(m.pant, a.id)]; }
@@ -751,10 +751,10 @@ export class Juego {
     if (this.ctx) { const i = this.ctxBajoRaton(), c = this.ctx; this.ctx = null; if (i >= 0) c.ops[i].f(); return; }
     if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && !this.llevando) {
       const o = this.objBajoRaton();
-      if (o) { this.abreCtx(this.T(this.datos.objetos[o].nombre), [{ ico: 'mirar', f: () => void this.ejecuta({ t: 'mirarObj', obj: o }) }, { ico: 'usar', f: () => { this.llevando = o; } }], this.altoBolsa() + this.r.margen.y + 14); return; }
+      if (o) { this.abreCtx(this.T(nombreDe(this.estado, this.datos.objetos[o])), [{ ico: 'mirar', f: () => void this.ejecuta({ t: 'mirarObj', obj: o }) }, { ico: 'usar', f: () => { this.llevando = o; } }], this.altoBolsa() + this.r.margen.y + 14); return; }
       const p = !this.enBolsa() && !['menu', 'pista', 'ver', 'mapa'].some((b) => this.enBoton(b)) ? this.bajoRaton() : null;
-      if (p && p.usar && p.cursor !== 'salir') { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: p.cursor === 'mirar' ? 'usar' : p.cursor, f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; }
-      if (p && this.abreMenuAlTocar(p)) { this.abreCtx(this.T(p.nombre), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: flechaSalida(p), f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; } // salida cuyo mirar cambia algo
+      if (p && p.usar && p.cursor !== 'salir') { this.abreCtx(this.T(nombreDe(this.estado, p)), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: p.cursor === 'mirar' ? 'usar' : p.cursor, f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; }
+      if (p && this.abreMenuAlTocar(p)) { this.abreCtx(this.T(nombreDe(this.estado, p)), [{ ico: 'mirar', f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'mirar' }) }, { ico: flechaSalida(p), f: () => void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }) }]); return; } // salida cuyo mirar cambia algo
     }
     this.izquierdo(); this.suelta();
   }
@@ -958,16 +958,16 @@ export class Juego {
     if (this.ctx) { this.dibujaCtx(); return; }
     const p = this.bajoRaton(), o = this.objBajoRaton(); let rotulo = '';
     if (this.llevando) {
-      const n = this.T(this.datos.objetos[this.llevando].nombre), sobre = o && o !== this.llevando ? this.T(this.datos.objetos[o].nombre) : p ? this.T(p.nombre) : !o && this.sobreElio() ? this.T('ui.elio') : '';
+      const n = this.T(nombreDe(this.estado, this.datos.objetos[this.llevando])), sobre = o && o !== this.llevando ? this.T(nombreDe(this.estado, this.datos.objetos[o])) : p ? this.T(nombreDe(this.estado, p)) : !o && this.sobreElio() ? this.T('ui.elio') : '';
       rotulo = sobre ? this.T('ui.usar_con', n, sobre) : n;
       c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[this.llevando].icono] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
-    } else if (o) { rotulo = this.T(this.datos.objetos[o].nombre); cursor('coger'); }
+    } else if (o) { rotulo = this.T(nombreDe(this.estado, this.datos.objetos[o])); cursor('coger'); }
     else if (this.enBolsa()) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('menu')) { rotulo = this.T('ui.menu'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('pista')) { rotulo = this.T('ui.pista'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('mapa')) { rotulo = this.T('ui.mapa'); cursor('usar'); }
-    else if (p) { rotulo = this.T(p.nombre); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
+    else if (p) { rotulo = this.T(nombreDe(this.estado, p)); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
     else if (!this.sinBotas) cursor('andar');
     if (oculto()) rotulo = '';
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();

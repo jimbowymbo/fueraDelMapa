@@ -73,6 +73,9 @@
      ],
      "sino": [
       {
+       "set": "yelmo_mirado"
+      },
+      {
        "decir": "mercado.3"
       }
      ]
@@ -87,6 +90,9 @@
       }
      ],
      "sino": [
+      {
+       "set": "yelmo_mirado"
+      },
       {
        "decir": "mercado.5"
       }

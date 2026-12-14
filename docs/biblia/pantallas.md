@@ -19,7 +19,7 @@
 | 15 | Bodega de la posada | I | Posada | 14 | Etiquetas de equipaje; Fulgencio empieza a hablar |
 | 16 | Puerta de Puertoluengo | II | Puertoluengo | 13, 17, 46 | Aduana de héroes; salida hacia el Acto III |
 | 17 | Plaza Mayor del Gremio | II | Puertoluengo | 16, 18, 19, 20, 21, 23, 29, 34 | Eje de la ciudad; estatua de Fulgencio; Vera recibe su encargo |
-| 18 | Muelle Largo | II | Puertoluengo | 17, 22, 44 | Sal marina; pícaro que da la pista de la Cofradía |
+| 18 | Muelle Largo | II | Puertoluengo | 17, 22, 44 | Sacos y cajas de sal; pícaro con un botón que no abrocha (pista de la Cofradía) |
 | 19 | Mercado de segunda mano heroica | II | Puertoluengo | 17, 39 | Sapo del aprendiz; chistes de equipo usado |
 | 20 | Callejón de las Pólizas | II | Puertoluengo | 17, 45 | Seguro de héroe; cláusula que vuelve en el Acto III |
 | 21 | Taberna «La Séptima Vida» | II | Puertoluengo | 17 | Aprendiz de mago; tregua con Vera (decisión V1) |

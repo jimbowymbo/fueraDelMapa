@@ -68,12 +68,18 @@
      ],
      "sino": [
       {
+       "set": "luz_vista"
+      },
+      {
        "decir": "faro.3"
       }
      ]
     }
    ],
    "usar": [
+    {
+     "set": "luz_vista"
+    },
     {
      "decir": "faro.4"
     }
