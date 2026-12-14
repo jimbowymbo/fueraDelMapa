@@ -28,8 +28,8 @@
     16
    ],
    "ir": [
-    94,
-    142
+    92,
+    164
    ],
    "cursor": "usar",
    "mirar": [
@@ -106,7 +106,7 @@
      }
     ]
    },
-   "dir": "arriba",
+   "dir": "der",
    "nombreSi": {
     "si": "libro_mordio",
     "nombre": "biblioteca.libro.nombre"
@@ -122,8 +122,8 @@
     135
    ],
    "ir": [
-    247,
-    157
+    240,
+    172
    ],
    "cursor": "mirar",
    "mirar": [

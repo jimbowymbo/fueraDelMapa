@@ -185,10 +185,10 @@
    "id": "templo",
    "nombre": "plaza_gremio.templo.nombre",
    "rect": [
-    222,
-    22,
-    45,
-    60
+    210,
+    38,
+    52,
+    58
    ],
    "ir": [
     202,
