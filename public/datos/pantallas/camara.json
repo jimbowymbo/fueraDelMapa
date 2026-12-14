@@ -158,10 +158,10 @@
    "id": "salida",
    "nombre": "camara.salida.nombre",
    "rect": [
-    14,
-    88,
+    18,
     48,
-    58
+    64,
+    92
    ],
    "ir": [
     35,
