@@ -32,7 +32,7 @@ Chrome está en `/usr/bin/google-chrome`; las pruebas usan `playwright-core`. En
 
 - `public/datos/pantallas/<id>.json`: una pantalla (fondo, máscara, escala, entradas, `puntos` con `mirar`/`usar`/`con` objeto, `actores`, `alEntrar`, `decorado`, `luces`). Tipos en `src/logica/tipos.ts`.
 - `public/datos/dialogos/<pnj>.json`: `nodos` → opciones `{texto, si?, unaVez?, hacer, ir?}`. `si` es la condición de que la opción aparezca (`var`, `!var`, `tiene:obj`, unidas con `&`).
-- `public/datos/objetos.json`: objetos (nombre, icono, `mirar`, `con` = combinar; `elio` = usar sobre Elio).
+- `public/datos/objetos.json`: objetos (nombre, icono, `mirar`, `con` = combinar; `elio` = usar sobre Elio; `nombreSi`/`iconoSi` = nombre o icono según el estado).
 - `public/datos/textos/es.json` y `en.json`: TODOS los textos, por clave. Cada clave nueva va en los dos idiomas (el verificador lo exige).
 - `public/datos/mundo.json` (+ `src/logica/mundo.ts`): comentarios de PNJ según lo hecho, muertes recordadas y epílogo.
 - `public/datos/pistas.json` (claves = `claveMeta` del paso) + `src/logica/pistas.ts`: sistema de pistas (botón «?» / tecla H).

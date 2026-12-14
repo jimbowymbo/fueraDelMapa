@@ -81,6 +81,10 @@
   "nombreSi": {
    "si": "giro1",
    "nombre": "obj.mapa_sellado.nombre2"
+  },
+  "iconoSi": {
+   "si": "giro1",
+   "icono": "mapa_abierto"
   }
  },
  "tintero": {
@@ -1032,6 +1036,10 @@
   "nombreSi": {
    "si": "o1_contra",
    "nombre": "obj.carta_orsolo.nombre2"
+  },
+  "iconoSi": {
+   "si": "o1_contra",
+   "icono": "carta_orsolo_abierta"
   }
  },
  "tinta_registro": {

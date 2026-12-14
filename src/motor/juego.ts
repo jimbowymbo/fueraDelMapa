@@ -6,7 +6,7 @@ import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
-import { aplicar, clave, cumple, entrarInicial, estadoInicial, nombreDe, opcionesVisibles } from '../logica/logica';
+import { aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
@@ -953,7 +953,7 @@ export class Juego {
     }
     // bolsa e inventario
     if (!this.ocupado && !this.estado.dlg) {
-      arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[o].icono] * 16, 0, 16, 16, 22 + (i % this.porFila()) * 18, 3 + Math.floor(i / this.porFila()) * 18); }); }
+      arriba(); if (this.bolsa) { const hb = this.altoBolsa(); c.rect(0, 0, ANCHO, hb, u.negro); c.rect(0, hb, ANCHO, 1, u.gris); this.vista.inv.forEach((o, i) => { if (o !== this.llevando) c.copia(this.img('iconos'), this.man.iconos.indice[iconoDe(this.estado, this.datos.objetos[o])] * 16, 0, 16, 16, 22 + (i % this.porFila()) * 18, 3 + Math.floor(i / this.porFila()) * 18); }); }
       this.iconoUI(this.img('cursores'), this.man.cursores.indice.bolsa, 2, 2); centro();
       if (!this.llevando) { // botones táctiles: ver puntos activos (ojo) y menú (pergamino)
         const B = this.botones(), [vx, vy] = B.ver, [mx, my] = B.menu, [px, py] = B.pista;
@@ -978,7 +978,7 @@ export class Juego {
     if (this.llevando) {
       const n = this.T(nombreDe(this.estado, this.datos.objetos[this.llevando])), sobre = o && o !== this.llevando ? this.T(nombreDe(this.estado, this.datos.objetos[o])) : p ? this.T(nombreDe(this.estado, p)) : !o && this.sobreElio() ? this.T('ui.elio') : '';
       rotulo = sobre ? this.T('ui.usar_con', n, sobre) : n;
-      c.copia(this.img('iconos'), this.man.iconos.indice[this.datos.objetos[this.llevando].icono] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
+      c.copia(this.img('iconos'), this.man.iconos.indice[iconoDe(this.estado, this.datos.objetos[this.llevando])] * 16, 0, 16, 16, this.raton.x - 8, this.raton.y - 8);
     } else if (o) { rotulo = this.T(nombreDe(this.estado, this.datos.objetos[o])); cursor('coger'); }
     else if (this.enBolsa()) { rotulo = this.T('ui.bolsa'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('menu')) { rotulo = this.T('ui.menu'); cursor('usar'); }
