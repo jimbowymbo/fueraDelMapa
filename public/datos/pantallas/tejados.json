@@ -119,10 +119,10 @@
    "id": "salida",
    "nombre": "tejados.salida.nombre",
    "rect": [
-    20,
-    128,
-    40,
-    40
+    26,
+    110,
+    36,
+    34
    ],
    "ir": [
     50,
