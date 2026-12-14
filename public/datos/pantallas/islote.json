@@ -57,12 +57,24 @@
      "si": "fatuos_cerca",
      "entonces": [
       {
+       "decir": "islote.5"
+      },
+      {
        "decir": "islote.3"
       }
      ],
      "sino": [
       {
-       "decir": "islote.4"
+       "anim": "coger"
+      },
+      {
+       "decir": "islote.6"
+      },
+      {
+       "set": "fatuos_cerca"
+      },
+      {
+       "decir": "islote.7"
       }
      ]
     }
@@ -70,26 +82,7 @@
    "con": {
     "cuaderno": [
      {
-      "si": "fatuos_cerca",
-      "entonces": [
-       {
-        "decir": "islote.5"
-       }
-      ],
-      "sino": [
-       {
-        "anim": "coger"
-       },
-       {
-        "decir": "islote.6"
-       },
-       {
-        "set": "fatuos_cerca"
-       },
-       {
-        "decir": "islote.7"
-       }
-      ]
+      "decir": "islote.cuaderno"
      }
     ],
     "caja": [

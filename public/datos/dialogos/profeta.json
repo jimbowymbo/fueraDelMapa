@@ -24,6 +24,9 @@
      },
      {
       "decir": "proD.3"
+     },
+     {
+      "set": "profeta_pide"
      }
     ],
     "si": "profeta_vende&!profecia_dada"
@@ -47,6 +50,29 @@
      }
     ],
     "ir": "fin"
+   },
+   {
+    "texto": "proD.o5",
+    "si": "profeta_pide&cartel_profeta&!profecia_dada",
+    "hacer": [
+     {
+      "decir": "proD.6",
+      "quien": "profeta"
+     },
+     {
+      "decir": "atrio.4",
+      "quien": "profeta"
+     },
+     {
+      "dar": "profecia"
+     },
+     {
+      "set": "profecia_dada"
+     },
+     {
+      "sonido": "coger"
+     }
+    ]
    }
   ]
  }

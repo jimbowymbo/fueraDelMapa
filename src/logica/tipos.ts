@@ -17,6 +17,8 @@ export type Cmd =
   | { esperar: number }
   | { estatua: string[] } // los actores se vuelven de piedra y caen a su sitio de estatua (ActorDef.piedra)
   | { cartel: string }
+  /** Un PNJ cruza la pantalla andando hasta (x, y): entra por una puerta (desde) o se va. `arte`: hoja que usa mientras anda. */
+  | { camina: string; x: number; y: number; desde?: [number, number]; arte?: string }
   | { fin: true | string };
 export interface Punto {
   id: string; nombre: string; /** Otro nombre mientras se cumple la condición (p. ej. «desconocida» → «Vera Alcotán» al presentarse). */ nombreSi?: { si: string; nombre: string }; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
@@ -25,7 +27,7 @@ export interface Punto {
   /** Salida: hacia dónde apunta la flecha (si falta, se deduce de la posición). */ flecha?: 'izq' | 'der' | 'arriba' | 'abajo';
   mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
 }
-export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number;
+export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number; /** dibujado en espejo (mira al otro lado) */ espejo?: boolean;
   /** Otra hoja mientras se cumple `si` (p. ej. el Notario sin la llave del archivo); cambia en el acto, sin salir de la pantalla. */ arteSi?: { si: string; arte: string };
   /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
@@ -37,7 +39,7 @@ export interface Pantalla {
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
-export interface Objeto { nombre: string; nombreSi?: { si: string; nombre: string }; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]>;
+export interface Objeto { nombre: string; nombreSi?: { si: string; nombre: string }; icono: string; /** Otro icono mientras se cumple la condición (carta abierta, mapa sin lacre). */ iconoSi?: { si: string; icono: string }; mirar: Cmd[]; con?: Record<string, Cmd[]>;
   /** Usar el objeto sobre el propio Elio (ponerse la capa, embrazar el escudo, copiar la pose de la estatuilla). */ elio?: Cmd[] }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
 export interface Dialogo { inicio: string; nodos: Record<string, Opcion[]> }
@@ -56,7 +58,8 @@ export type Evento =
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
   | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] }
-  | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string };
+  | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string }
+  | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
   | { t: 'con'; obj: string; punto: string }

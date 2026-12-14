@@ -78,7 +78,7 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
 }
 // cada cambio de pantalla necesita su punto de entrada
 for (const [pid, p] of Object.entries(datos.pantallas)) { const s = JSON.stringify(p); for (const m of s.matchAll(/"ir":"(\w+)"/g)) if (datos.pantallas[m[1]] && !datos.pantallas[m[1]].entradas[pid]) err.push(`${m[1]} no tiene entrada desde ${pid}`); }
-for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); if (o.nombreSi) { txt(o.nombreSi.nombre, oid); cond(o.nombreSi.si, oid); } cmds(o.mirar, oid); cmds(o.elio ?? [], oid); if (man && man.iconos.indice[o.icono] === undefined) err.push(`icono desconocido ${o.icono}`); for (const [b, l] of Object.entries(o.con ?? {})) { if (!datos.objetos[b]) err.push(`objeto desconocido ${b} (${oid})`); cmds(l, oid); } }
+for (const [oid, o] of Object.entries(datos.objetos)) { txt(o.nombre, oid); if (o.nombreSi) { txt(o.nombreSi.nombre, oid); cond(o.nombreSi.si, oid); } cmds(o.mirar, oid); cmds(o.elio ?? [], oid); if (man && man.iconos.indice[o.icono] === undefined) err.push(`icono desconocido ${o.icono}`); if (o.iconoSi) { cond(o.iconoSi.si, oid); if (man && man.iconos.indice[o.iconoSi.icono] === undefined) err.push(`icono desconocido ${o.iconoSi.icono}`); } for (const [b, l] of Object.entries(o.con ?? {})) { if (!datos.objetos[b]) err.push(`objeto desconocido ${b} (${oid})`); cmds(l, oid); } }
 for (const [did, d] of Object.entries(datos.dialogos)) for (const [nid, n] of Object.entries(d.nodos)) n.forEach((o, i) => { const donde = `${did}/${nid}/${i}`; txt(o.texto, donde); cond(o.si, donde); cmds(o.hacer, donde); if (o.ir && o.ir !== 'fin' && !d.nodos[o.ir]) err.push(`${donde}: nodo desconocido ${o.ir}`); });
 [...juego.genericos.noFunciona, ...juego.genericos.nadaQueHacer].forEach((k: string) => txt(k, 'genéricos'));
 for (const v of vars.leidas) if (!vars.escritas.has(v)) err.push(`variable ${v} se lee pero nunca se escribe`);
@@ -98,7 +98,7 @@ for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) 
 // Variables «de adorno»: solo deciden si se dice una frase (por ejemplo, la primera vez que se entra en una pantalla).
 // Se calculan por punto fijo: una variable importa si alguna condición que la lee protege algo que cambia el juego.
 const importan = new Set<string>();
-const inerteC = (c: Cmd): boolean => 'decir' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
+const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
 const inerte = (l: Cmd[]): boolean => l.every(inerteC);
 { const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
   const marca = (c: string | undefined, importa: boolean) => { let n = 0; if (importa) for (const v of varsDe(c)) if (!importan.has(v)) { importan.add(v); n++; } return n; };

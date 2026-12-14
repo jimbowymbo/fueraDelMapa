@@ -91,6 +91,65 @@
      }
     ],
     "ir": "fin"
+   },
+   {
+    "texto": "alcaldeD.op.5",
+    "si": "encargo&tiene:mapa_nadaquever&!alcalde_convencido",
+    "hacer": [
+     {
+      "si": "alcalde_convencido",
+      "entonces": [
+       {
+        "decir": "alcalde.5",
+        "quien": "alcalde"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "alcalde.6",
+        "quien": "alcalde"
+       },
+       {
+        "decir": "alcalde.7",
+        "quien": "alcalde"
+       },
+       {
+        "set": "alcalde_convencido"
+       },
+       {
+        "si": "tampon_ok",
+        "entonces": [
+         {
+          "sonido": "sello"
+         },
+         {
+          "decir": "alcalde.1",
+          "quien": "alcalde"
+         },
+         {
+          "dar": "salvoconducto"
+         },
+         {
+          "set": "salvo_dado"
+         },
+         {
+          "decir": "alcalde.2"
+         },
+         {
+          "decir": "alcalde.3",
+          "quien": "alcalde"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "alcalde.8",
+          "quien": "alcalde"
+         }
+        ]
+       }
+      ]
+     }
+    ]
    }
   ]
  }

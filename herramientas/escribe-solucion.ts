@@ -2,6 +2,7 @@
 // Reproduce la solución escrita hasta el primer paso que ya no hace nada (o hasta DESDE pasos) y sigue con el plan:
 //   ["ve", pantalla]            camina por salidas (búsqueda por simulación)
 //   ["usa", punto] ["mira", punto] ["con", obj, punto] ["comb", a, b]
+//   ["mirao", obj] ["elio", obj]   mirar un objeto de la bolsa; usarlo sobre Elio
 //   ["op", "texto"]             elige en el diálogo abierto la opción cuyo texto (es) contiene "texto"
 // Falla en cuanto un paso no cambia nada. Uso: DESDE=312 npx tsx herramientas/escribe-solucion.ts
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -28,6 +29,8 @@ for (const [o, x, y] of plan) {
   else if (o === 'usa' || o === 'mira') paso({ t: 'punto', id: x, modo: o === 'usa' ? 'usar' : 'mirar' });
   else if (o === 'con') paso({ t: 'con', obj: x, punto: y });
   else if (o === 'comb') paso({ t: 'combinar', a: x, b: y });
+  else if (o === 'mirao') paso({ t: 'mirarObj', obj: x }, false);
+  else if (o === 'elio') paso({ t: 'elio', obj: x });
   else if (o === 'op') { const v = opcionesVisibles(datos, s).find(({ o: op }) => textos.es[op.texto]?.includes(x)); if (!v) throw new Error(`sin opción «${x}» en ${JSON.stringify(s.dlg)}: ${opcionesVisibles(datos, s).map(({ o: op }) => textos.es[op.texto]).join(' | ')}`); paso({ t: 'opcion', i: v.i }, false); }
   else throw new Error('orden desconocida ' + o);
 }

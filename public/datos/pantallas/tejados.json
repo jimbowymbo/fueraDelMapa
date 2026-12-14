@@ -44,7 +44,7 @@
    ],
    "usar": [
     {
-     "si": "carbonera_cuerda",
+     "si": "carbonera_bajada",
      "entonces": [
       {
        "decir": "tejados.2"
@@ -61,9 +61,9 @@
     }
    ],
    "con": {
-    "cuerda": [
+    "mochila": [
      {
-      "si": "carbonera_cuerda",
+      "si": "carbonera_bajada",
       "entonces": [
        {
         "decir": "tejados.4"
@@ -77,13 +77,16 @@
         "decir": "tejados.5"
        },
        {
-        "set": "carbonera_cuerda"
+        "set": "carbonera_bajada"
        },
        {
-        "decir": "tejados.6"
+        "sonido": "golpe"
        },
        {
         "ir": "sotano"
+       },
+       {
+        "decir": "tejados.6"
        }
       ]
      }
@@ -116,10 +119,10 @@
    "id": "salida",
    "nombre": "tejados.salida.nombre",
    "rect": [
-    20,
-    128,
-    40,
-    40
+    26,
+    112,
+    32,
+    28
    ],
    "ir": [
     50,

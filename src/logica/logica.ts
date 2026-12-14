@@ -14,6 +14,7 @@ export function cumple(s: Estado, cond?: string): boolean {
   });
 }
 /** Clave del nombre que se muestra según el estado (campo `nombreSi` de puntos y objetos). */
+export const iconoDe = (s: Estado, x: { icono: string; iconoSi?: { si: string; icono: string } }) => (x.iconoSi && cumple(s, x.iconoSi.si) ? x.iconoSi.icono : x.icono);
 export const nombreDe = (s: Estado, x: { nombre: string; nombreSi?: { si: string; nombre: string } }) => (x.nombreSi && cumple(s, x.nombreSi.si) ? x.nombreSi.nombre : x.nombre);
 /** Variable con la que se recuerda una muerte: «desfiladero.muerte» → muerte_desfiladero. */
 export const varMuerte = (clave: string) => 'muerte_' + clave.split('.')[0];
@@ -37,6 +38,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('esperar' in c) ev.push({ t: 'esperar', ms: c.esperar });
     else if ('estatua' in c) ev.push({ t: 'estatua', ids: c.estatua });
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
+    else if ('camina' in c) ev.push({ t: 'camina', id: c.camina, x: c.x, y: c.y, desde: c.desde, arte: c.arte });
     else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
   }
 }

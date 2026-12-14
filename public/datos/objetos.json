@@ -81,6 +81,10 @@
   "nombreSi": {
    "si": "giro1",
    "nombre": "obj.mapa_sellado.nombre2"
+  },
+  "iconoSi": {
+   "si": "giro1",
+   "icono": "mapa_abierto"
   }
  },
  "tintero": {
@@ -243,6 +247,9 @@
      },
      {
       "dar": "insignia"
+     },
+     {
+      "dar": "acuarela"
      },
      {
       "decir": "obj.21"
@@ -693,7 +700,7 @@
    }
   ],
   "con": {
-   "cuaderno": [
+   "mapa_sellado": [
     {
      "si": "giro1",
      "entonces": [
@@ -887,7 +894,12 @@
        "quitar": "agua_bendita"
       },
       {
-       "quitar": "sal"
+       "si": "llave_dada",
+       "entonces": [
+        {
+         "quitar": "sal"
+        }
+       ]
       },
       {
        "dar": "polvo"
@@ -1024,6 +1036,10 @@
   "nombreSi": {
    "si": "o1_contra",
    "nombre": "obj.carta_orsolo.nombre2"
+  },
+  "iconoSi": {
+   "si": "o1_contra",
+   "icono": "carta_orsolo_abierta"
   }
  },
  "tinta_registro": {
@@ -1237,14 +1253,7 @@
    {
     "decir": "objH.13"
    }
-  ],
-  "con": {
-   "cuerda": [
-    {
-     "decir": "objH.14"
-    }
-   ]
-  }
+  ]
  },
  "moneda": {
   "nombre": "obj.moneda.nombre",
@@ -1597,6 +1606,54 @@
    },
    {
     "decir": "patio.12"
+   }
+  ]
+ },
+ "tomo": {
+  "nombre": "obj.tomo.nombre",
+  "icono": "tomo",
+  "mirar": [
+   {
+    "decir": "obj.tomo"
+   }
+  ]
+ },
+ "rezon": {
+  "nombre": "obj.rezon.nombre",
+  "icono": "garfio",
+  "mirar": [
+   {
+    "decir": "obj.rezon"
+   }
+  ]
+ },
+ "gancho": {
+  "nombre": "obj.gancho.nombre",
+  "icono": "gancho",
+  "mirar": [
+   {
+    "decir": "obj.gancho"
+   }
+  ]
+ },
+ "acuarela": {
+  "nombre": "obj.acuarela.nombre",
+  "icono": "acuarela",
+  "mirar": [
+   {
+    "decir": "obj.acuarela"
+   }
+  ]
+ },
+ "mapa_nadaquever": {
+  "nombre": "obj.mapa_nadaquever.nombre",
+  "icono": "mapa_nadaquever",
+  "mirar": [
+   {
+    "primerplano": "pp_mapa_nadaquever"
+   },
+   {
+    "decir": "obj.mapa_nadaquever"
    }
   ]
  }

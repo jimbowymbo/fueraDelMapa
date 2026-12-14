@@ -13,7 +13,7 @@
     "unaVez": true
    },
    {
-    "texto": "apuD.op.2",
+    "texto": "apuD.mano",
     "hacer": [
      {
       "anim": "coger"
@@ -36,8 +36,7 @@
       "quien": "vera"
      }
     ],
-    "ir": "fin",
-    "si": "tiene:cuerda"
+    "ir": "fin"
    },
    {
     "texto": "apuD.op.3",

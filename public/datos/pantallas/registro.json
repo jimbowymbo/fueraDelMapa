@@ -51,8 +51,11 @@
         "decir": "registro.11",
         "quien": "registrador"
        }
-      ],
-      "sino": [
+      ]
+     },
+     {
+      "si": "!giro1",
+      "entonces": [
        {
         "si": "tiene:licencia",
         "entonces": [
@@ -98,11 +101,21 @@
           "decir": "registro.8"
          },
          {
-          "decir": "registro.vera_sale"
+          "sonido": "puerta"
+         },
+         {
+          "camina": "vera_e",
+          "desde": [
+           292,
+           160
+          ],
+          "x": 228,
+          "y": 186,
+          "arte": "pnj_vera_pasarelas"
          },
          {
           "decir": "registro.9",
-          "quien": "vera"
+          "quien": "vera_e"
          },
          {
           "dialogo": "giro"
@@ -267,6 +280,14 @@
    "x": 158,
    "y": 170,
    "color": 254
+  },
+  {
+   "id": "vera_e",
+   "arte": "pnj_vera_calabozos",
+   "x": 228,
+   "y": 186,
+   "color": 253,
+   "si": "giro1&!vera_giro_fin"
   }
  ],
  "luz": [

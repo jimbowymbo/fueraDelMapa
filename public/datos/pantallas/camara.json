@@ -57,13 +57,32 @@
      ],
      "sino": [
       {
-       "decir": "camara.4"
+       "si": "ratonera_vista",
+       "entonces": [
+        {
+         "decir": "camara.4"
+        }
+       ],
+       "sino": [
+        {
+         "decir": "camara.gira"
+        },
+        {
+         "sonido": "golpe"
+        },
+        {
+         "decir": "camara.clac"
+        },
+        {
+         "set": "ratonera_vista"
+        }
+       ]
       }
      ]
     }
    ],
    "con": {
-    "dado": [
+    "dedal": [
      {
       "si": "prueba_superada",
       "entonces": [
@@ -73,40 +92,26 @@
       ],
       "sino": [
        {
-        "sonido": "dado"
+        "anim": "coger"
        },
        {
         "decir": "camara.6"
        },
        {
-        "sonido": "dado"
-       },
-       {
-        "decir": "camara.7"
-       },
-       {
-        "sonido": "dado"
-       },
-       {
-        "decir": "camara.8"
+        "sonido": "puerta"
        },
        {
         "set": "prueba_superada"
        },
        {
-        "sonido": "puerta"
+        "decir": "camara.8"
        }
       ]
      }
     ],
-    "atizador": [
+    "dado": [
      {
-      "decir": "camara.9"
-     }
-    ],
-    "dedal": [
-     {
-      "decir": "camara.10"
+      "decir": "camara.7"
      }
     ]
    },
@@ -158,10 +163,10 @@
    "id": "salida",
    "nombre": "camara.salida.nombre",
    "rect": [
-    20,
-    65,
-    30,
-    78
+    18,
+    48,
+    64,
+    92
    ],
    "ir": [
     35,

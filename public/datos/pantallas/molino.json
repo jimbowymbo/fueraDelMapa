@@ -149,6 +149,12 @@
        },
        {
         "decir": "molino.4"
+       },
+       {
+        "quitar": "atizador"
+       },
+       {
+        "decir": "molino.atizador"
        }
       ]
      }
