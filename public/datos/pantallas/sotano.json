@@ -126,6 +126,20 @@
    ],
    "usar": [
     {
+     "si": "!sotano_abierto",
+     "entonces": [
+      {
+       "sonido": "puerta"
+      },
+      {
+       "decir": "sotano.cerrojo"
+      },
+      {
+       "set": "sotano_abierto"
+      }
+     ]
+    },
+    {
      "decir": "sotano.8"
     },
     {
