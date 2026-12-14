@@ -27,14 +27,14 @@
    "id": "frasco",
    "nombre": "laboratorio.frasco.nombre",
    "rect": [
-    107,
-    48,
-    13,
-    22
+    106,
+    54,
+    14,
+    20
    ],
    "ir": [
-    62,
-    146
+    113,
+    153
    ],
    "cursor": "coger",
    "mirar": [
@@ -72,8 +72,8 @@
     35
    ],
    "ir": [
-    112,
-    141
+    132,
+    158
    ],
    "cursor": "mirar",
    "mirar": [

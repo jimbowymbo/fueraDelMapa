@@ -100,8 +100,8 @@
     25
    ],
    "ir": [
-    84,
-    138
+    118,
+    153
    ],
    "cursor": "mirar",
    "mirar": [
@@ -121,8 +121,8 @@
     8
    ],
    "ir": [
-    112,
-    140
+    98,
+    153
    ],
    "cursor": "mirar",
    "mirar": [
@@ -130,7 +130,7 @@
      "decir": "pension.7"
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "salida",
