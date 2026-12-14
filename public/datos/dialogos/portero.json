@@ -8,6 +8,9 @@
      {
       "decir": "porD.1",
       "quien": "portero"
+     },
+     {
+      "set": "portero_sequito"
      }
     ],
     "si": "!paso_honda"
@@ -20,7 +23,7 @@
       "quien": "portero"
      }
     ],
-    "si": "!paso_honda",
+    "si": "!paso_honda&portero_sequito",
     "unaVez": true
    },
    {
