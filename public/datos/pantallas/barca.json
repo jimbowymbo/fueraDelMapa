@@ -28,8 +28,8 @@
     28
    ],
    "ir": [
-    224,
-    160
+    218,
+    170
    ],
    "cursor": "usar",
    "mirar": [
@@ -101,7 +101,35 @@
      }
     ]
    },
-   "dir": "abajo"
+   "dir": "abajo",
+   "si": "!cofre_abierto"
+  },
+  {
+   "id": "cofre2",
+   "nombre": "barca.cofre2.nombre",
+   "rect": [
+    113,
+    55,
+    50,
+    55
+   ],
+   "ir": [
+    150,
+    110
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "barca.1"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "barca.3"
+    }
+   ],
+   "dir": "arriba",
+   "si": "cofre_abierto"
   },
   {
    "id": "cabrestante",
@@ -226,5 +254,28 @@
   0.85,
   0.78,
   0.731
+ ],
+ "decorado": [
+  {
+   "arte": "capa_barca_gancho",
+   "x": 170,
+   "y": 45,
+   "base": 100.0,
+   "si": "cofre_atado&!cofre_abierto"
+  },
+  {
+   "arte": "capa_barca_agua",
+   "x": 187,
+   "y": 124,
+   "base": 0,
+   "si": "cofre_abierto"
+  },
+  {
+   "arte": "capa_barca_cofre",
+   "x": 107,
+   "y": 55,
+   "base": 108.0,
+   "si": "cofre_abierto"
+  }
  ]
 }
