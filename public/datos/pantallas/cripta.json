@@ -238,6 +238,13 @@
    "y": 113,
    "base": 121,
    "si": "!badajo_cogido"
+  },
+  {
+   "arte": "capa_cripta_llamas",
+   "x": 127,
+   "y": 87,
+   "si": "cripta_luz",
+   "base": 0
   }
  ],
  "luces": [
