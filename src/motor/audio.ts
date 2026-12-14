@@ -2,7 +2,7 @@
 // tarjetas OPL2/OPL3, sobre Web Audio. No es una emulación exacta del chip: es síntesis FM con los mismos principios.
 export interface Parche { c: number; m: number; indice: number; a: number; d: number; s: number; r: number; vol: number; caida?: number; ruido?: boolean }
 export interface Tema { bpm: number; pistas: { instr: string; notas: string }[] }
-export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<string, { instr: string; notas: string; bpm: number }>; temas: Record<string, Tema>; grabadas?: string[]; compas?: string[] }
+export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<string, { instr: string; notas: string; bpm: number; capas?: { instr: string; notas: string }[]; baja?: number }>; temas: Record<string, Tema>; grabadas?: string[]; compas?: string[] }
 /** Pulso medido de un tema grabado (public/datos/musica-pulso.json): duración del bucle, bpm y fase del primer tiempo. */
 export interface InfoPulso { dur: number; bpm: number; fase: number }
 const VOL = 1.6; // volumen de los temas grabados (como antes)
@@ -134,8 +134,14 @@ export class Audio {
   }
   toca(id: string) {
     if (!this.ctx || !this.activo) return; const s = this.datos.sonidos[id]; if (!s) return;
-    const paso = 60 / s.bpm / 4, t = this.ctx.currentTime + 0.01;
-    for (const [ini, dur, notas] of parsea(s.notas).ev) for (const n of notas) this.voz(this.datos.parches[s.instr], n, t + ini * paso, dur * paso * 0.9, this.salida);
+    const paso = 60 / s.bpm / 4, t = this.ctx.currentTime + 0.01; let fin = 0;
+    for (const c of [{ instr: s.instr, notas: s.notas }, ...(s.capas ?? [])]) {
+      const p = parsea(c.notas); fin = Math.max(fin, p.total * paso);
+      for (const [ini, dur, notas] of p.ev) for (const n of notas) this.voz(this.datos.parches[c.instr], n, t + ini * paso, dur * paso * 0.9, this.salida);
+    }
+    if (s.baja !== undefined) { // la música baja mientras suena el efecto largo (fanfarria) y vuelve después
+      const g = this.musicaG.gain; g.cancelScheduledValues(t); g.setTargetAtTime(s.baja, t, 0.05); g.setTargetAtTime(0.55, t + fin + 0.3, 0.5);
+    }
   }
   /** Tema de la pantalla. Si es un tema por zonas y ya sonaba otro, el nuevo entra al compás del anterior con fundido cruzado;
    * si es el mismo tema, no se corta: solo cambia la mezcla según la pantalla. */

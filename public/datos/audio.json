@@ -111,6 +111,17 @@
   }
  },
  "sonidos": {
+  "fanfarria": {
+   "instr": "campana",
+   "bpm": 132,
+   "baja": 0.12,
+   "notas": "C5:2 -:1 C5:1 G5:3 -:1 E5:2 G5:2 C6:8",
+   "capas": [
+    {"instr": "cuerdas", "notas": "C4+E4+G4:4 F4+A4+C5:2 G4+B4+D5:2 C4+E4+G4+C5:8"},
+    {"instr": "bajo", "notas": "C3:4 F3:2 G3:2 C3:8"},
+    {"instr": "platillo", "notas": "-:12 C6:4"}
+   ]
+  },
   "coger": {
    "instr": "campana",
    "bpm": 240,
