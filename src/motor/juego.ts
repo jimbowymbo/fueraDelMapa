@@ -374,11 +374,12 @@ export class Juego {
     this.ordenEsc = null; const el = this.elio; el.x = s[0][0]; el.y = s[0][1]; el.escala = undefined; el.dir = 'abajo';
   }
   private async representa(ev: Evento[]) {
-    for (const e of ev) {
+    for (let i = 0; i < ev.length; i++) {
+      const e = ev[i];
       if (e.t === 'decir') await this.di(e.quien, e.clave);
       else if (e.t === 'inv') this.vista.inv = e.inv;
       else if (e.t === 'refrescar') { this.vista.vars = e.vars; this.refresca(); }
-      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); this.visitadas.add(e.pantalla); await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
+      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); this.visitadas.add(e.pantalla); const sigue = ev[i + 1]; if (sigue?.t === 'cartel' && /^acto\d/.test(sigue.clave) && this.man.menu_ui) this.acto = { num: '', nombre: '', ilustrada: true }; /* la tarjeta de acto sale antes que la pantalla: negro, sin parpadeo */ await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim' && e.id === 'quieto') this.elio.anim = 'quieto';
@@ -395,8 +396,9 @@ export class Juego {
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
         let sp: Sprite | null = null;
+        this.acto = { num: '', nombre: '', ilustrada: true }; // tapa la pantalla de juego (negro) ya, antes de cargar la ilustración: sin parpadeo
         if (il) { try { await this.asegura([il]); sp = this.r.sprite(this.img(il)); this.r.paletaFondo(this.man[fa].pal); sp.pon(0, 0, 1e6); } catch { sp = null; } } // ilustración con el estilo del título (herramientas/actos.py)
-        this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`), ilustrada: !!sp }; this.audio.toca('campana'); await this.espera(6000); this.acto = null;
+        this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`), ilustrada: !!sp }; this.audio.toca('fanfarria'); await this.espera(6000); this.acto = null;
         if (sp) { sp.quita(); this.r.paletaFondo(this.man[this.pantalla.fondo]?.pal); }
       }
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
@@ -919,6 +921,7 @@ export class Juego {
       if (cr && !cr.listo && cr.s < 120) c.texto(this.T('creditos.acelera'), 4, 4, u.gris, 1, false);
       centro(); cursor('usar'); return;
     }
+    if (this.acto && !this.acto.num) { centro(); c.rect(-mg.x, -mg.y, ANCHO + 2 * mg.x, ALTO + 2 * mg.y, u.negro); return; } // cargando la ilustración: negro
     if (this.acto?.ilustrada) return; // la ilustración lleva ya el número y el nombre
     if (this.acto) { // pantalla de acto: negro, pergamino del menú, número grande y nombre con la letra del título
       centro(); c.rect(-mg.x, -mg.y, ANCHO + 2 * mg.x, ALTO + 2 * mg.y, u.negro);
