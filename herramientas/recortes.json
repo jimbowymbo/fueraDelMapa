@@ -1896,7 +1896,14 @@
  ],
  "arbol": [],
  "barca": [],
- "campanario": [],
+ "campanario": [
+  [
+   60,
+   140,
+   260,
+   16
+  ]
+ ],
  "avenida": [],
  "encrucijada": [],
  "casilla_salida": [],

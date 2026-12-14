@@ -39,7 +39,7 @@ export interface Pantalla {
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
-export interface Objeto { nombre: string; nombreSi?: { si: string; nombre: string }; icono: string; mirar: Cmd[]; con?: Record<string, Cmd[]>;
+export interface Objeto { nombre: string; nombreSi?: { si: string; nombre: string }; icono: string; /** Otro icono mientras se cumple la condición (carta abierta, mapa sin lacre). */ iconoSi?: { si: string; icono: string }; mirar: Cmd[]; con?: Record<string, Cmd[]>;
   /** Usar el objeto sobre el propio Elio (ponerse la capa, embrazar el escudo, copiar la pose de la estatuilla). */ elio?: Cmd[] }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
 export interface Dialogo { inicio: string; nodos: Record<string, Opcion[]> }
