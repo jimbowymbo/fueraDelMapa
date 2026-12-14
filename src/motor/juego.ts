@@ -171,7 +171,7 @@ export class Juego {
     const ac: Actor = { voltea: a.espejo, arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra en el fondo
-    if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
+    if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_funcionario$/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
     this.actores.set(a.id, ac);
     if (a.piedra && this.estado && cumple(this.estado, a.piedra.si)) this.yaEstatua(ac, a); // raccord: al volver siguen en el suelo
     return ac;
@@ -495,7 +495,7 @@ export class Juego {
   /** Camina hasta un punto activo y actúa sobre él. */
   private async sobrePunto(p: Punto, a: Accion, instantaneo = false) {
     const ficha = ++this.ficha;
-    const pnj = this.actores.get(p.id), [ix, iy] = pnj && pnj !== this.elio && pnj.sp.malla.visible ? this.apartado(pnj, p.ir[0], p.ir[1]) : p.ir;
+    const dlg = (p.usar as Accion[] | undefined)?.find((x) => 'dialogo' in x) as { dialogo: string } | undefined, pnj = this.actores.get(p.id) ?? (dlg ? this.actores.get(dlg.dialogo) : undefined), [ix, iy] = pnj && pnj !== this.elio && pnj.sp.malla.visible ? this.apartado(pnj, p.ir[0], p.ir[1]) : p.ir;
     if (!(await this.andar(ix, iy, instantaneo)) || ficha !== this.ficha) { this.sonda?.('no_llega', { punto: p.id, ir: p.ir }); return; }
     if (pnj && pnj !== this.elio && pnj.sp.malla.visible && Math.abs(pnj.x - this.elio.x) > 2) this.elio.dir = pnj.x > this.elio.x ? 'der' : 'izq'; // a quien le habla, se le mira
     else if (p.dir) this.elio.dir = p.dir;
