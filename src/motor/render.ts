@@ -5,6 +5,14 @@ import * as THREE from 'three';
 import type { Imagen } from './png';
 /** ANCHO x ALTO son las unidades lógicas del juego; la imagen real mide K veces más (1280x800). */
 export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
+/** Pruebas en el móvil: `?sin=shader,fondo,sombras,previa` desactiva por separado piezas del dibujado para localizar un cuelgue de la GPU. */
+export const SIN = new Set((new URLSearchParams(location.search).get('sin') ?? '').split(',').filter(Boolean));
+const FRAG_MIN = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
+void main(){ float h = (1.0 - vL.y) / uDef.y; float x = 0.5 + (vL.x - 0.5) * uDef.y; if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) discard;
+  float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
+const FRAG_F_MIN = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; in vec2 vL; out vec4 color;
+void main(){ float i = floor(texture(tIdx, uRect.xy + vL * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
+const FRAG_S_MIN = `precision highp float; in vec2 vL; out vec4 color; void main(){ discard; }`;
 const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
 void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
@@ -97,7 +105,7 @@ export class Sprite {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial; fw: number; fh: number;
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
-    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? FRAG_F : FRAG, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? (SIN.has('fondo') ? FRAG_F_MIN : FRAG_F) : (SIN.has('shader') ? FRAG_MIN : FRAG), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
       uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 }, uAp: { value: 1 },
         ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
@@ -179,7 +187,7 @@ export function kMedias(P: number[][], W: number[], n: number, vueltas = 16) {
 export class Sombra {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial;
   constructor(private r: Render) {
-    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG_S, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: SIN.has('sombras') ? FRAG_S_MIN : FRAG_S, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
       uniforms: { tEscena: r.uEscena, tCubo: r.uCubo, tPal: { value: r.texPaleta }, uPre: r.uPre, uFlip: { value: 0 }, uFuerza: { value: 0.5 } } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; r.escena.add(this.malla); r.fueraDePrevia(this.malla);
   }
@@ -340,20 +348,26 @@ export class Render {
   }
   /** Temblor de la cámara (lógicos), p. ej. cuando cae algo pesado. Se redondea a la rejilla de 1280x800. */
   sacudida: [number, number] = [0, 0];
+  /** Con `?sin=medir`: tras cada fase del dibujado se fuerza una lectura de 1 píxel (la GPU tiene que terminar) y se avisa si tardó más de 150 ms. */
+  alFase: ((n: string, ms: number) => void) | null = null; private tFase = 0; private px1 = new Uint8Array(4);
+  private fase(n: string) { if (!SIN.has('medir')) return; const g = this.gl.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, this.px1); const t = performance.now(); if (t - this.tFase > 150) this.alFase?.(n, t - this.tFase); this.tFase = performance.now(); }
   pinta(escena: THREE.Scene = this.escena) {
+    this.tFase = performance.now();
     const [sx, sy] = this.sacudida, z = sx || sy ? 1 / (1 - 2 * Math.max(Math.abs(sx) / ANCHO, Math.abs(sy) / ALTO) - 0.004) : 1; // un pelo de zum: el temblor no deja ver bordes negros
     if (this.cam.zoom !== z) { this.cam.zoom = z; this.cam.updateProjectionMatrix(); }
     this.cam.position.set(Math.round(sx * K) / K, Math.round(sy * K) / K, 0);
-    if (escena === this.escena && this.suaviza && this.conPaleta.size) { // pasada previa (sin filtro, sin sombras ni interfaz)
+    if (escena === this.escena && this.suaviza && this.conPaleta.size && !SIN.has('previa')) { // pasada previa (sin filtro, sin sombras ni interfaz)
       const ocultos: THREE.Object3D[] = []; for (const o of this.sinPrevia) if (o.visible) { o.visible = false; ocultos.push(o); }
       this.uPre.value = 1; this.uEscena.value = this.texMovTodo; // mientras se pinta en rtPre, los sprites no pueden tener rtPre.texture enlazada (bucle de realimentación: en la GPU Mali de un Pixel 6 colgaba el hilo 20-30 s y se perdía el contexto WebGL)
       this.gl.setRenderTarget(this.rtPre); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam); this.uPre.value = 0; this.uEscena.value = this.rtPre.texture;
       for (const o of ocultos) o.visible = true;
+      this.fase('previa');
     }
     this.gl.setRenderTarget(this.rt); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam);
+    this.fase('escena');
     this.gl.setRenderTarget(null); const W = this.lienzo.width, H = this.lienzo.height;
     this.gl.setViewport(0, 0, W, H); this.gl.clear();
-    this.gl.setViewport(this.vista.x, this.vista.y, Math.round(PW * this.vista.sx), Math.round(PH * this.vista.sy)); this.gl.render(this.escenaP, this.camP);
+    this.gl.setViewport(this.vista.x, this.vista.y, Math.round(PW * this.vista.sx), Math.round(PH * this.vista.sy)); this.gl.render(this.escenaP, this.camP); this.fase('pantalla');
   }
   /**
    * Prueba automática de color: dibuja un patrón con los 255 índices visibles, lee los píxeles del render target

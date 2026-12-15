@@ -103,8 +103,9 @@ export class Juego {
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
     this.alTitulo();
     if (!this.hayPartida()) void this.asegura(Object.keys(this.man).filter((id) => id.startsWith('fondo_intro_'))).catch(() => {}); // la intro, que es lo primero que verá
+    this.r.alFase = (n, ms) => this.diag(`FASE ${n} ${ms.toFixed(0)}ms`); this.diag(`arranque ${__BUILD__} ${location.search}`);
     this.lienzo.addEventListener('webglcontextlost', () => this.diag('WEBGL PERDIDO'));
-    this.lienzo.addEventListener('webglcontextrestored', () => this.diag('webgl restaurado'));
+    this.lienzo.addEventListener('webglcontextrestored', () => { this.diag('webgl restaurado'); this.r.ajusta(); this.r.reparte(); });
     document.addEventListener('visibilitychange', () => this.diag('visibilidad ' + document.visibilityState));
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 300) this.diag(`tarea larga ${e.duration.toFixed(0)}ms`); }).observe({ entryTypes: ['longtask'] }); } catch { /* sin longtask */ }
     this.eventos(); let previo = performance.now();
