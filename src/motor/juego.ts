@@ -103,6 +103,10 @@ export class Juego {
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
     this.alTitulo();
     if (!this.hayPartida()) void this.asegura(Object.keys(this.man).filter((id) => id.startsWith('fondo_intro_'))).catch(() => {}); // la intro, que es lo primero que verá
+    this.lienzo.addEventListener('webglcontextlost', () => this.diag('WEBGL PERDIDO'));
+    this.lienzo.addEventListener('webglcontextrestored', () => this.diag('webgl restaurado'));
+    document.addEventListener('visibilitychange', () => this.diag('visibilidad ' + document.visibilityState));
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 300) this.diag(`tarea larga ${e.duration.toFixed(0)}ms`); }).observe({ entryTypes: ['longtask'] }); } catch { /* sin longtask */ }
     this.eventos(); let previo = performance.now();
     const cuadro = (t: number) => { const dt = Math.min(0.1, (t - previo) / 1000); previo = t; this.actualiza(dt); requestAnimationFrame(cuadro); };
     requestAnimationFrame(cuadro);
@@ -408,7 +412,7 @@ export class Juego {
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
         let sp: Sprite | null = null;
         this.acto = { num: '', nombre: '', ilustrada: true }; // tapa la pantalla de juego (negro) ya, antes de cargar la ilustración: sin parpadeo
-        if (il) { try { await this.asegura([il]); sp = this.r.sprite(this.img(il)); this.r.paletaFondo(this.man[fa].pal); sp.pon(0, 0, 1e6); } catch { sp = null; } } // ilustración con el estilo del título (herramientas/actos.py)
+        this.diag('acto: pido ilustración'); if (il) { try { await this.asegura([il]); this.diag('acto: ilustración bajada'); sp = this.r.sprite(this.img(il)); this.r.paletaFondo(this.man[fa].pal); sp.pon(0, 0, 1e6); this.diag('acto: sprite creado'); } catch { sp = null; this.diag('acto: fallo ilustración'); } } // ilustración con el estilo del título (herramientas/actos.py)
         this.diag('acto ' + e.clave); this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`), ilustrada: !!sp }; this.audio.toca('fanfarria'); await this.espera(6000); this.acto = null; this.diag('acto fin');
         if (sp) { sp.quita(); this.r.paletaFondo(this.man[this.pantalla.fondo]?.pal); }
       }
@@ -463,12 +467,12 @@ export class Juego {
   /** «Créditos» desde el título. */
   private async verCreditos() { await this.creditos(); }
   /** Registro de diagnóstico (móvil): guarda en localStorage las últimas líneas con memoria y estado. Si la pestaña se cae, el registro de la sesión anterior sale en el panel de depuración (cinco toques arriba a la izquierda del título). */
-  private diagLog: string[] = []; private diagPrevio: string[] = JSON.parse(localStorage.getItem('fdm_diag') ?? '[]'); private diagT = 0; private diagT0 = performance.now();
+  private diagLog: string[] = []; private diagPrevio: string[] = JSON.parse(localStorage.getItem('fdm_diag') ?? '[]'); private diagT = 0; private diagFot = 0; private diagMax = 0; private diagUlt = performance.now(); private diagT0 = performance.now();
   private diag(ev: string) {
     try {
       const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; let mb = 0; for (const i of this.imgs.values()) mb += i.d.byteLength;
-      this.diagLog.push(`${((performance.now() - this.diagT0) / 1000).toFixed(0)}s ${ev} | ${this.modo} ${this.estado?.pantalla ?? ''} | js ${pm ? (pm.usedJSHeapSize / 1e6).toFixed(0) : '?'}MB imgs ${(mb / 1e6).toFixed(0)}MB(${this.imgs.size}) tex ${this.r?.gl.info.memory.textures ?? '?'}`);
-      this.diagLog = this.diagLog.slice(-30); localStorage.setItem('fdm_diag', JSON.stringify(this.diagLog));
+      this.diagLog.push(`${((performance.now() - this.diagT0) / 1000).toFixed(1)}s ${ev} | fot ${this.diagFot} máx ${this.diagMax.toFixed(0)}ms | ${this.modo} ${this.estado?.pantalla ?? ''} | js ${pm ? (pm.usedJSHeapSize / 1e6).toFixed(0) : '?'}MB imgs ${(mb / 1e6).toFixed(0)}MB(${this.imgs.size}) tex ${this.r?.gl.info.memory.textures ?? '?'}`);
+      this.diagFot = 0; this.diagMax = 0; this.diagLog = this.diagLog.slice(-40); localStorage.setItem('fdm_diag', JSON.stringify(this.diagLog));
     } catch { /* sin registro */ }
   }
   /** Intro cinemática entre «Nueva partida» y el taller: ilustraciones fondo_intro_N con su texto intro.N, avance solo, clic pasa página, Esc la salta entera. */
@@ -868,6 +872,7 @@ export class Juego {
     // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
 
     this.ahora += dt; this.dtFx = dt;
+    const ahoraMs = performance.now(); this.diagFot++; this.diagMax = Math.max(this.diagMax, ahoraMs - this.diagUlt); this.diagUlt = ahoraMs;
     this.diagT += dt; if (this.diagT > 3) { this.diagT = 0; this.diag('latido'); }
     if (this.apariciones.length) { for (const a of this.apariciones) { a.t += dt; a.sp.aparece = Math.min(1, a.t / 2.4); } this.apariciones = this.apariciones.filter((a) => a.t < 2.4); }
     this.audio.sigue({ dialogo: this.modo === 'juego' && !!this.estado?.dlg, tapado: this.modo === 'menu' || (this.modo === 'juego' && this.bolsa) }); // música adaptativa
