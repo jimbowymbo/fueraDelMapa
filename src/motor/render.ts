@@ -7,6 +7,11 @@ import type { Imagen } from './png';
 export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 /** Pruebas en el móvil: `?sin=shader,fondo,sombras,previa` desactiva por separado piezas del dibujado para localizar un cuelgue de la GPU. */
 export const SIN = new Set((new URLSearchParams(location.search).get('sin') ?? '').split(',').filter(Boolean));
+/** Modo ligero: shaders sencillos (sin contorno suave, sin cubo de color, sin sombras ni zonas animadas del fondo). Se activa con `?ligero`, o solo, si la GPU del dispositivo se cuelga (queda guardado en localStorage; `?ligero=0` lo quita). */
+const qs = new URLSearchParams(location.search);
+export const LIGERO = qs.get('ligero') === '0' ? false : qs.has('ligero') || (() => { try { return localStorage.getItem('fdm_ligero') === '1'; } catch { return false; } })();
+if (qs.get('ligero') === '0') { try { localStorage.removeItem('fdm_ligero'); } catch { /* sin almacenamiento */ } }
+const sin = (k: string) => SIN.has(k) || (LIGERO && (k === 'shader' || k === 'fondo' || k === 'sombras' || k === 'previa'));
 /** Variantes para el móvil: `?sin=cubo` quita la lectura del cubo de color 3D, `?sin=escena` quita la lectura de la pasada previa y `?sin=cubo2d` lee el mismo cubo desde una textura 2D (sin sampler3D). */
 const CUBO = /texture\(tCubo, (\w+) \* \(31\.0 \/ 32\.0\) \+ 0\.5 \/ 32\.0\)\.r/g;
 const variante = (src: string) => {
@@ -15,6 +20,13 @@ const variante = (src: string) => {
   if (SIN.has('escena')) src = src.replace('texelFetch(tEscena, ivec2(gl_FragCoord.xy + o), 0).rgb', 'vec3(0.5)').replace('texelFetch(tEscena, ivec2(gl_FragCoord.xy), 0).rgb', 'vec3(0.5)');
   return src;
 };
+const FRAG_LIGHT = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
+float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
+  if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
+  float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) return 0.0;
+  if (uLp > 0.5) i = floor(texture(tLp, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
+  return i; }
+void main(){ float i = indice(vL); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 const FRAG_MIN = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
 void main(){ float h = (1.0 - vL.y) / uDef.y; float x = 0.5 + (vL.x - 0.5) * uDef.y; if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) discard;
   float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
@@ -113,7 +125,7 @@ export class Sprite {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial; fw: number; fh: number;
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
-    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? (SIN.has('fondo') ? FRAG_F_MIN : FRAG_F) : (SIN.has('shader') ? FRAG_MIN : variante(FRAG)), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? (sin('fondo') ? FRAG_F_MIN : FRAG_F) : (sin('shader') ? FRAG_LIGHT : variante(FRAG)), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
       uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, tCubo2: r.uCubo2, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 }, uAp: { value: 1 },
         ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
@@ -195,7 +207,7 @@ export function kMedias(P: number[][], W: number[], n: number, vueltas = 16) {
 export class Sombra {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial;
   constructor(private r: Render) {
-    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: SIN.has('sombras') ? FRAG_S_MIN : variante(FRAG_S), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: sin('sombras') ? FRAG_S_MIN : variante(FRAG_S), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
       uniforms: { tEscena: r.uEscena, tCubo: r.uCubo, tCubo2: r.uCubo2, tPal: { value: r.texPaleta }, uPre: r.uPre, uFlip: { value: 0 }, uFuerza: { value: 0.5 } } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; r.escena.add(this.malla); r.fueraDePrevia(this.malla);
   }
@@ -366,7 +378,7 @@ export class Render {
     const [sx, sy] = this.sacudida, z = sx || sy ? 1 / (1 - 2 * Math.max(Math.abs(sx) / ANCHO, Math.abs(sy) / ALTO) - 0.004) : 1; // un pelo de zum: el temblor no deja ver bordes negros
     if (this.cam.zoom !== z) { this.cam.zoom = z; this.cam.updateProjectionMatrix(); }
     this.cam.position.set(Math.round(sx * K) / K, Math.round(sy * K) / K, 0);
-    if (escena === this.escena && this.suaviza && this.conPaleta.size && !SIN.has('previa')) { // pasada previa (sin filtro, sin sombras ni interfaz)
+    if (escena === this.escena && this.suaviza && this.conPaleta.size && !sin('previa')) { // pasada previa (sin filtro, sin sombras ni interfaz)
       const ocultos: THREE.Object3D[] = []; for (const o of this.sinPrevia) if (o.visible) { o.visible = false; ocultos.push(o); }
       this.uPre.value = 1; this.uEscena.value = this.texMovTodo; // mientras se pinta en rtPre, los sprites no pueden tener rtPre.texture enlazada (bucle de realimentación: en la GPU Mali de un Pixel 6 colgaba el hilo 20-30 s y se perdía el contexto WebGL)
       this.gl.setRenderTarget(this.rtPre); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam); this.uPre.value = 0; this.uEscena.value = this.rtPre.texture;
