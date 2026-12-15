@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "arte": "tsx herramientas/genera-arte.ts",
+    "arte": "tsx herramientas/genera-arte.ts && tsx herramientas/optimiza-arte.ts",
     "dev": "npm run arte && vite",
     "build": "npm run arte && tsc --noEmit && vite build",
     "preview": "vite preview",
@@ -29,6 +29,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@napi-rs/image": "^1.16.1",
     "@types/node": "26.6.11",
     "@types/pngjs": "6.0.5",
     "@types/three": "0.187.0",
