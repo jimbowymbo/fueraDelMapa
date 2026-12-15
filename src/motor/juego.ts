@@ -1,7 +1,7 @@
 // Bucle de juego e interfaz: cursor contextual de dos botones, bolsa de inventario con arrastre,
 // diálogos por árbol, guardado y carga. Todo el contenido llega de public/datos y public/arte.
 import { decodificaPNG, type Imagen } from './png';
-import { Render, Sprite, Sombra, ANCHO, ALTO, K } from './render';
+import { Render, Sprite, Sombra, ANCHO, ALTO, K, LIGERO } from './render';
 import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
@@ -103,8 +103,8 @@ export class Juego {
     try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
     this.alTitulo();
     if (!this.hayPartida()) void this.asegura(Object.keys(this.man).filter((id) => id.startsWith('fondo_intro_'))).catch(() => {}); // la intro, que es lo primero que verá
-    this.r.alFase = (n, ms) => this.diag(`FASE ${n} ${ms.toFixed(0)}ms`); this.diag(`arranque ${__BUILD__} ${location.search}`);
-    this.lienzo.addEventListener('webglcontextlost', () => this.diag('WEBGL PERDIDO'));
+    this.r.alFase = (n, ms) => this.diag(`FASE ${n} ${ms.toFixed(0)}ms`); this.diag(`arranque ${__BUILD__} ${location.search} ligero=${LIGERO} gpu=${this.gpu()}`);
+    this.lienzo.addEventListener('webglcontextlost', () => { this.diag('WEBGL PERDIDO'); this.activaLigero(); });
     this.lienzo.addEventListener('webglcontextrestored', () => { this.diag('webgl restaurado'); this.r.ajusta(); this.r.reparte(); });
     document.addEventListener('visibilitychange', () => this.diag('visibilidad ' + document.visibilityState));
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 300) this.diag(`tarea larga ${e.duration.toFixed(0)}ms`); }).observe({ entryTypes: ['longtask'] }); } catch { /* sin longtask */ }
@@ -468,6 +468,14 @@ export class Juego {
   /** «Créditos» desde el título. */
   private async verCreditos() { await this.creditos(); }
   /** Registro de diagnóstico (móvil): guarda en localStorage las últimas líneas con memoria y estado. Si la pestaña se cae, el registro de la sesión anterior sale en el panel de depuración (cinco toques arriba a la izquierda del título). */
+  /** Red de seguridad: si la GPU pierde el contexto WebGL (se colgó), se guarda el registro, se recuerda en este dispositivo el modo ligero y se recarga una vez; así el juego se puede jugar aunque falten efectos. */
+  private activaLigero() {
+    if (LIGERO) return;
+    try { localStorage.setItem('fdm_ligero', '1'); localStorage.setItem('fdm_diag_crash', JSON.stringify(this.diagLog)); } catch { /* sin almacenamiento */ }
+    try { if (sessionStorage.getItem('fdm_recarga')) return; sessionStorage.setItem('fdm_recarga', '1'); } catch { /* sin sessionStorage */ }
+    location.reload();
+  }
+  private gpu() { try { const g = this.r.gl.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : String(g.getParameter(g.RENDERER)); } catch { return '?'; } }
   private diagLog: string[] = []; private diagPrevio: string[] = JSON.parse(localStorage.getItem('fdm_diag') ?? '[]'); private diagT = 0; private diagFot = 0; private diagMax = 0; private diagUlt = performance.now(); private diagT0 = performance.now();
   private diag(ev: string) {
     try {
