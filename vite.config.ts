@@ -24,4 +24,4 @@ function pwa(): Plugin {
   };
 }
 // Rutas relativas para que la build funcione servida desde cualquier carpeta.
-export default defineConfig({ base: './', plugins: [pwa()] });
+export default defineConfig({ base: './', plugins: [pwa()], define: { __BUILD__: JSON.stringify((process.env.GITHUB_SHA ?? 'local').slice(0, 7) + ' ' + new Date().toISOString().slice(0, 16)) } });
