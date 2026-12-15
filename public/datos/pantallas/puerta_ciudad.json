@@ -243,6 +243,15 @@
      "si": "cruce_trazado",
      "entonces": [
       {
+       "set": "sotano_abierto"
+      },
+      {
+       "set": "vista_tejados"
+      },
+      {
+       "set": "cochero_explica"
+      },
+      {
        "ir": "cruce3"
       }
      ],
