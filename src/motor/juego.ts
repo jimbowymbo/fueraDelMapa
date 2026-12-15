@@ -88,7 +88,7 @@ export class Juego {
     const todo = navigator.webdriver && !location.search.includes('perezoso');
     if (!todo) {
       for (const p of Object.values(this.datos.pantallas)) for (const id of this.fondosDe(p.id)) this.perezosos.add(id);
-      for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_') || id.startsWith('fondo_acto')) this.perezosos.add(id);
+      for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_') || id.startsWith('fondo_acto') || id.startsWith('pnj_')) this.perezosos.add(id);
       for (const id of ['elio_capa', 'elio_escudo', 'elio_capa_escudo']) for (const x of this.hojasDe(id)) this.perezosos.add(x);
       for (const id of [...this.fondosDe('mojon'), ...this.fondosDe(estadoInicial(this.datos).pantalla)]) this.perezosos.delete(id);
     }
@@ -116,13 +116,17 @@ export class Juego {
   // ------------------------------------------------------------ carga bajo demanda de fondos
   private perezosos = new Set<string>(); private enCamino = new Map<string, Promise<void>>(); private traeImg: (id: string) => Promise<void> = async () => {};
   /** Fondo de una pantalla y su versión con rótulos en inglés, si la hay. */
-  private fondosDe(pantalla: string) { const pa = this.datos.pantallas[pantalla], f = pa?.fondo; return f ? [f, f + '_en', pa.mascara].filter((id) => id && this.man[id]) : []; }
+  private fondosDe(pantalla: string) {
+    const pa = this.datos.pantallas[pantalla], f = pa?.fondo; if (!f) return [];
+    const hojas = (pa.actores ?? []).flatMap((a) => [a.arte, a.arteSi?.arte].filter((x): x is string => !!x && /^pnj_/.test(x)).flatMap((x) => this.hojasDe(x))); // hojas de los PNJ de la pantalla (y sus versiones reducidas)
+    return [f, f + '_en', pa.mascara, ...hojas].filter((id) => id && this.man[id]);
+  }
   /** Memoria en el móvil: de los fondos y máscaras que se bajan bajo demanda solo se conservan los de la pantalla actual, las últimas visitadas y sus vecinas; el resto se suelta (también de la GPU). Sin esto, una partida larga (o la intro, que trae 8 ilustraciones) acababa matando la pestaña. */
   private recientes: string[] = [];
   private libera(actual: string) {
     this.recientes = [actual, ...this.recientes.filter((x) => x !== actual)].slice(0, 5);
     const guarda = new Set<string>(); for (const id of [...this.recientes, ...Object.keys(this.datos.pantallas[actual]?.entradas ?? {})]) for (const f of this.fondosDe(id)) guarda.add(f);
-    for (const id of this.perezosos) { if (!/^(fondo|mascara)_/.test(id) || guarda.has(id)) continue; const i = this.imgs.get(id); if (!i) continue; this.r.libera(i); this.imgs.delete(id); }
+    for (const id of this.perezosos) { if (!/^(fondo|mascara|pnj)_/.test(id) || guarda.has(id)) continue; const i = this.imgs.get(id); if (!i) continue; this.r.libera(i); this.imgs.delete(id); }
   }
   /** Trae (si no estaban) estas imágenes; si falla la red, se reintenta la próxima vez que se pidan. */
   asegura(ids: string[]): Promise<void> {
