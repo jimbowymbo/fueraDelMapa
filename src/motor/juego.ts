@@ -469,7 +469,11 @@ export class Juego {
       await this.funde(1); if (!this.saltarIntro) await this.espera(dur * 1000); await this.funde(0);
       if (ficha !== this.ficha) return;
     }
-    this.intro_?.sp.quita(); this.intro_ = null; this.nueva(); await this.funde(1);
+    this.intro_?.sp.quita(); this.intro_ = null;
+    // Fin de la intro: la pantalla está a negro (brillo 0). Si algo falla ahora (en el móvil, p. ej. un fondo aún sin bajar o un fallo al montar la pantalla), el juego se quedaba negro y muerto: se espera al arte de la primera pantalla, y pase lo que pase el brillo vuelve y el juego sigue.
+    try { await this.aseguraSiempre(this.fondosDe(estadoInicial(this.datos).pantalla)); this.nueva(); await this.funde(1); }
+    catch (e) { console.error('fin de la intro', e); try { this.nueva(); } catch (e2) { console.error('fin de la intro (2)', e2); } }
+    finally { this.modo = this.modo === 'intro' ? 'juego' : this.modo; this.r.brillo = 1; }
   }
   private sincronizaVistaParcial() { /* al cambiar de pantalla la vista conserva lo ya mostrado */ }
 
