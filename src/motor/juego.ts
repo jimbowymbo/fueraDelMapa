@@ -409,7 +409,7 @@ export class Juego {
         let sp: Sprite | null = null;
         this.acto = { num: '', nombre: '', ilustrada: true }; // tapa la pantalla de juego (negro) ya, antes de cargar la ilustración: sin parpadeo
         if (il) { try { await this.asegura([il]); sp = this.r.sprite(this.img(il)); this.r.paletaFondo(this.man[fa].pal); sp.pon(0, 0, 1e6); } catch { sp = null; } } // ilustración con el estilo del título (herramientas/actos.py)
-        this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`), ilustrada: !!sp }; this.audio.toca('fanfarria'); await this.espera(6000); this.acto = null;
+        this.diag('acto ' + e.clave); this.acto = { num: this.T(`cartel.${e.clave}.1`), nombre: this.T(`cartel.${e.clave}.2`), ilustrada: !!sp }; this.audio.toca('fanfarria'); await this.espera(6000); this.acto = null; this.diag('acto fin');
         if (sp) { sp.quita(); this.r.paletaFondo(this.man[this.pantalla.fondo]?.pal); }
       }
       else if (e.t === 'cartel') { this.cartel = this.lineasCartel(e.clave); await this.clic(); this.cartel = null; }
@@ -462,6 +462,15 @@ export class Juego {
   private cierraCreditos() { const c = this.cred; if (c) { this.cred = null; c.fin(); } }
   /** «Créditos» desde el título. */
   private async verCreditos() { await this.creditos(); }
+  /** Registro de diagnóstico (móvil): guarda en localStorage las últimas líneas con memoria y estado. Si la pestaña se cae, el registro de la sesión anterior sale en el panel de depuración (cinco toques arriba a la izquierda del título). */
+  private diagLog: string[] = []; private diagPrevio: string[] = JSON.parse(localStorage.getItem('fdm_diag') ?? '[]'); private diagT = 0; private diagT0 = performance.now();
+  private diag(ev: string) {
+    try {
+      const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; let mb = 0; for (const i of this.imgs.values()) mb += i.d.byteLength;
+      this.diagLog.push(`${((performance.now() - this.diagT0) / 1000).toFixed(0)}s ${ev} | ${this.modo} ${this.estado?.pantalla ?? ''} | js ${pm ? (pm.usedJSHeapSize / 1e6).toFixed(0) : '?'}MB imgs ${(mb / 1e6).toFixed(0)}MB(${this.imgs.size}) tex ${this.r?.gl.info.memory.textures ?? '?'}`);
+      this.diagLog = this.diagLog.slice(-30); localStorage.setItem('fdm_diag', JSON.stringify(this.diagLog));
+    } catch { /* sin registro */ }
+  }
   /** Intro cinemática entre «Nueva partida» y el taller: ilustraciones fondo_intro_N con su texto intro.N, avance solo, clic pasa página, Esc la salta entera. */
   private intro_: { sp: Sprite; t: number; dur: number; lineas: string[] } | null = null; private saltarIntro = false;
   async intro() {
@@ -471,18 +480,19 @@ export class Juego {
     const fotos = Array.from({ length: n }, (_, i) => `fondo_intro_${i + 1}`); void this.asegura(fotos).catch(() => {});
     await this.funde(0); await this.asegura(fotos.slice(0, 1)).catch(() => {}); if (ficha !== this.ficha) return;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = []; this.elio.sp.visible = false;
-    this.modo = 'intro'; this.audio.musica('intro');
+    this.modo = 'intro'; this.audio.musica('intro'); this.diag('intro empieza');
     for (let i = 1; i <= n && !this.saltarIntro; i++) {
       const id = `fondo_intro_${i}`, t = this.T(`intro.${i}`), dur = Math.max(6, 2.5 + t.length * 0.06);
       try { await this.asegura([id]); } catch { break; } if (ficha !== this.ficha) return;
       this.intro_?.sp.quita(); this.r.paletaFondo(this.man[id].pal); const sp = this.r.sprite(this.img(id)); sp.pon(0, 0, -1);
-      this.intro_ = { sp, t: 0, dur, lineas: this.capa.parte(t, 292) };
+      this.intro_ = { sp, t: 0, dur, lineas: this.capa.parte(t, 292) }; this.diag('intro panel ' + i);
       await this.funde(1); if (!this.saltarIntro) await this.espera(dur * 1000); await this.funde(0);
       if (ficha !== this.ficha) return;
     }
     this.intro_?.sp.quita(); this.intro_ = null;
+    this.diag('intro acaba');
     // Fin de la intro: la pantalla está a negro (brillo 0). Si algo falla ahora (en el móvil, p. ej. un fondo aún sin bajar o un fallo al montar la pantalla), el juego se quedaba negro y muerto: se espera al arte de la primera pantalla, y pase lo que pase el brillo vuelve y el juego sigue.
-    try { await this.aseguraSiempre(this.fondosDe(estadoInicial(this.datos).pantalla)); this.nueva(); await this.funde(1); }
+    try { await this.aseguraSiempre(this.fondosDe(estadoInicial(this.datos).pantalla)); this.diag('antes de nueva'); this.nueva(); this.diag('nueva montada'); await this.funde(1); this.diag('fundido listo'); }
     catch (e) { console.error('fin de la intro', e); try { this.nueva(); } catch (e2) { console.error('fin de la intro (2)', e2); } }
     finally { this.modo = this.modo === 'intro' ? 'juego' : this.modo; this.r.brillo = 1; }
   }
@@ -570,6 +580,8 @@ export class Juego {
       <button id="dp-ir" style="font-size:15px;margin-left:8px">Ir</button>
       <p><label>o paso <input id="dp-n" type="number" min="0" max="${s.pasos.length}" value="0" style="width:5em;font-size:15px"></label> <button id="dp-paso" style="font-size:15px">Ir al paso</button></p>
       <p style="opacity:.8">Ahora: paso ${this.pasoActual(s)} · ${this.estado.pantalla} · bolsa: ${this.estado.inv.map((o) => es(this.datos.objetos[o]?.nombre ?? o)).join(', ') || '(vacía)'}</p>
+      <details open><summary>Registro de la sesión anterior (para diagnosticar caídas)</summary><pre style="white-space:pre-wrap;font-size:11px;opacity:.85">${this.diagPrevio.join('\n') || '(vacío)'}</pre></details>
+      <details><summary>Registro de esta sesión</summary><pre style="white-space:pre-wrap;font-size:11px;opacity:.85">${this.diagLog.join('\n')}</pre></details>
       <button id="dp-x" style="font-size:15px">Cerrar</button>`;
     document.body.appendChild(d); document.querySelector('canvas')!.style.cursor = 'auto';
     const cierra = () => { d.remove(); document.querySelector('canvas')!.style.cursor = 'none'; };
@@ -856,6 +868,7 @@ export class Juego {
     // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
 
     this.ahora += dt; this.dtFx = dt;
+    this.diagT += dt; if (this.diagT > 3) { this.diagT = 0; this.diag('latido'); }
     if (this.apariciones.length) { for (const a of this.apariciones) { a.t += dt; a.sp.aparece = Math.min(1, a.t / 2.4); } this.apariciones = this.apariciones.filter((a) => a.t < 2.4); }
     this.audio.sigue({ dialogo: this.modo === 'juego' && !!this.estado?.dlg, tapado: this.modo === 'menu' || (this.modo === 'juego' && this.bolsa) }); // música adaptativa
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
