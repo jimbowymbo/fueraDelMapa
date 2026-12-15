@@ -357,7 +357,11 @@ export class Render {
     this.margen = { x: Math.max(0, Math.ceil(-this.vista.x / sx / K)), y: Math.max(0, Math.ceil(-this.vista.y / sy / K)) };
   }
   /** Convierte coordenadas de ratón (CSS) a píxeles del juego. */
-  aJuego(cx: number, cy: number) { const dpr = window.devicePixelRatio || 1; return { x: Math.floor((cx * dpr - this.vista.x) / this.vista.sx) / K, y: Math.floor((cy * dpr - this.vista.y) / this.vista.sy) / K }; }
+  aJuego(cx: number, cy: number) {
+    // El lienzo puede mostrarse con otro tamaño que su búfer (barras del navegador móvil, 100vh): se pasa de la posición en pantalla a la del búfer con el rectángulo real del lienzo.
+    const cv = this.gl.domElement, r = cv.getBoundingClientRect(), ex = r.width > 0 ? cv.width / r.width : (window.devicePixelRatio || 1), ey = r.height > 0 ? cv.height / r.height : ex;
+    return { x: Math.floor(((cx - r.left) * ex - this.vista.x) / this.vista.sx) / K, y: Math.floor(((cy - r.top) * ey - this.vista.y) / this.vista.sy) / K };
+  }
   /** Cada pantalla trae los colores de su fondo: ocupan los índices 1..n de la paleta. */
   paletaFondo(pal?: number[][]) { if (pal) pal.forEach((c, i) => this.base.set([c[0], c[1], c[2], 255], (i + 1) * 4)); }
   /** Ciclos de color, fundidos y tintes: todo se hace modificando la textura de paleta. */
