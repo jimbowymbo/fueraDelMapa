@@ -37,13 +37,22 @@ export class Capa2D {
   }
   /** Texto con letra de imprenta (la del logo, cargada como FontFace «Titulo»): se rasteriza en un lienzo y se copia en un color de paleta. */
   private lienzo: OffscreenCanvas | null = null;
+  private ttfCache = new Map<string, { W: number; H: number; m: Uint8Array }>();
   ttf(t: string, cx: number, y: number, c: number, px: number, borde = 0) {
-    const cv = (this.lienzo ??= new OffscreenCanvas(8, 8)); let g = cv.getContext('2d', { willReadFrequently: true })!;
-    g.font = `${px}px Titulo`; const W = Math.min(PW, Math.ceil(g.measureText(t).width) + 12), H = Math.ceil(px * 1.3) + 8; cv.width = W; cv.height = H;
-    g = cv.getContext('2d', { willReadFrequently: true })!; g.font = `${px}px Titulo`; g.textBaseline = 'top'; g.lineJoin = 'round';
-    if (borde) { g.strokeStyle = '#f00'; g.lineWidth = 7; g.strokeText(t, 6, 4); } g.fillStyle = '#0f0'; g.fillText(t, 6, 4);
-    const d = g.getImageData(0, 0, W, H).data, X0 = Math.round(cx * K - W / 2), Y0 = Math.round(y * K);
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = (j * W + i) * 4; if (d[k + 3] < 110) continue; this.px(X0 + i, Y0 + j, d[k + 1] > d[k] ? c : borde); }
+    // El texto se rasteriza una sola vez (era cada fotograma: reasignaba el lienzo y leía píxeles 60 veces por segundo, castigando la memoria del móvil).
+    const key = `${px}|${borde ? 1 : 0}|${t}`; let r = this.ttfCache.get(key);
+    if (!r) {
+      const cv = (this.lienzo ??= new OffscreenCanvas(8, 8)); let g = cv.getContext('2d', { willReadFrequently: true })!;
+      g.font = `${px}px Titulo`; const W = Math.min(PW, Math.ceil(g.measureText(t).width) + 12), H = Math.ceil(px * 1.3) + 8; cv.width = W; cv.height = H;
+      g = cv.getContext('2d', { willReadFrequently: true })!; g.font = `${px}px Titulo`; g.textBaseline = 'top'; g.lineJoin = 'round';
+      if (borde) { g.strokeStyle = '#f00'; g.lineWidth = 7; g.strokeText(t, 6, 4); } g.fillStyle = '#0f0'; g.fillText(t, 6, 4);
+      const d = g.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H); // 0 nada, 1 relleno, 2 borde
+      for (let k = 0; k < W * H; k++) if (d[k * 4 + 3] >= 110) m[k] = d[k * 4 + 1] > d[k * 4] ? 1 : 2;
+      if (this.ttfCache.size > 200) this.ttfCache.clear();
+      this.ttfCache.set(key, (r = { W, H, m }));
+    }
+    const { W, H, m } = r, X0 = Math.round(cx * K - W / 2), Y0 = Math.round(y * K);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const v = m[j * W + i]; if (v) this.px(X0 + i, Y0 + j, v === 1 ? c : borde); }
   }
   ancho(t: string, esc = 1) { let a = 0; for (const ch of t) a += ((this.fuente.glifos[ch] ?? this.fuente.glifos['?']).w + 1) * esc; return a - esc; }
   private glifos(t: string, x: number, y: number, c: number, esc: number) {
