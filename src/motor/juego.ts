@@ -116,7 +116,14 @@ export class Juego {
   // ------------------------------------------------------------ carga bajo demanda de fondos
   private perezosos = new Set<string>(); private enCamino = new Map<string, Promise<void>>(); private traeImg: (id: string) => Promise<void> = async () => {};
   /** Fondo de una pantalla y su versión con rótulos en inglés, si la hay. */
-  private fondosDe(pantalla: string) { const f = this.datos.pantallas[pantalla]?.fondo; return f ? [f, f + '_en'].filter((id) => this.man[id]) : []; }
+  private fondosDe(pantalla: string) { const pa = this.datos.pantallas[pantalla], f = pa?.fondo; return f ? [f, f + '_en', pa.mascara].filter((id) => id && this.man[id]) : []; }
+  /** Memoria en el móvil: de los fondos y máscaras que se bajan bajo demanda solo se conservan los de la pantalla actual, las últimas visitadas y sus vecinas; el resto se suelta (también de la GPU). Sin esto, una partida larga (o la intro, que trae 8 ilustraciones) acababa matando la pestaña. */
+  private recientes: string[] = [];
+  private libera(actual: string) {
+    this.recientes = [actual, ...this.recientes.filter((x) => x !== actual)].slice(0, 5);
+    const guarda = new Set<string>(); for (const id of [...this.recientes, ...Object.keys(this.datos.pantallas[actual]?.entradas ?? {})]) for (const f of this.fondosDe(id)) guarda.add(f);
+    for (const id of this.perezosos) { if (!/^(fondo|mascara)_/.test(id) || guarda.has(id)) continue; const i = this.imgs.get(id); if (!i) continue; this.r.libera(i); this.imgs.delete(id); }
+  }
   /** Trae (si no estaban) estas imágenes; si falla la red, se reintenta la próxima vez que se pidan. */
   asegura(ids: string[]): Promise<void> {
     return Promise.all(ids.filter((id) => !this.imgs.has(id)).map((id) => {
@@ -138,7 +145,7 @@ export class Juego {
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
     this.subida = null; this.tramoEsc = null; this.ordenEsc = null;
     for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
-    const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id);
+    const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id); this.libera(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
     this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, l); this.fxClave = null;

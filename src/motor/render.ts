@@ -229,6 +229,8 @@ export class Render {
   /** Textura de un canal (para máscaras); y la de «todo se mueve». */
   texR8(d: Uint8Array, w: number, h: number) { return this.textura(d, w, h, THREE.RedFormat); }
   texMovTodo = this.textura(new Uint8Array([255]), 1, 1, THREE.RedFormat);
+  /** Suelta la textura de una imagen que ya no se usa (memoria de la GPU). */
+  libera(img: Imagen) { const t = this.texturas.get(img); if (t) { t.dispose(); this.texturas.delete(img); } }
   texIndices(img: Imagen) { let t = this.texturas.get(img); if (!t) { t = this.textura(img.d, img.w, img.h, THREE.RedFormat); this.texturas.set(img, t); } return t; }
   /** Fondo con zonas animadas. */
   /** Fondo de la pantalla actual: los personajes mezclan su contorno con él (Sprite con paleta propia). */
