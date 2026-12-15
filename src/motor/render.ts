@@ -7,6 +7,14 @@ import type { Imagen } from './png';
 export const ANCHO = 320, ALTO = 200, K = 4, PW = ANCHO * K, PH = ALTO * K;
 /** Pruebas en el móvil: `?sin=shader,fondo,sombras,previa` desactiva por separado piezas del dibujado para localizar un cuelgue de la GPU. */
 export const SIN = new Set((new URLSearchParams(location.search).get('sin') ?? '').split(',').filter(Boolean));
+/** Variantes para el móvil: `?sin=cubo` quita la lectura del cubo de color 3D, `?sin=escena` quita la lectura de la pasada previa y `?sin=cubo2d` lee el mismo cubo desde una textura 2D (sin sampler3D). */
+const CUBO = /texture\(tCubo, (\w+) \* \(31\.0 \/ 32\.0\) \+ 0\.5 \/ 32\.0\)\.r/g;
+const variante = (src: string) => {
+  if (SIN.has('cubo')) src = src.replace(CUBO, '0.5');
+  if (SIN.has('cubo2d')) src = src.replace(CUBO, 'cubo2($1)').replace('uniform highp sampler3D tCubo;', 'uniform sampler2D tCubo2; float cubo2(vec3 c){ ivec3 q = clamp(ivec3(floor(c * 31.0 + 0.5)), 0, 31); return texelFetch(tCubo2, ivec2(q.z * 32 + q.x, q.y), 0).r; }');
+  if (SIN.has('escena')) src = src.replace('texelFetch(tEscena, ivec2(gl_FragCoord.xy + o), 0).rgb', 'vec3(0.5)').replace('texelFetch(tEscena, ivec2(gl_FragCoord.xy), 0).rgb', 'vec3(0.5)');
+  return src;
+};
 const FRAG_MIN = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
 void main(){ float h = (1.0 - vL.y) / uDef.y; float x = 0.5 + (vL.x - 0.5) * uDef.y; if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) discard;
   float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
@@ -105,8 +113,8 @@ export class Sprite {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial; fw: number; fh: number;
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
-    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? (SIN.has('fondo') ? FRAG_F_MIN : FRAG_F) : (SIN.has('shader') ? FRAG_MIN : FRAG), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 }, uAp: { value: 1 },
+    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? (SIN.has('fondo') ? FRAG_F_MIN : FRAG_F) : (SIN.has('shader') ? FRAG_MIN : variante(FRAG)), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, tCubo2: r.uCubo2, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 }, uAp: { value: 1 },
         ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
@@ -187,8 +195,8 @@ export function kMedias(P: number[][], W: number[], n: number, vueltas = 16) {
 export class Sombra {
   malla: THREE.Mesh; mat: THREE.RawShaderMaterial;
   constructor(private r: Render) {
-    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: SIN.has('sombras') ? FRAG_S_MIN : FRAG_S, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tEscena: r.uEscena, tCubo: r.uCubo, tPal: { value: r.texPaleta }, uPre: r.uPre, uFlip: { value: 0 }, uFuerza: { value: 0.5 } } });
+    this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: SIN.has('sombras') ? FRAG_S_MIN : variante(FRAG_S), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+      uniforms: { tEscena: r.uEscena, tCubo: r.uCubo, tCubo2: r.uCubo2, tPal: { value: r.texPaleta }, uPre: r.uPre, uFlip: { value: 0 }, uFuerza: { value: 0.5 } } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; r.escena.add(this.malla); r.fueraDePrevia(this.malla);
   }
   /** Centro (x, y) a los pies, ancho y alto de la elipse en unidades lógicas; orden de dibujo justo por debajo del personaje. */
@@ -219,6 +227,7 @@ export class Render {
     this.gl = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
     this.gl.toneMapping = THREE.NoToneMapping; this.gl.outputColorSpace = THREE.LinearSRGBColorSpace; this.gl.setPixelRatio(1); this.gl.autoClear = false;
     { const t = new THREE.Data3DTexture(this.cuboD, 32, 32, 32); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; this.uCubo = { value: t }; }
+    { const t = new THREE.DataTexture(this.cubo2D, 1024, 32, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; this.uCubo2 = { value: t }; }
     this.desfase = ciclos.map(() => 0); this.base = new Uint8Array(256 * 4); colores.forEach((c, i) => { this.base.set([c[0], c[1], c[2], 255], i * 4); });
     this.pal.set(this.base);
     this.texPaleta = this.textura(this.pal, 256, 1, THREE.RGBAFormat); for (let i = 0; i < 256; i++) this.lut[i] = i; this.texLut = this.textura(this.lut, 256, 1, THREE.RedFormat); for (let i = 0; i < 256; i++) this.lutPj[i] = i; this.texLutPj = this.textura(this.lutPj, 256, 1, THREE.RedFormat);
@@ -251,7 +260,7 @@ export class Render {
   /** Filtro de los personajes: ancho de las muestras (en píxeles de pantalla, desde el centro) y fuerza del realce de nitidez. */
   uFil = { value: new THREE.Vector2(0.4, 0.8) };
   /** Cubo 32x32x32 color -> índice de la paleta más parecido (fondo 1..159 y bloques 160..247), para filtrar personajes sin salir de la paleta. */
-  private cuboD = new Uint8Array(32 ** 3); uCubo: { value: THREE.Data3DTexture };
+  private cuboD = new Uint8Array(32 ** 3); uCubo: { value: THREE.Data3DTexture }; private cubo2D = new Uint8Array(1024 * 32); uCubo2!: { value: THREE.DataTexture };
   cubo() {
     const P: number[][] = []; for (let q = 1; q < 248; q++) P.push([this.base[q * 4], this.base[q * 4 + 1], this.base[q * 4 + 2]]);
     for (let b = 0; b < 32; b++) for (let g = 0; g < 32; g++) for (let r = 0; r < 32; r++) {
@@ -260,6 +269,7 @@ export class Render {
       this.cuboD[(b * 32 + g) * 32 + r] = m + 1;
     }
     this.uCubo.value.needsUpdate = true;
+    if (SIN.has('cubo2d')) { for (let b = 0; b < 32; b++) for (let g = 0; g < 32; g++) for (let r = 0; r < 32; r++) this.cubo2D[g * 1024 + b * 32 + r] = this.cuboD[(b * 32 + g) * 32 + r]; this.uCubo2.value.needsUpdate = true; }
   }
   fondo(img: Imagen) { return new Sprite(this, img, this.texIndices(img), undefined, undefined, true); }
   /** Índice de la paleta del fondo (1..n) más parecido a un color. */
