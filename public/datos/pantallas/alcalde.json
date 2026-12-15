@@ -25,7 +25,7 @@
   {
    "id": "alcalde",
    "arte": "pnj_alcalde_alcalde",
-   "x": 282,
+   "x": 268,
    "y": 189,
    "color": 254
   }
@@ -43,7 +43,7 @@
    "id": "alcalde",
    "nombre": "alcalde.alcalde.nombre",
    "rect": [
-    254,
+    240,
     77,
     56,
     112

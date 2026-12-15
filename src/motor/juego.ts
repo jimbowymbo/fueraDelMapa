@@ -745,7 +745,7 @@ export class Juego {
   }
   private bajoRaton(): Punto | null {
     let mejor: Punto | null = null, area = Infinity;
-    for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && w * h < area) { mejor = p; area = w * h; } }
+    for (const p of this.puntos()) { const [x, y, w, h] = p.rect; if (this.raton.x >= x && this.raton.x < x + w && this.raton.y >= y && this.raton.y < y + h && (mejor?.cursor === 'hablar' && p.cursor !== 'hablar' ? false : (w * h < area || (p.cursor === 'hablar' && mejor?.cursor !== 'hablar')))) { mejor = p; area = w * h; } }
     return mejor;
   }
   /** Huecos por fila de la bolsa: los que caben sin llegar a los botones de pista, ver y menú (también en «llenar»). */
