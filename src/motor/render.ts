@@ -346,7 +346,8 @@ export class Render {
     this.cam.position.set(Math.round(sx * K) / K, Math.round(sy * K) / K, 0);
     if (escena === this.escena && this.suaviza && this.conPaleta.size) { // pasada previa (sin filtro, sin sombras ni interfaz)
       const ocultos: THREE.Object3D[] = []; for (const o of this.sinPrevia) if (o.visible) { o.visible = false; ocultos.push(o); }
-      this.uPre.value = 1; this.gl.setRenderTarget(this.rtPre); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam); this.uPre.value = 0;
+      this.uPre.value = 1; this.uEscena.value = this.texMovTodo; // mientras se pinta en rtPre, los sprites no pueden tener rtPre.texture enlazada (bucle de realimentación: en la GPU Mali de un Pixel 6 colgaba el hilo 20-30 s y se perdía el contexto WebGL)
+      this.gl.setRenderTarget(this.rtPre); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam); this.uPre.value = 0; this.uEscena.value = this.rtPre.texture;
       for (const o of ocultos) o.visible = true;
     }
     this.gl.setRenderTarget(this.rt); this.gl.setClearColor(0x000000, 1); this.gl.clear(); this.gl.render(escena, this.cam);
