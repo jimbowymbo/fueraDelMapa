@@ -112,14 +112,14 @@
  },
  "sonidos": {
   "fanfarria": {
-   "instr": "campana",
-   "bpm": 132,
-   "baja": 0.12,
-   "notas": "C5:2 -:1 C5:1 G5:3 -:1 E5:2 G5:2 C6:8",
+   "instr": "flauta",
+   "bpm": 144,
+   "baja": 0,
+   "notas": "D5:2 B4:2 G4:4 B4:2 D5:2 E5:2 C5:2 A4:4 C5:2 E5:2 D5:2 G5:2 F#5:2 E5:2 D5:2 C5:2 D5:2 B4:2 G5:8",
    "capas": [
-    {"instr": "cuerdas", "notas": "C4+E4+G4:4 F4+A4+C5:2 G4+B4+D5:2 C4+E4+G4+C5:8"},
-    {"instr": "bajo", "notas": "C3:4 F3:2 G3:2 C3:8"},
-    {"instr": "platillo", "notas": "-:12 C6:4"}
+    {"instr": "clavecin", "notas": "G3:4 B3+D4:4 B3+D4:4 A3:4 C4+E4:4 C4+E4:4 D3:4 A3+D4:4 A3+C4:4 G3:4 B3+D4:4 G3+B3+D4:4"},
+    {"instr": "bajo", "notas": "G2:4 -:8 A2:4 -:8 D3:4 -:8 G2:4 -:4 G2:4"},
+    {"instr": "campana", "notas": "-:40 G6:8"}
    ]
   },
   "coger": {
