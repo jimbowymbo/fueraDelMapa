@@ -24,11 +24,29 @@ def pergamino(w, h):
     tono = np.clip(1 - np.exp(-borde / 44) * .55 + (n - .5) * .22, .35, 1.1)
     col = np.dstack([np.full((h, w), c, float) for c in PERG]) * tono[..., None]
     col[filo] = TINTA; return Image.fromarray(np.dstack([np.clip(col, 0, 255), dentro * 255.0]).astype(np.uint8), 'RGBA')
-# brújula de la ilustración de inicio
-ini = Image.open(f'{FX}/inicio/titulo.png').convert('RGB').resize((1280, 800), Image.LANCZOS)
-cx, cy, r = 505, 343, 34
-bru = ini.crop((cx - r - 2, cy - r - 12, cx + r + 2, cy + r + 2)).convert('RGBA'); m = Image.new('L', bru.size, 0); dm = ImageDraw.Draw(m)
-dm.ellipse((2, 12, 2 * r + 2, 2 * r + 12), fill=255); dm.ellipse((r - 6, 0, r + 10, 18), fill=255); bru.putalpha(m)
+# brújula dibujada por código (vectorial, a 4x y reducida): la recortada de la ilustración de inicio salía borrosa al ampliarla
+def brujula(D=104, S=4):
+    import math
+    n = D * S; im = Image.new('RGBA', (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = n / 2
+    d.ellipse((S, S, n - S, n - S), fill=(74, 40, 18, 255))
+    d.ellipse((4 * S, 4 * S, n - 4 * S, n - 4 * S), fill=(214, 176, 112, 255))
+    d.ellipse((9 * S, 9 * S, n - 9 * S, n - 9 * S), fill=(74, 40, 18, 255))
+    d.ellipse((10.5 * S, 10.5 * S, n - 10.5 * S, n - 10.5 * S), fill=(238, 220, 176, 255))
+    R = c - 13 * S
+    for k in range(16):
+        a = k * math.pi / 8
+        d.line((c + math.cos(a) * R * .88, c + math.sin(a) * R * .88, c + math.cos(a) * R, c + math.sin(a) * R), fill=(74, 40, 18, 255), width=int(1.4 * S))
+    def estrella(largo, ancho, ang0, oscuro, claro):
+        for k in range(4):
+            a = ang0 + k * math.pi / 2
+            p = (c + math.cos(a) * largo, c + math.sin(a) * largo)
+            l = (c + math.cos(a - math.pi / 4) * ancho, c + math.sin(a - math.pi / 4) * ancho); rr = (c + math.cos(a + math.pi / 4) * ancho, c + math.sin(a + math.pi / 4) * ancho)
+            d.polygon([p, l, (c, c)], fill=oscuro); d.polygon([p, rr, (c, c)], fill=claro)
+    estrella(R * .62, R * .17, math.pi / 4, (58, 30, 12, 255), (150, 98, 50, 255))
+    estrella(R * .95, R * .2, -math.pi / 2, (52, 26, 10, 255), (176, 120, 62, 255))
+    d.ellipse((c - 3 * S, c - 3 * S, c + 3 * S, c + 3 * S), fill=(74, 40, 18, 255)); d.ellipse((c - 1.4 * S, c - 1.4 * S, c + 1.4 * S, c + 1.4 * S), fill=(214, 176, 112, 255))
+    return im.resize((D, D), Image.LANCZOS)
+bru = brujula()
 def texto(d, xy, t, f, relleno, contorno=0, sombra=False, ancla='mm'):
     if sombra: d.text((xy[0] + 5, xy[1] + 6), t, font=f, fill=(30, 14, 4, 170), anchor=ancla, stroke_width=contorno, stroke_fill=(30, 14, 4, 170))
     d.text(xy, t, font=f, fill=relleno, anchor=ancla, stroke_width=contorno, stroke_fill=OSCURO)
@@ -64,7 +82,7 @@ for n, ruta in FONDOS.items():
         for k in range(L):
             if k % 2 == 0: d.line([(x0 + (x1 - x0) * k / L, y0 + (y1 - y0) * k / L), (x0 + (x1 - x0) * (k + 1) / L, y0 + (y1 - y0) * (k + 1) / L)], fill=(170, 36, 24, 255), width=6)
     xx_, yx = pts[-1][0] + 26, pts[-1][1]; d.line([(xx_ - 13, yx - 13), (xx_ + 13, yx + 13)], fill=(170, 36, 24, 255), width=7); d.line([(xx_ - 13, yx + 13), (xx_ + 13, yx - 13)], fill=(170, 36, 24, 255), width=7)
-    deco.alpha_composite(bru.resize((bru.width * 3 // 2, bru.height * 3 // 2), Image.LANCZOS), (px + W - 160, py + H - 150))
+    deco.alpha_composite(bru, (px + W - 160, py + H - 138))
     # adornos: líneas de tinta con rombo
     for yl in (py + 62,):
         d.line([(px + 180, yl), (px + W // 2 - 26, yl)], fill=TINTA + (255,), width=4); d.line([(px + W // 2 + 26, yl), (px + W - 180, yl)], fill=TINTA + (255,), width=4)
