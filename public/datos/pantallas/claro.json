@@ -41,10 +41,10 @@
  "decorado": [
   {
    "arte": "e_estatua",
-   "x": 64,
-   "y": 58,
+   "x": 63,
+   "y": 71,
    "si": "!fulgencio_reducido",
-   "base": 143
+   "base": 141
   }
  ],
  "puntos": [
