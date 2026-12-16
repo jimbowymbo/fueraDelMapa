@@ -267,14 +267,14 @@
    "id": "cola",
    "nombre": "vestibulo.cola.nombre",
    "rect": [
-    130,
-    145,
-    60,
-    35
+    40,
+    140,
+    250,
+    58
    ],
    "ir": [
     160,
-    182
+    156
    ],
    "cursor": "mirar",
    "mirar": [
@@ -476,6 +476,7 @@
  ],
  "capas": [
   "capa_vestibulo_o0",
-  "capa_vestibulo_reja"
+  "capa_vestibulo_reja",
+  "capa_vestibulo_x_bancos"
  ]
 }
