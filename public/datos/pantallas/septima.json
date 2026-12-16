@@ -55,8 +55,19 @@
       "set": "sapo_devuelto"
      },
      {
-      "decir": "septima.2",
-      "quien": "aprendiz"
+      "si": "pide_contrasena",
+      "entonces": [
+       {
+        "decir": "septima.2",
+        "quien": "aprendiz"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "septima.2b",
+        "quien": "aprendiz"
+       }
+      ]
      },
      {
       "set": "contrasena"
