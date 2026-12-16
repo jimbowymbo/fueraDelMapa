@@ -26,7 +26,7 @@
   {
    "id": "guardia",
    "arte": "pnj_guardia_mojon",
-   "x": 105,
+   "x": 166,
    "y": 152,
    "color": 251
   }
@@ -52,14 +52,14 @@
    "id": "guardia",
    "nombre": "mojon.guardia.nombre",
    "rect": [
-    90,
+    151,
     75,
-    30,
+    22,
     77
    ],
    "ir": [
-    78,
-    152
+    198,
+    154
    ],
    "cursor": "hablar",
    "mirar": [
