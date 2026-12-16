@@ -664,7 +664,15 @@ export class Juego {
   }
 
   // ------------------------------------------------------------ partida
-  nueva(pantalla?: string) { this.estado = estadoInicial(this.datos); if (pantalla) this.estado = { ...this.estado, pantalla, inv: [] }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.visitadas = new Set([this.estado.pantalla]); this.enMapa = new Set(); this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(() => (this.ocupado = false)); }
+  nueva(pantalla?: string) { this.estado = estadoInicial(this.datos); if (pantalla) this.estado = { ...this.estado, pantalla, inv: [] }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.visitadas = new Set([this.estado.pantalla]); this.enMapa = new Set(); this.montaPantalla(this.estado.pantalla, null); this.vista = { inv: [...this.estado.inv], vars: {} }; this.refresca(); const ev = entrarInicial(this.datos, this.estado); this.ocupado = true; void this.representa(ev).then(async () => { if (!pantalla && !this.tactil && !this.rapido && !this.sonda && this.estado.pantalla === 'taller' && !this.ayudaDcho.dicho) { this.ayudaDcho.dicho = true; this.guardaAyuda(); await this.di('elio', 'taller.dcho'); } this.ocupado = false; }); }
+  /** Ayuda del botón derecho (solo ratón): el rótulo añade «clic dcho.: mirar» las primeras 20 veces que se pasa por un punto o la primera media hora. */
+  private ayudaDcho: { n: number; t0: number; dicho?: boolean } = (() => { try { return { n: 0, t0: 0, ...JSON.parse(localStorage.getItem('fdm.ayuda') ?? '{}') }; } catch { return { n: 0, t0: 0 }; } })(); private ultHover: string | null = null;
+  private guardaAyuda() { try { localStorage.setItem('fdm.ayuda', JSON.stringify(this.ayudaDcho)); } catch { /* sin almacenamiento */ } }
+  private rotuloDcho(id: string): string {
+    const a = this.ayudaDcho; if (this.tactil) return '';
+    if (id !== this.ultHover) { this.ultHover = id; if (a.n <= 20 && !(a.t0 && Date.now() - a.t0 > 30 * 60000)) { a.n++; if (!a.t0) a.t0 = Date.now(); this.guardaAyuda(); } }
+    return a.n >= 1 && a.n <= 20 && !(a.t0 && Date.now() - a.t0 > 30 * 60000) ? this.T('ui.mirar_dcho') : '';
+  }
   private claveHueco(n: number) { return CLAVE_GUARDADO + '.' + n; }
   private leeHueco(n: number): any { try { return JSON.parse(localStorage.getItem(this.claveHueco(n)) ?? 'null'); } catch { return null; } }
   guarda(n = 1) { try { localStorage.setItem(this.claveHueco(n), JSON.stringify({ estado: this.estado, x: this.elio.x, y: this.elio.y, dir: this.elio.dir, fin: this.finVisto, vistas: [...this.visitadas], mapa: [...this.enMapa] })); this.claveGuardada = clave(this.estado); this.avisa('ui.guardada'); } catch { this.avisa('ui.sin_partida'); } }
@@ -772,7 +780,7 @@ export class Juego {
     const mueve = (e: MouseEvent) => { if (e.movementX || e.movementY) { this.tactil = false; this.sinBotas = false; } const p = this.r.aJuego(e.clientX, e.clientY); this.raton = { x: Math.max(0, Math.min(ANCHO - 1, p.x)), y: Math.max(0, Math.min(ALTO - 1, p.y)) }; };
     addEventListener('mousemove', mueve);
     addEventListener('contextmenu', (e) => e.preventDefault());
-    addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); this.apretado = e.button === 0; if (e.button === 0) this.izquierdo(); else if (e.button === 2) this.derecho(); });
+    addEventListener('mousedown', (e) => { mueve(e); this.audio.arranca(); this.apretado = e.button === 0; if (e.button === 0) this.izquierdo(); else if (e.button === 2) { if (this.ayudaDcho.n < 99) { this.ayudaDcho.n = 99; this.guardaAyuda(); } this.derecho(); } });
     addEventListener('mouseup', (e) => { mueve(e); this.apretado = false; if (e.button === 0) this.suelta(); });
     addEventListener('dblclick', (e) => { mueve(e); const p = this.bajoRaton(); if (this.modo === 'juego' && !this.ocupado && !this.estado.dlg && p && p.cursor === 'salir' && !this.llevando) void this.sobrePunto(p, { t: 'punto', id: p.id, modo: 'usar' }, true); });
     addEventListener('keydown', (e) => {
@@ -1030,8 +1038,8 @@ export class Juego {
     else if (!this.estado.dlg && this.enBoton('pista')) { rotulo = this.T('ui.pista'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('mapa')) { rotulo = this.T('ui.mapa'); cursor('usar'); }
-    else if (p) { rotulo = this.T(nombreDe(this.estado, p)); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor === 'mirar' && !this.tactil ? 'usar' : p.cursor); } // ratón: la mano de acción por defecto, no la lupa (Jimbo, 16 dic)
-    else if (!this.sinBotas) cursor('andar');
+    else if (p) { rotulo = this.T(nombreDe(this.estado, p)) + this.rotuloDcho(p.id); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor === 'mirar' && !this.tactil ? 'usar' : p.cursor); } // ratón: la mano de acción por defecto, no la lupa (Jimbo, 16 dic)
+    else { this.ultHover = null; if (!this.sinBotas) cursor('andar'); }
     if (oculto()) rotulo = '';
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
   }

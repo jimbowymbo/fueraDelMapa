@@ -352,6 +352,8 @@
  "ui.fin2": "Las tres Cerraduras están abiertas. La Grieta espera.",
  "ui.fin3": "Pulsa para seguir explorando.",
  "ui.usar_con": "Usar %1 con %2",
+ "taller.dcho": "Nota mental: con el botón derecho miro las cosas. El izquierdo es para meterme en líos.",
+ "ui.mirar_dcho": " (clic dcho.: mirar)",
  "ui.bolsa": "bolsa",
  "ui.muerte": "Pulsa para volver a intentarlo.",
  "ui.cargando": "Cargando...",

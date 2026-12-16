@@ -352,6 +352,8 @@
  "ui.fin2": "The three Locks are open. The Rift awaits.",
  "ui.fin3": "Click to keep exploring.",
  "ui.usar_con": "Use %1 with %2",
+ "taller.dcho": "Note to self: the right button looks at things. The left one is for getting into trouble.",
+ "ui.mirar_dcho": " (right-click: look)",
  "ui.bolsa": "bag",
  "ui.muerte": "Click to try again.",
  "ui.cargando": "Loading...",
