@@ -1030,7 +1030,7 @@ export class Juego {
     else if (!this.estado.dlg && this.enBoton('pista')) { rotulo = this.T('ui.pista'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('ver')) { rotulo = this.T('ui.ver'); cursor('usar'); }
     else if (!this.estado.dlg && this.enBoton('mapa')) { rotulo = this.T('ui.mapa'); cursor('usar'); }
-    else if (p) { rotulo = this.T(nombreDe(this.estado, p)); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor); }
+    else if (p) { rotulo = this.T(nombreDe(this.estado, p)); cursor(p.cursor === 'salir' ? flechaSalida(p) : p.cursor === 'mirar' && !this.tactil ? 'usar' : p.cursor); } // ratón: la mano de acción por defecto, no la lupa (Jimbo, 16 dic)
     else if (!this.sinBotas) cursor('andar');
     if (oculto()) rotulo = '';
     if (rotulo) { if (this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1) arriba(); else abajo(); } if (rotulo) c.centrado(rotulo, Math.max(4 + this.capa.ancho(rotulo) / 2, Math.min(ANCHO - 4 - this.capa.ancho(rotulo) / 2, 160)), this.bolsa && this.raton.y - mg.y < this.altoBolsa() + 1 ? this.altoBolsa() + 4 : 187, u.blanco); centro();
