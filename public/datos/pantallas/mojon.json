@@ -42,7 +42,7 @@
   {
    "arte": "e_barrera_abierta",
    "x": 44,
-   "y": 20,
+   "y": 18,
    "si": "paso_libre",
    "base": 137
   }
