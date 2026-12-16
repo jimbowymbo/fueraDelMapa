@@ -130,6 +130,95 @@ export const ESCENA: Record<string, [number, number, D]> = {
   e_barrera_cerrada: [76, 8, (l) => { l.zona(4, 2, 75, 5.6, 'hueso', (x, y) => 0.95 - 0.5 * ((y - 2) / 3.6)); l.zona(4, 2, 75, 5.6, 'carmin', (x, y) => (Math.floor((x + (y - 2)) / 8) % 2 ? 0.75 - 0.45 * ((y - 2) / 3.6) : null)); l.bola(75, 3.8, 1, 1.8, 'hueso', 0.7, 0.3); l.zona(0, 0, 4, 7.6, 'madera', (x) => 0.7 - 0.3 * (x / 4)); l.bola(2, 3.8, 1, 1, 'metal', 0.6, 0.3); }],
   e_barrera_abierta: [8, 60, (l) => { l.zona(2, 0, 5.6, 56, 'hueso', (x) => 0.95 - 0.5 * ((x - 2) / 3.6)); l.zona(2, 0, 5.6, 56, 'carmin', (x, y) => (Math.floor((y + (x - 2)) / 8) % 2 ? 0.75 - 0.45 * ((x - 2) / 3.6) : null)); l.zona(0, 56, 7.6, 59.6, 'madera', (x) => 0.7 - 0.3 * (x / 8)); l.bola(3.8, 58, 1, 1, 'metal', 0.6, 0.3); }],
 };
+/** Término municipal a tinta, como si Elio lo hubiera dibujado a mano: trazo con pulso, aguadas suaves, rayado y garabatos. */
+function dibujoCuaderno(l: Lienzo) {
+  const tinta = c('noche', 1), tintaC = c('noche', 3), sepia = c('teja', 2);
+  const ond = (x: number, y: number, s = 0) => (fbm(x * 0.21 + s, y * 0.21 - s, 41 + Math.floor(s)) - 0.5) * 1.5; // pulso de la mano
+  /** Trazo continuo con pulso; pts lógicos; gordo = doble anchura. */
+  const trazo = (pts: number[][], col = tinta, gordo = false, hueco = 0) => {
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 3));
+      for (let k = 0; k <= n; k++) {
+        const x = x0 + ((x1 - x0) * k) / n, y = y0 + ((y1 - y0) * k) / n; if (hueco && Math.floor(k / hueco) % 2) continue;
+        const X = Math.round((x + ond(x, y)) * 2), Y = Math.round((y + ond(y, x, 5)) * 2); l.px(X, Y, col); if (gordo) { l.px(X + 1, Y, col); l.px(X, Y + 1, col); }
+      }
+    }
+  };
+  const curva = (f: (u: number) => number[], n: number, col = tinta, gordo = false, hueco = 0) => trazo(Array.from({ length: n + 1 }, (_, i) => f(i / n)), col, gordo, hueco);
+  const rayado = (x0: number, y0: number, x1: number, y1: number, paso: number, dx: number, dy: number, col = tintaC, dentro: (x: number, y: number) => boolean = () => true) => {
+    for (let x = x0; x <= x1; x += paso) for (let y = y0; y <= y1; y += paso) if (dentro(x, y)) trazo([[x, y], [x + dx, y + dy]], col);
+  };
+  const aguada = (x0: number, y0: number, x1: number, y1: number, rampa: string, t: number, dentro: (x: number, y: number) => boolean) =>
+    l.zona(x0, y0, x1, y1, rampa, (x, y) => (dentro(x, y) ? t + 0.1 * (fbm(x * 0.12, y * 0.12, 7) - 0.5) : null));
+  const garabato = (x: number, y: number, w: number) => { const pts: number[][] = []; for (let i = 0; i <= w; i += 1.3) pts.push([x + i, y + (i % 2.6 < 1.3 ? -0.8 : 0.5)]); trazo(pts, tintaC); };
+  const poligonoDentro = (p: number[][]) => (x: number, y: number) => l.dentro(p, x, y);
+
+  // --- río: aguada y dos orillas con pulso, rayas de corriente ---
+  const ry = (x: number) => 106 + Math.sin(x * 0.075) * 5;
+  aguada(14, 96, 205, 122, 'agua', 0.86, (x, y) => y > ry(x) && y < ry(x) + 8 - 2 * Math.sin(x * 0.05));
+  curva((u) => [16 + u * 188, ry(16 + u * 188)], 60, c('agua', 2), true);
+  curva((u) => [16 + u * 188, ry(16 + u * 188) + 7 - 2 * Math.sin((16 + u * 188) * 0.05)], 60, c('agua', 3));
+  for (const x of [28, 52, 84, 118, 140, 192]) trazo([[x, ry(x) + 3.5], [x + 4, ry(x + 4) + 3], [x + 7, ry(x + 7) + 3.6]], c('agua', 3));
+
+  // --- camino punteado, a trazos cortos, con un mojón al final ---
+  curva((u) => [40 + u * 156, 84 + Math.sin((40 + u * 156) * 0.05) * 3], 90, sepia, false, 5);
+  trazo([[196, 79], [196, 89]], tinta, true); trazo([[198, 79], [198, 89]], tinta); trazo([[196, 79], [198, 79]], tinta); trazo([[196, 89], [198, 89]], tinta);
+  garabato(180, 91, 12);
+
+  // --- casas: aguada de tejado, tejas rayadas, vigas, puerta y ventana ---
+  const casa = (x: number, y: number, w: number, alto = 8, humo = false) => {
+    const pico = [x + w / 2, y - alto - 6], tejado = [[x - 2.5, y - alto], pico, [x + w + 2.5, y - alto]];
+    aguada(x - 3, pico[1], x + w + 3, y - alto, 'teja', 0.78, poligonoDentro(tejado));
+    aguada(x, y - alto, x + w, y, 'papel', 0.96, () => true);
+    trazo([[x, y], [x + w, y]], tinta, true); trazo([[x, y], [x, y - alto]], tinta, true); trazo([[x + w, y], [x + w, y - alto]], tinta, true);
+    trazo([[x - 2.5, y - alto], pico, [x + w + 2.5, y - alto], [x - 2.5, y - alto]], tinta, true);
+    rayado(x + 1, y - alto - 4.5, x + w - 1, y - alto - 0.8, 2.2, 0.6, 1.2, c('teja', 1), (xx, yy) => l.dentro(tejado, xx + 0.3, yy + 0.8)); // tejas
+    trazo([[x + w * 0.7, y - alto - 3.2], [x + w * 0.7, y - alto - 8.5], [x + w * 0.7 + 2.4, y - alto - 8.5], [x + w * 0.7 + 2.4, y - alto - 2.2]], tinta); // chimenea
+    trazo([[x + 2, y - alto], [x + 2, y]], tintaC); trazo([[x + w - 2, y - alto], [x + w - 2, y]], tintaC); trazo([[x + 2, y - alto + 3], [x + w - 2, y - alto + 3]], tintaC); // vigas
+    const px = x + w * 0.35; trazo([[px, y], [px, y - 4.4], [px + 2.8, y - 4.4], [px + 2.8, y]], tinta); rayado(px + 0.5, y - 3.8, px + 2.4, y - 0.5, 1.1, 0, 3, tinta); // puerta
+    if (w > 11) { trazo([[x + w - 4.2, y - 6], [x + w - 1.8, y - 6], [x + w - 1.8, y - 3.8], [x + w - 4.2, y - 3.8], [x + w - 4.2, y - 6]], tinta); trazo([[x + w - 3, y - 6], [x + w - 3, y - 3.8]], tintaC); }
+    if (humo) curva((u) => [x + w * 0.7 + 1.2 + Math.sin(u * 7) * 2, y - alto - 9 - u * 9], 16, tintaC, false, 3);
+    trazo([[x - 1, y + 1.6], [x + w * 0.5, y + 2.2], [x + w + 2, y + 1.7]], tintaC); // sombra a la derecha
+    for (let i = 0; i < 4; i++) trazo([[x + w + 0.8 + i * 0.9, y - 0.5], [x + w + 1.9 + i * 0.9, y + 1.4]], tintaC);
+  };
+  casa(30, 62, 13, 8, true); casa(60, 50, 17, 9); casa(86, 64, 13, 8); casa(140, 58, 14, 8, true); casa(170, 72, 16, 9);
+  garabato(28, 67, 10); garabato(86, 69, 10); garabato(141, 63, 11); garabato(172, 77, 12); // rótulos a pluma
+
+  // --- pozo ---
+  aguada(66, 76, 78, 84, 'piedra', 0.8, (x, y) => ((x - 72) / 5.6) ** 2 + ((y - 81) / 2.6) ** 2 < 1);
+  curva((u) => [72 + Math.cos(u * 6.4) * 5.6, 81 + Math.sin(u * 6.4) * 2.6], 24, tinta, true);
+  trazo([[66.4, 81], [66.4, 86.5]], tinta); trazo([[77.6, 81], [77.6, 86.5]], tinta); trazo([[66.4, 86.5], [77.6, 86.5]], tinta);
+  trazo([[66.4, 81], [66.4, 75], [72, 72], [77.6, 75], [77.6, 81]], tinta);
+  rayado(67.5, 82.5, 76.5, 86, 1.4, 0.8, 0.8, tintaC);
+
+  // --- árboles: copa a rizos con aguada y rayado de sombra, tronco con pulso ---
+  const arbol = (x: number, y: number, r = 3.6) => {
+    aguada(x - r - 1, y - 2 * r - 6, x + r + 1, y - 3, 'bosque', 0.8, (xx, yy) => Math.hypot(xx - x, (yy - (y - r - 5.5)) * 0.95) < r + 0.4);
+    curva((u) => { const a = u * 6.28, rr = r + Math.sin(a * 5) * 0.55; return [x + Math.cos(a) * rr, y - r - 5.5 + Math.sin(a) * rr]; }, 40, tinta, true);
+    rayado(x - 1, y - r - 5, x + r - 0.5, y - 2.5 - 1, 1.4, 0.8, 0.9, tintaC, (xx, yy) => Math.hypot(xx - x, yy - (y - r - 5.5)) < r - 0.4 && xx - x > -yy + (y - r - 5.5) - 0.5);
+    trazo([[x - 0.5, y - 2], [x - 0.6, y]], tinta, true); trazo([[x + 0.6, y - 2], [x + 0.7, y]]); trazo([[x - 2, y + 0.4], [x + 2.2, y + 0.3]], tintaC);
+  };
+  for (const [x, y] of [[112, 72], [121, 77], [127, 67], [22, 90], [152, 88]]) arbol(x, y, x === 127 ? 3.3 : 3.8);
+
+  // --- molino de agua: torre con tejado cónico y rueda con radios ---
+  aguada(166, 87, 177, 102, 'piedra', 0.88, () => true); aguada(163, 80, 180, 88, 'teja', 0.78, poligonoDentro([[163, 88], [171.5, 78], [180, 88]]));
+  trazo([[166, 102], [166, 88], [171.5, 78.5], [177, 88], [177, 102]], tinta, true); trazo([[163.6, 88], [179.4, 88]], tinta);
+  rayado(166.5, 90, 176, 101, 2.6, 0, 1.6, tintaC); trazo([[170, 102], [170, 97], [173, 97], [173, 102]], tinta);
+  curva((u) => [160 + Math.cos(u * 6.4) * 6.5, 102 + Math.sin(u * 6.4) * 6.5], 36, tinta, true);
+  curva((u) => [160 + Math.cos(u * 6.4) * 2.2, 102 + Math.sin(u * 6.4) * 2.2], 14, tinta);
+  for (let a = 0; a < 8; a++) trazo([[160 + Math.cos(a * 0.785) * 2.2, 102 + Math.sin(a * 0.785) * 2.2], [160 + Math.cos(a * 0.785) * 6.5, 102 + Math.sin(a * 0.785) * 6.5]], tinta);
+  trazo([[166.2, 102], [162, 102]], tinta); // eje
+
+  // --- colinas con curvas de nivel, hierbas y rosa de los vientos ---
+  for (const [cx, cy, r] of [[188, 40, 14], [188, 40, 9], [188, 40, 4.5]]) curva((u) => [cx + (u - 0.5) * 2 * r * 1.5, cy - Math.sqrt(Math.max(0, 1 - ((u - 0.5) * 2) ** 2)) * r * 0.55], 30, c('tierra', 2));
+  for (const [x, y] of [[44, 94], [58, 98], [96, 94], [104, 99], [132, 93], [150, 99], [196, 100], [20, 100], [36, 70], [118, 88], [48, 74]]) { trazo([[x, y], [x - 1, y - 2]], tinta); trazo([[x, y], [x, y - 2.6]], tinta); trazo([[x, y], [x + 1.2, y - 2]], tinta); }
+  const rx = 195, ry2 = 126; trazo([[rx, ry2 + 7], [rx, ry2 - 8]], sepia, true); trazo([[rx - 7, ry2], [rx + 7, ry2]], sepia); trazo([[rx, ry2 - 8], [rx - 2.4, ry2 - 4.6]], sepia, true); trazo([[rx, ry2 - 8], [rx + 2.4, ry2 - 4.6]], sepia, true);
+  curva((u) => [rx + Math.cos(u * 6.4) * 3.2, ry2 + Math.sin(u * 6.4) * 3.2], 18, sepia); trazo([[rx - 1.8, ry2 - 11.5], [rx - 1.8, ry2 - 14.5], [rx + 1.8, ry2 - 11.5], [rx + 1.8, ry2 - 14.5]], sepia); // N
+  // borrón de tinta y rúbrica
+  l.zona(28, 126, 33, 130, 'noche', (x, y) => (Math.hypot(x - 30.2, y - 128) < 1.8 + 1.1 * (fbm(x, y, 3) - 0.5) ? 0.12 : null));
+  curva((u) => [38 + u * 22, 130 + Math.sin(u * 9) * 1.2 - u * 1.5], 30, tintaC);
+}
+
 /** Primer plano: el cuaderno de Elio con el término municipal dibujado (o en blanco). */
 export function primerPlanoMapa(dibujado: boolean) {
   const l = new Lienzo(220, 150);
@@ -137,16 +226,6 @@ export function primerPlanoMapa(dibujado: boolean) {
   l.zona(8, 8, 211, 141, 'papel', (x, y) => 0.92 - 0.12 * (Math.abs(x - 110) / 110) ** 2 - 0.08 * (y / 150) + 0.14 * (fbm(x * 0.05, y * 0.05, 9) - 0.5) - 0.25 * Math.max(0, 1 - Math.abs(x - 110) / 5)); l.motas(8, 8, 204, 134, 0.03, 99);
   for (let i = 0; i < 4; i++) l.fina(211 + i * 0.5, 9 + i, 211 + i * 0.5, 141, c('papel', 3 + (i % 2)));
   if (!dibujado) return l;
-  const t = c('noche', 2), tr = (x0: number, y0: number, x1: number, y1: number, col = t) => { l.fina(x0, y0, x1, y1, col); l.fina(x0 + 0.5, y0, x1 + 0.5, y1, col); };
-  const casa = (x: number, y: number, w = 12) => { tr(x, y, x + w, y); tr(x, y, x, y - 7); tr(x + w, y, x + w, y - 7); tr(x - 2, y - 7, x + w / 2, y - 13); tr(x + w / 2, y - 13, x + w + 2, y - 7); tr(x + w * 0.4, y, x + w * 0.4, y - 4); tr(x + w * 0.4, y - 4, x + w * 0.65, y - 4); tr(x + w * 0.65, y - 4, x + w * 0.65, y); };
-  casa(30, 60); casa(60, 48, 16); casa(84, 62); casa(140, 56); casa(170, 70, 14);
-  anillo(l, 72, 78, 3.6, 5, 'noche', 0.3); // pozo
-  for (let x = 20; x < 200; x += 0.5) { l.px(Math.round(x * 2), Math.round((104 + Math.sin(x * 0.08) * 5) * 2), c('tela', 3)); l.px(Math.round(x * 2), Math.round((104.5 + Math.sin(x * 0.08) * 5) * 2), c('tela', 3)); if (Math.floor(x) % 3 === 0) l.px(Math.round(x * 2), Math.round((108 + Math.sin(x * 0.08) * 5) * 2), c('tela', 4)); }
-  anillo(l, 176, 100, 6, 7, 'noche', 0.3); for (let a = 0; a < 4; a++) tr(176 + Math.cos(a * 0.785) * 7, 100 + Math.sin(a * 0.785) * 7, 176 - Math.cos(a * 0.785) * 7, 100 - Math.sin(a * 0.785) * 7); // molino
-  for (let x = 40; x < 196; x += 4) tr(x, 84 + Math.sin(x * 0.05) * 3, x + 2, 84 + Math.sin((x + 2) * 0.05) * 3, c('teja', 3)); // camino
-  l.zona(196, 80, 199.5, 88, 'noche', () => 0.3);
-  tr(190, 124, 200, 124, c('teja', 3)); tr(195, 119, 195, 129, c('teja', 3)); tr(195, 117, 193, 121, c('teja', 3)); tr(195, 117, 197, 121, c('teja', 3));
-  // árboles y trigo a pluma
-  for (const [x, y] of [[112, 70], [120, 74], [126, 66], [24, 84], [150, 82]]) { tr(x, y, x, y - 4); anillo(l, x, y - 7, 2.4, 3.2, 'noche', 0.3); }
+  dibujoCuaderno(l);
   return l;
 }
