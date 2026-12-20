@@ -3416,5 +3416,15 @@
  "plaza_gremio.19": "Y tú, el del mapa. No te pierdo de vista, Borrón.",
  "vestibulo.15b": "Con él, para la licencia: copia rosa, examen escrito, prácticas, póliza de seguro y tres avales. Torre, Templo y Cofradía.",
  "examenes.7": "¿Un examen? Psst, porteador. Antes de entrar, escucha a un Elegido de verdad.",
- "sotano.cerrojo": "Antes de trepar, descorro el cerrojo de la puerta. Por si me toca volver como una persona normal."
+ "sotano.cerrojo": "Antes de trepar, descorro el cerrojo de la puerta. Por si me toca volver como una persona normal.",
+ "mina.tc.nombre": "túnel central",
+ "mina.tc.m": "Un túnel oscuro con arco de piedra. Se oye un goteo y, más lejos, a alguien que silba desafinado.",
+ "mina.tc.1": "Un túnel oscuro y húmedo. ¿Qué podría salir mal? Entro.",
+ "mina.tc.2": "Sigo recto con una mano en la pared y la otra sujetando el plano… al revés. No veo nada. Esto es lo más cerca que he estado de ser un topo.",
+ "mina.tc.3": "Un momento. Esta pared huele igual que la de antes. Dos túneles que se juntan y nadie lo ha anotado en el plano. Los enanos lo llamarán «atajo».",
+ "mina.td.nombre": "túnel de la derecha",
+ "mina.td.m": "Otro túnel, más pequeño. Tiene un cartel clavado que alguien ha tachado: «Cerrado por obras». Debajo han escrito: «Siempre».",
+ "mina.td.1": "Este es más estrecho. Perfecto: así, si algo me persigue, solo cabrá de uno en uno.",
+ "mina.td.2": "Giro a la izquierda. Giro a la izquierda otra vez. Esto empieza a parecerse a un círculo.",
+ "mina.td.3": "Y estoy donde estaba, pero por el otro lado. Quien diseñó esta mina cobraba por túnel, no por destino."
 }

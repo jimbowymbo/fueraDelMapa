@@ -384,6 +384,11 @@ export class Juego {
     this.subida = [ini, ...pts]; this.ordenEsc = pts.find((p) => p[3] !== undefined)?.[3] ?? el.y; if (this.rapido) return;
     await this.recorre(this.subida);
   }
+  /** Elio aparece en (x, y) sin andar. Con escala total, queda con ella; sin ella vuelve a la natural de la pantalla y se cierra la subida. */
+  private apareceEn(pos: number[]) {
+    const el = this.elio; el.x = pos[0]; el.y = pos[1]; this.ruta = [];
+    if (pos[2] !== undefined) { el.escala = pos[2] / this.escalaEn(el.y); this.ordenEsc = el.y; } else { el.escala = undefined; this.subida = null; this.ordenEsc = null; }
+  }
   private async baja() {
     const s = this.subida; this.subida = null; if (!s) return;
     if (!this.rapido) await this.recorre([...s].reverse());
@@ -405,6 +410,7 @@ export class Juego {
         await this.espera(an?.una ? (((an.clave ?? an.n) + 0.5) / (an.fps ?? 12)) * 1000 : 320, false); if (!an?.una) el.anim = 'quieto'; }
       else if (e.t === 'sube') await this.sube(e.pts);
       else if (e.t === 'baja') await this.baja();
+      else if (e.t === 'salta') this.apareceEn(e.pos);
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'estatua') await this.estatuas(e.ids);
       else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
