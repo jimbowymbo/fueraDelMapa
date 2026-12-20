@@ -41,14 +41,14 @@
    "id": "palanca",
    "nombre": "mina.palanca.nombre",
    "rect": [
-    105,
-    98,
-    32,
-    55
+    185,
+    135,
+    40,
+    56
    ],
    "ir": [
-    118,
-    170
+    180,
+    192
    ],
    "cursor": "usar",
    "mirar": [
@@ -100,7 +100,7 @@
      ]
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "vagoneta",
@@ -353,5 +353,21 @@
   0.946,
   0.826,
   0.758
+ ],
+ "decorado": [
+  {
+   "arte": "e_palanca_a",
+   "x": 185,
+   "y": 135,
+   "si": "!agujas_ok",
+   "base": 191
+  },
+  {
+   "arte": "e_palanca_b",
+   "x": 185,
+   "y": 135,
+   "si": "agujas_ok",
+   "base": 191
+  }
  ]
 }
