@@ -35,6 +35,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('anim' in c) ev.push({ t: 'anim', id: c.anim });
     else if ('sube' in c) ev.push({ t: 'sube', pts: c.sube });
     else if ('baja' in c) ev.push({ t: 'baja' });
+    else if ('salta' in c) ev.push({ t: 'salta', pos: c.salta });
     else if ('esperar' in c) ev.push({ t: 'esperar', ms: c.esperar });
     else if ('estatua' in c) ev.push({ t: 'estatua', ids: c.estatua });
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
