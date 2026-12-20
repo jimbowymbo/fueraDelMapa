@@ -3417,5 +3417,15 @@
  "plaza_gremio.19": "And you, the one with the map. I've got my eye on you, Blot.",
  "vestibulo.15b": "Along with it, for the licence: pink copy, written exam, practical, insurance policy and three references. Tower, Temple and Brotherhood.",
  "examenes.7": "An exam? Psst, porter. Before you go in, listen to a real Chosen One.",
- "sotano.cerrojo": "Before I climb, I slide back the bolt on the door. In case I have to come back like a normal person."
+ "sotano.cerrojo": "Before I climb, I slide back the bolt on the door. In case I have to come back like a normal person.",
+ "mina.tc.nombre": "central tunnel",
+ "mina.tc.m": "A dark tunnel with a stone arch. Dripping water, and somewhere further in, someone whistling out of tune.",
+ "mina.tc.1": "A dark, damp tunnel. What could possibly go wrong? In I go.",
+ "mina.tc.2": "Straight on, one hand on the wall and the other holding the map... upside down. I can't see a thing. This is as close as I've come to being a mole.",
+ "mina.tc.3": "Hold on. This wall smells just like the last one. Two tunnels that join up and nobody marked it on the map. The dwarves will call it a \"shortcut\".",
+ "mina.td.nombre": "right-hand tunnel",
+ "mina.td.m": "Another tunnel, a smaller one. A sign is nailed up and someone crossed it out: \"Closed for works\". Underneath they wrote: \"Always\".",
+ "mina.td.1": "This one is narrower. Perfect: if anything chases me, it can only do it one at a time.",
+ "mina.td.2": "Left turn. Left turn again. This is starting to look like a circle.",
+ "mina.td.3": "And I'm back where I started, only from the other side. Whoever designed this mine got paid per tunnel, not per destination."
 }
