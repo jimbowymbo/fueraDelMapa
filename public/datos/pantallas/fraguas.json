@@ -132,9 +132,9 @@
    "nombre": "fraguas.escalera.nombre",
    "rect": [
     0,
-    90,
-    100,
-    90
+    150,
+    70,
+    50
    ],
    "ir": [
     50,
