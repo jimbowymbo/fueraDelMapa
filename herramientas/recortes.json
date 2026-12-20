@@ -1977,7 +1977,14 @@
  ],
  "fundicion": [],
  "tejados": [],
- "fraguas": [],
+ "fraguas": [
+  [
+   132,
+   140,
+   72,
+   16
+  ]
+ ],
  "camara": [
   [
    0,
