@@ -106,10 +106,10 @@
    "id": "vagoneta",
    "nombre": "mina.vagoneta.nombre",
    "rect": [
-    145,
-    95,
-    65,
-    45
+    130,
+    92,
+    80,
+    50
    ],
    "ir": [
     167,
@@ -368,6 +368,13 @@
    "y": 135,
    "si": "agujas_ok",
    "base": 191
+  },
+  {
+   "arte": "capa_mina_agujas",
+   "x": 100,
+   "y": 93,
+   "base": 0,
+   "si": "agujas_ok"
   }
  ]
 }
