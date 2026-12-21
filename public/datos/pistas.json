@@ -793,10 +793,10 @@
  },
  "mina|palanca": {
   "es": [
-   "Las agujas no tienen rótulo, pero tu plano de los túneles sabe adónde va cada vía."
+   "La palanca no tiene rótulo, pero tu plano de los túneles sabe adónde lleva cada vía."
   ],
   "en": [
-   "The points have no labels, but your tunnel plan knows where each track goes."
+   "The lever has no labels, but your tunnel plan knows where each track goes."
   ]
  },
  "cerrajeria|cera>cerrajero": {
