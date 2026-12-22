@@ -141,8 +141,8 @@ const hechosK = (s: Estado): string => JSON.stringify([[...s.inv].sort(), Object
 const reducida = (s: Estado): string => s.pantalla + '|' + (s.dlg ? s.dlg.id + '/' + s.dlg.nodo : '') + '|' + hechosK(s);
 const en = (s: Estado, pantalla: string): Estado => (s.pantalla === pantalla ? s : { ...s, pantalla });
 // Tabla de acciones que pueden cambiar algo, por pantalla y por objeto (las que solo hablan no se prueban).
-interface Cand { a: Accion; l: Cmd[]; dueno: string; pide: string[]; guarda?: string; apta: boolean; mueve: boolean }
-const cand = (a: Accion, l: Cmd[] | undefined, dueno: string, pide: string[], guarda?: string): Cand[] => (l && !quieta(l) ? [{ a, l, dueno, pide, guarda, apta: false, mueve: contiene(l, 'ir') }] : []);
+interface Cand { a: Accion; l: Cmd[]; dueno: string; pide: string[]; guarda?: string; apta: boolean; mueve: boolean; /** otras acciones que piden lo que esta gasta: solo es ávida cuando ya no hacen nada */ rivales: Cand[] }
+const cand = (a: Accion, l: Cmd[] | undefined, dueno: string, pide: string[], guarda?: string): Cand[] => (l && !quieta(l) ? [{ a, l, dueno, pide, guarda, apta: false, mueve: contiene(l, 'ir'), rivales: [] }] : []);
 const candPant = new Map<string, Cand[]>(), candObj: Cand[] = [];
 for (const [pid, p] of Object.entries(datos.pantallas)) candPant.set(pid, p.puntos.flatMap((q) => { const d = `p:${pid}/${q.id}`; return [...cand({ t: 'punto', id: q.id, modo: 'usar' }, q.usar, d, [], q.si), ...cand({ t: 'punto', id: q.id, modo: 'mirar' }, q.mirar, d, [], q.si), ...Object.entries(q.con ?? {}).flatMap(([o, l]) => cand({ t: 'con', obj: o, punto: q.id }, l, d, [o], q.si))]; }));
 for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t: 'mirarObj', obj: oid }, o.mirar, 'o:' + oid, [oid]), ...cand({ t: 'elio', obj: oid }, o.elio, 'o:' + oid, [oid])); for (const [b, l] of Object.entries(o.con ?? {})) candObj.push(...cand({ t: 'combinar', a: oid < b ? oid : b, b: oid < b ? b : oid }, l, 'o:' + oid, [oid, b])); }
@@ -150,10 +150,14 @@ for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t
 { const todas = [...candPant.values()].flat().concat(candObj), txt = new Map<Cmd[], string>(); const js = (l: Cmd[]) => { let t = txt.get(l); if (!t) { t = JSON.stringify(l); txt.set(l, t); } return t; };
   const quita = (l: Cmd[]): string[] => l.flatMap((c) => ('quitar' in c ? [c.quitar] : 'si' in c ? [...quita(c.entonces), ...quita(c.sino ?? [])] : []));
   const sis = (l: Cmd[]): Extract<Cmd, { si: string }>[] => l.flatMap((c) => ('si' in c ? [c, ...sis(c.entonces), ...sis(c.sino ?? [])] : []));
+  const dialogos = (l: Cmd[]): string[] => l.flatMap((c) => ('dialogo' in c ? [c.dialogo] : 'si' in c ? [...dialogos(c.entonces), ...dialogos(c.sino ?? [])] : []));
+  // Un diálogo solo suma si ninguna opción gasta, mueve, mata, acaba ni abre otro diálogo, y ninguna «una vez» cambia algo
+  const soloSuma = (id: string) => Object.entries(datos.dialogos[id].nodos).every(([nid, n]) => n.every((o, i) => !['ir', 'dialogo', 'muerte', 'fin', 'quitar'].some((k) => contiene(o.hacer, k)) && (!o.unaVez || inertes.has(`${id}/${nid}/${i}`))));
   for (const c of todas) {
     const firme = (o: string) => soloDe(quitan, o, c.dueno); // nadie más puede quitarlo
-    c.apta = !['ir', 'dialogo', 'muerte', 'fin'].some((k) => contiene(c.l, k)) && c.pide.every(firme)
-      && quita(c.l).every((o) => soloDe(mencionan, 'o:' + o, c.dueno) && !todas.some((d) => d !== c && d.pide.includes(o) && js(d.l) !== js(c.l)))
+    c.rivales = todas.filter((d) => d !== c && js(d.l) !== js(c.l) && quita(c.l).some((o) => d.pide.includes(o)));
+    c.apta = !['ir', 'muerte', 'fin'].some((k) => contiene(c.l, k)) && dialogos(c.l).every(soloSuma) && c.pide.every(firme)
+      && quita(c.l).every((o) => soloDe(mencionan, 'o:' + o, c.dueno))
       && terminos(c.guarda).every((t) => (t.neg ? soloDe(ponen, t.f, c.dueno) : !t.f.startsWith('o:') || firme(t.f.slice(2))))
       && sis(c.l).every((x) => { const ts = terminos(x.si); return ts.every((t) => soloDe(ponen, t.f, c.dueno)) || (quieta(x.sino ?? []) && ts.every((t) => !t.neg && (!t.f.startsWith('o:') || firme(t.f.slice(2))))); });
   } }
@@ -179,9 +183,22 @@ function cierreLibre(s: Estado): Set<string> {
 }
 function canon(s: Estado): Estado { if (s.dlg) return s; const hk = hechosK(s); for (const p of cierre(s, hk)) { if (p === s.pantalla) return s; if (cierre(en(s, p), hk).includes(s.pantalla)) return en(s, p); } return s; }
 // c) acciones ávidas
+/** Los comandos ya no pueden cambiar nada, ni ahora ni nunca (las variables no se borran). */
+const agotada = (u: Estado, l: Cmd[]): boolean => l.every((c) => {
+  if (!('si' in c)) return inerteC(c);
+  const ts = terminos(c.si), puesta = (f: string) => f.startsWith('v:') && !!u.vars[f.slice(2)];
+  return (ts.some((t) => t.neg && puesta(t.f)) || agotada(u, c.entonces)) && (ts.every((t) => !t.neg && puesta(t.f)) || agotada(u, c.sino ?? []));
+});
+/** Diálogo que solo suma: si todas sus salidas dejan el mundo igual salvo una, esa es la que se toma; con más de una hay una decisión y no es ávido. */
+function salidaUnica(raiz: Estado, hk: string): Estado | null {
+  const vistos = new Set([reducida(raiz)]), cola = [raiz], fuera = new Map<string, Estado>();
+  while (cola.length) { const u = cola.pop()!; for (const a of acciones(datos, u)) { const r = aplicar(datos, u, a).estado; if (!r.dlg) { const k = hechosK(r); if (k !== hk) fuera.set(k, r); continue; } const k = reducida(r); if (!vistos.has(k)) { vistos.add(k); cola.push(r); } } }
+  return fuera.size === 1 ? [...fuera.values()][0] : null;
+}
 function avida(u: Estado, x: Cand, hk: string): Estado | null {
-  if (!x.apta || !posible(u, x)) return null;
-  const t = aplicar(datos, u, x.a).estado; if (t.dlg || t.pantalla !== u.pantalla || t.vars.fin_porcion || hechosK(t) === hk) return null;
+  if (!x.apta || !posible(u, x) || !x.rivales.every((d) => agotada(u, d.l))) return null;
+  let t = aplicar(datos, u, x.a).estado; if (t.dlg) { const f = salidaUnica(t, hk); if (!f) return null; t = f; }
+  if (t.dlg || t.pantalla !== u.pantalla || t.vars.fin_porcion || hechosK(t) === hk) return null;
   const nuevos = [...t.inv.filter((o) => !u.inv.includes(o)).map((o) => 'o:' + o), ...Object.keys(t.vars).filter((v) => !u.vars[v] && importan.has(v)).map((v) => 'v:' + v)];
   return nuevos.every((f) => soloDe(negados, f, x.dueno)) ? t : null;
 }

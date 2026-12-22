@@ -42,7 +42,7 @@
 | O40 | Póliza de seguro de héroe | 20, P219 | P222 (23) |  |
 | O41 | Licencia de héroe en prácticas | 26, P223 | P301 (48), P303 (58) |  |
 | O42 | Tinta de registro indeleble | 24, P225 | P507 (103) | Lo escrito con ella es oficial |
-| O43 | Compás de puntas | 44, P226 | P227 (16), P320 (59) |  |
+| O43 | Compás de puntas | 44, P226 | P227 (16), P320 (62) | Se lo quedan los enanos del comedor |
 | O44 | Guardapelo de Vera | 40, libre | decisión | Solo para la decisión V3 |
 | O45 | Carta sellada de Orsolo | 24, P224 | decisión | Solo para la decisión O1 |
 | O46 | Asta de bandera | 48, P301 | decisión | Pértiga |
@@ -81,3 +81,4 @@
 | O80 | Rezón con cabo (roto) | 55, P314 | P321 (60) | Lo repara la herrera (P321) |
 | O81 | Acuarela de Nadaquever | 6, P103 | P208 (33) | La pintó Orsolo; dice que un paisaje no es un mapa |
 | O82 | Hoja del mapa de Nadaquever | 2, P104 | P105 (5), P316 (57) | Se queda en la Primera Cerradura |
+| O83 | Plano de los túneles | 62, P320 | P324 (61) | Dibujado por los enanos, con mancha de estofado; acaba en el cuaderno |

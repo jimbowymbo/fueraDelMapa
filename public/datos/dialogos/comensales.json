@@ -1,0 +1,320 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "comD.op.1",
+    "hacer": [
+     {
+      "decir": "comD.1",
+      "quien": "enano"
+     }
+    ],
+    "ir": "n0b"
+   },
+   {
+    "texto": "comD.op.3",
+    "hacer": [
+     {
+      "decir": "comD.7",
+      "quien": "enano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "n0b": [
+   {
+    "texto": "comD.op.1",
+    "hacer": [
+     {
+      "decir": "comD.1",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.2",
+    "hacer": [
+     {
+      "decir": "comD.2",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.3",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.4",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.5",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.6",
+      "quien": "enano"
+     }
+    ],
+    "ir": "n1"
+   },
+   {
+    "texto": "comD.op.3",
+    "hacer": [
+     {
+      "decir": "comD.7",
+      "quien": "enano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "n1": [
+   {
+    "texto": "comD.op.5",
+    "hacer": [
+     {
+      "decir": "comD.9",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.6",
+    "hacer": [
+     {
+      "decir": "comD.10",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.11",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.12",
+      "quien": "enano"
+     }
+    ],
+    "ir": "n2"
+   },
+   {
+    "texto": "comD.op.7",
+    "hacer": [
+     {
+      "decir": "comD.13",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.4",
+    "hacer": [
+     {
+      "decir": "comD.8",
+      "quien": "enano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "n2": [
+   {
+    "texto": "comD.op.8",
+    "hacer": [
+     {
+      "decir": "comD.14",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.9",
+    "hacer": [
+     {
+      "decir": "comD.15",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.10",
+    "hacer": [
+     {
+      "decir": "comD.16",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.17",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.18",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.19"
+     },
+     {
+      "decir": "comD.20",
+      "quien": "enano"
+     }
+    ],
+    "ir": "n3"
+   },
+   {
+    "texto": "comD.op.4",
+    "hacer": [
+     {
+      "decir": "comD.8",
+      "quien": "enano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "n3": [
+   {
+    "texto": "comD.op.11",
+    "hacer": [
+     {
+      "decir": "comD.21",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.22",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.23",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.24",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "comD.25",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.26",
+      "quien": "enano"
+     }
+    ],
+    "ir": "n4"
+   },
+   {
+    "texto": "comD.op.12",
+    "hacer": [
+     {
+      "decir": "comD.27",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.13",
+    "hacer": [
+     {
+      "decir": "comD.28",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.4",
+    "hacer": [
+     {
+      "decir": "comD.8",
+      "quien": "enano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "n4": [
+   {
+    "texto": "comD.op.14",
+    "hacer": [
+     {
+      "decir": "comD.29",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.30",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.15",
+    "hacer": [
+     {
+      "decir": "comD.31",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.32",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.33",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.34"
+     },
+     {
+      "decir": "comD.35",
+      "quien": "enano"
+     }
+    ],
+    "ir": "n5"
+   }
+  ],
+  "n5": [
+   {
+    "texto": "comD.op.16",
+    "hacer": [
+     {
+      "decir": "comD.36",
+      "quien": "enano"
+     }
+    ]
+   },
+   {
+    "texto": "comD.op.17",
+    "hacer": [
+     {
+      "decir": "comD.37",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.38",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.39",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.40",
+      "quien": "enano"
+     },
+     {
+      "decir": "comD.41"
+     },
+     {
+      "decir": "comD.42",
+      "quien": "enano"
+     },
+     {
+      "set": "enanos_trato"
+     }
+    ],
+    "ir": "fin"
+   }
+  ]
+ }
+}

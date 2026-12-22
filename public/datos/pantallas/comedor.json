@@ -132,8 +132,8 @@
     26
    ],
    "ir": [
-    157,
-    174
+    80,
+    172
    ],
    "cursor": "hablar",
    "mirar": [
@@ -143,14 +143,92 @@
    ],
    "usar": [
     {
-     "decir": "comedor.14"
-    },
-    {
-     "decir": "comedor.15",
-     "quien": "enano"
+     "si": "plano_dado",
+     "entonces": [
+      {
+       "decir": "comedor.14"
+      },
+      {
+       "decir": "comedor.15",
+       "quien": "enano"
+      }
+     ],
+     "sino": [
+      {
+       "si": "enanos_trato",
+       "entonces": [
+        {
+         "decir": "comedor.18"
+        },
+        {
+         "decir": "comedor.19",
+         "quien": "enano"
+        }
+       ],
+       "sino": [
+        {
+         "dialogo": "comensales"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "dir": "arriba"
+   "dir": "der",
+   "con": {
+    "compas": [
+     {
+      "si": "enanos_trato",
+      "entonces": [
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "comedor.20"
+       },
+       {
+        "decir": "comedor.21",
+        "quien": "enano"
+       },
+       {
+        "decir": "comedor.22"
+       },
+       {
+        "decir": "comedor.23",
+        "quien": "enano"
+       },
+       {
+        "quitar": "compas"
+       },
+       {
+        "sonido": "pluma"
+       },
+       {
+        "decir": "comedor.24",
+        "quien": "enano"
+       },
+       {
+        "dar": "plano"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "set": "plano_dado"
+       },
+       {
+        "decir": "comedor.25"
+       }
+      ],
+      "sino": [
+       {
+        "decir": "comedor.26",
+        "quien": "enano"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "olla",

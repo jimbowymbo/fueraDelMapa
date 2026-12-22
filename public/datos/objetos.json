@@ -1656,5 +1656,14 @@
     "decir": "obj.mapa_nadaquever"
    }
   ]
+ },
+ "plano": {
+  "nombre": "obj.plano.nombre",
+  "icono": "plano",
+  "mirar": [
+   {
+    "decir": "obj.plano"
+   }
+  ]
  }
 }

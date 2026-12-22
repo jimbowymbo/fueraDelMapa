@@ -1245,14 +1245,47 @@
   "modo": "usar"
  },
  {
-  "t": "con",
-  "obj": "compas",
-  "punto": "pozo"
- },
- {
   "t": "punto",
   "id": "comedor",
   "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "comensales",
+  "modo": "usar"
+ },
+ {
+  "t": "opcion",
+  "i": 0
+ },
+ {
+  "t": "opcion",
+  "i": 1
+ },
+ {
+  "t": "opcion",
+  "i": 1
+ },
+ {
+  "t": "opcion",
+  "i": 2
+ },
+ {
+  "t": "opcion",
+  "i": 0
+ },
+ {
+  "t": "opcion",
+  "i": 1
+ },
+ {
+  "t": "opcion",
+  "i": 1
+ },
+ {
+  "t": "con",
+  "obj": "compas",
+  "punto": "comensales"
  },
  {
   "t": "con",
@@ -1310,9 +1343,9 @@
   "modo": "usar"
  },
  {
-  "t": "punto",
-  "id": "palanca",
-  "modo": "usar"
+  "t": "con",
+  "obj": "plano",
+  "punto": "palanca"
  },
  {
   "t": "punto",
