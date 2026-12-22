@@ -186,8 +186,8 @@ export class Juego {
     for (const [L, id] of (m.niveles ?? []) as [number, string][]) { const im = this.imgs.get(id); if (im) sp.niveles.push({ L, img: im, tex: this.r.texIndices(im) }); }
     const ac: Actor = { voltea: a.espejo, arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
-    // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra en el fondo
-    if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_funcionario$|^pnj_vera_pasarelas$/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
+    // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra (en el fondo o en la hoja)
+    if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_dragona_tesoro$|^pnj_funcionario$|^pnj_vera_pasarelas$/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
     this.actores.set(a.id, ac);
     if (a.piedra && this.estado && cumple(this.estado, a.piedra.si)) this.yaEstatua(ac, a); // raccord: al volver siguen en el suelo
     return ac;

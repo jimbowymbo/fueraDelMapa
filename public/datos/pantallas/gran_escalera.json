@@ -223,6 +223,38 @@
     }
    ],
    "dir": "abajo"
+  },
+  {
+   "id": "casita",
+   "nombre": "gran_escalera.casita.nombre",
+   "rect": [
+    279,
+    136,
+    24,
+    38
+   ],
+   "ir": [
+    272,
+    176
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "gran_escalera.19"
+    }
+   ],
+   "usar": [
+    {
+     "sonido": "barrera"
+    },
+    {
+     "decir": "gran_escalera.20"
+    },
+    {
+     "decir": "gran_escalera.21"
+    }
+   ],
+   "dir": "der"
   }
  ],
  "alEntrar": [
