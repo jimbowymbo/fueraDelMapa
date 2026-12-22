@@ -101,7 +101,7 @@
   {
    "id": "cerradura_abierta",
    "nombre": "cerradura2.cerradura.nombre",
-   "si": "cerradura2_abierta",
+   "si": "puente_montana&cerradura2_abierta",
    "rect": [
     120,
     28,
