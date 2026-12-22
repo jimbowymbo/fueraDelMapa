@@ -132,8 +132,8 @@
     26
    ],
    "ir": [
-    157,
-    174
+    80,
+    172
    ],
    "cursor": "hablar",
    "mirar": [
@@ -174,7 +174,7 @@
      ]
     }
    ],
-   "dir": "arriba",
+   "dir": "der",
    "con": {
     "compas": [
      {
