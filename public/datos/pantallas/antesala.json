@@ -239,5 +239,49 @@
    "si": "!esclusas_abiertas",
    "base": 0
   }
+ ],
+ "ruedas": {
+  "abiertas": "esclusas_abiertas",
+  "lista": {
+   "gorda": {
+    "rect": [
+     117.5,
+     101,
+     25,
+     25
+    ],
+    "pie": [
+     110,
+     139
+    ]
+   },
+   "flaca": {
+    "rect": [
+     152.25,
+     100,
+     27.5,
+     29
+    ],
+    "pie": [
+     145,
+     143
+    ]
+   },
+   "mediana": {
+    "rect": [
+     186.25,
+     102,
+     24.5,
+     26
+    ],
+    "pie": [
+     180,
+     143
+    ]
+   }
+  }
+ },
+ "capas": [
+  "capa_antesala_x_dintel"
  ]
 }
