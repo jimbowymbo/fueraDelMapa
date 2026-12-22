@@ -13,6 +13,8 @@ import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
+/** Lo que avanza una rueda de Elio cada vez: dos radios y medio (media separación de más, para que se note). */
+const GIRO_RUEDA = (112.5 * Math.PI) / 180;
 interface Actor { arte: string; sombra?: Sombra; pies?: { s: Sombra; d: [number, number, number] }[]; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean; voltea?: boolean; bote?: number;
   /** De piedra (petrificado): p = cuánto (0..1), giro en radianes, centro (cx, cy) y escala fijados por la animación de caída. */ piedra?: { p: number; giro: number; cx: number; cy: number; e: number; dx: number } }
 interface Espera { t: number; res: () => void; saltable: boolean }
@@ -157,7 +159,8 @@ export class Juego {
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id); this.libera(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
-    this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, l); this.fxClave = null;
+    this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.angulos = {}; for (const id in p.ruedas?.lista) this.angulos[id] = this.estado && cumple(this.estado, p.ruedas!.abiertas) ? GIRO_RUEDA : 0;
+    this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, [...l, ...Object.entries(p.ruedas?.lista ?? {}).map(([id, q]) => ({ t: 'gira', rect: q.rect, v: 0, a: this.angulos[id] }))]); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si, aparece: d.aparece });
     this.montaDisco(p);
@@ -249,6 +252,28 @@ export class Juego {
       return false;
     });
   }
+  // ------------------------------------------------------------ ruedas que gira Elio (Pantalla.ruedas)
+  private angulos: Record<string, number> = {};
+  private async rueda(id: string) {
+    const rs = this.pantalla.ruedas; if (!rs) return;
+    const lista = Object.entries(rs.lista), el = this.elio;
+    const gira = (ids: string[], hasta: number, s: number) => {
+      const desde = ids.map((i) => this.angulos[i]); let t = 0;
+      return this.anima((dt) => { t = Math.min(1, t + dt / s); const k = t * t * (3 - 2 * t); ids.forEach((i, n) => { this.angulos[i] = desde[n] + (hasta - desde[n]) * k; this.fx.angulo(rs.lista[i].rect, this.angulos[i]); }); return t >= 1; });
+    };
+    if (id === 'vuelven') { await gira(lista.map(([i]) => i), 0, 0.8); return; }
+    if (id === 'fin') { if (this.subida) await this.baja(); return; }
+    const q = rs.lista[id]; if (!q) return;
+    // los pies de las ruedas quedan fuera del suelo pisable: va como en una escalera
+    const alli: Paso = [q.pie[0], q.pie[1], this.escalaEn(q.pie[1]), q.pie[1]]; // el 4.º número: detrás de lo que haya delante (el dintel)
+    if (!this.subida) await this.sube([alli]);
+    else { const de: Paso = [el.x, el.y, this.escalaEn(el.y)]; this.subida = [this.subida[0], alli]; this.ordenEsc = q.pie[1]; if (!this.rapido) await this.recorre([de, alli]); }
+    if (this.rapido) this.apareceAl(alli);
+    el.dir = 'der'; el.anim = 'coger'; el.t = 0;
+    await gira([id], this.angulos[id] + GIRO_RUEDA, 1.1);
+    el.anim = 'quieto';
+  }
+  private apareceAl(p: Paso) { this.elio.x = p[0]; this.elio.y = p[1]; }
   // ------------------------------------------------------------ puerta redonda (Pantalla.disco)
   private disco: { d: NonNullable<Pantalla['disco']>; camara: Sprite; disco: Sprite; llave: Sprite; cerrojos: Sprite[]; base: number } | null = null;
   private montaDisco(p: Pantalla) {
@@ -462,6 +487,7 @@ export class Juego {
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'estatua') await this.estatuas(e.ids);
       else if (e.t === 'disco') await this.abreDisco();
+      else if (e.t === 'rueda') await this.rueda(e.id);
       else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque

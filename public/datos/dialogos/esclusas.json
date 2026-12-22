@@ -6,10 +6,19 @@
     "texto": "esclD.op.1",
     "hacer": [
      {
+      "rueda": "mediana"
+     },
+     {
       "sonido": "agua"
      },
      {
+      "rueda": "vuelven"
+     },
+     {
       "decir": "esclD.1"
+     },
+     {
+      "rueda": "fin"
      }
     ],
     "ir": "fin"
@@ -17,6 +26,9 @@
    {
     "texto": "esclD.op.2",
     "hacer": [
+     {
+      "rueda": "gorda"
+     },
      {
       "si": "canto_oido",
       "entonces": [
@@ -43,10 +55,19 @@
     "texto": "esclD.op.3",
     "hacer": [
      {
+      "rueda": "flaca"
+     },
+     {
       "sonido": "agua"
      },
      {
+      "rueda": "vuelven"
+     },
+     {
       "decir": "esclD.1"
+     },
+     {
+      "rueda": "fin"
      }
     ],
     "ir": "fin"
@@ -62,10 +83,19 @@
     "texto": "esclD.op.5",
     "hacer": [
      {
+      "rueda": "mediana"
+     },
+     {
       "sonido": "agua"
      },
      {
+      "rueda": "vuelven"
+     },
+     {
       "decir": "esclD.1"
+     },
+     {
+      "rueda": "fin"
      }
     ],
     "ir": "fin"
@@ -73,6 +103,9 @@
    {
     "texto": "esclD.op.6",
     "hacer": [
+     {
+      "rueda": "flaca"
+     },
      {
       "sonido": "rueda"
      },
@@ -88,6 +121,9 @@
     "texto": "esclD.op.7",
     "hacer": [
      {
+      "rueda": "mediana"
+     },
+     {
       "sonido": "rueda"
      },
      {
@@ -101,6 +137,9 @@
      },
      {
       "decir": "esclD.6"
+     },
+     {
+      "rueda": "fin"
      }
     ],
     "ir": "fin"
