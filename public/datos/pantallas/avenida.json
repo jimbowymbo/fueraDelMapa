@@ -5,8 +5,14 @@
  "mascara": "mascara_avenida",
  "musica": "olvidanza",
  "escala": {
-  "y0": 125,
-  "e0": 0.839,
+  "y0": 110,
+  "e0": 0.55,
+  "tramos": [
+   [
+    125,
+    0.839
+   ]
+  ],
   "y1": 198,
   "e1": 1.398
  },
@@ -22,14 +28,14 @@
    "dir": "abajo"
   },
   "jardin": {
-   "x": 224,
-   "y": 152,
+   "x": 181,
+   "y": 112,
    "dir": "abajo"
   },
   "teatro": {
-   "x": 192,
-   "y": 134,
-   "dir": "abajo"
+   "x": 235,
+   "y": 137,
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -43,8 +49,8 @@
     80
    ],
    "ir": [
-    58,
-    158
+    65,
+    160
    ],
    "cursor": "usar",
    "mirar": [
@@ -162,14 +168,14 @@
    "id": "jardin",
    "nombre": "avenida.jardin.nombre",
    "rect": [
-    220,
-    62,
-    35,
-    85
+    165,
+    70,
+    34,
+    48
    ],
    "ir": [
-    232,
-    139
+    180,
+    110
    ],
    "cursor": "salir",
    "mirar": [
@@ -198,14 +204,14 @@
    "id": "teatro",
    "nombre": "avenida.teatro.nombre",
    "rect": [
-    150,
+    220,
+    62,
     40,
-    60,
-    60
+    86
    ],
    "ir": [
-    192,
-    134
+    236,
+    137
    ],
    "cursor": "salir",
    "mirar": [
