@@ -22,13 +22,13 @@
    "id": "vera",
    "nombre": "mirador.vera.nombre",
    "rect": [
-    149,
-    110,
+    130,
+    102,
     21,
     56
    ],
    "ir": [
-    140,
+    120,
     166
    ],
    "cursor": "hablar",
@@ -55,8 +55,8 @@
     110
    ],
    "ir": [
-    134,
-    142
+    163,
+    141
    ],
    "cursor": "coger",
    "mirar": [
@@ -127,7 +127,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "tienda",
@@ -202,8 +202,8 @@
   {
    "id": "vera",
    "arte": "pnj_vera_mirador",
-   "x": 160,
-   "y": 166,
+   "x": 141,
+   "y": 160,
    "color": 253,
    "si": "!paso_pasarelas"
   }
