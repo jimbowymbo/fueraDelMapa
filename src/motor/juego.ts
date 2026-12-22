@@ -275,38 +275,53 @@ export class Juego {
   }
   private apareceAl(p: Paso) { this.elio.x = p[0]; this.elio.y = p[1]; }
   // ------------------------------------------------------------ puerta redonda (Pantalla.disco)
-  private disco: { d: NonNullable<Pantalla['disco']>; camara: Sprite; disco: Sprite; llave: Sprite; cerrojos: Sprite[]; base: number } | null = null;
+  private disco: { d: NonNullable<Pantalla['disco']>; camara: Sprite; disco: Sprite; llave?: Sprite; cerrojos: Sprite[]; ofrenda?: Sprite; premio?: Sprite; base: number } | null = null;
   private montaDisco(p: Pantalla) {
     this.disco = null; const d = p.disco; if (!d) return;
     const pon = (arte: string) => { const s = this.r.sprite(this.img(arte)); s.visible = false; this.escena.push(s); return s; }, base = 1; // por delante del fondo y detrás de todo lo demás
-    this.disco = { d, base, camara: pon(d.arte.camara), disco: pon(d.arte.disco), cerrojos: d.cerrojos.map(() => pon(d.arte.cerrojo)), llave: pon(d.arte.llave) };
-    this.disco.camara.ponGirado(d.x, d.y, base, 1, 0); this.disco.disco.recorta(d.x, d.y, d.r); this.disco.disco.suave(); this.disco.llave.suave(); this.disco.cerrojos.forEach((s) => s.suave());
+    const enPie = (o: { arte: string; x: number; y: number } | undefined, orden: number) => { if (!o) return undefined; const s = pon(o.arte); s.pon(o.x - s.fw / 2, o.y - s.fh, orden); return s; };
+    const q = (this.disco = { d, base, camara: pon(d.camara), premio: enPie(d.premio, base + 0.05), disco: pon(d.arte), cerrojos: (d.cerrojos?.en ?? []).map(() => pon(d.cerrojos!.arte)), llave: d.llave && pon(d.llave.arte), ofrenda: enPie(d.ofrenda, base + 0.4) });
+    q.camara.ponGirado(d.x, d.y, base, 1, 0); q.disco.recorta(d.x, d.y, d.r); q.premio?.recorta(d.x, d.y, d.r); for (const s of [q.disco, q.llave, ...q.cerrojos]) s?.suave();
   }
-  /** Coloca el disco: hundido (0..1) y rodado (0..1). */
-  private ponDisco(hundido: number, rodado: number) {
+  /** Coloca el disco: hundido (0..1), rodado (0..1) y girado en el sitio (0..1). */
+  private ponDisco(hundido: number, rodado: number, girado = 1) {
     const q = this.disco!, d = q.d, e = 1 - 0.05 * hundido; q.camara.visible = q.disco.visible = true;
-    q.disco.ponGirado(d.x + d.dx * rodado, d.y, q.base + 0.1, e, (d.dx * rodado) / (d.r * e)); // rueda sin patinar
+    q.disco.ponGirado(d.x + d.dx * rodado, d.y, q.base + 0.1, e, (d.giro ?? 0) * girado + (d.dx * rodado) / (d.r * e)); // rueda sin patinar
   }
-  private async abreDisco() {
+  /** La puerta ya abierta, con lo que se dejó delante y, si aún no está en la bolsa, lo que hay dentro. */
+  private discoAbierto() {
+    const q = this.disco!; this.ponDisco(1, 1); if (q.llave) q.llave.visible = false; for (const s of q.cerrojos) s.visible = false;
+    if (q.ofrenda) q.ofrenda.visible = true; if (q.premio) q.premio.visible = !this.vista.inv.includes(q.d.premio!.obj);
+  }
+  private async mueveDisco(fase: true | 'ofrenda' | 'premio') {
     const q = this.disco; if (!q) return; const d = q.d;
-    const fin = () => { this.ponDisco(1, 1); q.llave.visible = false; for (const s of q.cerrojos) s.visible = false; };
-    if (this.rapido) { fin(); return; }
+    if (fase === 'ofrenda') { if (q.ofrenda) q.ofrenda.visible = true; this.audio.toca('pluma'); await this.espera(500, false); return; }
+    if (fase === 'premio') {
+      if (!d.premio) return; await this.andar(d.premio.ir[0], d.premio.ir[1]); this.elio.dir = 'arriba';
+      this.elio.anim = 'coger'; this.elio.t = 0; await this.espera(450, false); if (q.premio) q.premio.visible = false; this.audio.toca('coger'); return;
+    }
+    if (this.rapido) { this.discoAbierto(); return; }
     const suave = (v: number) => v * v * (3 - 2 * v), tramo = (T: number, f: (k: number) => void) => { let t = 0; return this.anima((dt) => { t += Math.min(dt, 0.05); f(Math.min(1, t / T)); return t >= T; }); };
-    // el pasador sale de la bolsa, entra en el ojo y da media vuelta
-    this.vista.inv = this.vista.inv.filter((o) => o !== d.llave); this.ponDisco(0, 0); q.camara.visible = false;
-    q.cerrojos.forEach((s, i) => { s.visible = true; s.ponGirado(d.cerrojos[i][0], d.cerrojos[i][1], q.base + 0.2, 1, 0); });
-    q.llave.visible = true; this.audio.toca('sello'); await tramo(0.35, (k) => q.llave.ponGirado(d.x, d.y, q.base + 0.3, 1.5 - 0.5 * suave(k), 0));
-    await this.espera(250, false); this.audio.toca('rueda'); await tramo(0.8, (k) => q.llave.ponGirado(d.x, d.y, q.base + 0.3, 1, Math.PI * suave(k)));
+    this.ponDisco(0, 0, 0); q.camara.visible = false;
+    q.cerrojos.forEach((s, i) => { s.visible = true; s.ponGirado(d.cerrojos!.en[i][0], d.cerrojos!.en[i][1], q.base + 0.2, 1, 0); });
+    const ll = q.llave;
+    if (ll) { // sale de la bolsa, entra en el ojo y da media vuelta
+      this.vista.inv = this.vista.inv.filter((o) => o !== d.llave!.obj); ll.visible = true;
+      this.audio.toca('sello'); await tramo(0.35, (k) => ll.ponGirado(d.x, d.y, q.base + 0.3, 1.5 - 0.5 * suave(k), 0));
+      await this.espera(250, false); this.audio.toca('rueda'); await tramo(0.8, (k) => ll.ponGirado(d.x, d.y, q.base + 0.3, 1, Math.PI * suave(k)));
+    }
     // los cerrojos se recogen uno tras otro, en el sentido del giro
     for (let i = 0; i < q.cerrojos.length; i++) {
-      const s = q.cerrojos[i], [x, y] = d.cerrojos[i]; this.audio.toca('puerta'); this.temblor = Math.max(this.temblor, 0.5);
+      const s = q.cerrojos[i], [x, y] = d.cerrojos!.en[i]; this.audio.toca('puerta'); this.temblor = Math.max(this.temblor, 0.5);
       await tramo(0.2, (k) => s.ponGirado(x, y, q.base + 0.2, Math.max(0.05, 1 - k), (Math.PI / 2) * k)); s.visible = false;
     }
-    this.audio.toca('coger'); q.llave.visible = false; this.vista.inv = [...this.estado.inv]; await this.espera(350, false); // Elio lo recupera antes de que el disco se mueva
+    if (ll) { this.audio.toca('coger'); ll.visible = false; this.vista.inv = [...this.estado.inv]; await this.espera(350, false); } // Elio lo recupera antes de que el disco se mueva
+    if (d.giro) { this.audio.toca('rueda'); await tramo(1.4, (k) => { this.temblor = Math.max(this.temblor, 0.4); this.ponDisco(0, 0, suave(k)); }); this.audio.toca('sello'); await this.espera(250, false); }
     // el disco se hunde en la pared y rueda a un lado
+    if (q.premio) q.premio.visible = true;
     this.audio.toca('piedra'); this.temblor = 1.5; await tramo(0.6, (k) => this.ponDisco(suave(k), 0));
     this.audio.toca('derrumbe'); await tramo(2.2, (k) => { this.temblor = Math.max(this.temblor, 0.6); this.ponDisco(1, suave(k)); });
-    this.audio.toca('sello'); this.temblor = 2; fin(); await this.espera(500, false);
+    this.audio.toca('sello'); this.temblor = 2; this.discoAbierto(); await this.espera(500, false);
   }
   /** Escala a la altura y: recta de (y0, e0) a (y1, e1); con «tramos» ([[y, e], ...] entre y0 e y1) va por tramos rectos (fondos cuya perspectiva no es una sola recta). */
   private escalaEn(y: number) { const e = this.pantalla.escala, P: [number, number][] = [[e.y0, e.e0], ...(e.tramos ?? []), [e.y1, e.e1]];
@@ -318,7 +333,7 @@ export class Juego {
     this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
     this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
   }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; if (this.disco && cumple(s, this.disco.d.si)) this.ponDisco(1, 1); this.cambiaHojas(s); this.cam.suelos = (this.pantalla.suelos ?? []).filter((q) => cumple(s, q.si)).map((q) => q.pol); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; if (this.disco && cumple(s, this.disco.d.si)) this.discoAbierto(); this.cambiaHojas(s); this.cam.suelos = (this.pantalla.suelos ?? []).filter((q) => cumple(s, q.si)).map((q) => q.pol); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
     const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
   /** Actores con `arteSi`: si la condición cambió, la misma figura pasa a la otra hoja en el sitio (posición, dirección y habla se conservan). */
   private cambiaHojas(s: Parameters<typeof cumple>[0]) {
@@ -486,7 +501,7 @@ export class Juego {
       else if (e.t === 'salta') this.apareceEn(e.pos);
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'estatua') await this.estatuas(e.ids);
-      else if (e.t === 'disco') await this.abreDisco();
+      else if (e.t === 'disco') await this.mueveDisco(e.fase);
       else if (e.t === 'rueda') await this.rueda(e.id);
       else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }

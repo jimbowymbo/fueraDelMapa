@@ -65,7 +65,7 @@ function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archi
 for (const [pid, p] of Object.entries(datos.pantallas)) {
   txt(p.nombre, pid); arte(p.fondo, pid); arte(p.mascara, pid); (p.capas ?? []).forEach((c) => arte(c, pid)); cmds(p.alEntrar ?? [], pid);
   if (p.puntos.length < 3) err.push(`${pid}: menos de tres puntos interactivos`);
-  const pisable = man && man[p.mascara] ? mascara(p.mascara) : null; for (const q of p.suelos ?? []) cond(q.si, pid); if (p.disco) { cond(p.disco.si, pid); Object.values(p.disco.arte).forEach((a) => arte(a, pid)); if (!datos.objetos[p.disco.llave]) err.push(`objeto desconocido ${p.disco.llave} (${pid})`); }
+  const pisable = man && man[p.mascara] ? mascara(p.mascara) : null; for (const q of p.suelos ?? []) cond(q.si, pid); if (p.disco) { cond(p.disco.si, pid); const q = p.disco; [q.camara, q.arte, q.llave?.arte, q.cerrojos?.arte, q.ofrenda?.arte, q.premio?.arte].forEach((a) => a && arte(a, pid)); for (const o of [q.llave?.obj, q.premio?.obj]) if (o && !datos.objetos[o]) err.push(`objeto desconocido ${o} (${pid})`); if (q.premio && pisable && !pisable(q.premio.ir[0], q.premio.ir[1])) err.push(`${pid}: el premio del disco no se alcanza desde suelo pisable`); }
   for (const [de, e] of Object.entries(p.entradas)) { if (de !== 'inicio' && !datos.pantallas[de]) err.push(`${pid}: entrada desde pantalla desconocida ${de}`); if (pisable && !pisable(e.x, e.y)) err.push(`${pid}: la entrada desde ${de} no es pisable`); }
   for (const a of p.actores ?? []) { arte(a.arte, pid); cond(a.si, pid); }
   for (const d of p.decorado ?? []) { arte(d.arte, pid); cond(d.si, pid); }
