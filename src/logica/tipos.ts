@@ -42,6 +42,7 @@ export interface Pantalla {
   /** `escalera`: al llegar andando, Elio baja por estos puntos (como los de «sube», de arriba abajo) hasta la entrada. */
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
+  vigias?: { si: string; lista: { x: number; y: number; cx: number; base: number; b: string; f: string }[] }; // estatuas que giran mientras Elio no las mira: «b» de espaldas, «f» de frente; la pose que mira al camino es la del fondo
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador
   /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
   suelos?: { si: string; pol: [number, number][] }[];

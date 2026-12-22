@@ -280,5 +280,26 @@
  ],
  "capas": [
   "capa_avenida_verja"
- ]
+ ],
+ "vigias": {
+  "si": "!estatuas_ok",
+  "lista": [
+   {
+    "x": 13,
+    "y": 40,
+    "cx": 36,
+    "base": 122,
+    "b": "capa_avenida_estatua_i_b",
+    "f": "capa_avenida_estatua_i_f"
+   },
+   {
+    "x": 273,
+    "y": 47,
+    "cx": 294,
+    "base": 122,
+    "b": "capa_avenida_estatua_d_b",
+    "f": "capa_avenida_estatua_d_f"
+   }
+  ]
+ }
 }
