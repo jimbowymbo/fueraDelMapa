@@ -300,7 +300,7 @@
    ]
   },
   {
-   "si": "tiene:llave_cienaga&tiene:llave_montana&tiene:llave_olvidanza&!grieta_abierta",
+   "si": "tiene:llave_cienaga&tiene:llave_montana&tiene:llave_olvidanza&!grieta_abierta&cerradura2_abierta",
    "entonces": [
     {
      "set": "grieta_abierta"
@@ -313,6 +313,14 @@
     },
     {
      "decir": "cruce3.19"
+    }
+   ]
+  },
+  {
+   "si": "tiene:llave_cienaga&tiene:llave_montana&tiene:llave_olvidanza&!cerradura2_abierta",
+   "entonces": [
+    {
+     "decir": "cruce3.20"
     }
    ]
   }

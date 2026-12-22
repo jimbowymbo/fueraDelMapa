@@ -20,23 +20,23 @@ const variante = (src: string) => {
   if (SIN.has('escena')) src = src.replace('texelFetch(tEscena, ivec2(gl_FragCoord.xy + o), 0).rgb', 'vec3(0.5)').replace('texelFetch(tEscena, ivec2(gl_FragCoord.xy), 0).rgb', 'vec3(0.5)');
   return src;
 };
-const FRAG_LIGHT = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
+const FRAG_LIGHT = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef; uniform vec3 uCirc; in vec2 vL; in vec2 vM; out vec4 color;
 float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
   if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
   float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) return 0.0;
   if (uLp > 0.5) i = floor(texture(tLp, vec2((i + 0.5) / 256.0, 0.5)).r * 255.0 + 0.5);
   return i; }
-void main(){ float i = indice(vL); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
+void main(){ if (uCirc.z > 0.0 && distance(vM, uCirc.xy) > uCirc.z) discard; float i = indice(vL); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 const FRAG_MIN = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; uniform vec3 uDef; in vec2 vL; out vec4 color;
 void main(){ float h = (1.0 - vL.y) / uDef.y; float x = 0.5 + (vL.x - 0.5) * uDef.y; if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) discard;
   float i = floor(texture(tIdx, uRect.xy + vec2(x, 1.0 - h) * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 const FRAG_F_MIN = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform vec4 uRect; in vec2 vL; out vec4 color;
 void main(){ float i = floor(texture(tIdx, uRect.xy + vL * uRect.zw).r * 255.0 + 0.5); if (i < 0.5) discard; color = vec4(texture(tPal, vec2((i + 0.5) / 256.0, 0.5)).rgb, 1.0); }`;
 const FRAG_S_MIN = `precision highp float; in vec2 vL; out vec4 color; void main(){ discard; }`;
-const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float uFlip; out vec2 vL;
-void main(){ float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const VERT = `in vec3 position; in vec2 uv; uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform mat4 modelMatrix; uniform float uFlip; out vec2 vL; out vec2 vM;
+void main(){ vM = (modelMatrix * vec4(position, 1.0)).xy; float u = mix(uv.x, 1.0 - uv.x, uFlip); vL = vec2(u, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAG = `precision highp float; uniform sampler2D tIdx; uniform sampler2D tPal; uniform sampler2D tLp; uniform float uLp; uniform vec4 uRect; uniform vec3 uDef;
-uniform sampler2D tEscena; uniform float uAA; uniform float uPre; uniform highp sampler3D tCubo; uniform vec2 uFil; uniform float uPiedra; uniform float uAp; in vec2 vL; out vec4 color;
+uniform sampler2D tEscena; uniform float uAA; uniform float uPre; uniform highp sampler3D tCubo; uniform vec2 uFil; uniform float uPiedra; uniform float uAp; uniform vec3 uCirc; in vec2 vL; in vec2 vM; out vec4 color;
 // uDef = (inclinación, estirado vertical, respiración): deforma el fotograma con los pies clavados en su borde inferior.
 float indice(vec2 v){ float h = (1.0 - v.y) / uDef.y; float x = 0.5 + (v.x - 0.5) * uDef.y; h += uDef.z * smoothstep(0.38, 0.72, h); x -= uDef.x * h;
   if (h < 0.0 || h > 1.0 || x < 0.0 || x > 1.0) return 0.0;
@@ -51,7 +51,7 @@ vec3 piedra(vec3 c){ float hh = 1.0 - vL.y, lim = uPiedra * 1.25 - 0.12 + 0.035 
   vec3 s = mix(vec3(0.20, 0.19, 0.18), vec3(0.72, 0.69, 0.64), smoothstep(0.04, 0.85, L));
   return hh > lim - 0.035 && uPiedra < 0.999 ? min(vec3(1.0), s * 1.35 + 0.08) : s; }
 vec3 aPaleta(vec3 c){ return pal(floor(texture(tCubo, c * (31.0 / 32.0) + 0.5 / 32.0).r * 255.0 + 0.5)); }
-void main(){ float i = indice(vL);
+void main(){ if (uCirc.z > 0.0 && distance(vM, uCirc.xy) > uCirc.z) discard; float i = indice(vL);
   // Aparición mágica (uAp 0..1): el dibujo se materializa de abajo arriba en motas sueltas con un frente de luz verdosa (sin salir de la paleta)
   if (uAp < 0.999) { if (i < 0.5) discard; vec2 g = floor(vL * vec2(170.0, 260.0)); float rn = fract(sin(dot(g, vec2(12.9898, 78.233))) * 43758.5453);
     float v = (1.0 - vL.y) * 0.55 + rn * 0.45, lim = uAp * 1.12 - 0.06; if (v > lim) discard;
@@ -127,7 +127,7 @@ export class Sprite {
   constructor(private r: Render, public img: Imagen, public tex: THREE.DataTexture, fw?: number, fh?: number, fondo = false) {
     this.fw = fw ?? img.w / K; this.fh = fh ?? img.h / K;
     this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: fondo ? (sin('fondo') ? FRAG_F_MIN : FRAG_F) : (sin('shader') ? FRAG_LIGHT : variante(FRAG)), depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, tCubo2: r.uCubo2, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 }, uAp: { value: 1 },
+      uniforms: { tIdx: { value: tex }, tPal: { value: r.texPaleta }, uRect: { value: new THREE.Vector4(0, 0, (this.fw * K) / img.w, (this.fh * K) / img.h) }, uFlip: { value: 0 }, uDef: { value: new THREE.Vector3(0, 1, 0) }, tLp: { value: r.texLutPj }, uLp: { value: 0 }, tEscena: r.uEscena, tCubo: r.uCubo, tCubo2: r.uCubo2, uFil: r.uFil, uPre: r.uPre, uAA: { value: 0 }, uPiedra: { value: 0 }, uAp: { value: 1 }, uCirc: { value: new THREE.Vector3(0, 0, 0) },
         ...(fondo ? { tLut: { value: r.texLut }, tMov: { value: r.texMovTodo }, uT: { value: 0 }, uZ: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uP: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } } : {}) } });
     this.malla = new THREE.Mesh(r.geo, this.mat); this.malla.frustumCulled = false; this.malla.scale.set(this.fw, this.fh, 1);
     r.escena.add(this.malla);
@@ -160,6 +160,10 @@ export class Sprite {
   set piedra(v: number) { this.mat.uniforms.uPiedra.value = v; }
   /** 1 = dibujo completo; de 0 a 1 se materializa de abajo arriba (decorados con «aparece»). */
   set aparece(v: number) { this.mat.uniforms.uAp.value = v; }
+  /** Solo se ve lo que cae dentro de este círculo de la pantalla (unidades lógicas): un disco que rueda tras el hueco de la pared. */
+  recorta(x: number, y: number, r: number) { (this.mat.uniforms.uCirc.value as THREE.Vector3).set(x, y, r); }
+  /** Filtro de los personajes también en una pieza del fondo que gira (sin él, las líneas salen en escalera). */
+  suave() { this.mat.uniforms.uAA.value = this.r.suaviza ? 1 : 0; }
   /** Inclinación (anchos de fotograma en la cabeza), estirado vertical y respiración (fracción del alto que baja el pecho). */
   deforma(inc: number, est: number, resp: number) { (this.mat.uniforms.uDef.value as THREE.Vector3).set(inc, est, resp); }
   /** Zonas animadas de un fondo (máximo 8); rect en unidades lógicas. */

@@ -61,7 +61,8 @@
 | P324 | El cambio de agujas | 61 | P320 | | Ordenar las agujas según el plano. Montar sin freno es la muerte 3 |
 | P325 | El cerrajero | 65 | P324, O54 | O55 | La cera desatasca su torno; arranca el mecanismo de la Cerradura y regala un muelle |
 | P326 | El Regente y el cartógrafo | 63 | P303, O12 | O61 | Opcional. La insignia hace hablar a Brocal de la Compañía |
-| P327 | Tengo miedo | 66 | P323, P325, O11 | O57 | La inscripción leída con lupa abre la respuesta «tengo miedo». Saltar es la muerte 4 |
+| P327 | Tengo miedo | 66 | P323, P325, O11 | O57 | La inscripción leída con lupa abre la respuesta «tengo miedo»: sale el puente de piedra con el Pasador. Saltar es la muerte 4 |
+| P328 | El ojo de la Segunda Cerradura | 66 | P327, O57 | | Cruzar el puente y meter el Pasador en el ojo: los ocho cerrojos se recogen y el disco rueda a un lado. Elio conserva el Pasador (lo piden la Grieta y el final) |
 | P330 | Las estatuas que giran | 68 | P302, O19 | | Vigilarlas a la espalda con el escudo para colocarlas mirando al camino |
 | P331 | El libro lavado | 69 | P330, O29 | | El polvo devuelve el texto de la obra de la profecía |
 | P332 | El jardín detenido | 70 | P330, O55 | | El muelle pone en marcha la fuente y se abre el teatro |
@@ -70,7 +71,7 @@
 | P335 | El puente de luz | 73 | P334, O59, O19 | | Lente élfica y escudo llevan el sol al primer espejo |
 | P336 | Las constelaciones | 74 | P335 | | Mirar el cielo (tres figuras) y alinear los tres espejos. Mirar el espejo de lo que pudo ser es la muerte 5 |
 | P337 | No lo sé | 75 | P336, P333 | O60 | A «¿quién escribió la profecía?» se responde «no lo sé» |
-| P340 | La tercera llave gira | 46 | O52, O57, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
+| P340 | La tercera llave gira | 46 | O52, P328, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
 | P401 | El descenso | 76 | P340, O56 | | Clavar el rezón reparado en el saliente y bajar por su cabo |
 | P402 | Los muertos viajan facturados | 77 | P401, O21 | | El barquero esqueleto solo lleva muertos y su equipaje: Fulgencio, archivado en piedra, cuenta como difunto y Elio viaja como su equipaje de mano |
 | P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora del retrato de la Compañía: abre la Notaría |
