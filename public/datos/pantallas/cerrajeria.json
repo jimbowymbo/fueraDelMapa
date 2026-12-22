@@ -93,14 +93,14 @@
    "id": "torno",
    "nombre": "cerrajeria.torno.nombre",
    "rect": [
-    180,
-    95,
-    70,
-    30
+    174,
+    90,
+    94,
+    74
    ],
    "ir": [
-    194,
-    154
+    188,
+    170
    ],
    "cursor": "mirar",
    "mirar": [
@@ -130,8 +130,8 @@
     50
    ],
    "ir": [
-    182,
-    154
+    176,
+    170
    ],
    "cursor": "mirar",
    "mirar": [
@@ -186,6 +186,15 @@
   0.712
  ],
  "capas": [
-  "capa_cerrajeria_o0"
+  "capa_cerrajeria_maquina"
+ ],
+ "decorado": [
+  {
+   "arte": "e_torno_atasco",
+   "x": 183,
+   "y": 88,
+   "si": "!mecanismo_ok",
+   "base": 159
+  }
  ]
 }
