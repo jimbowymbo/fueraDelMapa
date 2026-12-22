@@ -39,6 +39,8 @@ export interface Pantalla {
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador
+  /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
+  suelos?: { si: string; pol: [number, number][] }[];
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }

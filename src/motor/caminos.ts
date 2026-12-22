@@ -1,15 +1,19 @@
 // Búsqueda de caminos sobre la máscara de zonas transitables (archivo de arte, valor > 0 = pisable).
 import type { Imagen } from './png';
 import { K } from './render';
+import { dentro } from '../logica/geometria';
 const C = 4; // tamaño de celda de la rejilla de búsqueda
 export class Caminos {
   private cw: number; private ch: number;
   /** Personajes quietos: elipses (pies en x,y) que no se pueden atravesar. Solo cuentan en camino(). */
   obstaculos: { id?: string; x: number; y: number; rx: number; ry: number }[] = []; private conObst = false;
+  /** Suelo que aparece durante la partida (Pantalla.suelos que se cumplen): polígonos en unidades lógicas que se suman a la máscara. */
+  suelos: [number, number][][] = [];
   constructor(private m: Imagen) { this.cw = Math.floor(m.w / K / C); this.ch = Math.floor(m.h / K / C); }
   private enObst(x: number, y: number) { return this.obstaculos.some((o) => ((x - o.x) / o.rx) ** 2 + ((y - o.y) / o.ry) ** 2 < 1); }
   pisable(x: number, y: number) {
     if (this.conObst && this.enObst(x, y)) return false;
+    if (this.suelos.some((s) => dentro(s, x, y))) return true;
     x = Math.round(x * K); y = Math.round(y * K); return x >= 0 && y >= 0 && x < this.m.w && y < this.m.h && this.m.d[y * this.m.w + x] > 0;
   }
   cercano(x: number, y: number): [number, number] {
