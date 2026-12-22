@@ -169,6 +169,7 @@ export class Sprite {
   tiempo(t: number) { if (this.mat.uniforms.uT) this.mat.uniforms.uT.value = t; }
   /** Personajes y objetos de escena: reciben la luz de la pantalla (tabla de Render.luzPersonajes). */
   set iluminado(v: boolean) { if (!this.pl) this.mat.uniforms.uLp.value = v ? 1 : 0; }
+  get visible() { return this.malla.visible; }
   set visible(v: boolean) { this.malla.visible = v; }
   /** Hoja con paleta propia (personajes y objetos pintados): sus índices 1..n pasan por su tabla al bloque dinámico de la pantalla. */
   pl: number[][] | null = null; peso = 1; lutTex: THREE.DataTexture | null = null; /** escala en pantalla al repartir colores */ escalaVista = 1;

@@ -258,7 +258,7 @@ export class Juego {
     this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
     this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
   }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; this.cambiaHojas(s); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; this.cambiaHojas(s); this.cam.suelos = (this.pantalla.suelos ?? []).filter((q) => cumple(s, q.si)).map((q) => q.pol); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
     const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
   /** Actores con `arteSi`: si la condición cambió, la misma figura pasa a la otra hoja en el sitio (posición, dirección y habla se conservan). */
   private cambiaHojas(s: Parameters<typeof cumple>[0]) {
