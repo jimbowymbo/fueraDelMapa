@@ -13,7 +13,7 @@
  "entradas": {
   "tesoro": {
    "x": 160,
-   "y": 188,
+   "y": 190,
    "dir": "izq"
   }
  },
@@ -29,7 +29,7 @@
    ],
    "ir": [
     160,
-    120
+    186
    ],
    "cursor": "usar",
    "mirar": [
@@ -74,8 +74,8 @@
     62
    ],
    "ir": [
-    46,
-    120
+    60,
+    188
    ],
    "cursor": "mirar",
    "mirar": [
@@ -119,13 +119,13 @@
    "nombre": "cerradura2.lava.nombre",
    "rect": [
     0,
-    155,
+    138,
     320,
-    25
+    42
    ],
    "ir": [
-    160,
-    182
+    108,
+    186
    ],
    "cursor": "mirar",
    "mirar": [
@@ -139,10 +139,10 @@
    "id": "salida",
    "nombre": "cerradura2.salida.nombre",
    "rect": [
-    130,
-    172,
-    60,
-    26
+    132,
+    189,
+    56,
+    11
    ],
    "ir": [
     160,
@@ -167,9 +167,14 @@
   0.816,
   0.743
  ],
- "capas": [
-  "capa_cerradura2_o0",
-  "capa_cerradura2_o1",
-  "capa_cerradura2_o2"
+ "decorado": [
+  {
+   "arte": "e_puente_piedra",
+   "x": 125,
+   "y": 128,
+   "si": "cerradura2_abierta",
+   "base": 150,
+   "aparece": true
+  }
  ]
 }
