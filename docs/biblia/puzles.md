@@ -54,11 +54,11 @@
 | P314 | El cofre de la barca | 55 | P310, O79 | O50, O51, O80 | El barquero regala el gancho de su bichero; con él, el cabo del cabrestante iza el cofre (cincel, catalejo y rezón roto) |
 | P315 | Las tres esclusas | 56 | P313, O47 | | Abrirlas en el orden del canto de las ranas, a la luz del fatuo |
 | P316 | Algo propio | 57 | P315, O82 | O52 | Dejar en la Cerradura la hoja suelta del primer mapa |
-| P320 | El plano de los túneles | 59 | P303, O43 | | Medir con el compás los ecos del hueco de la escalera: Elio saca el plano de los túneles (lo pide la palanca de la mina; la fragua y el comedor están a pie de suelo y se entra sin plano) |
+| P320 | El plano de los túneles | 62 | P303, O43 | O83 | Saludar a los enanos del comedor con «buen filón» y devolver tres pullas (ni disculpas ni verdades). Se saben los túneles, pero no tienen con qué dibujar: cambian el plano por el compás |
 | P321 | El garfio | 60 | P314, O80 | O56 | La herrera repara el rezón de la Compañía: garfio con cabo |
 | P322 | La moneda que falta | 62 | P303, O09 | O53 | Sustituir por pan duro la moneda que calza la mesa |
 | P323 | El inventario de Doña Ascua | 64 | P303, O53 | O54 | Con la moneda cuadra el inventario; la dragona firma y deja cera de escama |
-| P324 | El cambio de agujas | 61 | P320 | | Ordenar las agujas según el plano. Montar sin freno es la muerte 3 |
+| P324 | El cambio de agujas | 61 | P320, O83 | | Usar el plano sobre la palanca. Montar sin haberla movido es la muerte 3 |
 | P325 | El cerrajero | 65 | P324, O54 | O55 | La cera desatasca su torno; arranca el mecanismo de la Cerradura y regala un muelle |
 | P326 | El Regente y el cartógrafo | 63 | P303, O12 | O61 | Opcional. La insignia hace hablar a Brocal de la Compañía |
 | P327 | Tengo miedo | 66 | P323, P325, O11 | O57 | La inscripción leída con lupa abre la respuesta «tengo miedo». Saltar es la muerte 4 |

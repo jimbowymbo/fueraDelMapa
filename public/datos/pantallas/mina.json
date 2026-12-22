@@ -76,19 +76,10 @@
      ],
      "sino": [
       {
-       "si": "tuneles_dibujados",
+       "si": "tiene:plano",
        "entonces": [
         {
-         "anim": "coger"
-        },
-        {
-         "sonido": "barrera"
-        },
-        {
-         "decir": "mina.4"
-        },
-        {
-         "set": "agujas_ok"
+         "decir": "mina.11"
         }
        ],
        "sino": [
@@ -100,7 +91,29 @@
      ]
     }
    ],
-   "dir": "der"
+   "dir": "der",
+   "con": {
+    "plano": [
+     {
+      "decir": "mina.4"
+     },
+     {
+      "anim": "coger"
+     },
+     {
+      "sonido": "barrera"
+     },
+     {
+      "set": "agujas_ok"
+     },
+     {
+      "quitar": "plano"
+     },
+     {
+      "decir": "mina.12"
+     }
+    ]
+   }
   },
   {
    "id": "vagoneta",

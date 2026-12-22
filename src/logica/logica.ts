@@ -170,6 +170,14 @@ export function acciones(d: Datos, s: Estado): Accion[] {
   return r;
 }
 /** Clave canónica del estado, sin el contador de frases genéricas. */
+/** Pone al día una partida guardada antes de un cambio de puzle, para que nadie se quede atascado. Modifica el estado. */
+export function actualizaPartida(s: Estado) {
+  // El plano de los túneles era solo una variable y el compás se gastaba al medir ecos en la escalera: ahora se le cambia a los enanos del comedor.
+  if (s.vars.tuneles_dibujados && !s.vars.plano_dado) {
+    delete s.vars.tuneles_dibujados; delete s.vars.ecos_medidos;
+    if (s.vars.agujas_ok) s.vars.plano_dado = true; else if (!s.inv.includes('compas')) s.inv.push('compas');
+  }
+}
 export function clave(s: Estado): string {
   return JSON.stringify([s.pantalla, [...s.inv].sort(), Object.keys(s.vars).sort(), s.dlg, Object.keys(s.usadas).sort()]);
 }

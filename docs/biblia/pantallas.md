@@ -60,10 +60,10 @@
 | 56 | Antesala del templo hundido | III | Ciénaga | 53, 57 | Tres esclusas |
 | 57 | Primera Cerradura | III | Ciénaga | 56 | Prueba de humildad |
 | 58 | Puerta de Hondaforja | III | Hondaforja | 46, 59 | Portero enano; «héroe con séquito» |
-| 59 | Gran Escalera | III | Hondaforja | 58, 60, 62, 63 | Eje de la fortaleza; puzle de mapa de túneles |
+| 59 | Gran Escalera | III | Hondaforja | 58, 60, 62, 63 | Eje de la fortaleza |
 | 60 | Sala de fraguas | III | Hondaforja | 59, 61 | Herrera; el atizador se vuelve garfio |
 | 61 | Mina de vagonetas | III | Hondaforja | 60, 65 | Cambio de agujas; tercera muerte posible |
-| 62 | Comedor enano | III | Hondaforja | 59 | La moneda que calza la mesa |
+| 62 | Comedor enano | III | Hondaforja | 59 | La moneda que calza la mesa; plano de los túneles |
 | 63 | Salón del trono vacante | III | Hondaforja | 59, 64 | Regente Brocal; primer testimonio sobre la Compañía |
 | 64 | Cámara del tesoro | III | Hondaforja | 63, 66 | Doña Ascua, dragona tasadora |
 | 65 | Taller de cerrajería | III | Hondaforja | 61 | Cerrajero; muelle de reloj |

@@ -759,12 +759,28 @@
    "A licensed hero with a retinue. You have the licence. Who goes everywhere with you, even if it is in your pocket?"
   ]
  },
- "gran_escalera|compas>pozo": {
+ "comedor|comensales#0": {
   "es": [
-   "Cada túnel devuelve el eco con un retraso distinto. Eso se puede medir."
+   "En cada casa se saluda a su manera. En la mesa de los enanos, también."
   ],
   "en": [
-   "Each tunnel sends the echo back with a different delay. That can be measured."
+   "Every house has its own way of saying hello. So does the dwarves' table."
+  ]
+ },
+ "comedor|comensales#1": {
+  "es": [
+   "A una pulla no se responde con disculpas ni con la verdad. Se responde con otra pulla."
+  ],
+  "en": [
+   "You don't answer a jibe with apologies or the truth. You answer it with a jibe."
+  ]
+ },
+ "comedor|compas>comensales": {
+  "es": [
+   "Los enanos se saben los túneles, pero dibujan con cuchara. Tú vienes de un taller de mapas: algo de tu oficio les vendría bien."
+  ],
+  "en": [
+   "The dwarves know their tunnels, but they draw with a spoon. You come from a map workshop: something of your trade would suit them."
   ]
  },
  "comedor|copias>mesa": {
@@ -791,12 +807,12 @@
    "Dame Ember does not guard the treasure: she audits it. And she has been one coin short for thirty years."
   ]
  },
- "mina|palanca": {
+ "mina|plano>palanca": {
   "es": [
-   "La palanca no tiene rótulo, pero tu plano de los túneles sabe adónde lleva cada vía."
+   "La palanca no tiene rótulo, pero alguien ya te ha dibujado adónde lleva cada vía."
   ],
   "en": [
-   "The lever has no labels, but your tunnel plan knows where each track goes."
+   "The lever has no labels, but somebody has already drawn you where each track goes."
   ]
  },
  "cerrajeria|cera>cerrajero": {

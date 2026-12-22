@@ -83,3 +83,4 @@
 | O80 | Rezón con cabo (roto) | 55 | P314 | Lo repara la herrera (P321) |
 | O81 | Acuarela de Nadaquever | 6 | P103 | La pintó Orsolo; dice que un paisaje no es un mapa |
 | O82 | Hoja del mapa de Nadaquever | 2 | P104 | Se queda en la Primera Cerradura |
+| O83 | Plano de los túneles | 62 | P320 | Dibujado por los enanos, con mancha de estofado; acaba en el cuaderno |

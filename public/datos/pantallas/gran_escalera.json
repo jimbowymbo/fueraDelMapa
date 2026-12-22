@@ -34,8 +34,8 @@
  },
  "puntos": [
   {
-   "id": "pozo",
-   "nombre": "gran_escalera.pozo.nombre",
+   "id": "escalera",
+   "nombre": "gran_escalera.escalera.nombre",
    "rect": [
     124,
     45,
@@ -43,82 +43,21 @@
     108
    ],
    "ir": [
-    142,
-    160
+    162,
+    162
    ],
    "cursor": "usar",
    "mirar": [
     {
-     "si": "tuneles_dibujados",
-     "entonces": [
-      {
-       "decir": "gran_escalera.1"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "gran_escalera.2"
-      }
-     ]
+     "decir": "gran_escalera.1"
     }
    ],
    "usar": [
     {
-     "si": "tuneles_dibujados",
-     "entonces": [
-      {
-       "decir": "gran_escalera.9"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "gran_escalera.4"
-      },
-      {
-       "decir": "gran_escalera.5"
-      },
-      {
-       "decir": "gran_escalera.6"
-      }
-     ]
+     "ir": "trono"
     }
    ],
-   "con": {
-    "compas": [
-     {
-      "si": "tuneles_dibujados",
-      "entonces": [
-       {
-        "decir": "gran_escalera.9"
-       }
-      ],
-      "sino": [
-       {
-        "anim": "coger"
-       },
-       {
-        "decir": "gran_escalera.8"
-       },
-       {
-        "set": "ecos_medidos"
-       },
-       {
-        "sonido": "pluma"
-       },
-       {
-        "decir": "gran_escalera.10"
-       },
-       {
-        "set": "tuneles_dibujados"
-       },
-       {
-        "decir": "gran_escalera.11"
-       }
-      ]
-     }
-    ]
-   },
-   "dir": "der"
+   "dir": "arriba"
   },
   {
    "id": "fraguas",

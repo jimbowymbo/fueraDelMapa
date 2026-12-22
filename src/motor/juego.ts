@@ -6,7 +6,7 @@ import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
-import { aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles } from '../logica/logica';
+import { actualizaPartida, aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
@@ -706,7 +706,7 @@ export class Juego {
   async cargaPartida(n = 1) {
     const g = this.leeHueco(n); if (!g) { this.avisa('ui.sin_partida'); return; }
     try { await this.asegura(this.fondosDe(g.estado.pantalla)); } catch { this.avisa('ui.sin_partida'); return; }
-    this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.ponVisitadas(g); this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
+    actualizaPartida(g.estado); this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.ponVisitadas(g); this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
     this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
   }
   /** Pantalla completa (también con la tecla F). Dentro de un iframe sin permiso el navegador la niega: se avisa. */
