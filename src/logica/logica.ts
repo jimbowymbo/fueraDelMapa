@@ -38,6 +38,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('salta' in c) ev.push({ t: 'salta', pos: c.salta });
     else if ('esperar' in c) ev.push({ t: 'esperar', ms: c.esperar });
     else if ('estatua' in c) ev.push({ t: 'estatua', ids: c.estatua });
+    else if ('disco' in c) ev.push({ t: 'disco' });
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
     else if ('camina' in c) ev.push({ t: 'camina', id: c.camina, x: c.x, y: c.y, desde: c.desde, arte: c.arte });
     else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
@@ -170,6 +171,11 @@ export function acciones(d: Datos, s: Estado): Accion[] {
   return r;
 }
 /** Clave canónica del estado, sin el contador de frases genéricas. */
+export function clave(s: Estado): string {
+  return JSON.stringify([s.pantalla, [...s.inv].sort(), Object.keys(s.vars).sort(), s.dlg, Object.keys(s.usadas).sort()]);
+}
+export function entrarInicial(d: Datos, s: Estado): Evento[] { const ev: Evento[] = []; alEntrar(d, s, ev); return ev; }
+
 /** Pone al día una partida guardada antes de un cambio de puzle, para que nadie se quede atascado. Modifica el estado. */
 export function actualizaPartida(s: Estado) {
   // El plano de los túneles era solo una variable y el compás se gastaba al medir ecos en la escalera: ahora se le cambia a los enanos del comedor.
@@ -177,8 +183,8 @@ export function actualizaPartida(s: Estado) {
     delete s.vars.tuneles_dibujados; delete s.vars.ecos_medidos;
     if (s.vars.agujas_ok) s.vars.plano_dado = true; else if (!s.inv.includes('compas')) s.inv.push('compas');
   }
+  // El puente de la Segunda Cerradura y la propia cerradura eran un solo paso.
+  if (s.vars.cerradura2_abierta) s.vars.puente_montana = true;
+  // La hoja suelta con el mapa de Nadaquever no existía: el mapa se quedaba solo en el cuaderno, que la Primera Cerradura ya no acepta.
+  if (s.vars.mapa_dibujado && !s.vars.cerradura1_abierta && !s.inv.includes('mapa_nadaquever')) s.inv.push('mapa_nadaquever');
 }
-export function clave(s: Estado): string {
-  return JSON.stringify([s.pantalla, [...s.inv].sort(), Object.keys(s.vars).sort(), s.dlg, Object.keys(s.usadas).sort()]);
-}
-export function entrarInicial(d: Datos, s: Estado): Evento[] { const ev: Evento[] = []; alEntrar(d, s, ev); return ev; }

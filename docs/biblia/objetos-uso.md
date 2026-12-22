@@ -55,7 +55,7 @@
 | O54 | Cera de escama de dragón | 64, P323 | P325 (65) |  |
 | O55 | Muelle de reloj | 65, P325 | P332 (70) |  |
 | O56 | Garfio | 60, El rezón de la Compañía reparado, con su cabo | P401 (76) | El atizador doblado |
-| O57 | Pasador de la Montaña | 66, P327 | P340 (46), F1 (104) |  |
+| O57 | Pasador de la Montaña | 66, P327 | P328 (66), P340 (46), F1 (104) | Abre la Segunda Cerradura y vuelve a la bolsa |
 | O58 | Máscara de teatro | 71, P333 | P412 (87) |  |
 | O59 | Lente élfica | 72, P334 | P335 (73) |  |
 | O60 | Pasador de Olvidanza | 75, P337 | P340 (46), F1 (104) |  |

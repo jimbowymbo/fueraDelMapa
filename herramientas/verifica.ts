@@ -8,6 +8,7 @@ import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
 import { createHash } from 'node:crypto';
 import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial, varMuerte } from '../src/logica/logica';
+import { dentro } from '../src/logica/geometria';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 import { analiza, claveMeta } from '../src/logica/pistas';
 
@@ -64,7 +65,7 @@ function mascara(id: string) { const f = join(RAIZ, 'public/arte', man[id].archi
 for (const [pid, p] of Object.entries(datos.pantallas)) {
   txt(p.nombre, pid); arte(p.fondo, pid); arte(p.mascara, pid); (p.capas ?? []).forEach((c) => arte(c, pid)); cmds(p.alEntrar ?? [], pid);
   if (p.puntos.length < 3) err.push(`${pid}: menos de tres puntos interactivos`);
-  const pisable = man && man[p.mascara] ? mascara(p.mascara) : null;
+  const pisable = man && man[p.mascara] ? mascara(p.mascara) : null; for (const q of p.suelos ?? []) cond(q.si, pid); if (p.disco) { cond(p.disco.si, pid); Object.values(p.disco.arte).forEach((a) => arte(a, pid)); if (!datos.objetos[p.disco.llave]) err.push(`objeto desconocido ${p.disco.llave} (${pid})`); }
   for (const [de, e] of Object.entries(p.entradas)) { if (de !== 'inicio' && !datos.pantallas[de]) err.push(`${pid}: entrada desde pantalla desconocida ${de}`); if (pisable && !pisable(e.x, e.y)) err.push(`${pid}: la entrada desde ${de} no es pisable`); }
   for (const a of p.actores ?? []) { arte(a.arte, pid); cond(a.si, pid); }
   for (const d of p.decorado ?? []) { arte(d.arte, pid); cond(d.si, pid); }
@@ -72,7 +73,7 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
     const donde = `${pid}/${q.id}`; txt(q.nombre, donde); if (q.nombreSi) { txt(q.nombreSi.nombre, donde); cond(q.nombreSi.si, donde); } cond(q.si, donde); cmds(q.mirar, donde); cmds(q.usar ?? [], donde);
     for (const [o, l] of Object.entries(q.con ?? {})) { if (!datos.objetos[o]) err.push(`objeto desconocido ${o} (${donde})`); cmds(l, donde); }
     if (q.sprite) arte(q.sprite.arte, donde);
-    if (pisable && !pisable(q.ir[0], q.ir[1])) err.push(`${donde}: el punto de destino (${q.ir}) no es pisable`);
+    if (pisable && !pisable(q.ir[0], q.ir[1]) && !(p.suelos ?? []).some((z) => q.si?.split('&').includes(z.si) && dentro(z.pol, q.ir[0], q.ir[1]))) err.push(`${donde}: el punto de destino (${q.ir}) no es pisable`);
     const [x, y, w, h] = q.rect; if (x < 0 || y < 0 || x + w > 320 || y + h > 200) err.push(`${donde}: rectángulo fuera de pantalla`);
   }
 }
@@ -100,7 +101,7 @@ for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) 
 // Variables «de adorno»: solo deciden si se dice una frase (por ejemplo, la primera vez que se entra en una pantalla).
 // Se calculan por punto fijo: una variable importa si alguna condición que la lee protege algo que cambia el juego.
 const importan = new Set<string>();
-const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'salta' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
+const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'disco' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'salta' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
 const inerte = (l: Cmd[]): boolean => l.every(inerteC);
 { const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
   const marca = (c: string | undefined, importa: boolean) => { let n = 0; if (importa) for (const v of varsDe(c)) if (!importan.has(v)) { importan.add(v); n++; } return n; };

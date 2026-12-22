@@ -160,6 +160,7 @@ export class Juego {
     this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, l); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si, aparece: d.aparece });
+    this.montaDisco(p);
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) { const ac = this.creaActor(this.estado && a.arteSi && cumple(this.estado, a.arteSi.si) ? { ...a, arte: a.arteSi.arte } : a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
@@ -248,6 +249,40 @@ export class Juego {
       return false;
     });
   }
+  // ------------------------------------------------------------ puerta redonda (Pantalla.disco)
+  private disco: { d: NonNullable<Pantalla['disco']>; camara: Sprite; disco: Sprite; llave: Sprite; cerrojos: Sprite[]; base: number } | null = null;
+  private montaDisco(p: Pantalla) {
+    this.disco = null; const d = p.disco; if (!d) return;
+    const pon = (arte: string) => { const s = this.r.sprite(this.img(arte)); s.visible = false; this.escena.push(s); return s; }, base = 1; // por delante del fondo y detrás de todo lo demás
+    this.disco = { d, base, camara: pon(d.arte.camara), disco: pon(d.arte.disco), cerrojos: d.cerrojos.map(() => pon(d.arte.cerrojo)), llave: pon(d.arte.llave) };
+    this.disco.camara.ponGirado(d.x, d.y, base, 1, 0); this.disco.disco.recorta(d.x, d.y, d.r); this.disco.disco.suave(); this.disco.llave.suave(); this.disco.cerrojos.forEach((s) => s.suave());
+  }
+  /** Coloca el disco: hundido (0..1) y rodado (0..1). */
+  private ponDisco(hundido: number, rodado: number) {
+    const q = this.disco!, d = q.d, e = 1 - 0.05 * hundido; q.camara.visible = q.disco.visible = true;
+    q.disco.ponGirado(d.x + d.dx * rodado, d.y, q.base + 0.1, e, (d.dx * rodado) / (d.r * e)); // rueda sin patinar
+  }
+  private async abreDisco() {
+    const q = this.disco; if (!q) return; const d = q.d;
+    const fin = () => { this.ponDisco(1, 1); q.llave.visible = false; for (const s of q.cerrojos) s.visible = false; };
+    if (this.rapido) { fin(); return; }
+    const suave = (v: number) => v * v * (3 - 2 * v), tramo = (T: number, f: (k: number) => void) => { let t = 0; return this.anima((dt) => { t += Math.min(dt, 0.05); f(Math.min(1, t / T)); return t >= T; }); };
+    // el pasador sale de la bolsa, entra en el ojo y da media vuelta
+    this.vista.inv = this.vista.inv.filter((o) => o !== d.llave); this.ponDisco(0, 0); q.camara.visible = false;
+    q.cerrojos.forEach((s, i) => { s.visible = true; s.ponGirado(d.cerrojos[i][0], d.cerrojos[i][1], q.base + 0.2, 1, 0); });
+    q.llave.visible = true; this.audio.toca('sello'); await tramo(0.35, (k) => q.llave.ponGirado(d.x, d.y, q.base + 0.3, 1.5 - 0.5 * suave(k), 0));
+    await this.espera(250, false); this.audio.toca('rueda'); await tramo(0.8, (k) => q.llave.ponGirado(d.x, d.y, q.base + 0.3, 1, Math.PI * suave(k)));
+    // los cerrojos se recogen uno tras otro, en el sentido del giro
+    for (let i = 0; i < q.cerrojos.length; i++) {
+      const s = q.cerrojos[i], [x, y] = d.cerrojos[i]; this.audio.toca('puerta'); this.temblor = Math.max(this.temblor, 0.5);
+      await tramo(0.2, (k) => s.ponGirado(x, y, q.base + 0.2, Math.max(0.05, 1 - k), (Math.PI / 2) * k)); s.visible = false;
+    }
+    this.audio.toca('coger'); q.llave.visible = false; this.vista.inv = [...this.estado.inv]; await this.espera(350, false); // Elio lo recupera antes de que el disco se mueva
+    // el disco se hunde en la pared y rueda a un lado
+    this.audio.toca('piedra'); this.temblor = 1.5; await tramo(0.6, (k) => this.ponDisco(suave(k), 0));
+    this.audio.toca('derrumbe'); await tramo(2.2, (k) => { this.temblor = Math.max(this.temblor, 0.6); this.ponDisco(1, suave(k)); });
+    this.audio.toca('sello'); this.temblor = 2; fin(); await this.espera(500, false);
+  }
   /** Escala a la altura y: recta de (y0, e0) a (y1, e1); con «tramos» ([[y, e], ...] entre y0 e y1) va por tramos rectos (fondos cuya perspectiva no es una sola recta). */
   private escalaEn(y: number) { const e = this.pantalla.escala, P: [number, number][] = [[e.y0, e.e0], ...(e.tramos ?? []), [e.y1, e.e1]];
     if (y <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [ya, ea] = P[i - 1], [yb, eb] = P[i]; return ea + (eb - ea) * ((y - ya) / Math.max(1e-6, yb - ya)); } return P[P.length - 1][1]; }
@@ -258,7 +293,7 @@ export class Juego {
     this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
     this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
   }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; this.cambiaHojas(s); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; if (this.disco && cumple(s, this.disco.d.si)) this.ponDisco(1, 1); this.cambiaHojas(s); this.cam.suelos = (this.pantalla.suelos ?? []).filter((q) => cumple(s, q.si)).map((q) => q.pol); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
     const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
   /** Actores con `arteSi`: si la condición cambió, la misma figura pasa a la otra hoja en el sitio (posición, dirección y habla se conservan). */
   private cambiaHojas(s: Parameters<typeof cumple>[0]) {
@@ -426,6 +461,7 @@ export class Juego {
       else if (e.t === 'salta') this.apareceEn(e.pos);
       else if (e.t === 'esperar') await this.espera(e.ms);
       else if (e.t === 'estatua') await this.estatuas(e.ids);
+      else if (e.t === 'disco') await this.abreDisco();
       else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
@@ -592,7 +628,7 @@ export class Juego {
     await this.asegura(this.fondosDe(estado.pantalla));
     this.visitadas = new Set([...s.antes.slice(0, paso + 1).map((x) => x.estado.pantalla), estado.pantalla]); this.enMapa = new Set(this.visitadas);
     this.ficha++; this.estado = { ...estado, dlg: null }; this.finVisto = false; this.llevando = null; this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null; this.cartel = null;
-    this.montaPantalla(this.estado.pantalla, desde && this.datos.pantallas[this.estado.pantalla].entradas[desde] ? desde : null); this.sincronizaVista();
+    this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.montaPantalla(this.estado.pantalla, desde && this.datos.pantallas[this.estado.pantalla].entradas[desde] ? desde : null); this.sincronizaVista();
   }
   /** Panel HTML (sirve con ratón y con el dedo): pantallas en el orden de la partida y salto a un paso concreto. Se abre con Ctrl+Mayús+D o con cinco toques seguidos en la esquina de arriba a la izquierda. */
   private async panelDepura() {
@@ -720,7 +756,7 @@ export class Juego {
     const g = this.leeHueco(n); if (!g) { this.avisa('ui.sin_partida'); return; }
     try { await this.asegura(this.fondosDe(g.estado.pantalla)); } catch { this.avisa('ui.sin_partida'); return; }
     actualizaPartida(g.estado); this.estado = g.estado; this.finVisto = !!g.fin; this.llevando = null; this.ponVisitadas(g); this.modo = 'juego'; this.sub = null; this.ocupado = false; this.esperas = []; this.bocadillo = null;
-    this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
+    this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; /* antes de montar: lo que ya estaba puesto (un puente que «aparece») no vuelve a aparecer */ this.montaPantalla(this.estado.pantalla, null, { x: g.x, y: g.y, dir: g.dir }); this.sincronizaVista(); this.avisa('ui.cargada'); this.claveGuardada = clave(this.estado);
   }
   /** Pantalla completa (también con la tecla F). Dentro de un iframe sin permiso el navegador la niega: se avisa. */
   pantallaCompleta() { if (document.fullscreenElement) void document.exitFullscreen(); else { const p = document.documentElement.requestFullscreen?.(); if (!p) this.avisa('ui.completa_falla'); else p.catch(() => this.avisa('ui.completa_falla')); } }
