@@ -379,6 +379,16 @@ export class Juego {
     }
     this.tramoEsc = null; el.anim = 'quieto';
   }
+  /** Llegada por una escalera dibujada: Elio aparece arriba y la baja hasta la entrada. Devuelve cómo bajarla tras el fundido. */
+  private porEscalera(desde: string) {
+    const e = this.pantalla.entradas[desde], pts = e?.escalera;
+    if (!pts?.length || this.rapido) return null;
+    this.apareceEn(pts[0].slice(0, 3) as number[]); this.ordenEsc = pts.find((p) => p[3] !== undefined)?.[3] ?? e.y;
+    return async () => {
+      await this.recorre([...pts, [e.x, e.y, this.escalaEn(e.y)]]);
+      this.apareceEn([e.x, e.y]); this.elio.dir = e.dir;
+    };
+  }
   private async sube(pts: Paso[]) {
     const el = this.elio, ini: Paso = [el.x, el.y, this.escalaEn(el.y) * (el.escala ?? 1)];
     this.subida = [ini, ...pts]; this.ordenEsc = pts.find((p) => p[3] !== undefined)?.[3] ?? el.y; if (this.rapido) return;
@@ -400,7 +410,7 @@ export class Juego {
       if (e.t === 'decir') await this.di(e.quien, e.clave);
       else if (e.t === 'inv') this.vista.inv = e.inv;
       else if (e.t === 'refrescar') { this.vista.vars = e.vars; this.refresca(); }
-      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); this.visitadas.add(e.pantalla); const sigue = ev[i + 1]; if (sigue?.t === 'cartel' && /^acto\d/.test(sigue.clave) && this.man.menu_ui) this.acto = { num: '', nombre: '', ilustrada: true }; /* la tarjeta de acto sale antes que la pantalla: negro, sin parpadeo */ await this.funde(1); if (this.sonda) await this.sonda('pantalla', this.foto()); }
+      else if (e.t === 'ir') { const listo = this.aseguraSiempre(this.fondosDe(e.pantalla)); await this.funde(0); await listo; this.sincronizaVistaParcial(); this.montaPantalla(e.pantalla, e.desde); const bajada = this.porEscalera(e.desde); this.visitadas.add(e.pantalla); const sigue = ev[i + 1]; if (sigue?.t === 'cartel' && /^acto\d/.test(sigue.clave) && this.man.menu_ui) this.acto = { num: '', nombre: '', ilustrada: true }; /* la tarjeta de acto sale antes que la pantalla: negro, sin parpadeo */ await this.funde(1); await bajada?.(); if (this.sonda) await this.sonda('pantalla', this.foto()); }
       else if (e.t === 'sonido') this.audio.toca(e.id);
       else if (e.t === 'primerplano') { this.primerPlano = this.img(e.arte); await this.clic(); this.primerPlano = null; }
       else if (e.t === 'anim' && e.id === 'quieto') this.elio.anim = 'quieto';

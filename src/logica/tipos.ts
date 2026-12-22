@@ -34,7 +34,8 @@ export interface ActorDef { id: string; arte: string; x: number; y: number; colo
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
   capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number; tramos?: [number, number][] };
-  entradas: Record<string, { x: number; y: number; dir: Dir }>;
+  /** `escalera`: al llegar andando, Elio baja por estos puntos (como los de «sube», de arriba abajo) hasta la entrada. */
+  entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
