@@ -268,6 +268,18 @@
   {
    "id": "herrera",
    "arte": "pnj_herrera_fraguas",
+   "sombras": [
+    [
+     -5,
+     -2.8,
+     13
+    ],
+    [
+     8.7,
+     -0.4,
+     9
+    ]
+   ],
    "x": 215,
    "y": 162,
    "color": 253
@@ -279,6 +291,7 @@
   0.76
  ],
  "capas": [
-  "capa_fraguas_x_barandilla"
+  "capa_fraguas_x_columna",
+  "capa_fraguas_x_poste"
  ]
 }

@@ -13,7 +13,7 @@ import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
 import { mezclaMundo } from '../logica/mundo';
 import { deforma, fotograma, nuevoEstado, type Anim, type EstadoAnim } from './anim';
-interface Actor { arte: string; sombra?: Sombra; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean; voltea?: boolean; bote?: number;
+interface Actor { arte: string; sombra?: Sombra; pies?: { s: Sombra; d: [number, number, number] }[]; an: EstadoAnim; respira: number; id: string; sp: Sprite; x: number; y: number; dir: Dir; anim: string; t: number; anims: Record<string, Anim>; color: number; base?: number; fijo: boolean; hablando: boolean; escala?: number; zoom: number; pintado: boolean; voltea?: boolean; bote?: number;
   /** De piedra (petrificado): p = cuánto (0..1), giro en radianes, centro (cx, cy) y escala fijados por la animación de caída. */ piedra?: { p: number; giro: number; cx: number; cy: number; e: number; dx: number } }
 interface Espera { t: number; res: () => void; saltable: boolean }
 const HUECOS = 4, CLAVE_GUARDADO = 'fdm.partida', CLAVE_PREFS = 'fdm.prefs';
@@ -187,7 +187,10 @@ export class Juego {
     const ac: Actor = { voltea: a.espejo, arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra (en el fondo o en la hoja)
-    if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_dragona_tesoro$|^pnj_funcionario$|^pnj_vera_pasarelas$/.test(a.arte)) { ac.sombra = this.r.sombra(); this.sombras.push(ac.sombra); }
+    if (!/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_dragona_tesoro$|^pnj_funcionario$|^pnj_vera_pasarelas$/.test(a.arte)) {
+      const nueva = () => { const s = this.r.sombra(); this.sombras.push(s); return s; };
+      if (a.sombras) ac.pies = a.sombras.map((d) => ({ s: nueva(), d })); else ac.sombra = nueva();
+    }
     this.actores.set(a.id, ac);
     if (a.piedra && this.estado && cumple(this.estado, a.piedra.si)) this.yaEstatua(ac, a); // raccord: al volver siguen en el suelo
     return ac;
@@ -939,6 +942,7 @@ export class Juego {
       if (a.pintado) { const andando = a === el && el.anim === 'andar', [inc, est, resp] = deforma(a.an, dt, a === el ? (el.an.vel - velAntes) / Math.max(dt, 1e-3) : 0, a.dir === 'der' || a.dir === 'izq', andando, a.respira); a.sp.deforma(inc, est, resp); a.sp.pon(a.x - (a.sp.fw / 2) * e, a.y - a.sp.fh * e - (a.bote ?? 0), a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y, e, espejo); }
       else a.sp.pon(a.x - 12 * e, a.y - 46 * e, a.base ?? a.y, e, espejo);
       if (a === this.elio) a.sp.visible = this.modo !== 'titulo';
+      for (const p of a.pies ?? []) { const an = p.d[2] * e; p.s.pon(a.x + p.d[0] * e, a.y + p.d[1] * e, an, Math.max(1.5, an * 0.32), (a.base ?? a.y) - 0.01); p.s.visible = a.sp.malla.visible; }
       if (a.sombra) { const m = this.marco(a), an = a.sp.fw * e * (m.r - m.l) * 0.85; a.sombra.pon(a.x, a.y, an, Math.max(1.5, an * 0.26), (a === el && this.ordenEsc !== null ? this.ordenEsc : a.base ?? a.y) - 0.01); a.sombra.visible = a.sp.malla.visible; }
     }
     if (this.cred && !this.cred.listo) { const c = this.cred; c.s = Math.min(c.max, c.s + dt * (this.apretado ? 90 : 15)); if (c.s >= c.max) c.listo = this.ahora; }
