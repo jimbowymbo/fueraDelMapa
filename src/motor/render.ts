@@ -96,6 +96,7 @@ void main(){ vec2 uv = vL; float luz = 0.0, dA = 0.0, dL = 0.0;
   for (int k = 0; k < 8; k++) { float tp = uP[k].x; if (tp < 0.5) continue; vec4 r = uZ[k]; vec2 q = (vL - r.xy) / r.zw; float a = uP[k].y, v = uP[k].z, ph = uP[k].w;
     if (tp > 4.5 && tp < 5.5) { float d = length(q - 0.5) * 2.0; if (d < 1.0) luz = max(luz, (1.0 - d * d) * a * (0.8 + 0.12 * sin(uT * 9.0 * v + ph) + 0.08 * sin(uT * 21.7 * v + ph * 2.3))); continue; }
     if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) continue;
+    if (tp > 6.5) { vec2 c = (q - 0.5) * 2.0; if (length(c) < 1.0) { float g = uT * v + ph; c = mat2(cos(g), sin(g), -sin(g), cos(g)) * c; uv = r.xy + (c * 0.5 + 0.5) * r.zw; } continue; } // rueda que gira (elipse inscrita en su rect)
     float bx = smoothstep(0.0, 0.15, q.x) * smoothstep(0.0, 0.15, 1.0 - q.x), by = smoothstep(0.0, 0.15, q.y) * smoothstep(0.0, 0.15, 1.0 - q.y);
     if (tp < 1.5) dA += a * bx * by * (sin(vL.y * 330.0 + uT * 2.2 * v + ph) + 0.6 * sin(vL.y * 137.0 - uT * 1.4 * v));
     else if (tp > 5.5) dL += a * bx * by * (sin(vL.y * 330.0 + uT * 2.2 * v + ph) + 0.6 * sin(vL.y * 137.0 - uT * 1.4 * v));

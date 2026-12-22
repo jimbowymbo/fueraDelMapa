@@ -6,7 +6,7 @@ import { mascaraZona, type MascaraZona } from './mascara-efectos';
 import type { Render, Sprite, Zona } from './render';
 export type Efecto = { t: string; x?: number; y?: number; r?: number; rect?: [number, number, number, number]; n?: number; f?: number; v?: number; si?: string; m?: MascaraZona };
 interface Particula { k: string; x: number; y: number; vx: number; vy: number; vida: number; edad: number; fase: number; c: number; e: Efecto }
-const TIPO: Record<string, number> = { agua: 1, cuelga: 2, hierba: 3, llama: 3, bandera: 4, luz: 5, lava: 6 };
+const TIPO: Record<string, number> = { agua: 1, cuelga: 2, hierba: 3, llama: 3, bandera: 4, luz: 5, lava: 6, gira: 7 };
 const R = Math.random;
 
 export class Efectos {
@@ -17,7 +17,7 @@ export class Efectos {
     this.col = { polvo: c(255, 240, 205), chispa: c(255, 170, 60), chispa2: c(255, 232, 130), humo: c(165, 165, 170), humo2: c(120, 120, 128), luc: c(215, 255, 130), hoja: c(200, 150, 60), hoja2: c(150, 170, 70) };
     for (const e of lista) {
       const tp = TIPO[e.t];
-      if (tp) { const rect: [number, number, number, number] = tp === 5 ? [e.x! - e.r!, e.y! - e.r! * 0.85, e.r! * 2, e.r! * 1.7] : e.rect!; zonas.push({ tipo: tp, rect, amp: e.f ?? (tp === 5 ? 0.8 : e.t === 'llama' ? 1.1 : 0.8), vel: e.v ?? (e.t === 'llama' ? 4.5 : 1), fase: zonas.length * 1.7 }); continue; }
+      if (tp) { const rect: [number, number, number, number] = tp === 5 ? [e.x! - e.r!, e.y! - e.r! * 0.85, e.r! * 2, e.r! * 1.7] : e.rect!; zonas.push({ tipo: tp, rect, amp: e.f ?? (tp === 5 ? 0.8 : e.t === 'llama' ? 1.1 : 0.8), vel: e.v ?? (e.t === 'llama' ? 4.5 : 1), fase: e.t === 'gira' ? 0 : zonas.length * 1.7 }); continue; }
       if (e.t === 'chispas' || e.t === 'humo') { this.emisores.push(e); continue; }
       const [x, y, w, h] = e.rect!;
       for (let i = 0; i < (e.n ?? 10); i++) this.ps.push({ k: e.t, x: x + R() * w, y: y + R() * h, vx: (R() - 0.5) * 3, vy: e.t === 'hojas' ? 9 + R() * 8 : 0.6 + R() * 1.6, vida: Infinity, edad: 0, fase: R() * 6.28, c: e.t === 'hojas' && R() < 0.5 ? this.col.hoja2 : this.col[e.t === 'polvo' ? 'polvo' : e.t === 'hojas' ? 'hoja' : 'luc'], e });
