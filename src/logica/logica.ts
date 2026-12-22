@@ -180,4 +180,6 @@ export function entrarInicial(d: Datos, s: Estado): Evento[] { const ev: Evento[
 export function actualizaPartida(s: Estado) {
   // El puente de la Segunda Cerradura y la propia cerradura eran un solo paso.
   if (s.vars.cerradura2_abierta) s.vars.puente_montana = true;
+  // La hoja suelta con el mapa de Nadaquever no existía: el mapa se quedaba solo en el cuaderno, que la Primera Cerradura ya no acepta.
+  if (s.vars.mapa_dibujado && !s.vars.cerradura1_abierta && !s.inv.includes('mapa_nadaquever')) s.inv.push('mapa_nadaquever');
 }

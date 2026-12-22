@@ -114,6 +114,9 @@
         "quien": "alcalde"
        },
        {
+        "decir": "alcalde.hoja"
+       },
+       {
         "set": "alcalde_convencido"
        },
        {
