@@ -17,13 +17,13 @@
    "dir": "abajo"
   },
   "fraguas": {
-   "x": 104,
-   "y": 170,
+   "x": 80,
+   "y": 152,
    "dir": "abajo"
   },
   "comedor": {
-   "x": 228,
-   "y": 168,
+   "x": 249,
+   "y": 154,
    "dir": "abajo"
   },
   "trono": {
@@ -124,14 +124,14 @@
    "id": "fraguas",
    "nombre": "gran_escalera.fraguas.nombre",
    "rect": [
-    55,
-    108,
     68,
-    56
+    117,
+    22,
+    32
    ],
    "ir": [
-    104,
-    170
+    80,
+    152
    ],
    "cursor": "salir",
    "mirar": [
@@ -150,14 +150,14 @@
    "id": "comedor",
    "nombre": "gran_escalera.comedor.nombre",
    "rect": [
-    195,
-    110,
-    82,
-    52
+    239,
+    117,
+    20,
+    34
    ],
    "ir": [
-    228,
-    168
+    249,
+    154
    ],
    "cursor": "salir",
    "mirar": [
@@ -246,22 +246,5 @@
  "capas": [
   "capa_gran_escalera_o0",
   "capa_gran_escalera_o1"
- ],
- "actores": [
-  {
-   "id": "herrera",
-   "arte": "pnj_herrera_fraguas",
-   "x": 117,
-   "y": 164,
-   "color": 253
-  }
- ],
- "decorado": [
-  {
-   "arte": "e_enanos_salon",
-   "x": 199,
-   "y": 126,
-   "base": 150
-  }
  ]
 }
