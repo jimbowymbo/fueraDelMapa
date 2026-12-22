@@ -39,7 +39,7 @@ export class Juego {
   modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' | 'creditos' = 'carga'; ocupado = false; rapido = false;
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
   sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
-  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string; aparece?: boolean }[] = []; private apariciones: { sp: Sprite; t: number }[] = [];
+  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string; aparece?: boolean }[] = []; private apariciones: { sp: Sprite; t: number }[] = []; private vigias: { cx: number; si: string; b: Sprite; f: Sprite; paso: number; t: number }[] = [];
   private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null; private luzClave = -1;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
   private acto: { num: string; nombre: string; ilustrada?: boolean } | null = null;
@@ -150,18 +150,19 @@ export class Juego {
   /** La pantalla de título sustituye la escena por la ilustración de inicio. */
   private fondoTitulo() {
     if (!this.man.fondo_inicio) return;
-    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; for (const a of this.actores.values()) a.sp.visible = false; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
+    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.vigias = []; for (const a of this.actores.values()) a.sp.visible = false; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
     this.r.paletaFondo(this.man.fondo_inicio.pal); const s = this.r.sprite(this.img('fondo_inicio')); s.pon(0, 0, -1); this.escena.push(s);
   }
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
     this.subida = null; this.tramoEsc = null; this.ordenEsc = null;
-    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
+    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.vigias = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id); this.libera(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
     this.luzClave = -1; this.aplicaLuz(p, null); const sf = this.r.fondo(this.img(fo)); sf.pon(0, 0, -1); this.escena.push(sf); this.angulos = {}; for (const id in p.ruedas?.lista) this.angulos[id] = this.estado && cumple(this.estado, p.ruedas!.abiertas) ? GIRO_RUEDA : 0;
     this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, [...l, ...Object.entries(p.ruedas?.lista ?? {}).map(([id, q]) => ({ t: 'gira', rect: q.rect, v: 0, a: this.angulos[id] }))]); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
+    this.vigias = (p.vigias?.lista ?? []).map((v, i) => ({ cx: v.cx, si: p.vigias!.si, b: pon(v.b, v.x, v.y, v.base), f: pon(v.f, v.x, v.y, v.base), paso: 0, t: i * 0.8 }));
     for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si, aparece: d.aparece });
     this.montaDisco(p);
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
@@ -529,7 +530,7 @@ export class Juego {
   private async final(id: string, epilogo = false) {
     this.ultimoFinal = id; const il = this.man['fondo_final_' + id];
     await this.funde(0); this.audio.musica('final_' + id);
-    if (il) { for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; for (const a of this.actores.values()) a.sp.visible = false; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = []; this.elio.sp.visible = false; this.bocadillo = null;
+    if (il) { for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.vigias = []; for (const a of this.actores.values()) a.sp.visible = false; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = []; this.elio.sp.visible = false; this.bocadillo = null;
       this.r.paletaFondo(il.pal); const s = this.r.sprite(this.img('fondo_final_' + id)); s.pon(0, 0, -1); this.escena.push(s); this.cartelAbajo = true; }
     else this.r.tinte = [0.25, 0.25, 0.3];
     await this.funde(1);
@@ -588,7 +589,7 @@ export class Juego {
     const ficha = ++this.ficha; this.saltarIntro = false; this.sub = null;
     const fotos = Array.from({ length: n }, (_, i) => `fondo_intro_${i + 1}`); void this.asegura(fotos).catch(() => {});
     await this.funde(0); await this.asegura(fotos.slice(0, 1)).catch(() => {}); if (ficha !== this.ficha) return;
-    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = []; this.elio.sp.visible = false;
+    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.vigias = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = []; this.elio.sp.visible = false;
     this.modo = 'intro'; this.audio.musica('intro'); this.diag('intro empieza');
     for (let i = 1; i <= n && !this.saltarIntro; i++) {
       const id = `fondo_intro_${i}`, t = this.T(`intro.${i}`), dur = Math.max(6, 2.5 + t.length * 0.06);
@@ -980,7 +981,18 @@ export class Juego {
 
   // ------------------------------------------------------------ bucle
   private dtFx = 0;
+  /** Estatuas que se giran a espaldas de Elio: de espaldas, de frente, al camino, de frente… La que Elio está mirando se queda quieta. */
+  private gira(dt: number) {
+    const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars };
+    for (const v of this.vigias) {
+      const mirada = this.elio.sp.visible && (this.elio.dir === 'izq' ? this.elio.x > v.cx : this.elio.dir === 'der' && this.elio.x < v.cx);
+      if (!mirada && (v.t += dt) >= 1.6) { v.t = 0; v.paso = (v.paso + 1) % 4; }
+      const activa = cumple(s, v.si);
+      v.b.visible = activa && v.paso === 0; v.f.visible = activa && v.paso % 2 === 1;
+    }
+  }
   private actualiza(dt: number) {
+    if (this.vigias.length) this.gira(dt);
     const entera = this.modo === 'titulo'; if (this.r.entera !== entera) { this.r.entera = entera; this.r.ajusta(); } // el título (logo y aviso ©) se ve siempre entero
     // FONDO: cuánto se acorta en pantalla un paso hacia el fondo; andar en vertical avanza menos píxeles por zancada y los pies no resbalan
 
