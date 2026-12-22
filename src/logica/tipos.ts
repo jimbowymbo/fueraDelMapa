@@ -29,6 +29,7 @@ export interface Punto {
   mirar: Cmd[]; usar?: Cmd[]; con?: Record<string, Cmd[]>;
 }
 export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number; /** dibujado en espejo (mira al otro lado) */ espejo?: boolean;
+  /** Sombras propias `[dx, dy, ancho]` desde el punto de apoyo, en unidades de la hoja (p. ej. una por bota), en vez de la elipse única. */ sombras?: [number, number, number][];
   /** Otra hoja mientras se cumple `si` (p. ej. el Notario sin la llave del archivo); cambia en el acto, sin salir de la pantalla. */ arteSi?: { si: string; arte: string };
   /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
