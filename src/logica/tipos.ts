@@ -17,6 +17,7 @@ export type Cmd =
   | { salta: [number, number] | [number, number, number] } // Elio aparece en (x, y[, escala total]) sin andar (de un túnel a otro); sin escala vuelve a la de la pantalla y cierra la subida
   | { esperar: number }
   | { estatua: string[] } // los actores se vuelven de piedra y caen a su sitio de estatua (ActorDef.piedra)
+  | { disco: true } // la puerta redonda de la pantalla (Pantalla.disco) se abre delante del jugador
   | { cartel: string }
   /** Un PNJ cruza la pantalla andando hasta (x, y): entra por una puerta (desde) o se va. `arte`: hoja que usa mientras anda. */
   | { camina: string; x: number; y: number; desde?: [number, number]; arte?: string }
@@ -41,6 +42,9 @@ export interface Pantalla {
   decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador
   /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
   suelos?: { si: string; pol: [number, number][] }[];
+  /** Puerta redonda (centro x, y y radio r) que se abre con el comando `disco`: el objeto `llave` gira en el ojo, los `cerrojos` se recogen
+   *  y el disco se hunde y rueda `dx` hacia el lado, recortado por su hueco. Con `si` cumplido ya está abierta. Cerrada, se ve la del fondo. */
+  disco?: { si: string; x: number; y: number; r: number; dx: number; llave: string; cerrojos: [number, number][]; arte: { camara: string; disco: string; cerrojo: string; llave: string } };
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
@@ -62,7 +66,7 @@ export type Evento =
   | { t: 'inv'; inv: string[] } | { t: 'refrescar'; vars: Record<string, boolean> }
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
-  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] }
+  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] } | { t: 'disco' }
   | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string }
   | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string };
 export type Accion =

@@ -27,7 +27,7 @@ try {
   // Acto III, con Fulgencio parlante.
   d = await pide(258, undefined, 1); console.log(d); ok(d[0]?.[0] === 'fulgencio' && Object.values(pp).some((v: any) => v.es[0] === d[0][1]), 'con Fulgencio, la pista propia la da él');
   // Ante la Mesa: ya no quedan pasos obligatorios, hay que elegir final.
-  d = await pide(427, undefined, 2); console.log(d);
+  d = await pide(428, undefined, 2); console.log(d);
   ok(d[0]?.[1] === es['pista.final.v'], 'en la Mesa: pista vaga de los finales');
   ok(!!d[1]?.[1].startsWith('Sin rodeos, puedes') && d[1][1].length > 40, 'en la Mesa: finales abiertos concretos');
 } finally { await nav.close(); await s.close(); }

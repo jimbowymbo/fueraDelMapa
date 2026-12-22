@@ -34,41 +34,21 @@
    "cursor": "usar",
    "mirar": [
     {
-     "si": "tiene:llave_montana",
-     "entonces": [
-      {
-       "decir": "cerradura2.1"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "cerradura2.2"
-      }
-     ]
+     "decir": "cerradura2.2"
     }
    ],
    "usar": [
     {
-     "si": "tiene:llave_montana",
-     "entonces": [
-      {
-       "decir": "cerradura2.3"
-      }
-     ],
-     "sino": [
-      {
-       "dialogo": "valor"
-      }
-     ]
+     "dialogo": "valor"
     }
    ],
    "dir": "arriba",
-   "si": "!cerradura2_abierta"
+   "si": "!puente_montana"
   },
   {
-   "id": "cerradura_abierta",
+   "id": "ojo",
    "nombre": "cerradura2.cerradura.nombre",
-   "si": "cerradura2_abierta",
+   "si": "puente_montana&!cerradura2_abierta",
    "rect": [
     120,
     28,
@@ -76,7 +56,60 @@
     90
    ],
    "ir": [
-    160,
+    144,
+    127
+   ],
+   "cursor": "usar",
+   "mirar": [
+    {
+     "decir": "cerradura2.12"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "cerradura2.13"
+    }
+   ],
+   "con": {
+    "llave_montana": [
+     {
+      "anim": "coger"
+     },
+     {
+      "disco": true
+     },
+     {
+      "set": "cerradura2_abierta"
+     },
+     {
+      "sonido": "campana"
+     },
+     {
+      "decir": "cerradura2.14"
+     },
+     {
+      "decir": "cerradura2.15",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "cerradura2.16"
+     }
+    ]
+   },
+   "dir": "der"
+  },
+  {
+   "id": "cerradura_abierta",
+   "nombre": "cerradura2.cerradura.nombre",
+   "si": "puente_montana&cerradura2_abierta",
+   "rect": [
+    120,
+    28,
+    80,
+    90
+   ],
+   "ir": [
+    180,
     127
    ],
    "cursor": "usar",
@@ -162,12 +195,12 @@
     }
    ],
    "dir": "izq",
-   "si": "!cerradura2_abierta"
+   "si": "!puente_montana"
   },
   {
    "id": "lava_izq",
    "nombre": "cerradura2.lava.nombre",
-   "si": "cerradura2_abierta",
+   "si": "puente_montana",
    "rect": [
     0,
     138,
@@ -189,7 +222,7 @@
   {
    "id": "lava_der",
    "nombre": "cerradura2.lava.nombre",
-   "si": "cerradura2_abierta",
+   "si": "puente_montana",
    "rect": [
     194,
     138,
@@ -245,14 +278,14 @@
    "arte": "e_puente_piedra",
    "x": 125,
    "y": 128,
-   "si": "cerradura2_abierta",
+   "si": "puente_montana",
    "base": 124,
    "aparece": true
   }
  ],
  "suelos": [
   {
-   "si": "cerradura2_abierta",
+   "si": "puente_montana",
    "pol": [
     [
      151,
@@ -273,7 +306,7 @@
    ]
   },
   {
-   "si": "cerradura2_abierta",
+   "si": "puente_montana",
    "pol": [
     [
      100,
@@ -293,5 +326,53 @@
     ]
    ]
   }
- ]
+ ],
+ "disco": {
+  "si": "cerradura2_abierta",
+  "x": 160.5,
+  "y": 74.0,
+  "r": 34.3,
+  "dx": -57,
+  "llave": "llave_montana",
+  "cerrojos": [
+   [
+    150.38,
+    50.0
+   ],
+   [
+    170.25,
+    50.0
+   ],
+   [
+    184.62,
+    63.75
+   ],
+   [
+    184.62,
+    84.12
+   ],
+   [
+    170.5,
+    98.25
+   ],
+   [
+    150.38,
+    98.25
+   ],
+   [
+    136.5,
+    84.12
+   ],
+   [
+    136.5,
+    63.75
+   ]
+  ],
+  "arte": {
+   "camara": "capa_cerradura2_camara",
+   "disco": "capa_cerradura2_disco",
+   "cerrojo": "capa_cerradura2_cerrojo",
+   "llave": "capa_cerradura2_pasador"
+  }
+ }
 }

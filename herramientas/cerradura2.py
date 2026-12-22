@@ -1,0 +1,83 @@
+"""Piezas de la Segunda Cerradura que se abre (pantalla cerradura2, campo «disco»): disco con los alojamientos vacíos, un cerrojo,
+el pasador metido en el ojo y la cámara que queda detrás. Todo sale en índices de la paleta de fondo_enana.
+Uso: python3 herramientas/cerradura2.py   (escribe arte-manual/capa_cerradura2_*.png/.json; repetir si cambia fondo_enana)"""
+import json, math, os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); M = os.path.join(RAIZ, 'arte-manual')
+CX, CY, R = 641.5, 296.5, 138          # centro y radio del disco en fondo_enana (1280×800)
+CERROJOS = [(601.5, 200), (681, 200), (738.5, 255), (738.5, 336.5), (682, 393), (601.5, 393), (546, 336.5), (546, 255)]
+S = 4                                  # sobremuestreo
+pal = np.array(json.load(open(f'{M}/fondo_enana.pal.json')), float)
+fondo = np.array(Image.open(f'{M}/fondo_enana.png').convert('L'))
+TINTA = (24, 16, 24)
+
+def guarda(nombre, idx):
+    h, w = idx.shape; W, H = -(-w // 4) * 4, -(-h // 4) * 4
+    t = np.zeros((H, W), np.uint8); t[:h, :w] = idx
+    Image.fromarray(t).save(f'{M}/capa_cerradura2_{nombre}.png')
+    json.dump({'x': 0, 'y': 0, 'base': 0}, open(f'{M}/capa_cerradura2_{nombre}.json', 'w'))
+def cuantiza(rgba):
+    """RGBA grande -> índices a tamaño real con el color más parecido de la paleta (0 = transparente)."""
+    im = rgba.resize((rgba.width // S, rgba.height // S), Image.BOX); a = np.array(im).astype(float)
+    p = a[..., :3].reshape(-1, 1, 3); peso = np.array([0.3, 0.59, 0.11]) ** 0.5
+    i = np.concatenate([(((q - pal[None]) * peso) ** 2).sum(-1).argmin(-1) for q in np.array_split(p, 40)]).reshape(a.shape[:2]) + 1
+    return np.where(a[..., 3] > 127, i, 0).astype(np.uint8)
+def pol(d, pts, color, borde=S * 2): d.polygon(pts, fill=color); d.line(list(pts) + [pts[0], pts[1]], fill=TINTA, width=borde, joint='curve')
+def mezcla(a, b, t): return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
+
+# --- disco: recorte del fondo en un cuadrado de 280 centrado en el eje, sin los ocho cerrojos (quedan sus huecos)
+L = 280; x0, y0 = round(CX - L / 2), round(CY - L / 2)
+yy, xx = np.mgrid[0:L, 0:L]; dentro = np.hypot(xx + x0 + .5 - CX, yy + y0 + .5 - CY) <= R
+disco = np.where(dentro, fondo[y0:y0 + L, x0:x0 + L], 0).astype(np.uint8)
+hueco = Image.new('RGBA', (L * S, L * S)); d = ImageDraw.Draw(hueco)
+for x, y in CERROJOS:
+    c = lambda r, dy=0: [((x - x0 + a * r) * S, (y - y0 + dy + b * r) * S) for a, b in ((0, -1), (1, 0), (0, 1), (-1, 0))]
+    pol(d, c(15.5), (96, 50, 38)); d.polygon(c(12), fill=TINTA); d.polygon(c(9, 3), fill=(52, 32, 38))
+h = cuantiza(hueco); disco = np.where(h > 0, h, disco); guarda('disco', disco)
+
+# --- un cerrojo suelto (el primero, tal como está pintado)
+x, y = CERROJOS[0]; n = 32; bx, by = round(x - n / 2), round(y - n / 2); yy, xx = np.mgrid[0:n, 0:n]
+rombo = np.abs(xx + bx + .5 - x) + np.abs(yy + by + .5 - y) <= 15.5
+guarda('cerrojo', np.where(rombo, fondo[by:by + n, bx:bx + n], 0).astype(np.uint8))
+
+# --- pasador metido en el ojo, visto de frente: cabeza redonda de acero negro con su travesaño
+n = 64; im = Image.new('RGBA', (n * S, n * S)); d = ImageDraw.Draw(im); q = lambda *v: [t * S for t in v]
+d.rounded_rectangle(q(26, 4, 38, 60), 6 * S, fill=(58, 52, 66), outline=TINTA, width=2 * S); d.line(q(30, 9, 30, 55), fill=(122, 116, 126), width=2 * S)
+d.ellipse(q(16, 16, 48, 48), fill=(66, 60, 74), outline=TINTA, width=2 * S); d.arc(q(20, 20, 44, 44), 170, 290, fill=(150, 142, 146), width=3 * S)
+d.ellipse(q(26, 26, 38, 38), fill=(40, 34, 46), outline=TINTA, width=int(1.5 * S)); guarda('pasador', cuantiza(im))
+
+# --- cámara: túnel corto de dovelas y, al fondo, una sala redonda con luz propia y una peana vacía
+C = L * S / 2; im = Image.new('RGBA', (L * S, L * S)); d = ImageDraw.Draw(im); rnd = np.random.RandomState(7)
+aros = [(R + 1, 0, 14), (116, -3, 14), (98, -6, 12)]; fin = (84, -8)
+def pt(r, dy, a): return (C + math.cos(a) * r * S, C + (dy + math.sin(a) * r) * S)
+for k, (r, dy, m) in enumerate(aros):
+    r2, dy2 = (aros[k + 1][:2] if k + 1 < len(aros) else fin); giro = k * math.pi / m
+    for j in range(m):
+        a0, a1 = giro + 2 * math.pi * j / m, giro + 2 * math.pi * (j + 1) / m; am = (a0 + a1) / 2; T = np.linspace(a0, a1, 12)
+        luz = 0.10 + 0.24 * k + 0.16 * math.sin(am) + rnd.uniform(-.04, .04)   # más luz abajo, donde da la de la sala
+        col = mezcla((58, 38, 46), (222, 142, 76), min(1, max(0, luz)))
+        pol(d, [pt(r, dy, a) for a in T] + [pt(r2, dy2, a) for a in T[::-1]], col)
+        filo = mezcla(col, (250, 200, 112), .45); d.line([pt(r2 + 2.6, dy2, a) for a in T[1:-1]], fill=filo, width=int(2.4 * S))
+r, dy = fin; caja = [C - r * S, C + (dy - r) * S, C + r * S, C + (dy + r) * S]
+sala = Image.new('RGBA', im.size); e = ImageDraw.Draw(sala); suelo = C + (dy + 34) * S
+e.rectangle([0, 0, L * S, suelo], fill=(214, 134, 70))
+for f in range(8):                                                             # sillares de la pared, más claros hacia el centro
+    y1 = suelo - (f + 1) * 17 * S
+    for g in range(-5, 6):
+        xa = C + (g * 34 + (17 if f % 2 else 0)) * S; dist = math.hypot((xa + 17 * S - C) / S, (y1 - C) / S + 22) / 95
+        e.rectangle([xa, y1, xa + 34 * S, y1 + 17 * S], fill=mezcla((252, 208, 118), (178, 98, 58), min(1, dist)), outline=(122, 66, 46), width=int(1.4 * S))
+e.rectangle([0, suelo, L * S, L * S], fill=(186, 108, 62))
+for g in range(-7, 8): e.line([C + g * 13 * S, suelo, C + g * 34 * S, suelo + 62 * S], fill=(112, 60, 44), width=int(1.4 * S))
+for t in (10, 27): e.line([0, suelo + t * S, L * S, suelo + t * S], fill=(112, 60, 44), width=int(1.4 * S))
+e.line([0, suelo, L * S, suelo], fill=TINTA, width=2 * S)
+haz = Image.new('RGBA', im.size); ImageDraw.Draw(haz).polygon([(C - 14 * S, 0), (C + 14 * S, 0), (C + 40 * S, suelo + 22 * S), (C - 40 * S, suelo + 22 * S)], fill=(255, 236, 160, 120)); sala.alpha_composite(haz)
+ImageDraw.Draw(sala).ellipse([C - 40 * S, suelo + 10 * S, C + 40 * S, suelo + 32 * S], fill=(250, 208, 120, 255))
+e = ImageDraw.Draw(sala); P = lambda x, y: (C + x * S, suelo + y * S)          # peana con la muesca del pasador, vacía
+pol(e, [P(-22, 22), P(22, 22), P(22, 14), P(-22, 14)], (150, 98, 72)); pol(e, [P(-15, 14), P(15, 14), P(13, -14), P(-13, -14)], (172, 116, 82))
+e.polygon([P(4, 13), P(14, 13), P(12, -13), P(4, -13)], fill=(122, 76, 62)); pol(e, [P(-20, -14), P(20, -14), P(20, -21), P(-20, -21)], (206, 150, 102)); pol(e, [P(-20, -21), P(20, -21), P(15, -28), P(-15, -28)], (240, 192, 126))
+e.ellipse([C - 7 * S, suelo - 27 * S, C + 7 * S, suelo - 22 * S], fill=TINTA)
+masc = Image.new('L', im.size); ImageDraw.Draw(masc).ellipse(caja, fill=255); im.paste(sala, (0, 0), masc); d.ellipse(caja, outline=TINTA, width=int(2.5 * S))
+d.ellipse([C - (R - 1) * S, C - (R - 1) * S, C + (R - 1) * S, C + (R - 1) * S], outline=TINTA, width=int(2.5 * S))
+idx = cuantiza(im); guarda('camara', np.where(dentro, idx, 0).astype(np.uint8))
+print('piezas escritas; esquina del disco', x0, y0)
