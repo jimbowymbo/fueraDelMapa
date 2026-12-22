@@ -12,13 +12,13 @@
  },
  "entradas": {
   "trono": {
-   "x": 58,
-   "y": 114,
+   "x": 64,
+   "y": 116,
    "dir": "abajo"
   },
   "cerradura2": {
-   "x": 206,
-   "y": 108,
+   "x": 170,
+   "y": 104,
    "dir": "abajo"
   }
  },
@@ -27,14 +27,14 @@
    "id": "ascua",
    "nombre": "tesoro.ascua.nombre",
    "rect": [
-    85,
-    72,
+    82,
+    62,
     29,
     62
    ],
    "ir": [
-    74,
-    134
+    72,
+    130
    ],
    "cursor": "hablar",
    "mirar": [
@@ -119,8 +119,8 @@
     65
    ],
    "ir": [
-    130,
-    114
+    134,
+    120
    ],
    "cursor": "mirar",
    "mirar": [
@@ -149,8 +149,8 @@
     75
    ],
    "ir": [
-    206,
-    106
+    170,
+    104
    ],
    "cursor": "salir",
    "mirar": [
@@ -184,7 +184,7 @@
      ]
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "trono",
@@ -217,8 +217,8 @@
   {
    "id": "ascua",
    "arte": "pnj_dragona_tesoro",
-   "x": 100,
-   "y": 134,
+   "x": 96,
+   "y": 124,
    "color": 254
   }
  ],

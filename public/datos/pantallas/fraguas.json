@@ -122,8 +122,8 @@
     50
    ],
    "ir": [
-    88,
-    150
+    116,
+    162
    ],
    "cursor": "mirar",
    "mirar": [
@@ -131,7 +131,7 @@
      "decir": "fraguas.8"
     }
    ],
-   "dir": "arriba"
+   "dir": "izq"
   },
   {
    "id": "escalera",
