@@ -759,19 +759,13 @@
    "A licensed hero with a retinue. You have the licence. Who goes everywhere with you, even if it is in your pocket?"
   ]
  },
- "comedor|comensales#0": {
-  "es": [
-   "En cada casa se saluda a su manera. En la mesa de los enanos, también."
-  ],
-  "en": [
-   "Every house has its own way of saying hello. So does the dwarves' table."
-  ]
- },
  "comedor|comensales#1": {
   "es": [
+   "En cada casa se saluda a su manera. En la mesa de los enanos, también.",
    "A una pulla no se responde con disculpas ni con la verdad. Se responde con otra pulla."
   ],
   "en": [
+   "Every house has its own way of saying hello. So does the dwarves' table.",
    "You don't answer a jibe with apologies or the truth. You answer it with a jibe."
   ]
  },

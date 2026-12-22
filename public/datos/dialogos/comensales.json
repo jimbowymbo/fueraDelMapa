@@ -8,9 +8,28 @@
      {
       "decir": "comD.1",
       "quien": "enano"
-     },
+     }
+    ],
+    "ir": "n0b"
+   },
+   {
+    "texto": "comD.op.3",
+    "hacer": [
      {
-      "set": "sabe_filon"
+      "decir": "comD.7",
+      "quien": "enano"
+     }
+    ],
+    "ir": "fin"
+   }
+  ],
+  "n0b": [
+   {
+    "texto": "comD.op.1",
+    "hacer": [
+     {
+      "decir": "comD.1",
+      "quien": "enano"
      }
     ]
    },
@@ -38,7 +57,6 @@
       "quien": "enano"
      }
     ],
-    "si": "sabe_filon",
     "ir": "n1"
    },
    {
