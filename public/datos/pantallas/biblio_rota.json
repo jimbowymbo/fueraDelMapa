@@ -6,14 +6,14 @@
  "musica": "olvidanza",
  "escala": {
   "y0": 148,
-  "e0": 1.65,
+  "e0": 1.15,
   "y1": 198,
-  "e1": 1.834
+  "e1": 1.6
  },
  "entradas": {
   "avenida": {
    "x": 60,
-   "y": 154,
+   "y": 155,
    "dir": "abajo"
   },
   "torre_lirio": {
@@ -33,8 +33,8 @@
     28
    ],
    "ir": [
-    142,
-    154
+    113,
+    160
    ],
    "cursor": "usar",
    "mirar": [
@@ -109,7 +109,7 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "estantes",
@@ -121,8 +121,8 @@
     75
    ],
    "ir": [
-    267,
-    147
+    254,
+    157
    ],
    "cursor": "mirar",
    "mirar": [
@@ -130,7 +130,7 @@
      "decir": "biblio_rota.11"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "torre",
@@ -143,7 +143,7 @@
    ],
    "ir": [
     214,
-    152
+    153
    ],
    "cursor": "salir",
    "mirar": [
@@ -178,8 +178,8 @@
     82
    ],
    "ir": [
-    59,
-    149
+    60,
+    152
    ],
    "cursor": "salir",
    "mirar": [
@@ -202,5 +202,15 @@
  ],
  "capas": [
   "capa_biblio_rota_o0"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_biblio_rota_letras",
+   "x": 138,
+   "y": 106,
+   "base": 154,
+   "si": "verso_leido",
+   "aparece": true
+  }
  ]
 }

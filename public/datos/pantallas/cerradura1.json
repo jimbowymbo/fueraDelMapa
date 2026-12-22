@@ -28,8 +28,8 @@
     95
    ],
    "ir": [
-    140,
-    146
+    106,
+    160
    ],
    "cursor": "usar",
    "mirar": [
@@ -128,13 +128,22 @@
         "quitar": "mapa_nadaquever"
        },
        {
+        "disco": "ofrenda"
+       },
+       {
         "decir": "cerradura1.7"
        },
        {
         "decir": "cerradura1.8"
        },
        {
-        "sonido": "campana"
+        "disco": true
+       },
+       {
+        "decir": "cerradura1.9"
+       },
+       {
+        "disco": "premio"
        },
        {
         "dar": "llave_cienaga"
@@ -143,7 +152,7 @@
         "set": "cerradura1_abierta"
        },
        {
-        "decir": "cerradura1.9"
+        "sonido": "campana"
        },
        {
         "decir": "cerradura1.10",
@@ -158,7 +167,7 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "ofrendas",
@@ -171,7 +180,7 @@
    ],
    "ir": [
     158,
-    146
+    160
    ],
    "cursor": "mirar",
    "mirar": [
@@ -248,5 +257,30 @@
  ],
  "capas": [
   "capa_cerradura1_o0"
- ]
+ ],
+ "disco": {
+  "si": "cerradura1_abierta",
+  "x": 160.9,
+  "y": 79.4,
+  "r": 34.4,
+  "dx": 57,
+  "giro": 1.5708,
+  "camara": "capa_cerradura1_camara",
+  "arte": "capa_cerradura1_disco",
+  "ofrenda": {
+   "arte": "capa_cerradura1_mapa",
+   "x": 161,
+   "y": 135.2
+  },
+  "premio": {
+   "obj": "llave_cienaga",
+   "arte": "capa_cerradura1_pasador",
+   "x": 161,
+   "y": 81.5,
+   "ir": [
+    150,
+    160
+   ]
+  }
+ }
 }

@@ -333,46 +333,48 @@
   "y": 74.0,
   "r": 34.3,
   "dx": -57,
-  "llave": "llave_montana",
-  "cerrojos": [
-   [
-    150.38,
-    50.0
-   ],
-   [
-    170.25,
-    50.0
-   ],
-   [
-    184.62,
-    63.75
-   ],
-   [
-    184.62,
-    84.12
-   ],
-   [
-    170.5,
-    98.25
-   ],
-   [
-    150.38,
-    98.25
-   ],
-   [
-    136.5,
-    84.12
-   ],
-   [
-    136.5,
-    63.75
+  "camara": "capa_cerradura2_camara",
+  "arte": "capa_cerradura2_disco",
+  "llave": {
+   "obj": "llave_montana",
+   "arte": "capa_cerradura2_pasador"
+  },
+  "cerrojos": {
+   "arte": "capa_cerradura2_cerrojo",
+   "en": [
+    [
+     150.38,
+     50.0
+    ],
+    [
+     170.25,
+     50.0
+    ],
+    [
+     184.62,
+     63.75
+    ],
+    [
+     184.62,
+     84.12
+    ],
+    [
+     170.5,
+     98.25
+    ],
+    [
+     150.38,
+     98.25
+    ],
+    [
+     136.5,
+     84.12
+    ],
+    [
+     136.5,
+     63.75
+    ]
    ]
-  ],
-  "arte": {
-   "camara": "capa_cerradura2_camara",
-   "disco": "capa_cerradura2_disco",
-   "cerrojo": "capa_cerradura2_cerrojo",
-   "llave": "capa_cerradura2_pasador"
   }
  }
 }

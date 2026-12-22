@@ -127,10 +127,10 @@
    "id": "mirador",
    "nombre": "cruce3.mirador.nombre",
    "rect": [
-    118,
+    116,
     28,
-    32,
-    40
+    46,
+    42
    ],
    "ir": [
     100,
@@ -332,5 +332,14 @@
  ],
  "capas": [
   "capa_cruce3_o0"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_cruce3_sin_asta",
+   "x": 139,
+   "y": 2,
+   "si": "asta_cogida",
+   "base": 0
+  }
  ]
 }
