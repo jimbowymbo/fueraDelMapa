@@ -180,6 +180,9 @@
    "dir": "izq"
   }
  ],
+ "capas": [
+  "capa_calabozos_reja"
+ ],
  "actores": [
   {
    "id": "vera",
