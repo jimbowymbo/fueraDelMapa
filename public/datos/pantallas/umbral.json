@@ -39,7 +39,17 @@
    "cursor": "hablar",
    "mirar": [
     {
-     "decir": "umbral.1"
+     "si": "turno_atendido",
+     "entonces": [
+      {
+       "decir": "umbral.14"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "umbral.1"
+      }
+     ]
     }
    ],
    "usar": [
@@ -47,7 +57,11 @@
      "dialogo": "peon"
     }
    ],
-   "dir": "izq"
+   "dir": "izq",
+   "nombreSi": {
+    "si": "turno_atendido",
+    "nombre": "umbral.dama.nombre"
+   }
   },
   {
    "id": "dispensador",
@@ -590,5 +604,36 @@
   "capa_umbral_o3",
   "capa_umbral_o4",
   "capa_umbral_x_cordon"
+ ],
+ "actores": [
+  {
+   "id": "peon",
+   "arte": "pnj_cara_peon",
+   "x": 74.75,
+   "y": 101.25,
+   "color": 254,
+   "escala": 1.0246,
+   "arteSi": {
+    "si": "turno_atendido",
+    "arte": "pnj_cara_dama"
+   },
+   "base": 176.5
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "capa_umbral_dama",
+   "x": 55,
+   "y": 60,
+   "base": 177,
+   "si": "turno_atendido"
+  },
+  {
+   "arte": "capa_umbral_puerta",
+   "x": 129,
+   "y": 25,
+   "base": 90,
+   "si": "naipes_abiertos"
+  }
  ]
 }

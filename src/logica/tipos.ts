@@ -98,7 +98,9 @@ export type Accion =
 
 /** Plano de una película: hoja `arte` (como la de un actor) con los pies en (x, y), que puede ir hasta `a` en `ms`; `cuadros` se alternan a `fps`.
  *  `s` multiplica la escala de la pantalla (como `escala` del actor), `bote` la hace andar y `espejo` la voltea. */
-export interface Plano { arte: string; x: number; y: number; a?: [number, number]; ms: number; s?: number; cuadros?: number[]; fps?: number; bote?: boolean; espejo?: boolean; sonido?: string }
+export interface Plano { arte: string; x: number; y: number; a?: [number, number]; ms: number; s?: number; cuadros?: number[]; fps?: number; bote?: boolean; espejo?: boolean; sonido?: string;
+  /** `arte` es una tira de decorado (n fotogramas con la paleta de la pantalla), sin escalar. */ n?: number;
+  /** Orden de dibujo si no es el de los pies (p. ej. delante de una capa del fondo). */ orden?: number }
 /** Animación en tira: n fotogramas en horizontal a fps por segundo. */
 export interface Tira { n: number; fps: number }
 /** Punto de una subida por escalera: x, y, escala total y, opcional, el orden de dibujo (y del pie que tapa o no tapa a Elio). */

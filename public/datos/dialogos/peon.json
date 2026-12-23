@@ -66,6 +66,41 @@
       "sonido": "campana"
      },
      {
+      "pelicula": [
+       {
+        "arte": "capa_umbral_corona",
+        "n": 6,
+        "x": 75,
+        "y": 108,
+        "ms": 2000,
+        "cuadros": [
+         0,
+         0,
+         1,
+         2,
+         3,
+         4
+        ],
+        "fps": 3,
+        "sonido": "campana",
+        "orden": 178
+       },
+       {
+        "arte": "capa_umbral_corona",
+        "n": 6,
+        "x": 75,
+        "y": 108,
+        "ms": 900,
+        "cuadros": [
+         4,
+         5
+        ],
+        "fps": 6,
+        "orden": 178
+       }
+      ]
+     },
+     {
       "set": "turno_atendido"
      },
      {
@@ -75,6 +110,31 @@
      {
       "decir": "peoD.12",
       "quien": "peon"
+     },
+     {
+      "pelicula": [
+       {
+        "arte": "capa_umbral_abre",
+        "n": 7,
+        "x": 164,
+        "y": 91,
+        "ms": 1750,
+        "cuadros": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ],
+        "fps": 4,
+        "sonido": "puerta"
+       }
+      ]
+     },
+     {
+      "set": "naipes_abiertos"
      }
     ]
    },
