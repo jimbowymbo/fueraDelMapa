@@ -45,6 +45,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('gira' in c) gira(d, s, c.gira, ev);
     else if ('apunta' in c) { const e = d.pantallas[s.pantalla].espejos; const q = e?.lista[c.apunta]; if (e && q) ev.push({ t: 'decir', quien: 'elio', clave: e.textos.apunta[q.objetivos[posicion(s, e, c.apunta)]] }); }
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
+    else if ('pelicula' in c) ev.push({ t: 'pelicula', planos: c.pelicula, oculta: c.oculta });
     else if ('camina' in c) ev.push({ t: 'camina', id: c.camina, x: c.x, y: c.y, desde: c.desde, arte: c.arte });
     else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
   }
