@@ -182,6 +182,8 @@ export function entrarInicial(d: Datos, s: Estado): Evento[] { const ev: Evento[
 
 /** Pone al día una partida guardada antes de un cambio de puzle, para que nadie se quede atascado. Modifica el estado. */
 export function actualizaPartida(s: Estado) {
+  // La puerta de naipes se abre a la vista desde que el peón se corona.
+  if (s.vars.turno_atendido) s.vars.naipes_abiertos = true;
   // El plano de los túneles era solo una variable y el compás se gastaba al medir ecos en la escalera: ahora se le cambia a los enanos del comedor.
   if (s.vars.tuneles_dibujados && !s.vars.plano_dado) {
     delete s.vars.tuneles_dibujados; delete s.vars.ecos_medidos;
