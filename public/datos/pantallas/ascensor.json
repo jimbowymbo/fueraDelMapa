@@ -13,12 +13,12 @@
  "entradas": {
   "mercado_muertos": {
    "x": 96,
-   "y": 158,
+   "y": 161,
    "dir": "der"
   },
   "espejos_destino": {
    "x": 194,
-   "y": 154,
+   "y": 161,
    "dir": "abajo"
   }
  },
@@ -34,7 +34,7 @@
    ],
    "ir": [
     298,
-    150
+    162
    ],
    "cursor": "mirar",
    "mirar": [
@@ -109,7 +109,7 @@
    ],
    "ir": [
     198,
-    158
+    161
    ],
    "cursor": "usar",
    "mirar": [
@@ -150,8 +150,8 @@
     30
    ],
    "ir": [
-    110,
-    146
+    118,
+    160
    ],
    "cursor": "mirar",
    "mirar": [
@@ -172,7 +172,7 @@
    ],
    "ir": [
     58,
-    154
+    161
    ],
    "cursor": "salir",
    "mirar": [

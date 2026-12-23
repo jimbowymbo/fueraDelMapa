@@ -22,6 +22,15 @@
    "dir": "izq"
   }
  },
+ "travesia": {
+  "agua": "capa_lago_negro_sinbarca",
+  "barca": "capa_lago_negro_barca",
+  "borda": "capa_lago_negro_borda",
+  "elio": [150, 147],
+  "pasajero": { "id": "esqueleto", "en": [180, 154] },
+  "destino": [136, 84],
+  "escala": 0.2
+ },
  "puntos": [
   {
    "id": "esqueleto",
@@ -119,6 +128,9 @@
      "entonces": [
       {
        "sonido": "agua"
+      },
+      {
+       "travesia": true
       },
       {
        "decir": "lago_negro.10"
