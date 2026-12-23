@@ -45,14 +45,6 @@
      {
       "decir": "retratos.3"
      }
-    ],
-    "lupa": [
-     {
-      "decir": "retratos.4"
-     },
-     {
-      "set": "hora_vista"
-     }
     ]
    },
    "dir": "arriba"
@@ -84,6 +76,45 @@
     }
    ],
    "dir": "der"
+  },
+  {
+   "id": "retrato",
+   "nombre": "retratos.retrato.nombre",
+   "rect": [
+    100,
+    83,
+    19,
+    34
+   ],
+   "ir": [
+    110,
+    148
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "retratos.r1"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "retrato"
+    },
+    {
+     "set": "retrato_cogido"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "retratos.r2"
+    }
+   ],
+   "dir": "arriba",
+   "si": "!retrato_cogido"
   },
   {
    "id": "alfombra",
@@ -133,12 +164,21 @@
    "dir": "izq"
   }
  ],
+ "capas": [
+  "capa_retratos_o0"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_retratos_retrato",
+   "x": 99,
+   "y": 82,
+   "base": 0,
+   "si": "!retrato_cogido"
+  }
+ ],
  "luz": [
   0.956,
   0.835,
   0.814
- ],
- "capas": [
-  "capa_retratos_o0"
  ]
 }

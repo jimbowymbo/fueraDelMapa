@@ -83,7 +83,7 @@
       "quien": "orsolo"
      }
     ],
-    "si": "encargo&!tiene:tinta"
+    "si": "encargo&!tiene:tinta&!mapa_dibujado"
    },
    {
     "texto": "orsolo.op.5",

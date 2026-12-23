@@ -214,6 +214,8 @@ export function entrarInicial(d: Datos, s: Estado): Evento[] { const ev: Evento[
 
 /** Pone al día una partida guardada antes de un cambio de puzle, para que nadie se quede atascado. Modifica el estado. */
 export function actualizaPartida(s: Estado) {
+  // La puerta de naipes se abre a la vista desde que el peón se corona.
+  if (s.vars.turno_atendido) s.vars.naipes_abiertos = true;
   // El plano de los túneles era solo una variable y el compás se gastaba al medir ecos en la escalera: ahora se le cambia a los enanos del comedor.
   if (s.vars.tuneles_dibujados && !s.vars.plano_dado) {
     delete s.vars.tuneles_dibujados; delete s.vars.ecos_medidos;
@@ -223,4 +225,10 @@ export function actualizaPartida(s: Estado) {
   if (s.vars.cerradura2_abierta) s.vars.puente_montana = true;
   // La hoja suelta con el mapa de Nadaquever no existía: el mapa se quedaba solo en el cuaderno, que la Primera Cerradura ya no acepta.
   if (s.vars.mapa_dibujado && !s.vars.cerradura1_abierta && !s.inv.includes('mapa_nadaquever')) s.inv.push('mapa_nadaquever');
+  // El sello también reducía la condena de Vera; ahora se gasta en el turno y a Vera se la saca con la cadena de los calabozos.
+  if (s.inv.includes('turno_9') || s.vars.sabe_avales) s.inv = s.inv.filter((o) => o !== 'sello' && o !== 'sello_entintado');
+  // El libro de la biblioteca se revelaba con el polvo; ahora con la tiza, que antes se gastaba en los peldaños.
+  if (s.vars.peldanos && !s.vars.verso_leido && !s.inv.includes('tiza')) s.inv.push('tiza');
+  // Al Notario ahora hay que preguntarle primero quién es.
+  if (s.vars.sabe_recurso) s.vars.liche_presentado = true;
 }

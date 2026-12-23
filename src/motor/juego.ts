@@ -198,7 +198,7 @@ export class Juego {
     const ac: Actor = { etT: a.etereo ? (this.estado && cumple(this.estado, a.si) ? 99 : 0) : undefined, voltea: a.espejo, arte: a.arte, id: a.id, sp, x: a.x, y: a.y, dir: 'abajo', anim: 'quieto', t: 0, anims: m.anims, color: a.color, base: a.base, fijo, hablando: false, escala: a.escala, zoom: m.zoom ?? 1, pintado: !!m.pintado, an: nuevoEstado(), respira: m.respira ?? (m.pintado ? 0.009 : 0) };
     sp.escalaVista = this.escalaEn(a.y) * (a.escala ?? 1) * ac.zoom; // para repartir los colores según lo que ocupa
     // sombra a los pies, salvo en los que no pisan el suelo (gárgolas en la pared, fantasma) o ya vienen pintados con su sombra (en el fondo o en la hoja)
-    if (!a.etereo && !/gargola|fantasma|orsolo_taller|parroquiano_taberna|^pnj_dragona_tesoro$|^pnj_funcionario$|^pnj_vera_pasarelas$/.test(a.arte)) {
+    if (!a.etereo && !/gargola|fantasma|cara_|orsolo_taller|parroquiano_taberna|^pnj_dragona_tesoro$|^pnj_funcionario$|^pnj_vera_pasarelas$/.test(a.arte)) {
       const nueva = () => { const s = this.r.sombra(); this.sombras.push(s); return s; };
       if (a.sombras) ac.pies = a.sombras.map((d) => ({ s: nueva(), d })); else ac.sombra = nueva();
     }
@@ -457,19 +457,19 @@ export class Juego {
   /** Escena corta: oculta los actores, enseña cada plano (hoja con sus pies en x, y) y los devuelve; lo que quede lo dicen los comandos siguientes. */
   private async pelicula(planos: Plano[], oculta: string[] = []) {
     if (this.rapido) return;
-    await this.asegura(planos.flatMap((q) => this.hojasDe(q.arte))).catch(() => {});
+    await this.asegura(planos.flatMap((q) => (q.n ? [q.arte] : this.hojasDe(q.arte)))).catch(() => {});
     const ocultos = oculta.map((id) => this.actores.get(id)).filter((a): a is Actor => !!a && a.sp.malla.visible);
     for (const a of ocultos) { a.sp.visible = false; if (a.sombra) a.sombra.visible = false; }
     for (const q of planos) {
-      const m = this.man[q.arte]; if (!m || !this.imgs.has(q.arte)) continue;
-      const sp = this.r.sprite(this.img(q.arte), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, q.arte); this.escena.push(sp);
+      const m = q.n ? undefined : this.man[q.arte]; if ((!m && !q.n) || !this.imgs.has(q.arte)) continue;
+      const im = this.img(q.arte), sp = m ? this.r.sprite(im, m.fw, m.fh) : this.r.sprite(im, im.w / K / q.n!, im.h / K); sp.iluminado = true; this.conPaleta(sp, q.arte); this.escena.push(sp);
       if (q.sonido) this.audio.toca(q.sonido);
-      const T = q.ms / 1000, cuadros = q.cuadros ?? [0], an = (m.anims as Record<string, Anim>).quieto ?? { fila: 0, col: 0 }; let t = 0;
+      const T = q.ms / 1000, cuadros = q.cuadros ?? [0], an = (m?.anims as Record<string, Anim> | undefined)?.quieto ?? { fila: 0, col: 0 }; let t = 0;
       await this.anima((dt) => {
         t = Math.min(T, t + dt); const f = T ? t / T : 1, x = q.x + ((q.a?.[0] ?? q.x) - q.x) * f, y = q.y + ((q.a?.[1] ?? q.y) - q.y) * f;
-        const e = this.escalaEn(y) * (q.s ?? 1) * (m.zoom ?? 1), bote = q.bote && t < T ? Math.abs(Math.sin(t * Math.PI * 3)) * 1.6 : 0;
+        const e = m ? this.escalaEn(y) * (q.s ?? 1) * (m.zoom ?? 1) : 1, bote = q.bote && t < T ? Math.abs(Math.sin(t * Math.PI * 3)) * 1.6 : 0;
         sp.escalaVista = e; sp.cuadro((an.col ?? 0) + cuadros[Math.floor(t * (q.fps ?? 4)) % cuadros.length], an.fila);
-        sp.pon(x - (sp.fw / 2) * e, y - sp.fh * e - bote, y, e, q.espejo); return t >= T;
+        sp.pon(x - (sp.fw / 2) * e, y - sp.fh * e - bote, q.orden ?? y, e, q.espejo); return t >= T;
       });
       sp.quita(); this.escena = this.escena.filter((s) => s !== sp);
     }

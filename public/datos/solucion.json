@@ -1002,11 +1002,6 @@
  },
  {
   "t": "combinar",
-  "a": "mapa_sellado",
-  "b": "polvo"
- },
- {
-  "t": "combinar",
   "a": "lupa",
   "b": "mapa_sellado"
  },
@@ -1388,9 +1383,9 @@
   "modo": "usar"
  },
  {
-  "t": "con",
-  "obj": "lupa",
-  "punto": "placa"
+  "t": "punto",
+  "id": "placa",
+  "modo": "mirar"
  },
  {
   "t": "punto",
@@ -1468,7 +1463,7 @@
  },
  {
   "t": "con",
-  "obj": "polvo",
+  "obj": "tiza",
   "punto": "libro"
  },
  {
@@ -1721,9 +1716,9 @@
   "punto": "taquilla"
  },
  {
-  "t": "combinar",
-  "a": "carta_blanco",
-  "b": "polvo"
+  "t": "con",
+  "obj": "carta_blanco",
+  "punto": "farol"
  },
  {
   "t": "punto",
@@ -1731,9 +1726,14 @@
   "modo": "usar"
  },
  {
-  "t": "con",
-  "obj": "lupa",
-  "punto": "cuadro"
+  "t": "punto",
+  "id": "reloj",
+  "modo": "mirar"
+ },
+ {
+  "t": "punto",
+  "id": "retrato",
+  "modo": "usar"
  },
  {
   "t": "punto",
@@ -1778,11 +1778,6 @@
   "i": 0
  },
  {
-  "t": "combinar",
-  "a": "sello",
-  "b": "tinta"
- },
- {
   "t": "punto",
   "id": "salir",
   "modo": "usar"
@@ -1798,9 +1793,14 @@
   "modo": "usar"
  },
  {
+  "t": "punto",
+  "id": "cadena",
+  "modo": "usar"
+ },
+ {
   "t": "con",
-  "obj": "sello_entintado",
-  "punto": "sentencia"
+  "obj": "cadena",
+  "punto": "vera"
  },
  {
   "t": "punto",
@@ -1859,6 +1859,33 @@
  },
  {
   "t": "punto",
+  "id": "notaria",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "liche",
+  "modo": "usar"
+ },
+ {
+  "t": "opcion",
+  "i": 0
+ },
+ {
+  "t": "opcion",
+  "i": 1
+ },
+ {
+  "t": "opcion",
+  "i": 5
+ },
+ {
+  "t": "punto",
+  "id": "salir",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
   "id": "mercado",
   "modo": "usar"
  },
@@ -1889,7 +1916,7 @@
  },
  {
   "t": "opcion",
-  "i": 2
+  "i": 3
  },
  {
   "t": "punto",
@@ -1902,9 +1929,29 @@
   "modo": "usar"
  },
  {
-  "t": "con",
-  "obj": "lupa",
-  "punto": "indice"
+  "t": "punto",
+  "id": "indice",
+  "modo": "usar"
+ },
+ {
+  "t": "opcion",
+  "i": 2
+ },
+ {
+  "t": "opcion",
+  "i": 0
+ },
+ {
+  "t": "opcion",
+  "i": 1
+ },
+ {
+  "t": "opcion",
+  "i": 0
+ },
+ {
+  "t": "opcion",
+  "i": 1
  },
  {
   "t": "punto",
@@ -1963,7 +2010,7 @@
  },
  {
   "t": "con",
-  "obj": "fulgencio",
+  "obj": "retrato",
   "punto": "platillo"
  },
  {
@@ -2012,7 +2059,7 @@
  },
  {
   "t": "con",
-  "obj": "cuaderno",
+  "obj": "carta_orsolo",
   "punto": "escalera"
  },
  {
@@ -2084,9 +2131,9 @@
   "modo": "usar"
  },
  {
-  "t": "con",
-  "obj": "lupa",
-  "punto": "regla"
+  "t": "punto",
+  "id": "regla",
+  "modo": "mirar"
  },
  {
   "t": "punto",
@@ -2095,11 +2142,15 @@
  },
  {
   "t": "opcion",
+  "i": 3
+ },
+ {
+  "t": "opcion",
   "i": 2
  },
  {
   "t": "opcion",
-  "i": 3
+  "i": 4
  },
  {
   "t": "combinar",

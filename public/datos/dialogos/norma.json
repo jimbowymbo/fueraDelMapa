@@ -41,6 +41,26 @@
     "si": "regla_cero&!tiene:impreso_cesion"
    },
    {
+    "texto": "norD.op.5",
+    "hacer": [
+     {
+      "decir": "norD.7",
+      "quien": "norma"
+     },
+     {
+      "decir": "norD.8",
+      "quien": "norma"
+     },
+     {
+      "set": "regla_cero"
+     },
+     {
+      "decir": "pasillo_reglas.4"
+     }
+    ],
+    "si": "regla_vista&!regla_cero"
+   },
+   {
     "texto": "norD.op.4",
     "hacer": [
      {

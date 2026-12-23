@@ -68,7 +68,17 @@
     }
    ],
    "con": {
-    "polvo": [
+    "lupa": [
+     {
+      "decir": "biblio_rota.9"
+     }
+    ],
+    "tinta": [
+     {
+      "decir": "biblio_rota.10"
+     }
+    ],
+    "tiza": [
      {
       "si": "verso_leido",
       "entonces": [
@@ -96,16 +106,6 @@
         "set": "verso_leido"
        }
       ]
-     }
-    ],
-    "lupa": [
-     {
-      "decir": "biblio_rota.9"
-     }
-    ],
-    "tinta": [
-     {
-      "decir": "biblio_rota.10"
      }
     ]
    },

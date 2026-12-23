@@ -71,21 +71,11 @@
    "mirar": [
     {
      "decir": "pasillo_reglas.2"
+    },
+    {
+     "set": "regla_vista"
     }
    ],
-   "con": {
-    "lupa": [
-     {
-      "set": "regla_cero"
-     },
-     {
-      "decir": "pasillo_reglas.3"
-     },
-     {
-      "decir": "pasillo_reglas.4"
-     }
-    ]
-   },
    "dir": "der"
   },
   {

@@ -2,7 +2,7 @@
 
 | ID | Objeto | Pantalla | Vía | Notas |
 | --- | --- | --- | --- | --- |
-| O01 | Cuaderno de mapas de Elio | 1 | El mapa y el viaje rápido; como objeto, tablón y Tronera | El mapa: viaje rápido y puzles de dibujo |
+| O01 | Cuaderno de mapas de Elio | 1 | El mapa y el viaje rápido; como objeto, solo el tablón | El mapa: viaje rápido y puzles de dibujo |
 | O02 | Pluma | 1 | inicial | |
 | O03 | Mapa sellado de Orsolo | 1 | P101 | El único mapa verdadero |
 | O04 | Tintero vacío | 1 | libre | |
@@ -30,7 +30,7 @@
 | O26 | Frasco de laboratorio | 32 | libre | |
 | O27 | Sal marina | 18 | libre | |
 | O28 | Agua bendita | 35 | P210 | |
-| O29 | Polvo revelador | 32 | P207 | Hace visible lo oculto; no se agota |
+| O29 | Polvo revelador | 32 | P207 | Hace visible lo oculto; dos usos |
 | O30 | Aval de la Torre | 33 | P208 | |
 | O31 | Profecía de saldo | 34 | P209 | En el Acto V resulta ser un comprobante |
 | O32 | Vela | 35 | libre | |
@@ -46,7 +46,7 @@
 | O42 | Tinta de registro indeleble | 24 | P225 | Lo escrito con ella es oficial |
 | O43 | Compás de puntas | 44 | P226 | |
 | O44 | Guardapelo de Vera | 40 | libre | Solo para la decisión V3 |
-| O45 | Carta sellada de Orsolo | 24 | P224 | Solo para la decisión O1 |
+| O45 | Carta sellada de Orsolo | 24 | P224, P419 | Decisión O1; por detrás, el dibujo de la escalera de la Tronera |
 | O46 | Asta de bandera | 48 | P301 | Pértiga |
 | O47 | Fuego fatuo en tarro | 52 | P311 | |
 | O49 | Sales de piedra | 51 | P312 | Deshacen la petrificación |
@@ -84,3 +84,5 @@
 | O81 | Acuarela de Nadaquever | 6 | P103 | La pintó Orsolo; dice que un paisaje no es un mapa |
 | O82 | Hoja del mapa de Nadaquever | 2 | P104 | Se queda en la Primera Cerradura |
 | O83 | Plano de los túneles | 62 | P320 | Dibujado por los enanos, con mancha de estofado; acaba en el cuaderno |
+| O84 | Cadena suelta | 85 | Calabozos | Para la «cadena perpetua» de Vera |
+| O85 | Autorretrato del héroe | 90 | Sala de retratos | Contrapeso del ascensor |

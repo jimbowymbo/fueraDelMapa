@@ -34,7 +34,7 @@
    "x": 293,
    "y": 196,
    "color": 252,
-   "escala": 0.40
+   "escala": 0.4
   }
  ],
  "puntos": [
@@ -135,16 +135,26 @@
        ],
        "sino": [
         {
-         "anim": "coger"
-        },
-        {
-         "dar": "hollin"
-        },
-        {
-         "sonido": "coger"
-        },
-        {
-         "decir": "taberna.7"
+         "si": "mapa_dibujado",
+         "entonces": [
+          {
+           "decir": "taberna.6"
+          }
+         ],
+         "sino": [
+          {
+           "anim": "coger"
+          },
+          {
+           "dar": "hollin"
+          },
+          {
+           "sonido": "coger"
+          },
+          {
+           "decir": "taberna.7"
+          }
+         ]
         }
        ]
       }

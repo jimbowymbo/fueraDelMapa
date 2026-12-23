@@ -58,25 +58,35 @@
       ],
       "sino": [
        {
-        "decir": "mercado_muertos.3"
-       },
-       {
-        "decir": "mercado_muertos.4",
-        "quien": "fulgencio"
-       },
-       {
-        "decir": "mercado_muertos.5",
-        "quien": "fulgencio"
-       },
-       {
-        "decir": "mercado_muertos.6",
-        "quien": "vendedor_m"
-       },
-       {
-        "dar": "impreso_recurso"
-       },
-       {
-        "sonido": "coger"
+        "si": "sabe_recurso",
+        "entonces": [
+         {
+          "decir": "mercado_muertos.3"
+         },
+         {
+          "decir": "mercado_muertos.4",
+          "quien": "fulgencio"
+         },
+         {
+          "decir": "mercado_muertos.5",
+          "quien": "fulgencio"
+         },
+         {
+          "decir": "mercado_muertos.6",
+          "quien": "vendedor_m"
+         },
+         {
+          "dar": "impreso_recurso"
+         },
+         {
+          "sonido": "coger"
+         }
+        ],
+        "sino": [
+         {
+          "decir": "mercado_muertos.12"
+         }
+        ]
        }
       ]
      }

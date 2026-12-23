@@ -20,7 +20,7 @@
  "puntos": [
   {
    "id": "fuente",
-   "nombre": "jardin.fuente.nombre",
+   "nombre": "jardin.fuente.nombre", "nombreSi": {"si": "fuente_ok", "nombre": "jardin.fuente.corre.nombre"},
    "rect": [
     100,
     45,
