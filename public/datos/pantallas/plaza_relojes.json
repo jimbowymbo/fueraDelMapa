@@ -32,9 +32,10 @@
    "dir": "abajo"
   },
   "acueducto": {
-   "x": 24,
-   "y": 188,
-   "dir": "der"
+   "x": 162,
+   "y": 161,
+   "dir": "abajo",
+   "escalera": [[160, 143, 0.6], [160, 153, 0.66]]
   },
   "mercado_muertos": {
    "x": 205,
@@ -193,14 +194,14 @@
    "id": "acueducto",
    "nombre": "plaza_relojes.acueducto.nombre",
    "rect": [
-    0,
-    140,
-    20,
-    58
+    152,
+    122,
+    18,
+    28
    ],
    "ir": [
-    24,
-    188
+    160,
+    161
    ],
    "cursor": "salir",
    "mirar": [
@@ -209,11 +210,12 @@
     }
    ],
    "usar": [
-    {
-     "ir": "acueducto"
-    }
+    { "sube": [[160, 153, 0.66], [160, 143, 0.6]] },
+    { "sonido": "puerta" },
+    { "ir": "acueducto" }
    ],
-   "dir": "der"
+   "flecha": "arriba",
+   "dir": "arriba"
   },
   {
    "id": "mercado",
