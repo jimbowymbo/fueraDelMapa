@@ -7,7 +7,8 @@ from PIL import Image, ImageDraw
 
 R = 'arte-manual/'
 lee = lambda n: np.array(Image.open(R + n + '.png').convert('L'))
-def pal(n): return np.array(json.load(open(R + n + '.pal.json')), np.int32)
+# el índice i de un PNG es el color pal[i-1] (el 0 es transparente)
+def pal(n): return np.array([[0, 0, 0]] + json.load(open(R + n + '.pal.json')), np.int32)
 def rgb(ix, p): return p[np.minimum(ix, len(p) - 1)].astype(np.uint8)
 def cuantiza(img, p):
     d = ((img[:, :, None, :].astype(np.int32) - p[None, None, 1:, :]) ** 2).sum(-1)

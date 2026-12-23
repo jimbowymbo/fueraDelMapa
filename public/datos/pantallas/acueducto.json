@@ -18,9 +18,9 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 290,
-   "y": 166,
-   "dir": "izq"
+   "x": 160,
+   "y": 190,
+   "dir": "abajo"
   },
   "fundicion": {
    "x": 50,
@@ -38,6 +38,9 @@
    "dir": "abajo"
   }
  },
+ "decorado": [
+  { "arte": "capa_acueducto_agujero", "x": 105, "y": 96, "base": 0, "si": "plomo_sacado" }
+ ],
  "puntos": [
   {
    "id": "valvula",
@@ -91,10 +94,10 @@
    "id": "tuberia",
    "nombre": "acueducto.tuberia.nombre",
    "rect": [
-    85,
-    25,
-    26,
-    140
+    107,
+    82,
+    15,
+    68
    ],
    "ir": [
     98,
@@ -139,6 +142,9 @@
           "dar": "plomo"
          },
          {
+          "set": "plomo_sacado"
+         },
+         {
           "decir": "acueducto.8"
          }
         ],
@@ -163,14 +169,14 @@
    "id": "plaza",
    "nombre": "acueducto.plaza.nombre",
    "rect": [
-    296,
-    140,
-    24,
-    48
+    135,
+    172,
+    50,
+    28
    ],
    "ir": [
-    290,
-    166
+    160,
+    192
    ],
    "cursor": "salir",
    "mirar": [
@@ -183,7 +189,8 @@
      "ir": "plaza_relojes"
     }
    ],
-   "dir": "izq"
+   "dir": "abajo",
+   "flecha": "abajo"
   },
   {
    "id": "fundicion",

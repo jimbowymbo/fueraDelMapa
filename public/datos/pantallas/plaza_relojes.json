@@ -18,12 +18,12 @@
   },
   "notaria": {
    "x": 74,
-   "y": 158,
+   "y": 162,
    "dir": "der"
   },
   "cuartel": {
    "x": 116,
-   "y": 154,
+   "y": 161,
    "dir": "abajo"
   },
   "calabozos": {
@@ -32,16 +32,22 @@
    "dir": "abajo"
   },
   "acueducto": {
-   "x": 24,
-   "y": 188,
-   "dir": "der"
+   "x": 162,
+   "y": 161,
+   "dir": "abajo",
+   "escalera": [[160, 143, 0.6], [160, 153, 0.66]]
   },
   "mercado_muertos": {
    "x": 205,
-   "y": 154,
+   "y": 161,
    "dir": "abajo"
   }
  },
+ "decorado": [
+  { "arte": "capa_plaza_relojes_h8", "x": 152, "y": 44, "base": 0, "muestra": true },
+  { "arte": "capa_plaza_relojes_h12", "x": 152, "y": 44, "base": 0, "muestra": true },
+  { "arte": "capa_plaza_relojes_h1159", "x": 65, "y": 9, "base": 0, "si": "hora_oficina" }
+ ],
  "puntos": [
   {
    "id": "reloj",
@@ -49,12 +55,12 @@
    "rect": [
     140,
     20,
-    40,
-    140
+    58,
+    135
    ],
    "ir": [
-    162,
-    162
+    178,
+    161
    ],
    "cursor": "usar",
    "mirar": [
@@ -67,7 +73,7 @@
      "dialogo": "reloj"
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "relojes",
@@ -80,7 +86,7 @@
    ],
    "ir": [
     50,
-    154
+    162
    ],
    "cursor": "mirar",
    "mirar": [
@@ -101,7 +107,7 @@
    ],
    "ir": [
     48,
-    154
+    162
    ],
    "cursor": "salir",
    "mirar": [
@@ -140,7 +146,7 @@
    ],
    "ir": [
     116,
-    154
+    161
    ],
    "cursor": "salir",
    "mirar": [
@@ -169,7 +175,7 @@
    ],
    "ir": [
     282,
-    158
+    161
    ],
    "cursor": "salir",
    "mirar": [
@@ -188,14 +194,14 @@
    "id": "acueducto",
    "nombre": "plaza_relojes.acueducto.nombre",
    "rect": [
-    0,
-    140,
-    20,
-    58
+    152,
+    122,
+    18,
+    28
    ],
    "ir": [
-    24,
-    188
+    160,
+    161
    ],
    "cursor": "salir",
    "mirar": [
@@ -204,11 +210,12 @@
     }
    ],
    "usar": [
-    {
-     "ir": "acueducto"
-    }
+    { "sube": [[160, 153, 0.66], [160, 143, 0.6]] },
+    { "sonido": "puerta" },
+    { "ir": "acueducto" }
    ],
-   "dir": "der"
+   "flecha": "arriba",
+   "dir": "arriba"
   },
   {
    "id": "mercado",
@@ -221,7 +228,7 @@
    ],
    "ir": [
     205,
-    154
+    161
    ],
    "cursor": "salir",
    "mirar": [
