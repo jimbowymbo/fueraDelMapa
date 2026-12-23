@@ -37,6 +37,7 @@ export interface Punto {
 export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number; /** dibujado en espejo (mira al otro lado) */ espejo?: boolean;
   /** Sombras propias `[dx, dy, ancho]` desde el punto de apoyo, en unidades de la hoja (p. ej. una por bota), en vez de la elipse única. */ sombras?: [number, number, number][];
   /** Otra hoja mientras se cumple `si` (p. ej. el Notario sin la llave del archivo); cambia en el acto, sin salir de la pantalla. */ arteSi?: { si: string; arte: string };
+  /** Figura etérea (el espíritu de Amaro): translúcida, flota sobre su sitio y, al aparecer delante del jugador, sube despacio desde abajo. */ etereo?: boolean;
   /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
@@ -47,7 +48,7 @@ export interface Pantalla {
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   vigias?: { si: string; lista: { x: number; y: number; cx: number; base: number; b: string; f: string }[] }; // estatuas que giran mientras Elio no las mira: «b» de espaldas, «f» de frente; la pose que mira al camino es la del fondo
-  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; anima?: Tira; /** Oculta hasta el comando `muestra`. */ muestra?: boolean; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
+  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; retira?: boolean; anima?: Tira; /** Oculta hasta el comando `muestra`. */ muestra?: boolean; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; retira: al dejar de cumplirse delante del jugador, sube y se deshace en motas (cadenas que se recogen); anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
   /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
   suelos?: { si: string; pol: [number, number][] }[];
   /** Puerta redonda (centro x, y y radio r) que se abre con el comando `disco`: el objeto `llave` gira en el ojo, los `cerrojos` se recogen, el
