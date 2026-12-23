@@ -20,6 +20,10 @@ export type Cmd =
   | { disco: true | 'ofrenda' | 'premio' } // puerta redonda (Pantalla.disco): se abre; 'ofrenda' deja el objeto en su bandeja; 'premio' Elio recoge lo de dentro
   | { rueda: string } // Elio va a la rueda (Pantalla.ruedas) y la gira; «vuelven» = todas a su sitio; «fin» = Elio vuelve al suelo
   | { cartel: string }
+  /** Enseña una pieza de decorado marcada con `muestra` (y esconde las otras) hasta salir de la pantalla; no cambia el estado. */
+  | { muestra: string }
+  /** Elio y el barquero suben a la barca y esta se aleja por el agua (Pantalla.travesia); solo dibujo, no cambia el estado. */
+  | { travesia: true }
   /** Un PNJ cruza la pantalla andando hasta (x, y): entra por una puerta (desde) o se va. `arte`: hoja que usa mientras anda. */
   | { camina: string; x: number; y: number; desde?: [number, number]; arte?: string }
   | { fin: true | string };
@@ -44,7 +48,7 @@ export interface Pantalla {
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   vigias?: { si: string; lista: { x: number; y: number; cx: number; base: number; b: string; f: string }[] }; // estatuas que giran mientras Elio no las mira: «b» de espaldas, «f» de frente; la pose que mira al camino es la del fondo
-  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; retira?: boolean; anima?: Tira; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; retira: al dejar de cumplirse delante del jugador, sube y se deshace en motas (cadenas que se recogen); anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
+  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; retira?: boolean; anima?: Tira; /** Oculta hasta el comando `muestra`. */ muestra?: boolean; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; retira: al dejar de cumplirse delante del jugador, sube y se deshace en motas (cadenas que se recogen); anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
   /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
   suelos?: { si: string; pol: [number, number][] }[];
   /** Puerta redonda (centro x, y y radio r) que se abre con el comando `disco`: el objeto `llave` gira en el ojo, los `cerrojos` se recogen, el
@@ -54,6 +58,9 @@ export interface Pantalla {
   disco?: { si: string; x: number; y: number; r: number; dx: number; giro?: number; camara: string; arte: string;
     llave?: { obj: string; arte: string }; cerrojos?: { arte: string; en: [number, number][] };
     ofrenda?: { arte: string; x: number; y: number }; premio?: { obj: string; arte: string; x: number; y: number; ir: [number, number] } };
+  /** Viaje en barca (comando `travesia`). `agua`: el fondo sin la barca; `barca` y `borda` (su costado de este lado, que tapa las piernas) se
+   *  alejan juntos con quienes van dentro, con los pies en `elio` y `pasajero.en`, hasta quedar en `destino` al tamaño `escala`. */
+  travesia?: { agua: string; barca: string; borda: string; elio: [number, number]; pasajero: { id: string; en: [number, number] }; destino: [number, number]; escala: number };
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
@@ -76,7 +83,7 @@ export type Evento =
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
   | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] } | { t: 'disco'; fase: true | 'ofrenda' | 'premio' } | { t: 'rueda'; id: string }
-  | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string }
+  | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string } | { t: 'muestra'; arte: string } | { t: 'travesia' }
   | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
