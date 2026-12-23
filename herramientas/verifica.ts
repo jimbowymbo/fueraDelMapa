@@ -7,7 +7,7 @@ import { join, dirname, basename } from 'node:path';
 import { PNG } from 'pngjs';
 import { cargaDatos, RAIZ } from './carga-datos';
 import { createHash } from 'node:crypto';
-import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial, varMuerte } from '../src/logica/logica';
+import { acciones, aplicar, clave, cumple, entrarInicial, estadoInicial, rayo, resuelveEspejos, varMuerte } from '../src/logica/logica';
 import { dentro } from '../src/logica/geometria';
 import type { Accion, Cmd, Estado } from '../src/logica/tipos';
 import { analiza, claveMeta } from '../src/logica/pistas';
@@ -67,6 +67,17 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
   if (p.puntos.length < 3) err.push(`${pid}: menos de tres puntos interactivos`);
   const pisable = man && man[p.mascara] ? mascara(p.mascara) : null; for (const q of p.suelos ?? []) cond(q.si, pid); if (p.disco) { cond(p.disco.si, pid); const q = p.disco; [q.camara, q.arte, q.llave?.arte, q.cerrojos?.arte, q.ofrenda?.arte, q.premio?.arte].forEach((a) => a && arte(a, pid)); for (const o of [q.llave?.obj, q.premio?.obj]) if (o && !datos.objetos[o]) err.push(`objeto desconocido ${o} (${pid})`); if (q.premio && pisable && !pisable(q.premio.ir[0], q.premio.ir[1])) err.push(`${pid}: el premio del disco no se alcanza desde suelo pisable`); }
   for (const [de, e] of Object.entries(p.entradas)) { if (de !== 'inicio' && !datos.pantallas[de]) err.push(`${pid}: entrada desde pantalla desconocida ${de}`); if (pisable && !pisable(e.x, e.y)) err.push(`${pid}: la entrada desde ${de} no es pisable`); }
+  if (p.espejos) { // espejos giratorios: datos, textos y el propio puzle (se resuelve; y hay caminos falsos que la puerta rechaza)
+    const e = p.espejos; vars.escritas.add(e.ok); [...e.textos.abre, ...e.textos.rechaza, ...Object.values(e.textos.apunta)].forEach((k) => txt(k, pid + '/espejos'));
+    for (const [id, q] of Object.entries(e.lista)) { arte(q.arte, pid); for (const o of q.objetivos) { if (o !== 'puerta' && o !== 'pudo' && !e.lista[o]) err.push(`${pid}: el espejo ${id} apunta a ${o}, que no existe`); if (!e.textos.apunta[o]) err.push(`${pid}: falta el texto de «apunta» para ${o}`); } }
+    for (const id of [e.primero, ...e.orden]) if (!e.lista[id]) err.push(`${pid}: espejo desconocido ${id}`);
+    for (const m of JSON.stringify(p.puntos).matchAll(/"(?:gira|apunta)":"(\w+)"/g)) if (!e.lista[m[1]]) err.push(`${pid}: gira o apunta a un espejo desconocido ${m[1]}`);
+    const ids = Object.keys(e.lista), n = ids.map((id) => e.lista[id].objetivos.length); let buenas = 0, falsas = 0;
+    for (let c = 0; c < n.reduce((a, b) => a * b, 1); c++) { let r = c; const g: Record<string, number> = {}; ids.forEach((id, i) => { g[id] = r % n[i]; r = Math.floor(r / n[i]); }); const ry = rayo(e, (k) => g[k]); if (ry[ry.length - 1] === 'puerta') { if (ry.slice(0, -1).join() === e.orden.join()) buenas++; else falsas++; } }
+    if (!buenas) err.push(`${pid}: ninguna posición de los espejos lleva la luz a la puerta por el orden pedido`);
+    if (!falsas) err.push(`${pid}: no hay ningún camino falso hasta la puerta (el puzle no castiga probar al azar)`);
+    { const u: Estado = { ...estadoInicial(datos), pantalla: pid }; if (!resuelveEspejos(datos, u)) err.push(`${pid}: girando los espejos desde su sitio no se abre la puerta`); }
+  }
   for (const a of p.actores ?? []) { arte(a.arte, pid); cond(a.si, pid); }
   for (const d of p.decorado ?? []) { arte(d.arte, pid); cond(d.si, pid); }
   for (const q of p.puntos) {
@@ -101,7 +112,7 @@ for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) 
 // Variables «de adorno»: solo deciden si se dice una frase (por ejemplo, la primera vez que se entra en una pantalla).
 // Se calculan por punto fijo: una variable importa si alguna condición que la lee protege algo que cambia el juego.
 const importan = new Set<string>();
-const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'disco' in c || 'rueda' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'salta' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
+const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'disco' in c || 'rueda' in c || 'apunta' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'salta' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
 const inerte = (l: Cmd[]): boolean => l.every(inerteC);
 { const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
   const marca = (c: string | undefined, importa: boolean) => { let n = 0; if (importa) for (const v of varsDe(c)) if (!importan.has(v)) { importan.add(v); n++; } return n; };
@@ -131,6 +142,7 @@ function estatico(l: Cmd[], dueno: string) {
   }
 }
 for (const [pid, p] of Object.entries(datos.pantallas)) { estatico(p.alEntrar ?? [], 'e:' + pid); for (const q of p.puntos) { const d = `p:${pid}/${q.id}`, listas = [q.mirar, q.usar ?? [], ...Object.values(q.con ?? {})]; listas.forEach((l) => estatico(l, d)); for (const t of terminos(q.si)) { apunta(mencionan, t.f, d); if (t.neg && !listas.every(inerte)) apunta(negados, t.f, d); } } }
+for (const [pid, p] of Object.entries(datos.pantallas)) if (p.espejos) apunta(ponen, 'v:' + p.espejos.ok, `p:${pid}/espejos`);
 for (const [oid, o] of Object.entries(datos.objetos)) { estatico(o.mirar, 'o:' + oid); estatico(o.elio ?? [], 'o:' + oid); for (const l of Object.values(o.con ?? {})) estatico(l, 'o:' + oid); }
 for (const [did, d] of Object.entries(datos.dialogos)) for (const n of Object.values(d.nodos)) for (const o of n) { estatico(o.hacer, 'd:' + did); for (const t of terminos(o.si)) { apunta(mencionan, t.f, 'd:' + did); if (t.neg && !inerte(o.hacer)) apunta(negados, t.f, 'd:' + did); } }
 const soloDe = (m: Map<string, Set<string>>, f: string, dueno: string) => { const s = m.get(f); return !s || [...s].every((x) => x === dueno); };
@@ -144,7 +156,12 @@ const en = (s: Estado, pantalla: string): Estado => (s.pantalla === pantalla ? s
 interface Cand { a: Accion; l: Cmd[]; dueno: string; pide: string[]; guarda?: string; apta: boolean; mueve: boolean; /** otras acciones que piden lo que esta gasta: solo es ávida cuando ya no hacen nada */ rivales: Cand[] }
 const cand = (a: Accion, l: Cmd[] | undefined, dueno: string, pide: string[], guarda?: string): Cand[] => (l && !quieta(l) ? [{ a, l, dueno, pide, guarda, apta: false, mueve: contiene(l, 'ir'), rivales: [] }] : []);
 const candPant = new Map<string, Cand[]>(), candObj: Cand[] = [];
-for (const [pid, p] of Object.entries(datos.pantallas)) candPant.set(pid, p.puntos.flatMap((q) => { const d = `p:${pid}/${q.id}`; return [...cand({ t: 'punto', id: q.id, modo: 'usar' }, q.usar, d, [], q.si), ...cand({ t: 'punto', id: q.id, modo: 'mirar' }, q.mirar, d, [], q.si), ...Object.entries(q.con ?? {}).flatMap(([o, l]) => cand({ t: 'con', obj: o, punto: q.id }, l, d, [o], q.si))]; }));
+// Espejos giratorios: cada giro solo cambia Estado.giros, que no cuenta para el espacio reducido (se olvida al salir). En su lugar hay una
+// acción compuesta, «resolver los espejos», que aplica resuelveEspejos; que el puzle tiene solución desde su sitio se comprueba arriba.
+const MACRO = { t: 'espejos' } as unknown as Accion, giraL = (l?: Cmd[]) => contiene(l ?? [], 'gira');
+const aplicarV = (u: Estado, a: Accion) => (a === MACRO ? { estado: resuelveEspejos(datos, u) ?? u, eventos: [] } : aplicar(datos, u, a));
+for (const [pid, p] of Object.entries(datos.pantallas)) candPant.set(pid, [...p.puntos.flatMap((q) => { const d = `p:${pid}/${q.id}`; return [...(giraL(q.usar) ? [] : cand({ t: 'punto', id: q.id, modo: 'usar' }, q.usar, d, [], q.si)), ...cand({ t: 'punto', id: q.id, modo: 'mirar' }, q.mirar, d, [], q.si), ...Object.entries(q.con ?? {}).flatMap(([o, l]) => cand({ t: 'con', obj: o, punto: q.id }, l, d, [o], q.si))]; }),
+  ...(p.espejos ? [{ a: MACRO, l: [{ set: p.espejos.ok }] as Cmd[], dueno: `p:${pid}/espejos`, pide: [], apta: false, mueve: false, rivales: [] } as Cand] : [])]);
 for (const [oid, o] of Object.entries(datos.objetos)) { candObj.push(...cand({ t: 'mirarObj', obj: oid }, o.mirar, 'o:' + oid, [oid]), ...cand({ t: 'elio', obj: oid }, o.elio, 'o:' + oid, [oid])); for (const [b, l] of Object.entries(o.con ?? {})) candObj.push(...cand({ t: 'combinar', a: oid < b ? oid : b, b: oid < b ? b : oid }, l, 'o:' + oid, [oid, b])); }
 // Una acción es ávida si solo añade cosas, o si lo que gasta no sirve para nada más, y nadie puede estropearla ni depende de que no se haga.
 { const todas = [...candPant.values()].flat().concat(candObj), txt = new Map<Cmd[], string>(); const js = (l: Cmd[]) => { let t = txt.get(l); if (!t) { t = JSON.stringify(l); txt.set(l, t); } return t; };
@@ -197,7 +214,7 @@ function salidaUnica(raiz: Estado, hk: string): Estado | null {
 }
 function avida(u: Estado, x: Cand, hk: string): Estado | null {
   if (!x.apta || !posible(u, x) || !x.rivales.every((d) => agotada(u, d.l))) return null;
-  let t = aplicar(datos, u, x.a).estado; if (t.dlg) { const f = salidaUnica(t, hk); if (!f) return null; t = f; }
+  let t = aplicarV(u, x.a).estado; if (t.dlg) { const f = salidaUnica(t, hk); if (!f) return null; t = f; }
   if (t.dlg || t.pantalla !== u.pantalla || t.vars.fin_porcion || hechosK(t) === hk) return null;
   const nuevos = [...t.inv.filter((o) => !u.inv.includes(o)).map((o) => 'o:' + o), ...Object.keys(t.vars).filter((v) => !u.vars[v] && importan.has(v)).map((v) => 'v:' + v)];
   return nuevos.every((f) => soloDe(negados, f, x.dueno)) ? t : null;
@@ -264,7 +281,7 @@ function expande(desde: number) { for (let i = desde; i < est.length; i++) {
     const u = en(s, p), ku = reducida(u);
     for (const c of p === C[0] ? [...candPant.get(p)!, ...candObj] : candPant.get(p)!) {
       if (!posible(u, c)) continue;
-      const r = aplicar(datos, u, c.a).estado; if (reducida(r) === ku) continue;
+      const r = aplicarV(u, c.a).estado; if (reducida(r) === ku) continue;
       for (const t of r.dlg ? salidasDialogo(r) : [normal(r)]) {
         const j = alta(t); if (j !== i) predL[j].push(i);
         if (!t.vars.fin_porcion) { const D = cierre(t); let L: Set<string> | null = null; for (const q of C) if (!D.includes(q) && !(L ??= cierreLibre(t)).has(q)) sinVuelta.add(`${q} deja de ser accesible tras ${JSON.stringify(c.a)} en ${p}`); }

@@ -11,7 +11,7 @@ import { ESCENAS } from './arte/fondos';
 import { generaFuente } from './arte/fuente';
 import { persona, hojaElio, hojaPnj, ANIMS_ELIO, ASPECTOS, FW, FH } from './arte/personajes';
 import { CRIATURAS, hojaCriatura } from './arte/criaturas';
-import { ICONOS as ICONOS1, CURSORES, ESCENA, primerPlanoMapa } from './arte/objetos';
+import { ICONOS as ICONOS1, CURSORES, ESCENA, primerPlanoMapa, primerPlanoCielo } from './arte/objetos';
 import { ICONOS2 } from './arte/iconos2';
 const ICONOS: Record<string, (l: Lienzo) => void> = { ...ICONOS1, ...ICONOS2 };
 
@@ -174,7 +174,7 @@ const ic = hoja(ICONOS, R.sombra); guarda('iconos', ic.l, { fw: 16, fh: 16, indi
 const cu = hoja(CURSORES, UI.negro); guarda('cursores', cu.l, { fw: 16, fh: 16, indice: cu.indice });
 for (const [id, [w, h, d]] of Object.entries(ESCENA)) { const l = new Lienzo(w, h); d(l); guarda(id, l); }
 { const l = new Lienzo(FW, FH); persona(l, 0, 0, { piel: 'piedra', pelo: 'piedra', camisa: 'piedra', pantalon: 'piedra', zapato: 'piedra', ancho: 5, alto: 44 }, { dir: 'abajo', brazo: true }); guarda('e_estatua', l); }
-guarda('pp_mapa_vacio', primerPlanoMapa(false)); guarda('pp_mapa_nadaquever', primerPlanoMapa(true));
+guarda('pp_mapa_vacio', primerPlanoMapa(false)); guarda('pp_mapa_nadaquever', primerPlanoMapa(true)); guarda('pp_cielo', primerPlanoCielo());
 // Hoja de contactos en color, para revisar el arte sin arrancar el juego.
 function rgb(l: Lienzo, escala = 1, fondo = [40, 40, 48]) {
   const png = new PNG({ width: l.pw * escala, height: l.ph * escala });

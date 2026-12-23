@@ -229,3 +229,42 @@ export function primerPlanoMapa(dibujado: boolean) {
   dibujoCuaderno(l);
   return l;
 }
+
+/** Primer plano: el cielo élfico del observatorio copiado en el cuaderno, de izquierda a derecha como se ve por la cúpula:
+ *  el Alba, la Pluma, la Llave, el Ojo cerrado y la Puerta, unidos por la hilera de estrellas punteada. */
+export function primerPlanoCielo() {
+  const l = primerPlanoMapa(false);
+  const tinta = c('noche', 1), tintaC = c('noche', 3);
+  const ond = (x: number, y: number, s = 0) => (fbm(x * 0.21 + s, y * 0.21 - s, 41 + Math.floor(s)) - 0.5) * 1.2;
+  const trazo = (pts: number[][], col = tinta, gordo = false, hueco = 0) => {
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 3));
+      for (let k = 0; k <= n; k++) {
+        const x = x0 + ((x1 - x0) * k) / n, y = y0 + ((y1 - y0) * k) / n; if (hueco && Math.floor(k / hueco) % 2) continue;
+        const X = Math.round((x + ond(x, y)) * 2), Y = Math.round((y + ond(y, x, 5)) * 2); l.px(X, Y, col); if (gordo) { l.px(X + 1, Y, col); l.px(X, Y + 1, col); }
+      }
+    }
+  };
+  /** Estrella a tinta: aspa de cuatro puntas. */
+  const estrella = (x: number, y: number, r = 1.6) => { trazo([[x - r, y], [x + r, y]], tinta, true); trazo([[x, y - r], [x, y + r]], tinta, true); };
+  const une = (p: number[][]) => { trazo(p, tintaC); p.forEach(([x, y]) => estrella(x, y)); };
+  // el Alba
+  const [ax, ay] = [30, 46];
+  for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, L = k % 2 ? 6 : 10; trazo([[ax + Math.cos(a) * 3, ay + Math.sin(a) * 3], [ax + Math.cos(a) * L, ay + Math.sin(a) * L]], tinta); }
+  estrella(ax, ay, 2.6);
+  // la Pluma
+  const pl = [[58, 104], [61, 90], [64, 76], [67, 62], [71, 48]]; une(pl);
+  pl.slice(1, 4).forEach(([x, y]) => { trazo([[x, y], [x - 8, y - 4]], tintaC); trazo([[x, y], [x + 6, y - 1]], tintaC); });
+  // la Llave
+  const [lx, ly, lr] = [94, 72, 8.5], an = Array.from({ length: 7 }, (_, i) => [lx + lr * Math.cos(Math.PI + (i * 2 * Math.PI) / 6), ly + lr * Math.sin(Math.PI + (i * 2 * Math.PI) / 6)]);
+  une(an); trazo([[lx + lr, ly], [129, ly]], tintaC); trazo([[118, ly], [118, ly + 8]], tintaC); trazo([[126, ly], [126, ly + 6]], tintaC); estrella(129, ly); estrella(118, ly + 8); estrella(126, ly + 6);
+  // el Ojo cerrado
+  const ojo = Array.from({ length: 6 }, (_, i) => { const t = i / 5; return [138 + 34 * t, 94 + 10 * Math.sin(Math.PI * t)]; }); une(ojo);
+  [0.3, 0.5, 0.7].forEach((t) => { const x = 138 + 34 * t, y = 94 + 10 * Math.sin(Math.PI * t); trazo([[x, y], [x + (t - 0.5) * 8, y + 6]], tintaC); });
+  // la Puerta
+  const [px, py, pr] = [192, 44, 8], arco = [[px - pr, 62], ...Array.from({ length: 6 }, (_, i) => [px + pr * Math.cos(Math.PI - (i * Math.PI) / 5), py - pr * Math.sin(Math.PI - (i * Math.PI) / 5)]), [px + pr, 62]];
+  une(arco);
+  // la hilera que las une, punteada
+  trazo([[ax + 4, ay + 6], pl[0]], tintaC, false, 3); trazo([pl[4], an[0]], tintaC, false, 3); trazo([[129, ly], ojo[0]], tintaC, false, 3); trazo([ojo[5], arco[0]], tintaC, false, 3);
+  return l;
+}

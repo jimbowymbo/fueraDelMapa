@@ -15,6 +15,7 @@ Idioma del proyecto y de los commits: español. Lee esto antes de explorar: casi
 | `npm run verifica:completo` | **lenta**: etapas 2 a 4 hasta los finales (~6 GB de RAM por proceso, horas). En el contenedor se corta: lánzala en GitHub Actions, flujo «Verificar la lógica del juego» (`.github/workflows/verifica.yml`, a mano) | horas |
 | `npm run test:pistas` | pistas en el navegador (tras `build`) | ~1 min |
 | `npm run test:vuelta` | se puede volver andando a toda pantalla visitada | segundos |
+| `npm run test:espejos` | puzle de los espejos: la solución abre, el orden directo del cielo se rechaza, al salir se olvidan los giros | segundos |
 | `npm run test:mapa` | mapa del cuaderno y viaje rápido | segundos |
 | `npm run test:partida-tactil` | partida entera a toques en Chrome (tras `build`): el «recorrido de la solución en el navegador». El aviso «no se llega al juego desde el título» es antiguo y no impide seguir | ~28 min |
 | `npm run test:pnj` / `test:tactil` / `test:musica` | pruebas en Chrome sin ventana (tras `build`). `test:color` está desfasada (falla por el arte pintado) | 1-5 min |
@@ -36,7 +37,7 @@ Chrome está en `/usr/bin/google-chrome`; las pruebas usan `playwright-core`. En
 - `public/datos/textos/es.json` y `en.json`: TODOS los textos, por clave. Cada clave nueva va en los dos idiomas (el verificador lo exige).
 - `public/datos/mundo.json` (+ `src/logica/mundo.ts`): comentarios de PNJ según lo hecho, muertes recordadas y epílogo.
 - `public/datos/pistas.json` (claves = `claveMeta` del paso) + `src/logica/pistas.ts`: sistema de pistas (botón «?» / tecla H).
-- `public/datos/solucion.json`: solución completa como lista de acciones. Los índices de `opcion` son la posición cruda en el nodo: **añade opciones nuevas al final del nodo** o se desplazan los pasos. Desde el paso «usa grieta» (334) se genera con `herramientas/plan-solucion.json` → `DESDE=334 ESCRIBE=1 npx tsx herramientas/escribe-solucion.ts`.
+- `public/datos/solucion.json`: solución completa como lista de acciones. Los índices de `opcion` son la posición cruda en el nodo: **añade opciones nuevas al final del nodo** o se desplazan los pasos. Desde el paso «usa grieta» (342) se genera con `herramientas/plan-solucion.json` → `DESDE=342 ESCRIBE=1 npx tsx herramientas/escribe-solucion.ts`.
 - `public/datos/juego.json`: hablantes, inicio; `mapa.json`: mapa del cuaderno; `musica.json`, `audio.json`, `efectos.json`.
 - `src/logica/`: reglas puras (`logica.ts`: `aplicar`, `acciones`, `cumple`), compartidas por navegador, verificador y jugador automático.
 - `src/motor/juego.ts`: el juego en el navegador (interfaz, diálogos, pistas, depuración). `render.ts`, `caminos.ts`, `anim.ts`, `audio.ts`.
