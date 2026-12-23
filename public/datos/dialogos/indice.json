@@ -1,0 +1,97 @@
+{
+ "inicio": "n0",
+ "nodos": {
+  "n0": [
+   {
+    "texto": "indD.op.d",
+    "hacer": [],
+    "ir": "nD"
+   },
+   {
+    "texto": "indD.op.m",
+    "hacer": [],
+    "ir": "nM"
+   },
+   {
+    "texto": "indD.op.s",
+    "hacer": [],
+    "ir": "nS"
+   },
+   {
+    "texto": "indD.op.fin",
+    "hacer": [],
+    "ir": "fin"
+   }
+  ],
+  "nD": [
+   {
+    "texto": "indD.op.durmiente",
+    "hacer": [
+     {
+      "decir": "indD.1"
+     }
+    ]
+   },
+   {
+    "texto": "indD.op.dados",
+    "hacer": [
+     {
+      "decir": "indD.2"
+     },
+     {
+      "set": "indice_leido"
+     },
+     {
+      "decir": "indD.3"
+     }
+    ],
+    "ir": "fin",
+    "si": "ficha_dados"
+   },
+   {
+    "texto": "indD.op.otro",
+    "hacer": [],
+    "ir": "n0"
+   }
+  ],
+  "nM": [
+   {
+    "texto": "indD.op.mesa",
+    "hacer": [
+     {
+      "decir": "indD.4"
+     },
+     {
+      "set": "ficha_dados"
+     }
+    ]
+   },
+   {
+    "texto": "indD.op.otro",
+    "hacer": [],
+    "ir": "n0"
+   }
+  ],
+  "nS": [
+   {
+    "texto": "indD.op.sueno",
+    "hacer": [
+     {
+      "decir": "indD.5"
+     },
+     {
+      "decir": "indD.6"
+     },
+     {
+      "set": "ficha_dados"
+     }
+    ]
+   },
+   {
+    "texto": "indD.op.otro",
+    "hacer": [],
+    "ir": "n0"
+   }
+  ]
+ }
+}

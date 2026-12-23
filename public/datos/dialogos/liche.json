@@ -3,6 +3,19 @@
  "nodos": {
   "n0": [
    {
+    "texto": "licD.op.0",
+    "hacer": [
+     {
+      "decir": "licD.0",
+      "quien": "liche"
+     },
+     {
+      "set": "liche_presentado"
+     }
+    ],
+    "si": "!liche_presentado"
+   },
+   {
     "texto": "licD.op.1",
     "hacer": [
      {
@@ -26,7 +39,8 @@
      {
       "set": "sabe_recurso"
      }
-    ]
+    ],
+    "si": "liche_presentado"
    },
    {
     "texto": "licD.op.2",
@@ -41,7 +55,8 @@
       "muerte": "notaria.muerte"
      }
     ],
-    "ir": "fin"
+    "ir": "fin",
+    "si": "sabe_recurso"
    },
    {
     "texto": "licD.op.3",
@@ -74,7 +89,7 @@
      }
     ],
     "ir": "fin",
-    "si": "tiene:recurso_firmado"
+    "si": "sabe_recurso&tiene:recurso_firmado"
    },
    {
     "texto": "licD.op.4",

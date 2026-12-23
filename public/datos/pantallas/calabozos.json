@@ -62,7 +62,47 @@
      ]
     }
    ],
-   "dir": "der"
+   "dir": "der",
+   "con": {
+    "cadena": [
+     {
+      "quitar": "cadena"
+     },
+     {
+      "sonido": "coger"
+     },
+     {
+      "decir": "calabozos.6"
+     },
+     {
+      "decir": "calabozos.12",
+      "quien": "vera"
+     },
+     {
+      "decir": "calabozos.13"
+     },
+     {
+      "sonido": "puerta"
+     },
+     {
+      "decir": "calabozos.7"
+     },
+     {
+      "decir": "calabozos.15",
+      "quien": "vera"
+     },
+     {
+      "decir": "calabozos.8",
+      "quien": "vera"
+     },
+     {
+      "set": "vera_libre"
+     },
+     {
+      "set": "v5_favor"
+     }
+    ]
+   }
   },
   {
    "id": "sentencia",
@@ -84,53 +124,52 @@
     }
    ],
    "con": {
-    "sello_entintado": [
+    "cadena": [
      {
-      "si": "vera_libre",
-      "entonces": [
-       {
-        "decir": "calabozos.5"
-       }
-      ],
-      "sino": [
-       {
-        "quitar": "sello_entintado"
-       },
-       {
-        "dar": "sello"
-       },
-       {
-        "sonido": "sello"
-       },
-       {
-        "decir": "calabozos.6"
-       },
-       {
-        "sonido": "puerta"
-       },
-       {
-        "decir": "calabozos.7"
-       },
-       {
-        "decir": "calabozos.8",
-        "quien": "vera"
-       },
-       {
-        "set": "vera_libre"
-       },
-       {
-        "set": "v5_favor"
-       }
-      ]
-     }
-    ],
-    "sello": [
-     {
-      "decir": "calabozos.9"
+      "decir": "calabozos.5"
      }
     ]
    },
    "dir": "arriba"
+  },
+  {
+   "id": "cadena",
+   "nombre": "calabozos.cadena.nombre",
+   "rect": [
+    103,
+    145,
+    17,
+    10
+   ],
+   "ir": [
+    112,
+    160
+   ],
+   "cursor": "coger",
+   "mirar": [
+    {
+     "decir": "calabozos.9"
+    }
+   ],
+   "usar": [
+    {
+     "anim": "coger"
+    },
+    {
+     "dar": "cadena"
+    },
+    {
+     "set": "cadena_cogida"
+    },
+    {
+     "sonido": "coger"
+    },
+    {
+     "decir": "calabozos.14"
+    }
+   ],
+   "dir": "arriba",
+   "si": "!cadena_cogida"
   },
   {
    "id": "llaves",
@@ -188,6 +227,15 @@
    "y": 148,
    "color": 253,
    "si": "!vera_libre"
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "capa_calabozos_cadena",
+   "x": 103,
+   "y": 145,
+   "base": 0,
+   "si": "!cadena_cogida"
   }
  ],
  "luz": [

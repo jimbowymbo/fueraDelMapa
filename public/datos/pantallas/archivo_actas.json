@@ -89,27 +89,18 @@
     114,
     166
    ],
-   "cursor": "mirar",
+   "cursor": "usar",
    "mirar": [
     {
      "decir": "archivo_actas.6"
     }
    ],
-   "con": {
-    "lupa": [
-     {
-      "set": "indice_leido"
-     },
-     {
-      "decir": "archivo_actas.7"
-     },
-     {
-      "decir": "archivo_actas.8",
-      "quien": "fulgencio"
-     }
-    ]
-   },
-   "dir": "izq"
+   "dir": "izq",
+   "usar": [
+    {
+     "dialogo": "indice"
+    }
+   ]
   },
   {
    "id": "mesa",

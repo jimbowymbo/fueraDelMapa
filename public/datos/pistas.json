@@ -607,14 +607,6 @@
    "The registrar is very busy filing his upset. That official ink might be useful one day."
   ]
  },
- "cruce3|mapa_sellado+polvo": {
-  "es": [
-   "Orsolo dibujó en su mapa más de lo que cuenta. El polvo revelador enseña lo que no se ve, incluso a través del tubo."
-  ],
-  "en": [
-   "Orsolo drew more on his map than he lets on. The revealing powder shows what cannot be seen, even through the tube."
-  ]
- },
  "cruce3|lupa+mapa_sellado": {
   "es": [
    "La línea nueva es finísima. Para seguirla hace falta aumento."
@@ -817,12 +809,12 @@
    "The locksmith's lathe is jammed. Dame Ember gave you something that greases the ungreasable."
   ]
  },
- "cerradura2|lupa>placa": {
+ "cerradura2|placa": {
   "es": [
-   "La placa tiene letra de enano avaro, diminuta. Ya sabes cómo se lee eso."
+   "El estandarte tiene más texto que el título. Léelo entero antes de saltar a ningún sitio."
   ],
   "en": [
-   "The plaque is in miserly dwarf print, tiny. You know how to read that."
+   "The banner says more than its title. Read all of it before you leap anywhere."
   ]
  },
  "cerradura2|cerradura#2": {
@@ -857,12 +849,12 @@
    "The fountain's clockwork is missing a part. A dwarf locksmith gave you exactly that."
   ]
  },
- "biblio_rota|polvo>libro": {
+ "biblio_rota|tiza>libro": {
   "es": [
-   "La lluvia dejó el libro en blanco. Lo que no se ve aún puede estar ahí."
+   "La tinta se fue, pero la pluma apretó al escribir. ¿Cómo se saca lo que está en relieve sin tinta?"
   ],
   "en": [
-   "The rain washed the book blank. What cannot be seen may still be there."
+   "The ink is gone, but the quill pressed hard. How do you bring out writing that's only grooves?"
   ]
  },
  "torre_lirio|lirio#1": {
@@ -963,20 +955,20 @@
    "That lock is shaped like a late sun. Like the badge from Orsolo's box."
   ]
  },
- "cuartel|carta_blanco+polvo": {
+ "cuartel|carta_blanco>farol": {
   "es": [
-   "Una carta en blanco de alguien que nunca escribe en balde. Ya has revelado tinta invisible antes."
+   "Una carta en blanco que huele a limón. Hay tintas que solo salen con calor."
   ],
   "en": [
-   "A blank letter from someone who never writes for nothing. You have revealed invisible ink before."
+   "A blank letter that smells of lemon. Some inks only show with heat."
   ]
  },
- "retratos|lupa>cuadro": {
+ "retratos|reloj": {
   "es": [
-   "Al fondo del retrato hay detalles demasiado pequeños. Y en esta sala también hay un reloj parado."
+   "En esta sala hay algo que se paró a una hora concreta."
   ],
   "en": [
-   "There are details too small to make out at the back of the portrait. And there is a stopped clock in this room too."
+   "Something in this room stopped at a very precise time."
   ]
  },
  "plaza_relojes|reloj#2": {
@@ -1003,20 +995,20 @@
    "You have read Orsolo's letter. Tell him."
   ]
  },
- "cuarto_mapas|sello+tinta": {
+ "calabozos|cadena": {
   "es": [
-   "Una condena perpetua es muy larga. Tu sello sabe reducir cosas, si lo entintas."
+   "Lee bien lo que dice la sentencia, palabra por palabra. Luego mira qué sobra por el suelo."
   ],
   "en": [
-   "A life sentence is very long. Your stamp knows how to shrink things, if you ink it."
+   "Read the sentence carefully, word by word. Then look at what is lying around on the floor."
   ]
  },
- "calabozos|sello_entintado>sentencia": {
+ "calabozos|cadena>vera": {
   "es": [
-   "La reja se abre cuando se cumple la sentencia. ¿Y si la sentencia fuera más corta?"
+   "La sentencia no habla de celdas. Habla de otra cosa que Vera todavía no lleva encima."
   ],
   "en": [
-   "The bars open when the sentence is served. What if the sentence were shorter?"
+   "The sentence says nothing about cells. It mentions something Vera isn't wearing yet."
   ]
  },
  "acueducto|valvula": {
@@ -1075,12 +1067,28 @@
    "With office hours set, the Notary's office is open."
   ]
  },
- "notaria|liche#2": {
+ "notaria|liche#3": {
   "es": [
-   "El Notario quiere que firmes. Pero él mismo dijo que se puede recurrir, y llevas un recurso firmado."
+   "Ya sabes qué quiere el Notario que firmes. Ahora tienes algo mejor que una firma."
   ],
   "en": [
-   "The Notary wants you to sign. But he said himself you could appeal, and you are carrying a signed appeal."
+   "You know what the Notary wants you to sign. Now you have something better than a signature."
+  ]
+ },
+ "notaria|liche#0": {
+  "es": [
+   "El Notario te espera. Antes de nada, convendría saber quién es."
+  ],
+  "en": [
+   "The Notary is expecting you. Before anything else, find out who he is."
+  ]
+ },
+ "notaria|liche#1": {
+  "es": [
+   "Dice que tienes un acta pendiente. Pregúntale qué es antes de firmar nada."
+  ],
+  "en": [
+   "He says you have a deed pending. Ask what it is before you sign anything."
   ]
  },
  "notaria|sellos": {
@@ -1091,12 +1099,20 @@
    "The Notary is processing and not looking. Among those giant stamps there is a small one that does the opposite of yours."
   ]
  },
- "archivo_actas|lupa>indice": {
+ "archivo_actas|indice#1": {
   "es": [
-   "El índice tiene letra minúscula. Fe o lupa: la fe no la llevas encima."
+   "Las fichas se remiten unas a otras. Fíjate en la palabra que se repite y que no es ni Sueño ni Durmiente."
   ],
   "en": [
-   "The index is in minuscule print. Faith or a magnifying glass: you are not carrying faith."
+   "The cards refer you to one another. Look for the word that keeps coming up and is neither Sleep nor Sleeper."
+  ]
+ },
+ "archivo_actas|indice#0": {
+  "es": [
+   "El índice es por letras. Busca lo que el Notario dijo que entregaba la Marca."
+  ],
+  "en": [
+   "The index goes by letter. Look up what the Notary said the Mark hands over."
   ]
  },
  "archivo_actas|escalera": {
@@ -1227,12 +1243,12 @@
    "\"Unclaimed rolls. Present your sheet.\" You have one."
   ]
  },
- "pasillo_reglas|lupa>regla": {
+ "pasillo_reglas|norma#3": {
   "es": [
-   "La Regla Cero tiene la letra diminuta, como toda letra que importa."
+   "La letra pequeña no se lee desde aquí. Pero alguien en este pasillo se sabe el reglamento de memoria."
   ],
   "en": [
-   "Rule Zero is in tiny print, like all print that matters."
+   "The small print can't be read from here. But someone in this corridor knows the rulebook by heart."
   ]
  },
  "pasillo_reglas|norma#2": {

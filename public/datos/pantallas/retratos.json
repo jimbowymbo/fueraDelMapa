@@ -45,14 +45,6 @@
      {
       "decir": "retratos.3"
      }
-    ],
-    "lupa": [
-     {
-      "decir": "retratos.4"
-     },
-     {
-      "set": "hora_vista"
-     }
     ]
    },
    "dir": "arriba"
