@@ -14,7 +14,7 @@
   "acueducto": {
    "x": 290,
    "y": 154,
-   "dir": "der"
+   "dir": "izq"
   }
  },
  "puntos": [
@@ -28,8 +28,8 @@
     55
    ],
    "ir": [
-    170,
-    158
+    210,
+    161
    ],
    "cursor": "mirar",
    "mirar": [
@@ -64,16 +64,25 @@
         "sonido": "campana"
        },
        {
-        "set": "horno_vivo"
+        "set": "horno_verde"
        },
        {
         "decir": "fundicion.4"
+       },
+       {
+        "set": "horno_vivo"
+       },
+       {
+        "sonido": "barrera"
+       },
+       {
+        "decir": "fundicion.11"
        }
       ]
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "molde",
@@ -123,7 +132,7 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "arriba"
   },
   {
    "id": "prensa",
@@ -135,8 +144,8 @@
     110
    ],
    "ir": [
-    42,
-    178
+    140,
+    172
    ],
    "cursor": "mirar",
    "mirar": [
@@ -170,12 +179,47 @@
      "ir": "acueducto"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   }
  ],
  "luz": [
   0.82,
   0.753,
   0.741
+ ],
+ "decorado": [
+  {
+   "arte": "capa_fundicion_llama_verde",
+   "x": 146,
+   "y": 74,
+   "base": 156,
+   "si": "horno_verde&!horno_vivo",
+   "anima": {
+    "n": 8,
+    "fps": 12
+   }
+  },
+  {
+   "arte": "capa_fundicion_llama_azul",
+   "x": 146,
+   "y": 74,
+   "base": 156,
+   "si": "horno_vivo",
+   "anima": {
+    "n": 8,
+    "fps": 12
+   }
+  },
+  {
+   "arte": "capa_fundicion_calor",
+   "x": 58,
+   "y": 114,
+   "base": 157,
+   "si": "horno_vivo",
+   "anima": {
+    "n": 8,
+    "fps": 10
+   }
+  }
  ]
 }
