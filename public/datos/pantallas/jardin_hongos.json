@@ -28,8 +28,8 @@
     55
    ],
    "ir": [
-    162,
-    114
+    124,
+    132
    ],
    "cursor": "coger",
    "mirar": [
@@ -83,7 +83,7 @@
      }
     ]
    },
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "setas",
@@ -95,8 +95,8 @@
     80
    ],
    "ir": [
-    234,
-    110
+    232,
+    120
    ],
    "cursor": "mirar",
    "mirar": [
@@ -104,7 +104,7 @@
      "decir": "jardin_hongos.7"
     }
    ],
-   "dir": "izq"
+   "dir": "der"
   },
   {
    "id": "salir",

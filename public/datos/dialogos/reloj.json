@@ -6,6 +6,15 @@
     "texto": "relD.op.1",
     "hacer": [
      {
+      "anim": "coger"
+     },
+     {
+      "sonido": "rueda"
+     },
+     {
+      "muestra": "capa_plaza_relojes_h12"
+     },
+     {
       "decir": "relD.1"
      },
      {
@@ -19,6 +28,15 @@
     "texto": "relD.op.2",
     "hacer": [
      {
+      "anim": "coger"
+     },
+     {
+      "sonido": "rueda"
+     },
+     {
+      "muestra": "capa_plaza_relojes_h8"
+     },
+     {
       "decir": "relD.1"
      }
     ],
@@ -27,6 +45,12 @@
    {
     "texto": "relD.op.3",
     "hacer": [
+     {
+      "anim": "coger"
+     },
+     {
+      "sonido": "rueda"
+     },
      {
       "sonido": "campana"
      },

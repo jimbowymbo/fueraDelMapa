@@ -12,8 +12,8 @@
  },
  "entradas": {
   "plaza_relojes": {
-   "x": 96,
-   "y": 176,
+   "x": 104,
+   "y": 180,
    "dir": "abajo"
   }
  },
@@ -22,14 +22,14 @@
    "id": "vera",
    "nombre": "calabozos.vera.nombre",
    "rect": [
-    150,
-    78,
-    19,
-    70
+    148,
+    70,
+    26,
+    65
    ],
    "ir": [
-    135,
-    148
+    138,
+    150
    ],
    "cursor": "hablar",
    "mirar": [
@@ -114,8 +114,8 @@
     22
    ],
    "ir": [
-    98,
-    142
+    118,
+    147
    ],
    "cursor": "mirar",
    "mirar": [
@@ -182,7 +182,7 @@
    ],
    "ir": [
     178,
-    142
+    145
    ],
    "cursor": "mirar",
    "mirar": [
@@ -202,8 +202,8 @@
     80
    ],
    "ir": [
-    96,
-    176
+    104,
+    180
    ],
    "cursor": "salir",
    "mirar": [
@@ -223,8 +223,8 @@
   {
    "id": "vera",
    "arte": "pnj_vera_calabozos",
-   "x": 160,
-   "y": 148,
+   "x": 161,
+   "y": 134,
    "color": 253,
    "si": "!vera_libre"
   }
