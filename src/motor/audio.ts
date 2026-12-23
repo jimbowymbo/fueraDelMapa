@@ -6,6 +6,9 @@ export interface DatosAudio { parches: Record<string, Parche>; sonidos: Record<s
 /** Pulso medido de un tema grabado (public/datos/musica-pulso.json): duración del bucle, bpm y fase del primer tiempo. */
 export interface InfoPulso { dur: number; bpm: number; fase: number }
 const VOL = 1.6; // volumen de los temas grabados (como antes)
+/** Versión de la música que se oye: la grabación original o las orquestadas para dos tarjetas de los 90 (public/musica/sb y /roland). */
+export type Tarjeta = 'original' | 'sb' | 'roland';
+export const TARJETAS: Tarjeta[] = ['original', 'sb', 'roland'];
 type Nivel = { volumen: number; filtro: number };
 /** Reglas de la música por zonas (public/datos/musica.json). */
 export interface DatosMusica {
@@ -40,10 +43,17 @@ export class Audio {
   private nivelAct = 'normal'; private sit = { dialogo: false, tapado: false };
   /** Nivel que toca ahora (para pruebas y depuración). */
   get nivel() { return this.nivelAct; } get temaSonando() { return this.son?.id ?? null; }
+  private tarj: Tarjeta = 'original'; private infoTarj: Record<string, InfoPulso> = {};
+  get tarjeta() { return this.tarj; }
+  /** Cambia de tarjeta de sonido: el tema que suena vuelve a empezar en la otra versión. */
+  ponTarjeta(t: Tarjeta) {
+    if (t === this.tarj) return; this.tarj = t; this.grab.clear(); this.recuerda.clear();
+    const id = this.tema; if (!id || !this.ctx) return; this.para(); this.tema = null; this.musica(id, this.pantallaId);
+  }
   private config() {
     if (!this.cargaCfg && this.trae) {
       const lee = (u: string) => this.trae!(u).then((b) => JSON.parse(new TextDecoder().decode(b)));
-      this.cargaCfg = Promise.all([lee('datos/musica.json'), lee('datos/musica-pulso.json')]).then(([c, i]) => { this.cfg = c; this.info = i; }).catch(() => {});
+      this.cargaCfg = Promise.all([lee('datos/musica.json'), lee('datos/musica-pulso.json'), lee('datos/musica-pulso-tarjetas.json')]).then(([c, i, t]) => { this.cfg = c; this.info = i; this.infoTarj = t; }).catch(() => {});
     }
     return this.cargaCfg ?? Promise.resolve();
   }
@@ -82,9 +92,10 @@ export class Audio {
     s.grupo.gain.cancelScheduledValues(t); s.grupo.gain.setValueAtTime(VOL, t); s.grupo.gain.linearRampToValueAtTime(0, t + dur); s.nodo.stop(t + dur + 0.1);
   }
   private enZona(id: string) {
+    const tarj = this.tarj;
     void Promise.all([this.config(), this.carga(id)]).then(([, buf]) => {
-      const ctx = this.ctx; if (this.tema !== id || !ctx || this.son?.id === id) return;
-      const info = this.info[id]; if (!buf || !info || !this.cfg) { this.grabada(id); return; }
+      const ctx = this.ctx; if (this.tarj !== tarj || this.tema !== id || !ctx || this.son?.id === id) return;
+      const it = tarj === 'original' ? undefined : this.infoTarj[id], info = it && buf && Math.abs(buf.duration - it.dur) < 0.05 ? it : this.info[id]; if (!buf || !info || !this.cfg) { this.grabada(id); return; }
       const antes = this.son, fd = this.cfg.fundido, T = antes ? this.proximoCompas(antes, ctx.currentTime + 0.05) : ctx.currentTime + 0.05;
       if (antes) this.suelta(T, fd);
       const per = 60 / info.bpm, r = this.recuerda.get(id); let off = 0;
@@ -98,15 +109,25 @@ export class Audio {
       nodo.start(T, off);
     });
   }
+  private graba(id: string) {
+    let p = this.grab.get(id);
+    if (!p) {
+      const lee = (u: string) => this.trae!(u).then((b) => this.ctx!.decodeAudioData(b.slice(0))), orig = `musica/${id}.ogg`;
+      p = (this.tarj === 'original' ? lee(orig) : lee(`musica/${this.tarj}/${id}.ogg`).catch(() => lee(orig))).catch(() => null); // sin conexión puede faltar la otra tarjeta: suena la original
+      this.grab.set(id, p);
+    }
+    return p;
+  }
   private carga(id: string) {
-    let p = this.grab.get(id); if (!p) { p = this.trae!(`musica/${id}.ogg`).then((b) => this.ctx!.decodeAudioData(b.slice(0))).catch(() => null); this.grab.set(id, p); }
+    const p = this.graba(id);
     for (const k of [...this.grab.keys()]) if (this.grab.size > 3 && k !== id && k !== this.son?.id) this.grab.delete(k); // en memoria, pocos temas
     return p;
   }
   private grabada(id: string) {
-    let p = this.grab.get(id); if (!p) { p = this.trae!(`musica/${id}.ogg`).then((b) => this.ctx!.decodeAudioData(b.slice(0))).catch(() => null); this.grab.set(id, p); }
+    const p = this.graba(id);
+    const tarj = this.tarj;
     void p.then((buf) => {
-      if (this.tema !== id || !this.ctx || this.fuente) return; if (!buf) { this.fm(id); return; }
+      if (this.tarj !== tarj || this.tema !== id || !this.ctx || this.fuente) return; if (!buf) { this.fm(id); return; }
       const n = this.ctx.createBufferSource(), g = this.ctx.createGain(); n.buffer = buf; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(1.6, this.ctx.currentTime, 0.2); n.connect(g); g.connect(this.filtro); n.start(); this.fuente = { n, g };
     });
   }

@@ -1,0 +1,132 @@
+{
+ "camino": {
+  "dur": 41.5345,
+  "bpm": 104.01,
+  "fase": 0
+ },
+ "cienaga": {
+  "dur": 80.0,
+  "bpm": 84.0,
+  "fase": 0
+ },
+ "ciudadela": {
+  "dur": 36.0045,
+  "bpm": 79.99,
+  "fase": 0
+ },
+ "cofradia": {
+  "dur": 53.3778,
+  "bpm": 107.91,
+  "fase": 0
+ },
+ "creditos": {
+  "dur": 32.0,
+  "bpm": 120.0,
+  "fase": 0
+ },
+ "cruce": {
+  "dur": 62.6019,
+  "bpm": 92.01,
+  "fase": 0
+ },
+ "durmiente": {
+  "dur": 71.988,
+  "bpm": 60.01,
+  "fase": 0
+ },
+ "final_comico": {
+  "dur": 45.9662,
+  "bpm": 135.752,
+  "fase": 0
+ },
+ "final_heroico": {
+  "dur": 66.6605,
+  "bpm": 108.01,
+  "fase": 0
+ },
+ "final_rebelde": {
+  "dur": 41.3437,
+  "bpm": 116.1,
+  "fase": 0
+ },
+ "final_tercera": {
+  "dur": 66.0,
+  "bpm": 80.0,
+  "fase": 0
+ },
+ "gremio": {
+  "dur": 52.7947,
+  "bpm": 100.01,
+  "fase": 0
+ },
+ "hondaforja": {
+  "dur": 69.9781,
+  "bpm": 96.03,
+  "fase": 0
+ },
+ "intro": {
+  "dur": 57.6058,
+  "bpm": 99.99,
+  "fase": 0
+ },
+ "menu": {
+  "dur": 42.861,
+  "bpm": 111.99,
+  "fase": 0
+ },
+ "mesa": {
+  "dur": 47.9947,
+  "bpm": 90.01,
+  "fase": 0
+ },
+ "muerte": {
+  "dur": 54.8571,
+  "bpm": 70.0,
+  "fase": 0
+ },
+ "nadaquever": {
+  "dur": 33.6461,
+  "bpm": 114.129,
+  "fase": 0
+ },
+ "olvidanza": {
+  "dur": 72.7052,
+  "bpm": 66.02,
+  "fase": 0
+ },
+ "peligro": {
+  "dur": 53.3444,
+  "bpm": 143.97,
+  "fase": 0
+ },
+ "posada": {
+  "dur": 33.4944,
+  "bpm": 114.646,
+  "fase": 0
+ },
+ "prueba": {
+  "dur": 61.5306,
+  "bpm": 78.01,
+  "fase": 0
+ },
+ "puertoluengo": {
+  "dur": 44.0,
+  "bpm": 120.0,
+  "fase": 0
+ },
+ "taberna": {
+  "dur": 61.0687,
+  "bpm": 110.04,
+  "fase": 0
+ },
+ "templo": {
+  "dur": 33.3195,
+  "bpm": 72.03,
+  "fase": 0
+ },
+ "torre": {
+  "dur": 34.298,
+  "bpm": 83.97,
+  "fase": 0
+ }
+}

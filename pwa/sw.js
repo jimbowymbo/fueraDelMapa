@@ -53,7 +53,10 @@ let todo = null;
 function guardaTodo() {
   todo ??= (async () => {
     const c = await caches.open(CACHE), faltan = [];
-    for (const r of Object.keys(ARCHIVOS)) if (!(await c.match(clave(r)))) faltan.push(r);
+    // La música de otra tarjeta de sonido (34 MB entre las dos) solo se guarda entera si el jugador ya la ha usado alguna vez.
+    const tarjeta = (r) => (/^musica\/(\w+)\//.exec(r) ?? [])[1], usadas = new Set();
+    for (const r of Object.keys(ARCHIVOS)) if (tarjeta(r) && !usadas.has(tarjeta(r)) && (await c.match(clave(r)))) usadas.add(tarjeta(r));
+    for (const r of Object.keys(ARCHIVOS)) if ((!tarjeta(r) || usadas.has(tarjeta(r))) && !(await c.match(clave(r)))) faltan.push(r);
     let i = 0; const obrero = async () => { while (i < faltan.length) { const r = faltan[i++]; try { await guarda(c, r); } catch { /* se reintenta en la próxima partida */ } } };
     await Promise.all([obrero(), obrero(), obrero()]);
     for (const cl of await self.clients.matchAll()) cl.postMessage({ fdm: 'todo', faltaban: faltan.length });
