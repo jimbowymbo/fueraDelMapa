@@ -34,11 +34,49 @@
       "quien": "durmiente"
      },
      {
+      "decir": "durD.10"
+     },
+     {
+      "decir": "durD.11",
+      "quien": "durmiente"
+     },
+     {
       "decir": "durD.5",
       "quien": "durmiente"
      },
      {
+      "decir": "durD.12",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.13",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.14",
+      "quien": "durmiente"
+     },
+     {
       "decir": "durD.6",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.15"
+     },
+     {
+      "decir": "durD.16",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.17",
+      "quien": "durmiente"
+     },
+     {
+      "decir": "durD.9",
+      "quien": "fulgencio"
+     },
+     {
+      "decir": "durD.18",
       "quien": "durmiente"
      },
      {
@@ -47,10 +85,6 @@
      {
       "decir": "durD.8",
       "quien": "durmiente"
-     },
-     {
-      "decir": "durD.9",
-      "quien": "fulgencio"
      },
      {
       "set": "giro3"
