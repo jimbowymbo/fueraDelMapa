@@ -18,12 +18,12 @@
   },
   "notaria": {
    "x": 74,
-   "y": 158,
+   "y": 162,
    "dir": "der"
   },
   "cuartel": {
    "x": 116,
-   "y": 154,
+   "y": 161,
    "dir": "abajo"
   },
   "calabozos": {
@@ -38,10 +38,15 @@
   },
   "mercado_muertos": {
    "x": 205,
-   "y": 154,
+   "y": 161,
    "dir": "abajo"
   }
  },
+ "decorado": [
+  { "arte": "capa_plaza_relojes_h8", "x": 152, "y": 44, "base": 0, "muestra": true },
+  { "arte": "capa_plaza_relojes_h12", "x": 152, "y": 44, "base": 0, "muestra": true },
+  { "arte": "capa_plaza_relojes_h1159", "x": 65, "y": 9, "base": 0, "si": "hora_oficina" }
+ ],
  "puntos": [
   {
    "id": "reloj",
@@ -49,12 +54,12 @@
    "rect": [
     140,
     20,
-    40,
-    140
+    58,
+    135
    ],
    "ir": [
-    162,
-    162
+    178,
+    161
    ],
    "cursor": "usar",
    "mirar": [
@@ -67,7 +72,7 @@
      "dialogo": "reloj"
     }
    ],
-   "dir": "arriba"
+   "dir": "der"
   },
   {
    "id": "relojes",
@@ -80,7 +85,7 @@
    ],
    "ir": [
     50,
-    154
+    162
    ],
    "cursor": "mirar",
    "mirar": [
@@ -101,7 +106,7 @@
    ],
    "ir": [
     48,
-    154
+    162
    ],
    "cursor": "salir",
    "mirar": [
@@ -140,7 +145,7 @@
    ],
    "ir": [
     116,
-    154
+    161
    ],
    "cursor": "salir",
    "mirar": [
@@ -169,7 +174,7 @@
    ],
    "ir": [
     282,
-    158
+    161
    ],
    "cursor": "salir",
    "mirar": [
@@ -221,7 +226,7 @@
    ],
    "ir": [
     205,
-    154
+    161
    ],
    "cursor": "salir",
    "mirar": [
