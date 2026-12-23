@@ -39,7 +39,7 @@ export class Juego {
   modo: 'carga' | 'titulo' | 'intro' | 'juego' | 'menu' | 'creditos' = 'carga'; ocupado = false; rapido = false;
   /** Recorrido automático de revisión: recibe lo que pasa (rutas, textos, pantallas) y puede pausar el juego mientras captura. */
   sonda: ((tipo: string, d: unknown) => unknown) | null = null; sinActores = false;
-  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string; aparece?: boolean }[] = []; private apariciones: { sp: Sprite; t: number }[] = []; private vigias: { cx: number; si: string; b: Sprite; f: Sprite; paso: number; t: number }[] = [];
+  private pantalla!: Pantalla; private cam!: Caminos; private escena: Sprite[] = []; private sombras: Sombra[] = []; private condicionales: { sp: Sprite; si?: string; aparece?: boolean; visto?: boolean; vuelo?: NonNullable<Pantalla['decorado']>[number]['vuelo'] }[] = []; private tiras: { sp: Sprite; n: number; fps: number; t: number }[] = []; private vuelos: { sp: Sprite; t: number; v: NonNullable<NonNullable<Pantalla['decorado']>[number]['vuelo']> }[] = []; private apariciones: { sp: Sprite; t: number }[] = []; private vigias: { cx: number; si: string; b: Sprite; f: Sprite; paso: number; t: number }[] = [];
   private actores = new Map<string, Actor>(); private elio!: Actor; private fx = new Efectos(); private datosFx: Record<string, Efecto[]> = {}; private fxMonta: (l: Efecto[]) => void = () => {}; private fxClave: string | null = null; private luzClave = -1;
   private raton = { x: 160, y: 100 }; private llevando: string | null = null; bolsa = false; private pulsado: { x: number; y: number; obj: string } | null = null;
   private acto: { num: string; nombre: string; ilustrada?: boolean } | null = null;
@@ -155,7 +155,7 @@ export class Juego {
   }
   private montaPantalla(id: string, desde: string | null, pos?: { x: number; y: number; dir: Dir }) {
     this.subida = null; this.tramoEsc = null; this.ordenEsc = null;
-    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.vigias = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
+    for (const s of this.escena) s.quita(); this.escena = []; this.condicionales = []; this.tiras = []; this.vuelos = []; this.vigias = []; this.actores.clear(); for (const s of this.sombras) s.quita(); this.sombras = [];
     const p = (this.pantalla = this.datos.pantallas[id]); this.cam = new Caminos(this.img(p.mascara)); this.adelanta(id); this.libera(id);
     const pon = (arte: string, x: number, y: number, orden: number) => { const s = this.r.sprite(this.img(arte)); s.iluminado = true; this.conPaleta(s, arte); s.pon(x, y, orden); this.escena.push(s); return s; };
     const fo = this.idioma !== 'es' && this.man[p.fondo + '_' + this.idioma] ? p.fondo + '_' + this.idioma : p.fondo; // rótulos traducidos
@@ -163,7 +163,12 @@ export class Juego {
     this.fxMonta = (l) => this.fx.monta(this.r, sf, this.palLuz, [...l, ...Object.entries(p.ruedas?.lista ?? {}).map(([id, q]) => ({ t: 'gira', rect: q.rect, v: 0, a: this.angulos[id] }))]); this.fxClave = null;
     for (const c0 of p.capas ?? []) { const c = this.idioma !== 'es' && this.man[c0 + '_' + this.idioma] ? c0 + '_' + this.idioma : c0, m = this.man[c]; pon(c, m.x, m.y, m.base); }
     this.vigias = (p.vigias?.lista ?? []).map((v, i) => ({ cx: v.cx, si: p.vigias!.si, b: pon(v.b, v.x, v.y, v.base), f: pon(v.f, v.x, v.y, v.base), paso: 0, t: i * 0.8 }));
-    for (const d of p.decorado ?? []) this.condicionales.push({ sp: pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K), si: d.si, aparece: d.aparece });
+    for (const d of p.decorado ?? []) {
+      let sp: Sprite;
+      if (d.anima) { const im = this.img(d.arte); sp = this.r.sprite(im, im.w / K / d.anima.n, im.h / K); sp.iluminado = true; sp.pon(d.x, d.y, d.base ?? d.y + im.h / K); this.escena.push(sp); this.tiras.push({ sp, ...d.anima, t: 0 }); }
+      else sp = pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K);
+      this.condicionales.push({ sp, si: d.si, aparece: d.aparece, vuelo: d.vuelo });
+    }
     this.montaDisco(p);
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) { const ac = this.creaActor(this.estado && a.arteSi && cumple(this.estado, a.arteSi.si) ? { ...a, arte: a.arteSi.arte } : a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
@@ -334,8 +339,18 @@ export class Juego {
     this.palLuz = m && pal ? pal.map((c) => c.map((v, k) => Math.min(255, Math.round(v * m[k])))) : pal;
     this.r.paletaFondo(this.palLuz); this.r.luzPersonajes(m ? l.map((v, k) => v * m[k]) : p.luz);
   }
-  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; if (this.disco && cumple(s, this.disco.d.si)) this.discoAbierto(); this.cambiaHojas(s); this.cam.suelos = (this.pantalla.suelos ?? []).filter((q) => cumple(s, q.si)).map((q) => q.pol); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } c.sp.visible = v; }
+  private refresca() { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; if (this.disco && cumple(s, this.disco.d.si)) this.discoAbierto(); this.cambiaHojas(s); this.cam.suelos = (this.pantalla.suelos ?? []).filter((q) => cumple(s, q.si)).map((q) => q.pol); for (const c of this.condicionales) { const v = cumple(s, c.si); if (v && !c.sp.visible && c.aparece) { c.sp.aparece = 0; this.apariciones.push({ sp: c.sp, t: 0 }); } if (!v && c.visto && c.vuelo && !this.rapido) this.echaAVolar(c.vuelo); c.sp.visible = v; c.visto = v; }
     const li = (this.pantalla.luces ?? []).findIndex((e) => cumple(s, e.si)); if (li !== this.luzClave && (this.luzClave !== -1 || li !== -1)) { this.aplicaLuz(this.pantalla, li < 0 ? null : this.pantalla.luces![li].luz); this.r.reparte(); this.fxClave = null; } this.luzClave = li; const l = this.datosFx[this.pantalla.id] ?? [], k = l.map((e) => (cumple(s, e.si) ? 1 : 0)).join(''); if (k !== this.fxClave) { this.fxClave = k; this.fxMonta(l.filter((e) => cumple(s, e.si))); } }
+  /** La pieza que desaparece sale volando (Pantalla.decorado.vuelo): aletea por su curva y se va de la pantalla. */
+  private echaAVolar(v: NonNullable<NonNullable<Pantalla['decorado']>[number]['vuelo']>) {
+    const im = this.img(v.arte), sp = this.r.sprite(im, im.w / K / v.n, im.h / K); sp.iluminado = true; this.escena.push(sp); this.vuelos.push({ sp, t: 0, v });
+    this.mueveVuelo(this.vuelos[this.vuelos.length - 1], 0);
+  }
+  private mueveVuelo(q: (typeof this.vuelos)[number], dt: number) {
+    q.t += dt; const k = Math.min(1, q.t / q.v.s), u = k * k * (2 - k); // arranca despacio
+    let p = q.v.pts; while (p.length > 1) p = p.slice(1).map((b, i) => [p[i][0] + (b[0] - p[i][0]) * u, p[i][1] + (b[1] - p[i][1]) * u] as [number, number]);
+    q.sp.cuadro(Math.floor(q.t * q.v.fps) % q.v.n, 0); q.sp.pon(p[0][0] - q.sp.fw / 2, p[0][1] - q.sp.fh / 2, 500); q.sp.visible = k < 1;
+  }
   /** Actores con `arteSi`: si la condición cambió, la misma figura pasa a la otra hoja en el sitio (posición, dirección y habla se conservan). */
   private cambiaHojas(s: Parameters<typeof cumple>[0]) {
     let cambio = false;
@@ -999,6 +1014,8 @@ export class Juego {
     this.ahora += dt; this.dtFx = dt;
     const ahoraMs = performance.now(); this.diagFot++; this.diagMax = Math.max(this.diagMax, ahoraMs - this.diagUlt); this.diagUlt = ahoraMs;
     this.diagT += dt; if (this.diagT > 3) { this.diagT = 0; this.diag('latido'); }
+    for (const q of this.tiras) { q.t += dt; q.sp.cuadro(Math.floor(q.t * q.fps) % q.n, 0); }
+    for (const q of this.vuelos) this.mueveVuelo(q, dt);
     if (this.apariciones.length) { for (const a of this.apariciones) { a.t += dt; a.sp.aparece = Math.min(1, a.t / 2.4); } this.apariciones = this.apariciones.filter((a) => a.t < 2.4); }
     this.audio.sigue({ dialogo: this.modo === 'juego' && !!this.estado?.dlg, tapado: this.modo === 'menu' || (this.modo === 'juego' && this.bolsa) }); // música adaptativa
     const listas = this.esperas.filter((e) => e.t <= this.ahora); if (listas.length) { this.esperas = this.esperas.filter((e) => e.t > this.ahora); listas.forEach((e) => e.res()); }
