@@ -1,13 +1,13 @@
 | ID | Objeto | Se obtiene | Se usa en | Notas |
 | --- | --- | --- | --- | --- |
-| O01 | Cuaderno de mapas de Elio | 1, El mapa y el viaje rápido; como objeto, tablón y Tronera | P104 (2), P419 (95) | El mapa: viaje rápido y puzles de dibujo |
+| O01 | Cuaderno de mapas de Elio | 1, El mapa y el viaje rápido; como objeto, solo el tablón | P104 (2) | El mapa: viaje rápido y puzles de dibujo |
 | O02 | Pluma | 1, inicial | P111 (10), P221 (27), P405 (80) |  |
 | O03 | Mapa sellado de Orsolo | 1, P101 | P224 (24), P227 (16), P302 (46) | El único mapa verdadero |
 | O04 | Tintero vacío | 1, libre | P102 (1) |  |
 | O05 | Atizador | 3, Saca la bota de la rueda y se queda doblado entre las palas | P107 (4) | En P321 se convierte en garfio |
 | O06 | Hollín | 3, libre | P102 (1) |  |
 | O07 | Vinagre | 3, libre | P102 (1), P226 (44) | La botella no se gasta |
-| O08 | Tinta | 1, P102 | P104 (2), P105 (5), P111 (10), P113 (12), P405 (80), P419 (95) | No se agota |
+| O08 | Tinta | 1, P102 | P104 (2), P105 (5), P111 (10), P113 (12), P405 (80) | Desaparece tras su último uso |
 | O09 | Pan duro de Nadaquever | 3, Duro y pesado: sustituye al badajo como tope de la cripta | P212 (37), P322 (62) | Duro como una moneda enana |
 | O10 | Caja de recuerdos de Orsolo | 6, P103 | P404 (89) | Moneda de cambio entre los no muertos |
 | O11 | Lupa | 6, P103 | P110 (9), P302 (46) | Desaparece tras P302 |
@@ -44,7 +44,7 @@
 | O42 | Tinta de registro indeleble | 24, P225 | P507 (103) | Lo escrito con ella es oficial |
 | O43 | Compás de puntas | 44, P226 | P227 (16), P320 (62) | Se lo quedan los enanos del comedor |
 | O44 | Guardapelo de Vera | 40, libre | decisión | Solo para la decisión V3 |
-| O45 | Carta sellada de Orsolo | 24, P224 | decisión | Solo para la decisión O1 |
+| O45 | Carta sellada de Orsolo | 24, P224 | decisión, P419 (95) | Decisión O1; por detrás, el dibujo de la escalera de la Tronera |
 | O46 | Asta de bandera | 48, P301 | decisión | Pértiga |
 | O47 | Fuego fatuo en tarro | 52, P311 | P315 (56), P411 (86) |  |
 | O49 | Sales de piedra | 51, P312 | F4 (103) | Deshacen la petrificación |
@@ -63,7 +63,7 @@
 | O62 | Testimonio del Bibliotecario | 72, P334 | F2 (103) | Segundo testimonio |
 | O63 | Impreso de recurso por triplicado | 89, P404 | P405 (80) |  |
 | O64 | Llave del archivo | 80, P405 | P406 (81) |  |
-| O65 | Acta sellada | 81, P406 | P419 (95), F2 (103) | Tercer testimonio |
+| O65 | Acta sellada | 81, P406 | F2 (103) | Tercer testimonio |
 | O66 | Carta en blanco de Orsolo | 82, P407 | P408 (82) | Escrita con zumo de limón |
 | O67 | Confesión de Orsolo | 82, P408 | F2 (103) | Cuarto testimonio |
 | O68 | Plomo | 88, P410 | P411 (86) |  |

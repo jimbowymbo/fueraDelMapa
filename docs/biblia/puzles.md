@@ -90,7 +90,7 @@
 | P416 | El torno de los dados | 94 | P410 | O71 | Opcional. Con el agua desviada, tornear el hueso que quedó montado |
 | P417 | El perro de tres turnos | 92 | P415, O70 | | Hongo en el cuenco: las tres cabezas piden el relevo |
 | P418 | La voz del Durmiente | 93 | P417, P409, O69 | | El contrasello afloja el sello del sueño y el nombre que da Orsolo, Amaro, lo hace responder: Giro 3 |
-| P419 | Dibujar lo que aún no existe | 95 | P418, O65, O01, O08 | | El acta dice que solo sube quien no está escrito: dibujar la escalera en el mapa la hace real |
+| P419 | Los peldaños que no se ven | 95 | P418, O45 | | La escalera se acaba en el aire. Amaro cuenta que Orsolo subió una vez y nunca subía sin dejar el camino dibujado: por detrás de su carta está la escalera entera; Elio pisa donde él dibujó los peldaños |
 | P501 | Coronar al peón | 96 | P419 | | El peón de la recepción sueña con llegar a la última fila; el tablero se acaba a su espalda: darse la vuelta lo corona y las cartas dejan pasar |
 | P502 | La ficha en blanco | 98 | P501 | O73 | Reclamar la ficha propia: está vacía |
 | P503 | El comprobante sin reclamar | 99 | P502, O31 | O74 | La profecía de saldo es el resguardo de una tirada que nadie cobró |

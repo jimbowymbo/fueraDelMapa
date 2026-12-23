@@ -1187,12 +1187,14 @@
    "Nobody has called him by his name in fifty years. Orsolo told you it."
   ]
  },
- "tronera|cuaderno>escalera": {
+ "tronera|carta_orsolo>escalera": {
   "es": [
-   "«Solo podrá subir quien no esté escrito.» A la escalera le faltan peldaños dibujados. Tú dibujas."
+   "No darías un paso en el vacío sin saber dónde pisar. ¿Quién de los que conoces subió aquí antes y lo dibujaba todo?",
+   "Amaro te lo dijo: Orsolo nunca subía sin dejar el camino dibujado. Y algo suyo llevas desde el Registro."
   ],
   "en": [
-   "\"Only one who is not written may climb.\" The staircase is missing drawn steps. You draw."
+   "You wouldn't step into the void without knowing where to tread. Who that you know came up here before, and drew everything?",
+   "Amaro told you: Orsolo never climbed without leaving the way drawn. And you've carried something of his since the Registry."
   ]
  },
  "tronera|escalera": {

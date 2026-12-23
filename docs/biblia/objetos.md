@@ -2,7 +2,7 @@
 
 | ID | Objeto | Pantalla | Vía | Notas |
 | --- | --- | --- | --- | --- |
-| O01 | Cuaderno de mapas de Elio | 1 | El mapa y el viaje rápido; como objeto, tablón y Tronera | El mapa: viaje rápido y puzles de dibujo |
+| O01 | Cuaderno de mapas de Elio | 1 | El mapa y el viaje rápido; como objeto, solo el tablón | El mapa: viaje rápido y puzles de dibujo |
 | O02 | Pluma | 1 | inicial | |
 | O03 | Mapa sellado de Orsolo | 1 | P101 | El único mapa verdadero |
 | O04 | Tintero vacío | 1 | libre | |
@@ -46,7 +46,7 @@
 | O42 | Tinta de registro indeleble | 24 | P225 | Lo escrito con ella es oficial |
 | O43 | Compás de puntas | 44 | P226 | |
 | O44 | Guardapelo de Vera | 40 | libre | Solo para la decisión V3 |
-| O45 | Carta sellada de Orsolo | 24 | P224 | Solo para la decisión O1 |
+| O45 | Carta sellada de Orsolo | 24 | P224, P419 | Decisión O1; por detrás, el dibujo de la escalera de la Tronera |
 | O46 | Asta de bandera | 48 | P301 | Pértiga |
 | O47 | Fuego fatuo en tarro | 52 | P311 | |
 | O49 | Sales de piedra | 51 | P312 | Deshacen la petrificación |
