@@ -1692,6 +1692,11 @@
  },
  {
   "t": "punto",
+  "id": "retrato",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
   "id": "salir",
   "modo": "usar"
  },
@@ -1965,7 +1970,7 @@
  },
  {
   "t": "con",
-  "obj": "fulgencio",
+  "obj": "retrato",
   "punto": "platillo"
  },
  {

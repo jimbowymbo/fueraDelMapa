@@ -10,7 +10,7 @@
 | O08 | Tinta | 1, P102 | P104 (2), P105 (5), P111 (10), P113 (12), P405 (80), P419 (95) | No se agota |
 | O09 | Pan duro de Nadaquever | 3, Duro y pesado: sustituye al badajo como tope de la cripta | P212 (37), P322 (62) | Duro como una moneda enana |
 | O10 | Caja de recuerdos de Orsolo | 6, P103 | P404 (89) | Moneda de cambio entre los no muertos |
-| O11 | Lupa | 6, P103 | P110 (9), P302 (46), P327 (66), P406 (81), P504 (100) |  |
+| O11 | Lupa | 6, P103 | P110 (9), P302 (46) | Desaparece tras P302 |
 | O12 | Insignia de la Compañía del Alba Tardía | 6, P103 | P326 (63), P407 (82) |  |
 | O13 | Salvoconducto de Nadaquever | 5, P105 | P108 (7), P313 (53) | Acredita que Elio no es nadie |
 | O14 | Dado trucado | 3, Siempre saca un uno; el trol y la tercera vía | P110 (9), P507 (103) | Siempre saca un uno; clave de la tercera vía |
@@ -19,16 +19,16 @@
 | O17 | Mochila de porteador | 10, P111 | P217 (28) | Justifica el inventario |
 | O18 | Contrato de porteo | 10, P111 | P201 (16), P223 (26) | Explica el traspaso de la Marca |
 | O19 | Escudo de gala | 10, P111 | P112 (11), P115 (13), P330 (68), P335 (73) | Pulido como un espejo |
-| O20 | Sello «COPIA REDUCIDA» | 12, libre | P113 (12), P202 (23), P413 (85) | Reduce lo que estampa, también en sentido figurado |
-| O21 | Don Fulgencio (estatuilla) | 12, P113 | P114 (14), P115 (13), P220 (25), P303 (58), P312 (51), P402 (77), P414 (90), F4 (103) | Sistema de pistas |
+| O20 | Sello «COPIA REDUCIDA» | 12, libre | P113 (12), P202 (23) | Reduce lo que estampa, también en sentido figurado |
+| O21 | Don Fulgencio (estatuilla) | 12, P113 | P114 (14), P115 (13), P220 (25), P303 (58), P312 (51), P402 (77), F4 (103) | Sistema de pistas |
 | O22 | Capa de héroe | 15, P114 | P115 (13) | La de Sir Bartolo, de un baúl de la bodega; se la queda el cochero |
 | O23 | Tarro de cristal | 21, libre | P203 (19), P311 (52) |  |
 | O24 | Sapo del aprendiz | 19, P203 | P204 (29) | Se devuelve en P204 |
-| O25 | Tiza | 25, libre | P205 (30) |  |
+| O25 | Tiza | 25, libre | P205 (30), P331 (69) |  |
 | O26 | Frasco de laboratorio | 32, libre | P207 (32), P210 (35) |  |
 | O27 | Sal marina | 18, libre | P207 (32), P211 (36) |  |
 | O28 | Agua bendita | 35, P210 | P207 (32) |  |
-| O29 | Polvo revelador | 32, P207 | P223 (26), P302 (46), P331 (69), P408 (82) | Hace visible lo oculto; no se agota |
+| O29 | Polvo revelador | 32, P207 | P208 (33), P223 (26) | Hace visible lo oculto; desaparece tras su último uso |
 | O30 | Aval de la Torre | 33, P208 | P222 (23) |  |
 | O31 | Profecía de saldo | 34, P209 | P213 (38), P503 (99) | En el Acto V resulta ser un comprobante |
 | O32 | Vela | 35, libre | P212 (37), P215 (40) |  |
@@ -64,7 +64,7 @@
 | O63 | Impreso de recurso por triplicado | 89, P404 | P405 (80) |  |
 | O64 | Llave del archivo | 80, P405 | P406 (81) |  |
 | O65 | Acta sellada | 81, P406 | P419 (95), F2 (103) | Tercer testimonio |
-| O66 | Carta en blanco de Orsolo | 82, P407 | P408 (82) |  |
+| O66 | Carta en blanco de Orsolo | 82, P407 | P408 (82) | Escrita con zumo de limón |
 | O67 | Confesión de Orsolo | 82, P408 | F2 (103) | Cuarto testimonio |
 | O68 | Plomo | 88, P410 | P411 (86) |  |
 | O69 | Contrasello | 86, P411 | P418 (93), F2 (103) |  |
@@ -82,3 +82,5 @@
 | O81 | Acuarela de Nadaquever | 6, P103 | P208 (33) | La pintó Orsolo; dice que un paisaje no es un mapa |
 | O82 | Hoja del mapa de Nadaquever | 2, P104 | P105 (5), P316 (57) | Se queda en la Primera Cerradura |
 | O83 | Plano de los túneles | 62, P320 | P324 (61) | Dibujado por los enanos, con mancha de estofado; acaba en el cuaderno |
+| O84 | Cadena suelta | 85, calabozos | P413 (85) | Se la queda Vera |
+| O85 | Autorretrato del héroe | 90, sala de retratos | P414 (90) | «A mí, con admiración» |

@@ -30,7 +30,7 @@
 | O26 | Frasco de laboratorio | 32 | libre | |
 | O27 | Sal marina | 18 | libre | |
 | O28 | Agua bendita | 35 | P210 | |
-| O29 | Polvo revelador | 32 | P207 | Hace visible lo oculto; no se agota |
+| O29 | Polvo revelador | 32 | P207 | Hace visible lo oculto; dos usos |
 | O30 | Aval de la Torre | 33 | P208 | |
 | O31 | Profecía de saldo | 34 | P209 | En el Acto V resulta ser un comprobante |
 | O32 | Vela | 35 | libre | |
@@ -84,3 +84,5 @@
 | O81 | Acuarela de Nadaquever | 6 | P103 | La pintó Orsolo; dice que un paisaje no es un mapa |
 | O82 | Hoja del mapa de Nadaquever | 2 | P104 | Se queda en la Primera Cerradura |
 | O83 | Plano de los túneles | 62 | P320 | Dibujado por los enanos, con mancha de estofado; acaba en el cuaderno |
+| O84 | Cadena suelta | 85 | Calabozos | Para la «cadena perpetua» de Vera |
+| O85 | Autorretrato del héroe | 90 | Sala de retratos | Contrapeso del ascensor |

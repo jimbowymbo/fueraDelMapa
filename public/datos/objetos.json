@@ -818,6 +818,15 @@
    }
   ]
  },
+ "retrato": {
+  "nombre": "obj.retrato.nombre",
+  "icono": "retrato",
+  "mirar": [
+   {
+    "decir": "objRet.1"
+   }
+  ]
+ },
  "formulario": {
   "nombre": "obj.formulario.nombre",
   "icono": "formulario",

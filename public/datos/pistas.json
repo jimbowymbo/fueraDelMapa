@@ -971,6 +971,14 @@
    "Something in this room stopped at a very precise time."
   ]
  },
+ "retratos|retrato": {
+  "es": [
+   "En esta galería hay un héroe que se quería mucho. Tanto como para dedicarse su propio retrato."
+  ],
+  "en": [
+   "In this gallery there's a hero who loved himself very much. Enough to dedicate his own portrait to himself."
+  ]
+ },
  "plaza_relojes|reloj#2": {
   "es": [
    "La Notaría abre «a la hora de oficina». El reloj de la sala de retratos se paró a una hora muy concreta."
@@ -1139,12 +1147,12 @@
    "One of the moulds is the Mark reversed. Whatever comes out will undo what the Mark does. It needs soft metal."
   ]
  },
- "ascensor|fulgencio>platillo": {
+ "ascensor|retrato>platillo": {
   "es": [
-   "«Peso necesario: un ego considerable.» Conoces el ego más grande del reino. Y quizá haya que inflarlo un poco."
+   "El cubo pide ego, no peso. Piensa en quién, en esta ciudad, se admiraba tanto a sí mismo que se colgó en la pared."
   ],
   "en": [
-   "\"Required weight: a considerable ego.\" You know the biggest ego in the kingdom. It may need a little inflating."
+   "The bucket wants ego, not weight. Think of who in this city admired himself so much he hung himself on the wall."
   ]
  },
  "espejos_destino|catalejo_roto>espejos": {

@@ -45,7 +45,7 @@
 | P226 | La lente del faro | 44 | P201, O07 | O43 | Limpiar la lente con vinagre; el farero presta el compás |
 | P227 | Triangular las Cerraduras | 16 | P224, O43, O03 | | Compás sobre el mapa verdadero de Orsolo: aparece el Cruce |
 | P301 | La pértiga del barquero | 48 | P227, O41 | O46 | Requisar con la licencia el asta de bandera del Gremio |
-| P302 | La senda que no está | 46 | P227, O03, O11, O29 | | Polvo y lupa sobre el mapa verdadero muestran la senda; dibujarla |
+| P302 | La senda que no está | 46 | P227, O03, O11 | | Con la lupa se ve en el mapa verdadero una línea finísima al este del Cruce; copiarla en el cuaderno. Último uso de la lupa |
 | P303 | Héroe con séquito | 58 | P227, O41, O21 | | Presentar a la estatuilla como séquito |
 | P310 | Una bota por otra | 50 | P301, O15 | | El fango se queda una bota; la vieja la sustituye. Pisar la tabla marcada es la muerte 2 |
 | P311 | El viajero perdido | 52 | P310, O23 | O47 | Hacerse el perdido (usar los fatuos, sin objeto): acuden a los perdidos y uno entra en la caja |
@@ -61,10 +61,10 @@
 | P324 | El cambio de agujas | 61 | P320, O83 | | Usar el plano sobre la palanca. Montar sin haberla movido es la muerte 3 |
 | P325 | El cerrajero | 65 | P324, O54 | O55 | La cera desatasca su torno; arranca el mecanismo de la Cerradura y regala un muelle |
 | P326 | El Regente y el cartógrafo | 63 | P303, O12 | O61 | Opcional. La insignia hace hablar a Brocal de la Compañía |
-| P327 | Tengo miedo | 66 | P323, P325, O11 | O57 | La inscripción leída con lupa abre la respuesta «tengo miedo»: sale el puente de piedra con el Pasador. Saltar es la muerte 4 |
+| P327 | Tengo miedo | 66 | P323, P325 | O57 | Mirar el estandarte: su inscripción («el valiente es quien lo dice») abre la respuesta «tengo miedo»: sale el puente de piedra con el Pasador. Saltar es la muerte 4 |
 | P328 | El ojo de la Segunda Cerradura | 66 | P327, O57 | | Cruzar el puente y meter el Pasador en el ojo: los ocho cerrojos se recogen y el disco rueda a un lado. Elio conserva el Pasador (lo piden la Grieta y el final) |
 | P330 | Las estatuas que giran | 68 | P302, O19 | | Vigilarlas a la espalda con el escudo para colocarlas mirando al camino |
-| P331 | El libro lavado | 69 | P330, O29 | | El polvo devuelve el texto de la obra de la profecía |
+| P331 | El libro lavado | 69 | P330, O25 | | La pluma dejó surco: frotar la página con la tiza de canto devuelve el texto de la obra de la profecía |
 | P332 | El jardín detenido | 70 | P330, O55 | | El muelle pone en marcha la fuente y se abre el teatro |
 | P333 | El último verso | 71 | P331, P332 | O58 | Decir en escena el verso final que falta a los fantasmas |
 | P334 | Un libro que no existe | 72 | P331 | O59, O62 | Dictar a Lirio el viaje propio eligiendo solo hechos ciertos |
@@ -74,18 +74,18 @@
 | P340 | La tercera llave gira | 46 | O52, P328, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
 | P401 | El descenso | 76 | P340, O56 | | Clavar el rezón reparado en el saliente y bajar por su cabo |
 | P402 | Los muertos viajan facturados | 77 | P401, O21 | | El barquero esqueleto solo lleva muertos y su equipaje: Fulgencio, archivado en piedra, cuenta como difunto y Elio viaja como su equipaje de mano |
-| P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora del retrato de la Compañía: abre la Notaría |
+| P403 | Hora de oficina | 79 | P402 | | Poner el reloj a las 11:59, la hora a la que se paró el reloj de pie de la sala de retratos: abre la Notaría |
 | P404 | Recuerdos por impresos | 89 | P402, O10 | O63 | Pagar con la caja de recuerdos |
-| P405 | Recurso al Notario Perpetuo | 80 | P403, O63, O02, O08 | O64, O72 | Presentar recurso: el liche queda en trámite cincuenta años. Firmar su acta es la muerte 6 |
-| P406 | El archivo del porvenir | 81 | P405, O64, O11 | O65 | Rodar la escalera según el índice leído con lupa |
+| P405 | Recurso al Notario Perpetuo | 80 | P403, O63, O02, O08 | O64, O72 | Primero preguntarle quién es (menciona el acta) y qué hay que firmar (explica el recurso); el impreso del mercado solo se consigue después. Presentar recurso: el liche queda en trámite cincuenta años. Firmar su acta es la muerte 6 |
+| P406 | El archivo del porvenir | 81 | P405, O64 | O65 | Índice de fichas por cajones: Durmiente remite a Sueño y Sueño a Durmiente, pero Sueño nombra «los dados»; la ficha Dados da el pasillo M. Rodar allí la escalera |
 | P407 | La taquilla de Orsolo | 82 | P402, O12 | O66 | La insignia es la llave |
-| P408 | La carta en blanco | 82 | P407, O66, O29 | O67 | El polvo revela la confesión |
+| P408 | La carta en blanco | 82 | P407, O66 | O67 | La carta huele a limón: acercarla al farol del cuartel; el calor revela la confesión |
 | P409 | La versión de Orsolo | 84 | P408 | | Enfrentarlo con la confesión; decisión O2 |
 | P410 | Las válvulas del acueducto | 88 | P402, O50 | O68 | Desviar el agua a ascensor y torno; arrancar plomo con el cincel |
 | P411 | El contrasello | 86 | P405, P410, O68, O47 | O69 | Con el Notario en trámite la fundición queda sin vigilancia: fundir el plomo al calor del fatuo en el molde invertido de la Marca |
 | P412 | A cara tapada | 87 | P410, O58 | O70 | La máscara protege de las esporas |
-| P413 | La condena reducida | 85 | P402, O20 | | Opcional. Estampar «COPIA REDUCIDA» en la sentencia de Vera; decisión V5 |
-| P414 | El peso del ego | 90 | P410, O21 | | Halagar a Fulgencio hasta que pese lo bastante como contrapeso |
+| P413 | Cadena perpetua | 85 | P402, O84 | | Opcional. La sentencia dice «cadena perpetua», no celda: darle a Vera la cadena suelta del suelo de los calabozos y la reja se abre; decisión V5 |
+| P414 | El peso del ego | 90 | P410, O85 | | Con el agua desviada, la tubería llena el cubo y el contrapeso baja a la altura de Elio; meter el autorretrato «A mí, con admiración» de la sala de retratos: la aguja sube a la zona roja |
 | P415 | El espejo vacío | 91 | P414, O51 | | Con el catalejo se localiza el único espejo que no refleja a Elio: es la puerta |
 | P416 | El torno de los dados | 94 | P410 | O71 | Opcional. Con el agua desviada, tornear el hueso que quedó montado |
 | P417 | El perro de tres turnos | 92 | P415, O70 | | Hongo en el cuenco: las tres cabezas piden el relevo |
@@ -94,7 +94,7 @@
 | P501 | Coronar al peón | 96 | P419 | | El peón de la recepción sueña con llegar a la última fila; el tablero se acaba a su espalda: darse la vuelta lo corona y las cartas dejan pasar |
 | P502 | La ficha en blanco | 98 | P501 | O73 | Reclamar la ficha propia: está vacía |
 | P503 | El comprobante sin reclamar | 99 | P502, O31 | O74 | La profecía de saldo es el resguardo de una tirada que nadie cobró |
-| P504 | La regla cero | 100 | P501, O11 | O76 | Leer con lupa «la casa siempre gana» y coger el impreso de cesión |
+| P504 | La regla cero | 100 | P501 | O76 | Tras ver el cuadro de la Regla Cero, Doña Norma recita de memoria su letra pequeña («lo que no está en el tablero no es de la casa»); luego da el impreso de cesión |
 | P505 | La cuenta que no cuadra | 101 | P504, P510, O73 | | Enseñar a Tanteo una ficha que no figura en su cuenta: los Árbitros dejan la Mesa |
 | P506 | El secreto de Orsolo | 102 | P504 | | Orsolo confiesa o Elio lo deduce del mapa: Nadaquever está fuera de los dados |
 | P509 | Cobre al pasar | 97 | P501 | O77 | La Salida paga a quien ha dado la vuelta al tablero: pisarla da un vale por un café |
