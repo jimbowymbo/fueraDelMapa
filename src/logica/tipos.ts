@@ -26,6 +26,8 @@ export type Cmd =
   | { travesia: true }
   /** Un PNJ cruza la pantalla andando hasta (x, y): entra por una puerta (desde) o se va. `arte`: hoja que usa mientras anda. */
   | { camina: string; x: number; y: number; desde?: [number, number]; arte?: string }
+  /** Escena corta delante del jugador: oculta los actores de `oculta` y enseña los planos uno tras otro. El estado final lo ponen los comandos siguientes. */
+  | { pelicula: Plano[]; oculta?: string[] }
   | { fin: true | string };
 export interface Punto {
   id: string; nombre: string; /** Otro nombre mientras se cumple la condición (p. ej. «desconocida» → «Vera Alcotán» al presentarse). */ nombreSi?: { si: string; nombre: string }; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
@@ -37,6 +39,7 @@ export interface Punto {
 export interface ActorDef { id: string; arte: string; x: number; y: number; color: number; si?: string; base?: number; escala?: number; /** dibujado en espejo (mira al otro lado) */ espejo?: boolean;
   /** Sombras propias `[dx, dy, ancho]` desde el punto de apoyo, en unidades de la hoja (p. ej. una por bota), en vez de la elipse única. */ sombras?: [number, number, number][];
   /** Otra hoja mientras se cumple `si` (p. ej. el Notario sin la llave del archivo); cambia en el acto, sin salir de la pantalla. */ arteSi?: { si: string; arte: string };
+  /** Figura etérea (el espíritu de Amaro): translúcida, flota sobre su sitio y, al aparecer delante del jugador, sube despacio desde abajo. */ etereo?: boolean;
   /** Hecho estatua: con `si` cumplido está en el suelo (x, y = punto de apoyo), de piedra y girado `giro` grados. */ piedra?: { si: string; x: number; y: number; giro: number; vx?: number } }
 export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
@@ -47,7 +50,7 @@ export interface Pantalla {
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   vigias?: { si: string; lista: { x: number; y: number; cx: number; base: number; b: string; f: string }[] }; // estatuas que giran mientras Elio no las mira: «b» de espaldas, «f» de frente; la pose que mira al camino es la del fondo
-  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; anima?: Tira; /** Oculta hasta el comando `muestra`. */ muestra?: boolean; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
+  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; retira?: boolean; anima?: Tira; /** Oculta hasta el comando `muestra`. */ muestra?: boolean; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; retira: al dejar de cumplirse delante del jugador, sube y se deshace en motas (cadenas que se recogen); anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
   /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
   suelos?: { si: string; pol: [number, number][] }[];
   /** Puerta redonda (centro x, y y radio r) que se abre con el comando `disco`: el objeto `llave` gira en el ojo, los `cerrojos` se recogen, el
@@ -83,7 +86,8 @@ export type Evento =
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
   | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] } | { t: 'disco'; fase: true | 'ofrenda' | 'premio' } | { t: 'rueda'; id: string }
   | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string } | { t: 'muestra'; arte: string } | { t: 'travesia' }
-  | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string };
+  | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string }
+  | { t: 'pelicula'; planos: Plano[]; oculta?: string[] };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
   | { t: 'con'; obj: string; punto: string }
@@ -92,6 +96,9 @@ export type Accion =
   | { t: 'elio'; obj: string }
   | { t: 'opcion'; i: number };
 
+/** Plano de una película: hoja `arte` (como la de un actor) con los pies en (x, y), que puede ir hasta `a` en `ms`; `cuadros` se alternan a `fps`.
+ *  `s` multiplica la escala de la pantalla (como `escala` del actor), `bote` la hace andar y `espejo` la voltea. */
+export interface Plano { arte: string; x: number; y: number; a?: [number, number]; ms: number; s?: number; cuadros?: number[]; fps?: number; bote?: boolean; espejo?: boolean; sonido?: string }
 /** Animación en tira: n fotogramas en horizontal a fps por segundo. */
 export interface Tira { n: number; fps: number }
 /** Punto de una subida por escalera: x, y, escala total y, opcional, el orden de dibujo (y del pie que tapa o no tapa a Elio). */
