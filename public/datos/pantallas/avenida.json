@@ -33,8 +33,8 @@
    "dir": "abajo"
   },
   "teatro": {
-   "x": 235,
-   "y": 137,
+   "x": 211,
+   "y": 141,
    "dir": "izq"
   }
  },
@@ -210,8 +210,8 @@
     86
    ],
    "ir": [
-    236,
-    137
+    222,
+    142
    ],
    "cursor": "salir",
    "mirar": [
@@ -244,7 +244,8 @@
      ]
     }
    ],
-   "dir": "der"
+   "dir": "der",
+   "flecha": "der"
   },
   {
    "id": "linde",
@@ -278,9 +279,6 @@
   1.01,
   0.953
  ],
- "capas": [
-  "capa_avenida_verja"
- ],
  "vigias": {
   "si": "!estatuas_ok",
   "lista": [
@@ -301,5 +299,48 @@
     "f": "capa_avenida_estatua_d_f"
    }
   ]
- }
+ },
+ "decorado": [
+  {
+   "arte": "capa_avenida_verja",
+   "x": 221,
+   "y": 63,
+   "base": 146,
+   "si": "fuente_ok"
+  },
+  {
+   "arte": "capa_avenida_verja_cerrada",
+   "x": 218,
+   "y": 57,
+   "base": 125,
+   "si": "!fuente_ok"
+  }
+ ],
+ "suelos": [
+  {
+   "si": "fuente_ok",
+   "pol": [
+    [
+     217,
+     124
+    ],
+    [
+     240,
+     124
+    ],
+    [
+     252,
+     140
+    ],
+    [
+     252,
+     146
+    ],
+    [
+     219,
+     127
+    ]
+   ]
+  }
+ ]
 }
