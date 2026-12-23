@@ -41,6 +41,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('disco' in c) ev.push({ t: 'disco', fase: c.disco });
     else if ('rueda' in c) ev.push({ t: 'rueda', id: c.rueda });
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
+    else if ('pelicula' in c) ev.push({ t: 'pelicula', planos: c.pelicula, oculta: c.oculta });
     else if ('camina' in c) ev.push({ t: 'camina', id: c.camina, x: c.x, y: c.y, desde: c.desde, arte: c.arte });
     else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
   }

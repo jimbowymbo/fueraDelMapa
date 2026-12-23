@@ -22,6 +22,8 @@ export type Cmd =
   | { cartel: string }
   /** Un PNJ cruza la pantalla andando hasta (x, y): entra por una puerta (desde) o se va. `arte`: hoja que usa mientras anda. */
   | { camina: string; x: number; y: number; desde?: [number, number]; arte?: string }
+  /** Escena corta delante del jugador: oculta los actores de `oculta` y enseña los planos uno tras otro. El estado final lo ponen los comandos siguientes. */
+  | { pelicula: Plano[]; oculta?: string[] }
   | { fin: true | string };
 export interface Punto {
   id: string; nombre: string; /** Otro nombre mientras se cumple la condición (p. ej. «desconocida» → «Vera Alcotán» al presentarse). */ nombreSi?: { si: string; nombre: string }; rect: [number, number, number, number]; ir: [number, number]; dir?: Dir;
@@ -76,7 +78,8 @@ export type Evento =
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
   | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] } | { t: 'disco'; fase: true | 'ofrenda' | 'premio' } | { t: 'rueda'; id: string }
   | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string }
-  | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string };
+  | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string }
+  | { t: 'pelicula'; planos: Plano[]; oculta?: string[] };
 export type Accion =
   | { t: 'punto'; id: string; modo: 'usar' | 'mirar' }
   | { t: 'con'; obj: string; punto: string }
@@ -85,6 +88,9 @@ export type Accion =
   | { t: 'elio'; obj: string }
   | { t: 'opcion'; i: number };
 
+/** Plano de una película: hoja `arte` (como la de un actor) con los pies en (x, y), que puede ir hasta `a` en `ms`; `cuadros` se alternan a `fps`.
+ *  `s` multiplica la escala de la pantalla (como `escala` del actor), `bote` la hace andar y `espejo` la voltea. */
+export interface Plano { arte: string; x: number; y: number; a?: [number, number]; ms: number; s?: number; cuadros?: number[]; fps?: number; bote?: boolean; espejo?: boolean; sonido?: string }
 /** Animación en tira: n fotogramas en horizontal a fps por segundo. */
 export interface Tira { n: number; fps: number }
 /** Punto de una subida por escalera: x, y, escala total y, opcional, el orden de dibujo (y del pie que tapa o no tapa a Elio). */
