@@ -112,20 +112,11 @@
    "cursor": "mirar",
    "mirar": [
     {
-     "si": "fuente_ok",
-     "entonces": [
-      {
-       "decir": "jardin.9"
-      }
-     ],
-     "sino": [
-      {
-       "decir": "jardin.10"
-      }
-     ]
+     "decir": "jardin.10"
     }
    ],
-   "dir": "arriba"
+   "dir": "arriba",
+   "si": "!fuente_ok"
   },
   {
    "id": "salida",
@@ -161,5 +152,49 @@
  ],
  "capas": [
   "capa_jardin_o0"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_jardin_agua",
+   "x": 127,
+   "y": 45,
+   "base": 145,
+   "si": "fuente_ok",
+   "anima": {
+    "n": 8,
+    "fps": 11
+   }
+  },
+  {
+   "arte": "capa_jardin_pajaro",
+   "x": 172,
+   "y": 73,
+   "base": 146,
+   "si": "!fuente_ok",
+   "vuelo": {
+    "arte": "capa_jardin_vuelo",
+    "n": 4,
+    "fps": 14,
+    "s": 2.4,
+    "pts": [
+     [
+      180,
+      80
+     ],
+     [
+      196,
+      30
+     ],
+     [
+      250,
+      45
+     ],
+     [
+      340,
+      0
+     ]
+    ]
+   }
+  }
  ]
 }

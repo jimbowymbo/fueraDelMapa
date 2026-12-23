@@ -43,7 +43,7 @@ export interface Pantalla {
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
   puntos: Punto[]; actores?: ActorDef[]; alEntrar?: Cmd[];
   vigias?: { si: string; lista: { x: number; y: number; cx: number; base: number; b: string; f: string }[] }; // estatuas que giran mientras Elio no las mira: «b» de espaldas, «f» de frente; la pose que mira al camino es la del fondo
-  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean }[]; // aparece: se materializa al cumplirse «si» delante del jugador
+  decorado?: { arte: string; x: number; y: number; si?: string; base?: number; aparece?: boolean; anima?: Tira; vuelo?: Tira & { arte: string; s: number; pts: [number, number][] } }[]; // aparece: se materializa al cumplirse «si» delante del jugador; anima: tira de n fotogramas en horizontal; vuelo: al dejar de cumplirse «si» delante del jugador, la pieza echa a volar (arte aleteando por la curva pts durante s segundos)
   /** Suelo pisable que solo existe mientras se cumple `si` (un puente que sale): polígonos que se suman a la máscara. */
   suelos?: { si: string; pol: [number, number][] }[];
   /** Puerta redonda (centro x, y y radio r) que se abre con el comando `disco`: el objeto `llave` gira en el ojo, los `cerrojos` se recogen, el
@@ -85,5 +85,7 @@ export type Accion =
   | { t: 'elio'; obj: string }
   | { t: 'opcion'; i: number };
 
+/** Animación en tira: n fotogramas en horizontal a fps por segundo. */
+export interface Tira { n: number; fps: number }
 /** Punto de una subida por escalera: x, y, escala total y, opcional, el orden de dibujo (y del pie que tapa o no tapa a Elio). */
 export type Paso = [number, number, number, number?];
