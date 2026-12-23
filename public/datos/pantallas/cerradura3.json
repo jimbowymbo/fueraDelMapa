@@ -34,7 +34,7 @@
    "cursor": "hablar",
    "mirar": [
     {
-     "si": "tiene:llave_olvidanza",
+     "si": "cerradura3_abierta",
      "entonces": [
       {
        "decir": "cerradura3.1"
@@ -49,7 +49,7 @@
    ],
    "usar": [
     {
-     "si": "tiene:llave_olvidanza",
+     "si": "cerradura3_abierta",
      "entonces": [
       {
        "decir": "cerradura3.3"
@@ -136,5 +136,25 @@
    ],
    "dir": "abajo"
   }
- ]
+ ],
+ "disco": {
+  "si": "cerradura3_abierta",
+  "x": 161.7,
+  "y": 78.2,
+  "r": 30,
+  "dx": 52,
+  "giro": 1.5708,
+  "camara": "capa_cerradura3_camara",
+  "arte": "capa_cerradura3_disco",
+  "premio": {
+   "obj": "llave_olvidanza",
+   "arte": "capa_cerradura3_pasador",
+   "x": 161.7,
+   "y": 80.3,
+   "ir": [
+    150,
+    148
+   ]
+  }
+ }
 }

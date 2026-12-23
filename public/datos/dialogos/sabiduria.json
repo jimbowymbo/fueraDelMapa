@@ -40,7 +40,17 @@
       "decir": "sabD.3"
      },
      {
-      "sonido": "campana"
+      "decir": "sabD.4",
+      "quien": "cerradura"
+     },
+     {
+      "disco": true
+     },
+     {
+      "decir": "sabD.5"
+     },
+     {
+      "disco": "premio"
      },
      {
       "dar": "llave_olvidanza"
@@ -49,11 +59,7 @@
       "set": "cerradura3_abierta"
      },
      {
-      "decir": "sabD.4",
-      "quien": "cerradura"
-     },
-     {
-      "decir": "sabD.5"
+      "sonido": "campana"
      },
      {
       "decir": "sabD.6",

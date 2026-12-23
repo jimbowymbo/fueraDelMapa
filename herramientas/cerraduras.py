@@ -1,4 +1,4 @@
-"""Piezas de las Cerraduras que se abren (pantallas cerradura1 y cerradura2, campo «disco»): el disco recortado del fondo, la cámara
+"""Piezas de las Cerraduras que se abren (pantallas cerradura1, cerradura2 y cerradura3, campo «disco»): el disco recortado del fondo, la cámara
 que queda detrás y lo que se mete, se deja o se recoge en cada una. Todo sale en índices de la paleta de su fondo.
 Uso: python3 herramientas/cerraduras.py   (tras «npm run arte», por los iconos; escribe arte-manual/capa_cerradura*.png/.json)"""
 import json, math, os
@@ -72,6 +72,8 @@ FUEGO = dict(tunel=((58, 38, 46), (222, 142, 76)), filo=(250, 200, 112), pared=(
              peana=((150, 98, 72), (172, 116, 82), (122, 76, 62), (206, 150, 102), (240, 192, 126)))
 CIENAGA = dict(tunel=((40, 52, 58), (150, 142, 96)), filo=(226, 196, 116), pared=((226, 196, 112), (92, 124, 112)), junta=(58, 74, 74), suelo=(118, 122, 92),
                peana=((92, 104, 88), (122, 126, 98), (74, 88, 82), (166, 158, 112), (214, 192, 122)))
+ELFICA = dict(tunel=((40, 44, 62), (150, 162, 196)), filo=(222, 232, 252), pared=((226, 232, 246), (108, 122, 162)), junta=(72, 84, 114), suelo=(148, 160, 188),
+              peana=((108, 118, 144), (138, 148, 174), (88, 98, 126), (188, 198, 224), (228, 234, 250)))
 
 # ================================================================ Segunda Cerradura
 carga('cerradura2', 'fondo_enana', 641.5, 296.5, 138)
@@ -105,4 +107,10 @@ def objeto(nombre, ico, lado, giro=0):
     guarda(nombre, cuantiza(im.resize((round(im.width * e) * S, round(im.height * e) * S), Image.LANCZOS)))
 objeto('mapa', 'mapa_nadaquever', 68)      # la hoja apoyada en la bandeja
 objeto('pasador', 'llave_cienaga', 58, 52)  # el pasador, de pie sobre la peana
+
+# ================================================================ Tercera Cerradura (solo se abre el plato de cristales; el aro de bronce queda de marco)
+carga('cerradura3', 'fondo_elficas', 646.7, 313, 120)
+guarda('disco', np.where(dentro, fondo[y0:y0 + L, x0:x0 + L], 0).astype(np.uint8))
+camara(ELFICA)
+objeto('pasador', 'llave_olvidanza', 58, 52)
 print('piezas escritas')
