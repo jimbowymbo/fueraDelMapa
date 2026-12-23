@@ -17,9 +17,22 @@
    "dir": "abajo"
   },
   "lago_negro": {
-   "x": 196,
-   "y": 152,
-   "dir": "abajo"
+   "x": 122,
+   "y": 147,
+   "dir": "abajo",
+   "escalera": [
+    [
+     121,
+     208,
+     1.15,
+     139
+    ],
+    [
+     121,
+     146,
+     1.25
+    ]
+   ]
   }
  },
  "puntos": [
@@ -27,14 +40,14 @@
    "id": "saliente",
    "nombre": "grieta.saliente.nombre",
    "rect": [
-    200,
-    140,
-    45,
-    22
+    80,
+    122,
+    34,
+    36
    ],
    "ir": [
-    222,
-    166
+    126,
+    152
    ],
    "cursor": "usar",
    "mirar": [
@@ -108,7 +121,7 @@
      }
     ]
    },
-   "dir": "der"
+   "dir": "izq"
   },
   {
    "id": "vetas",
@@ -177,14 +190,14 @@
    "id": "descenso",
    "nombre": "grieta.descenso.nombre",
    "rect": [
-    160,
-    112,
-    70,
-    34
+    113,
+    98,
+    18,
+    48
    ],
    "ir": [
-    196,
-    152
+    122,
+    147
    ],
    "cursor": "salir",
    "mirar": [
@@ -197,6 +210,21 @@
      "si": "cuerda_atada",
      "entonces": [
       {
+       "sube": [
+        [
+         121,
+         146,
+         1.25,
+         139
+        ],
+        [
+         121,
+         208,
+         1.15
+        ]
+       ]
+      },
+      {
        "ir": "lago_negro"
       }
      ],
@@ -207,7 +235,7 @@
      ]
     }
    ],
-   "dir": "arriba",
+   "dir": "abajo",
    "flecha": "abajo"
   }
  ],
@@ -235,5 +263,20 @@
   0.887,
   0.89,
   0.868
+ ],
+ "decorado": [
+  {
+   "arte": "capa_grieta_cuerda",
+   "x": 78,
+   "y": 97,
+   "base": 138,
+   "si": "cuerda_atada"
+  },
+  {
+   "arte": "capa_grieta_borde",
+   "x": 75,
+   "y": 145,
+   "base": 140
+  }
  ]
 }

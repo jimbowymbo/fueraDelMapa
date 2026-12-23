@@ -165,7 +165,7 @@ export class Juego {
     this.vigias = (p.vigias?.lista ?? []).map((v, i) => ({ cx: v.cx, si: p.vigias!.si, b: pon(v.b, v.x, v.y, v.base), f: pon(v.f, v.x, v.y, v.base), paso: 0, t: i * 0.8 }));
     for (const d of p.decorado ?? []) {
       let sp: Sprite;
-      if (d.anima) { const im = this.img(d.arte); sp = this.r.sprite(im, im.w / K / d.anima.n, im.h / K); sp.iluminado = true; sp.pon(d.x, d.y, d.base ?? d.y + im.h / K); this.escena.push(sp); this.tiras.push({ sp, ...d.anima, t: 0 }); }
+      if (d.anima) { const im = this.img(d.arte); sp = this.r.sprite(im, im.w / K / d.anima.n, im.h / K); sp.iluminado = true; this.conPaleta(sp, d.arte); sp.pon(d.x, d.y, d.base ?? d.y + im.h / K); this.escena.push(sp); this.tiras.push({ sp, ...d.anima, t: 0 }); }
       else sp = pon(d.arte, d.x, d.y, d.base ?? d.y + this.img(d.arte).h / K);
       if (d.muestra) { sp.visible = false; this.muestras.set(d.arte, sp); }
       else this.condicionales.push({ sp, si: d.si, aparece: d.aparece, vuelo: d.vuelo });
