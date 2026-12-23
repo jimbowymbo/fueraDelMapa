@@ -37,7 +37,7 @@ Chrome está en `/usr/bin/google-chrome`; las pruebas usan `playwright-core`. En
 - `public/datos/mundo.json` (+ `src/logica/mundo.ts`): comentarios de PNJ según lo hecho, muertes recordadas y epílogo.
 - `public/datos/pistas.json` (claves = `claveMeta` del paso) + `src/logica/pistas.ts`: sistema de pistas (botón «?» / tecla H).
 - `public/datos/solucion.json`: solución completa como lista de acciones. Los índices de `opcion` son la posición cruda en el nodo: **añade opciones nuevas al final del nodo** o se desplazan los pasos. Desde el paso «usa grieta» (334) se genera con `herramientas/plan-solucion.json` → `DESDE=334 ESCRIBE=1 npx tsx herramientas/escribe-solucion.ts`.
-- `public/datos/juego.json`: hablantes, inicio; `mapa.json`: mapa del cuaderno; `musica.json`, `audio.json`, `efectos.json`.
+- `public/datos/juego.json`: hablantes, inicio; `mapa.json`: mapa del cuaderno; `musica.json` (música: original en `public/musica/`, versiones Sound Blaster y Roland en `sb/` y `roland/`, hechas con `herramientas/musica/tarjetas/`; si cambias un tema hay que rehacer las tres), `audio.json`, `efectos.json`.
 - `src/logica/`: reglas puras (`logica.ts`: `aplicar`, `acciones`, `cumple`), compartidas por navegador, verificador y jugador automático.
 - `src/motor/juego.ts`: el juego en el navegador (interfaz, diálogos, pistas, depuración). `render.ts`, `caminos.ts`, `anim.ts`, `audio.ts`.
 - `herramientas/`: generadores de arte (`arte/`, `anima/`, scripts `.py`), verificador y pruebas. `arte-manual/`: PNG que sustituyen piezas generadas.

@@ -54,6 +54,20 @@ try {
   await ev(`window.__fdm.modo = 'juego'`); await p.waitForTimeout(1200);
   ok(await ev<number>('window.__fdm.audio.filtro.frequency.value') > 15000, 'al cerrar el menú vuelve a sonar clara');
   // muerte (tema que no va por zonas) y vuelta
+  // tarjeta de sonido: el submenú del título cambia la versión, el tema se reinicia en la nueva y la elección se recuerda
+  await ev('window.__fdm.alTitulo()'); await p.waitForTimeout(800);
+  const pulsa = (k: string) => ev<boolean>(`(() => { const o = window.__fdm.menu().find((m) => m.k.replace(/_si$/, '') === '${k}'); if (o) o.f(); return !!o; })()`);
+  const pide = (parte: string) => p.waitForRequest((r) => r.url().includes(parte), { timeout: 15000 }).then(() => true, () => false);
+  ok(await pulsa('ui.tarjeta'), 'título: hay menú «Tarjeta de sonido»');
+  for (const t of ['sb', 'roland']) {
+    const r = pide(`musica/${t}/menu.ogg`); await pulsa(`ui.tarjeta_${t}`); ok(await r, `${t}: pide su versión del tema del título`);
+    ok(await espera(`!!window.__fdm.audio.fuente && window.__rms() > 0.003`), `${t}: el tema del título suena`);
+    ok(await ev(`window.__fdm.menu().some((m) => m.k === 'ui.tarjeta_${t}_si') && JSON.parse(Object.values(localStorage).find((v) => v.includes('"tarjeta"'))).tarjeta === '${t}'`), `${t}: queda marcada y guardada`);
+  }
+  await va('plaza'); ok(await espera(`window.__fdm.audio.temaSonando === 'nadaquever' && window.__rms() > 0.003`), 'roland: la plaza suena');
+  ok(await ev(`window.__fdm.audio.son.info.dur === window.__fdm.audio.infoTarj.nadaquever.dur && Math.abs(window.__fdm.audio.son.nodo.buffer.duration - window.__fdm.audio.son.info.dur) < 0.01`), 'roland: usa el pulso de su versión');
+  await ev(`(() => { const a = window.__fdm.audio; a.ponTarjeta('sb'); a.ponTarjeta('original'); })()`); await p.waitForTimeout(2500);
+  ok(await ev(`Math.abs(window.__fdm.audio.son.nodo.buffer.duration - window.__fdm.audio.info.nadaquever.dur) < 0.01`), 'cambiar dos veces seguidas: suena la última elegida');
   await ev(`window.__fdm.audio.musica('muerte')`); await p.waitForTimeout(500);
   ok(await ev('window.__fdm.audio.temaSonando') === null, 'tema de muerte: el tema de zona se apaga');
 } finally { await nav.close(); await s.close(); }
