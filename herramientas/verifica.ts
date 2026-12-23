@@ -49,6 +49,10 @@ function cmds(l: Cmd[], donde: string) {
 // Audio: cada pista usa un parche existente, notas bien escritas y la misma duración que las demás del tema.
 { const au = JSON.parse(readFileSync(join(RAIZ, 'public/datos/audio.json'), 'utf8')) as { parches: Record<string, unknown>; temas: Record<string, { pistas: { instr: string; notas: string }[] }>; grabadas?: string[]; compas?: string[] };
   for (const g of au.grabadas ?? []) if (!existsSync(join(RAIZ, 'public/musica', g + '.ogg'))) err.push(`música grabada sin archivo: ${g}.ogg`);
+  { // tarjetas de sonido: cada tema grabado tiene su versión Sound Blaster y Roland, y su pulso
+    const tj = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica-pulso-tarjetas.json'), 'utf8')) as Record<string, { dur: number; bpm: number }>;
+    for (const g of au.grabadas ?? []) { for (const t of ['sb', 'roland']) if (!existsSync(join(RAIZ, 'public/musica', t, g + '.ogg'))) err.push(`falta la música ${t}/${g}.ogg`); if (!(tj[g]?.dur > 0) || !(tj[g].bpm > 30)) err.push(`musica-pulso-tarjetas.json: falta ${g}`); }
+  }
   { // música por zonas: pulso medido y reglas de musica.json
     const info = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica-pulso.json'), 'utf8')) as Record<string, { dur: number; bpm: number; fase: number }>;
     const mu = JSON.parse(readFileSync(join(RAIZ, 'public/datos/musica.json'), 'utf8')) as { niveles: Record<string, { volumen: number; filtro: number }>; orden: string[]; porTema: Record<string, string>; porPantalla: Record<string, string>; reglas?: { pantalla?: string; tema?: string; nivel: string }[]; fundido: number };

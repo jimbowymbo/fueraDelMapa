@@ -5,7 +5,7 @@ import { Render, Sprite, Sombra, ANCHO, ALTO, K, LIGERO } from './render';
 import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
-import { Audio, type DatosAudio } from './audio';
+import { Audio, TARJETAS, type DatosAudio } from './audio';
 import { actualizaPartida, aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
 
@@ -48,7 +48,7 @@ export class Juego {
   private ruta: [number, number][] = []; private finRuta: ((ok: boolean) => void) | null = null; private ficha = 0;
   private resaltar = false; private verHasta = 0; private toque: { t: number; x: number; y: number; largo: boolean; obj: string | null; movido: boolean } | null = null;
   /** Menú de toque (pantallas táctiles): al tocar algo se elige entre mirarlo y usarlo/cogerlo/hablar. */
-  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private sinBotas = false; private finVisto = false;
+  private ctx: { x: number; y: number; bajo?: number; nombre: string; ops: { ico: string; f: () => void }[] } | null = null; private sub: 'guardar' | 'cargar' | 'salir' | 'tarjeta' | null = null; private claveGuardada: string | null = null; private ahora = 0; private tactil = false; private cursorHasta = 0; private sinBotas = false; private finVisto = false;
 
   /** Pantalla de carga (index.html): avisa de cada archivo que llega mientras arranca, con sus bytes. */
   alTraer: ((u: string, bytes: number) => void) | null = null;
@@ -102,7 +102,7 @@ export class Juego {
     this.spCapa = this.r.sprite(this.capa.img); this.spCapa.pon(0, 0, 100000); this.r.fueraDePrevia(this.spCapa.malla);
     this.audio = new Audio(audio as DatosAudio); this.audio.trae = trae; this.audio.cumple = (c) => cumple(this.estado, c);
     try { const ff = new FontFace('Titulo', await trae('fuentes/luckiest-guy.woff2')); await ff.load(); document.fonts.add(ff); } catch { /* sin letra de imprenta: se usa la de píxel */ }
-    try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
+    try { const p = JSON.parse(localStorage.getItem(CLAVE_PREFS) ?? '{}'); if (p.idioma) this.idioma = p.idioma; if (p.sonido === false) this.audio.activo = false; if (TARJETAS.includes(p.tarjeta)) this.audio.ponTarjeta(p.tarjeta); if (p.imagen === 'llenar') { this.r.modoImagen = 'llenar'; this.r.ajusta(); } } catch { /* sin preferencias */ }
     this.alTitulo();
     if (!this.hayPartida()) void this.asegura(Object.keys(this.man).filter((id) => id.startsWith('fondo_intro_'))).catch(() => {}); // la intro, que es lo primero que verá
     this.r.alFase = (n, ms) => this.diag(`FASE ${n} ${ms.toFixed(0)}ms`); this.diag(`arranque ${__BUILD__} ${location.search} ligero=${LIGERO} gpu=${this.gpu()}`);
@@ -843,11 +843,12 @@ export class Juego {
   /** Pantalla completa (también con la tecla F). Dentro de un iframe sin permiso el navegador la niega: se avisa. */
   pantallaCompleta() { if (document.fullscreenElement) void document.exitFullscreen(); else { const p = document.documentElement.requestFullscreen?.(); if (!p) this.avisa('ui.completa_falla'); else p.catch(() => this.avisa('ui.completa_falla')); } }
   private avisa(k: string) { this.aviso = { t: this.T(k), hasta: this.ahora + 1.6 }; }
-  private prefs() { localStorage.setItem(CLAVE_PREFS, JSON.stringify({ idioma: this.idioma, sonido: this.audio.activo, imagen: this.r.modoImagen })); }
+  private prefs() { localStorage.setItem(CLAVE_PREFS, JSON.stringify({ idioma: this.idioma, sonido: this.audio.activo, tarjeta: this.audio.tarjeta, imagen: this.r.modoImagen })); }
 
   // ------------------------------------------------------------ entrada
-  private menu(): { k: string; f: () => void; a?: string[] }[] {
+  private menu(): { k: string; f: () => void; a?: string[]; rotulo?: boolean }[] {
     if (this.sub === 'salir') return [{ k: 'ui.salir_si', f: () => this.alTitulo() }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.atras', f: () => (this.sub = null) }];
+    if (this.sub === 'tarjeta') return [{ k: 'ui.tarjeta', f: () => {}, rotulo: true }, ...TARJETAS.map((t) => ({ k: `ui.tarjeta_${t}${this.audio.tarjeta === t ? '_si' : ''}`, f: () => { this.audio.ponTarjeta(t); this.prefs(); } })), { k: 'ui.atras', f: () => (this.sub = null) }];
     if (this.sub) {
       const sub = this.sub, items: { k: string; f: () => void; a?: string[] }[] = [];
       for (let n = 1; n <= HUECOS; n++) { const g = this.leeHueco(n); items.push({ k: 'ui.hueco', a: [String(n), g ? this.T(this.datos.pantallas[g.estado.pantalla]?.nombre ?? '') : this.T('ui.vacio')], f: () => { if (sub === 'guardar') { this.guarda(n); this.sub = null; this.modo = 'juego'; } else void this.cargaPartida(n); } }); }
@@ -858,7 +859,7 @@ export class Juego {
     const sonido = { k: this.audio.activo ? 'ui.sonido_si' : 'ui.sonido_no', f: () => { this.audio.ponActivo(!this.audio.activo); this.prefs(); } };
     const imagen = { k: this.r.modoImagen === 'llenar' ? 'ui.imagen_llena' : 'ui.imagen_prop', f: () => { this.r.modoImagen = this.r.modoImagen === 'llenar' ? 'proporcion' : 'llenar'; this.r.ajusta(); this.prefs(); } };
     const completa = { k: document.fullscreenElement ? 'ui.completa_si' : 'ui.completa_no', f: () => this.pantallaCompleta() };
-    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : this.partidas ? [{ k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, completa, imagen, { k: 'ui.creditos', f: () => void this.verCreditos() }, ...(this.opcionesTitulo?.() ?? [])];
+    if (this.modo === 'titulo') return [{ k: 'ui.nueva', f: () => void this.intro() }, ...(this.hayPartida() ? [{ k: 'ui.continuar', f: () => { this.sub = 'cargar'; } }] : this.partidas ? [{ k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }] : []), idioma, sonido, { k: 'ui.tarjeta', f: () => { this.sub = 'tarjeta'; } }, completa, imagen, { k: 'ui.creditos', f: () => void this.verCreditos() }, ...(this.opcionesTitulo?.() ?? [])];
     return [{ k: 'ui.volver', f: () => (this.modo = 'juego') }, { k: 'ui.guardar', f: () => { this.sub = 'guardar'; } }, { k: 'ui.cargar', f: () => { this.sub = 'cargar'; } }, idioma, sonido, completa, imagen, { k: 'ui.salir', f: () => { if (this.claveGuardada === clave(this.estado)) this.alTitulo(); else this.sub = 'salir'; } }];
   }
   /** Título con ilustración: menú sobre pergamino a la derecha, que crece hacia arriba según el número de opciones. */
@@ -877,12 +878,12 @@ export class Juego {
   /** Parte un texto en líneas que quepan en «ancho» píxeles de pantalla con la letra del título. */
   private partePx(t: string, px: number, ancho: number) { const g = new OffscreenCanvas(8, 8).getContext('2d')!; g.font = `${px}px Titulo`; const r: string[] = []; let l = ''; for (const w of t.split(' ')) { const p = l ? l + ' ' + w : w; if (l && g.measureText(p).width > ancho) { r.push(l); l = w; } else l = p; } if (l) r.push(l); return r; }
   private tituloPintado() { return this.modo === 'titulo' && !!this.man.titulo_ui; }
-  private filaMenu() { return this.modo === 'menu' || (this.modo === 'titulo' && !this.sub) ? 18 : 16; }
+  private filaMenu() { return this.modo === 'menu' || (this.modo === 'titulo' && !this.sub && this.menu().length <= 8) ? 18 : 16; } // con 9 opciones, filas más juntas: el pergamino no cabe de otro modo
   private topeMenu() { const pg = this.pergamino(); return Math.round((pg?.fondo ?? 172) - (this.menu().length * this.filaMenu() + 16)); }
   private xMenu() { return this.pergamino()?.cx ?? 160; }
   private yMenu(i: number) { return (this.pergamino() ? this.topeMenu() + 9 : this.modo === 'titulo' ? 92 : 62) + i * this.filaMenu(); }
   /** Opción del menú bajo el dedo o el ratón. Las franjas de toque ocupan la fila entera, sin huecos entre opciones. */
-  private enMenu() { const f = this.filaMenu(), y0 = (i: number) => this.yMenu(i) + 5.5 - f / 2; return this.menu().findIndex((_m, i) => this.raton.y >= y0(i) && this.raton.y < y0(i) + f && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
+  private enMenu() { const f = this.filaMenu(), y0 = (i: number) => this.yMenu(i) + 5.5 - f / 2; return this.menu().findIndex((m, i) => !m.rotulo && this.raton.y >= y0(i) && this.raton.y < y0(i) + f && Math.abs(this.raton.x - this.xMenu()) < (this.pergamino() ? 70 : 90)); }
   /** El ratón o el dedo está sobre la figura de Elio (para usar un objeto con él mismo). */
   sobreElio(): boolean {
     if (!this.elio?.sp.malla.visible || this.enBolsa() || (this.bolsa && this.ui0().y < this.altoBolsa())) return false;
@@ -1144,7 +1145,7 @@ export class Juego {
         const P = ix[`panel:${H}`] ?? Object.entries(ix).filter(([k, r]) => k.startsWith('panel:') && r[3] >= H).map(([, r]) => r)[0] ?? ix['panel:112'], px = cx - P[2] / 2;
         const color = (k: string) => (typeof tu[k] === 'number' ? tu[k] : im.d[(ix[k][1] * K + 1) * im.w + ix[k][0] * K + 1]); const tinta = color('tinta'), oro = color('oro');
         if (P[3] === H) c.copia(im, P[0], P[1], P[2], H, px, top); else { c.copia(im, P[0], P[1], P[2], H - 12, px, top); c.copia(im, P[0], P[1] + P[3] - 12, P[2], 12, px, top + H - 12); }
-        m.forEach((o, i) => { const r = ix[`${this.idioma}:${o.k}${i === sel ? ':s' : ''}`]; if (r) c.copia(im, r[0], r[1], r[2], r[3], Math.round(cx - r[2] / 2), this.yMenu(i) - 3); else if (document.fonts.check('32px Titulo')) c.ttf(this.T(o.k, ...(o.a ?? [])).toUpperCase(), cx, this.yMenu(i) - 1, i === sel ? oro : tinta, 34, i === sel ? tinta : 0); else c.centrado(this.T(o.k, ...(o.a ?? [])), cx, this.yMenu(i), i === sel ? oro : tinta, 1, false); });
+        m.forEach((o, i) => { const r = ix[`${this.idioma}:${o.k}${i === sel ? ':s' : ''}`]; if (r) c.copia(im, r[0], r[1], r[2], r[3], Math.round(cx - r[2] / 2), this.yMenu(i) - 3); else if (document.fonts.check('32px Titulo')) c.ttf(this.T(o.k, ...(o.a ?? [])).toUpperCase(), cx, this.yMenu(i) - 1, i === sel ? oro : tinta, o.a ? 34 : 38, i === sel ? tinta : 0); else c.centrado(this.T(o.k, ...(o.a ?? [])), cx, this.yMenu(i), i === sel ? oro : tinta, 1, false); });
         abajo(); const ay = ix[`${this.idioma}:ayuda`]; if (ay) c.copia(im, ay[0], ay[1], ay[2], ay[3], Math.round(160 - ay[2] / 2), 180);
         if (this.modo === 'titulo') this.copyright(c, 190);
         arriba(); if (this.aviso && this.aviso.hasta > this.ahora) c.centrado(this.aviso.t, 160, 24, u.verde);
