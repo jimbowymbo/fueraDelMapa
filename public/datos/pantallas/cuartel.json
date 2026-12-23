@@ -94,6 +94,52 @@
    "dir": "arriba"
   },
   {
+   "id": "farol",
+   "nombre": "cuartel.farol.nombre",
+   "rect": [
+    116,
+    40,
+    16,
+    30
+   ],
+   "ir": [
+    124,
+    150
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cuartel.f1"
+    }
+   ],
+   "con": {
+    "carta_blanco": [
+     {
+      "anim": "coger"
+     },
+     {
+      "quitar": "carta_blanco"
+     },
+     {
+      "dar": "confesion"
+     },
+     {
+      "decir": "cuartel.f2"
+     },
+     {
+      "decir": "objI.7"
+     },
+     {
+      "decir": "cuartel.f3"
+     },
+     {
+      "decir": "objI.8"
+     }
+    ]
+   },
+   "dir": "arriba"
+  },
+  {
    "id": "banderas",
    "nombre": "cuartel.banderas.nombre",
    "rect": [

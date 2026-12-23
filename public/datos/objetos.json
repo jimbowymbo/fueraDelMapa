@@ -269,34 +269,53 @@
   "con": {
    "mapa_sellado": [
     {
-     "si": "senda_dibujada",
+     "si": "giro1",
      "entonces": [
       {
-       "decir": "objH.29"
-      }
-     ],
-     "sino": [
-      {
-       "si": "senda_revelada",
+       "si": "senda_dibujada",
        "entonces": [
         {
-         "sonido": "pluma"
-        },
-        {
-         "decir": "objH.30"
-        },
-        {
-         "set": "senda_dibujada"
-        },
-        {
-         "decir": "objH.31"
+         "decir": "objH.29"
         }
        ],
        "sino": [
         {
-         "decir": "objH.32"
+         "si": "vista_cruce3",
+         "entonces": [
+          {
+           "sonido": "pluma"
+          },
+          {
+           "decir": "objH.26"
+          },
+          {
+           "decir": "objH.27"
+          },
+          {
+           "set": "senda_revelada"
+          },
+          {
+           "decir": "objH.30"
+          },
+          {
+           "set": "senda_dibujada"
+          },
+          {
+           "decir": "objH.31"
+          }
+         ],
+         "sino": [
+          {
+           "decir": "objH.28"
+          }
+         ]
         }
        ]
+      }
+     ],
+     "sino": [
+      {
+       "decir": "objH.32"
       }
      ]
     }
@@ -765,9 +784,6 @@
      "quitar": "sello_entintado"
     },
     {
-     "dar": "sello"
-    },
-    {
      "dar": "turno_9"
     },
     {
@@ -790,6 +806,24 @@
   "mirar": [
    {
     "decir": "objG.4"
+   }
+  ]
+ },
+ "cadena": {
+  "nombre": "obj.cadena.nombre",
+  "icono": "cadena",
+  "mirar": [
+   {
+    "decir": "objCad.1"
+   }
+  ]
+ },
+ "retrato": {
+  "nombre": "obj.retrato.nombre",
+  "icono": "retrato",
+  "mirar": [
+   {
+    "decir": "objRet.1"
    }
   ]
  },
@@ -952,40 +986,6 @@
       },
       {
        "decir": "objG.19"
-      }
-     ]
-    }
-   ],
-   "mapa_sellado": [
-    {
-     "si": "senda_revelada",
-     "entonces": [
-      {
-       "decir": "objH.25"
-      }
-     ],
-     "sino": [
-      {
-       "si": "vista_cruce3",
-       "entonces": [
-        {
-         "sonido": "pluma"
-        },
-        {
-         "decir": "objH.26"
-        },
-        {
-         "decir": "objH.27"
-        },
-        {
-         "set": "senda_revelada"
-        }
-       ],
-       "sino": [
-        {
-         "decir": "objH.28"
-        }
-       ]
       }
      ]
     }
@@ -1345,26 +1345,6 @@
    }
   ],
   "con": {
-   "polvo": [
-    {
-     "quitar": "carta_blanco"
-    },
-    {
-     "dar": "confesion"
-    },
-    {
-     "sonido": "pluma"
-    },
-    {
-     "decir": "objI.6"
-    },
-    {
-     "decir": "objI.7"
-    },
-    {
-     "decir": "objI.8"
-    }
-   ],
    "lupa": [
     {
      "decir": "objI.9"

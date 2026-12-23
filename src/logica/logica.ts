@@ -193,4 +193,10 @@ export function actualizaPartida(s: Estado) {
   if (s.vars.cerradura2_abierta) s.vars.puente_montana = true;
   // La hoja suelta con el mapa de Nadaquever no existía: el mapa se quedaba solo en el cuaderno, que la Primera Cerradura ya no acepta.
   if (s.vars.mapa_dibujado && !s.vars.cerradura1_abierta && !s.inv.includes('mapa_nadaquever')) s.inv.push('mapa_nadaquever');
+  // El sello también reducía la condena de Vera; ahora se gasta en el turno y a Vera se la saca con la cadena de los calabozos.
+  if (s.inv.includes('turno_9') || s.vars.sabe_avales) s.inv = s.inv.filter((o) => o !== 'sello' && o !== 'sello_entintado');
+  // El libro de la biblioteca se revelaba con el polvo; ahora con la tiza, que antes se gastaba en los peldaños.
+  if (s.vars.peldanos && !s.vars.verso_leido && !s.inv.includes('tiza')) s.inv.push('tiza');
+  // Al Notario ahora hay que preguntarle primero quién es.
+  if (s.vars.sabe_recurso) s.vars.liche_presentado = true;
 }

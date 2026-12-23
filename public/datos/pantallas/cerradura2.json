@@ -141,38 +141,26 @@
    "cursor": "mirar",
    "mirar": [
     {
-     "decir": "cerradura2.4"
+     "si": "inscripcion_leida",
+     "entonces": [
+      {
+       "decir": "cerradura2.5"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "cerradura2.4"
+      },
+      {
+       "set": "inscripcion_leida"
+      },
+      {
+       "decir": "cerradura2.7",
+       "quien": "fulgencio"
+      }
+     ]
     }
    ],
-   "con": {
-    "lupa": [
-     {
-      "si": "inscripcion_leida",
-      "entonces": [
-       {
-        "decir": "cerradura2.5"
-       }
-      ],
-      "sino": [
-       {
-        "decir": "cerradura2.6"
-       },
-       {
-        "set": "inscripcion_leida"
-       },
-       {
-        "decir": "cerradura2.7",
-        "quien": "fulgencio"
-       }
-      ]
-     }
-    ],
-    "polvo": [
-     {
-      "decir": "cerradura2.8"
-     }
-    ]
-   },
    "dir": "der"
   },
   {

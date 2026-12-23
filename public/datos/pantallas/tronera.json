@@ -257,7 +257,7 @@
     }
    ],
    "con": {
-    "cuaderno": [
+    "carta_orsolo": [
      {
       "si": "escalera_tronera",
       "entonces": [
@@ -267,43 +267,26 @@
       ],
       "sino": [
        {
-        "si": "tiene:acta_sellada",
-        "entonces": [
-         {
-          "si": "tiene:tinta",
-          "entonces": [
-           {
-            "anim": "coger"
-           },
-           {
-            "sonido": "pluma"
-           },
-           {
-            "set": "escalera_tronera"
-           },
-           {
-            "decir": "tronera.5"
-           },
-           {
-            "decir": "tronera.6"
-           },
-           {
-            "decir": "tronera.7",
-            "quien": "fulgencio"
-           }
-          ],
-          "sino": [
-           {
-            "decir": "tronera.8"
-           }
-          ]
-         }
-        ],
-        "sino": [
-         {
-          "decir": "tronera.9"
-         }
-        ]
+        "anim": "coger"
+       },
+       {
+        "quitar": "carta_orsolo"
+       },
+       {
+        "sonido": "coger"
+       },
+       {
+        "set": "escalera_tronera"
+       },
+       {
+        "decir": "tronera.5"
+       },
+       {
+        "decir": "tronera.6"
+       },
+       {
+        "decir": "tronera.7",
+        "quien": "fulgencio"
        }
       ]
      }

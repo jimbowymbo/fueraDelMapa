@@ -24,7 +24,7 @@
  },
  "puntos": [
   {
-   "id": "platillo",
+   "id": "platillo_alto",
    "nombre": "ascensor.platillo.nombre",
    "rect": [
     255,
@@ -39,55 +39,22 @@
    "cursor": "mirar",
    "mirar": [
     {
-     "decir": "ascensor.1"
+     "decir": "ascensor.c1"
     }
    ],
    "con": {
+    "retrato": [
+     {
+      "decir": "ascensor.c8"
+     }
+    ],
     "fulgencio": [
      {
-      "si": "ascensor_listo",
-      "entonces": [
-       {
-        "decir": "ascensor.2"
-       }
-      ],
-      "sino": [
-       {
-        "si": "agua_desviada",
-        "entonces": [
-         {
-          "decir": "ascensor.3"
-         },
-         {
-          "decir": "ascensor.4"
-         },
-         {
-          "decir": "ascensor.5",
-          "quien": "fulgencio"
-         },
-         {
-          "decir": "ascensor.6"
-         },
-         {
-          "sonido": "golpe"
-         },
-         {
-          "set": "ascensor_listo"
-         },
-         {
-          "decir": "ascensor.7"
-         },
-         {
-          "decir": "ascensor.8"
-         }
-        ],
-        "sino": [
-         {
-          "decir": "ascensor.9"
-         }
-        ]
-       }
-      ]
+      "decir": "ascensor.c2"
+     },
+     {
+      "decir": "ascensor.c3",
+      "quien": "fulgencio"
      }
     ],
     "plomo": [
@@ -96,7 +63,86 @@
      }
     ]
    },
-   "dir": "izq"
+   "dir": "arriba",
+   "si": "!agua_desviada"
+  },
+  {
+   "id": "platillo",
+   "nombre": "ascensor.platillo.nombre",
+   "rect": [
+    256,
+    108,
+    28,
+    40
+   ],
+   "ir": [
+    248,
+    162
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "si": "ascensor_listo",
+     "entonces": [
+      {
+       "decir": "ascensor.c9"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "ascensor.c10"
+      }
+     ]
+    }
+   ],
+   "con": {
+    "fulgencio": [
+     {
+      "decir": "ascensor.c2"
+     },
+     {
+      "decir": "ascensor.c3",
+      "quien": "fulgencio"
+     }
+    ],
+    "plomo": [
+     {
+      "decir": "ascensor.10"
+     }
+    ],
+    "retrato": [
+     {
+      "si": "ascensor_listo",
+      "entonces": [
+       {
+        "decir": "ascensor.c4"
+       }
+      ],
+      "sino": [
+       {
+        "quitar": "retrato"
+       },
+       {
+        "anim": "coger"
+       },
+       {
+        "decir": "ascensor.c5"
+       },
+       {
+        "sonido": "golpe"
+       },
+       {
+        "set": "ascensor_listo"
+       },
+       {
+        "decir": "ascensor.c6"
+       }
+      ]
+     }
+    ]
+   },
+   "dir": "der",
+   "si": "agua_desviada"
   },
   {
    "id": "jaula",
@@ -156,7 +202,17 @@
    "cursor": "mirar",
    "mirar": [
     {
-     "decir": "ascensor.14"
+     "si": "ascensor_listo",
+     "entonces": [
+      {
+       "decir": "ascensor.c11"
+      }
+     ],
+     "sino": [
+      {
+       "decir": "ascensor.14"
+      }
+     ]
     }
    ],
    "dir": "der"
@@ -186,6 +242,22 @@
     }
    ],
    "dir": "izq"
+  }
+ ],
+ "decorado": [
+  {
+   "arte": "capa_ascensor_agua",
+   "x": 255,
+   "y": 0,
+   "base": 0,
+   "si": "agua_desviada"
+  },
+  {
+   "arte": "capa_ascensor_aguja",
+   "x": 120,
+   "y": 94,
+   "base": 0,
+   "si": "ascensor_listo"
   }
  ],
  "luz": [
