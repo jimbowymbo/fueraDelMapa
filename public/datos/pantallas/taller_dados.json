@@ -28,8 +28,8 @@
     70
    ],
    "ir": [
-    172,
-    160
+    252,
+    172
    ],
    "cursor": "usar",
    "mirar": [
@@ -74,7 +74,7 @@
      ]
     }
    ],
-   "dir": "arriba"
+   "dir": "izq"
   },
   {
    "id": "dados",
@@ -132,5 +132,25 @@
  "capas": [
   "capa_taller_dados_x_banco",
   "capa_taller_dados_x_pedestal"
+ ],
+ "decorado": [
+  {
+   "arte": "capa_taller_dados_rueda",
+   "x": 99,
+   "y": 80,
+   "base": 151,
+   "si": "!agua_desviada"
+  },
+  {
+   "arte": "capa_taller_dados_rueda_agua",
+   "x": 99,
+   "y": 80,
+   "base": 151,
+   "si": "agua_desviada",
+   "anima": {
+    "n": 8,
+    "fps": 12
+   }
+  }
  ]
 }
