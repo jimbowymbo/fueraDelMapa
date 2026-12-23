@@ -69,6 +69,7 @@ for (const [pid, p] of Object.entries(datos.pantallas)) {
   for (const [de, e] of Object.entries(p.entradas)) { if (de !== 'inicio' && !datos.pantallas[de]) err.push(`${pid}: entrada desde pantalla desconocida ${de}`); if (pisable && !pisable(e.x, e.y)) err.push(`${pid}: la entrada desde ${de} no es pisable`); }
   for (const a of p.actores ?? []) { arte(a.arte, pid); cond(a.si, pid); }
   for (const d of p.decorado ?? []) { arte(d.arte, pid); cond(d.si, pid); }
+  if (p.travesia) { [p.travesia.agua, p.travesia.barca, p.travesia.borda].forEach((a) => arte(a, pid)); if (!p.actores?.some((a) => a.id === p.travesia!.pasajero.id)) err.push(`${pid}: la travesía lleva a un actor que no está`); }
   for (const q of p.puntos) {
     const donde = `${pid}/${q.id}`; txt(q.nombre, donde); if (q.nombreSi) { txt(q.nombreSi.nombre, donde); cond(q.nombreSi.si, donde); } cond(q.si, donde); cmds(q.mirar, donde); cmds(q.usar ?? [], donde);
     for (const [o, l] of Object.entries(q.con ?? {})) { if (!datos.objetos[o]) err.push(`objeto desconocido ${o} (${donde})`); cmds(l, donde); }
@@ -101,7 +102,7 @@ for (const id of ['es', 'en']) for (const [k, v] of Object.entries(textos[id])) 
 // Variables «de adorno»: solo deciden si se dice una frase (por ejemplo, la primera vez que se entra en una pantalla).
 // Se calculan por punto fijo: una variable importa si alguna condición que la lee protege algo que cambia el juego.
 const importan = new Set<string>();
-const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'pelicula' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'disco' in c || 'rueda' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'salta' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
+const inerteC = (c: Cmd): boolean => 'decir' in c || 'camina' in c || 'pelicula' in c || 'sonido' in c || 'esperar' in c || 'estatua' in c || 'muestra' in c || 'travesia' in c || 'disco' in c || 'rueda' in c || 'anim' in c || 'sube' in c || 'baja' in c || 'salta' in c || 'primerplano' in c || ('set' in c && c.valor !== false && !importan.has(c.set)) || ('si' in c && inerte(c.entonces) && inerte(c.sino ?? []));
 const inerte = (l: Cmd[]): boolean => l.every(inerteC);
 { const varsDe = (c?: string) => (c ? c.split('&').map((t) => t.trim().replace(/^!/, '')).filter((t) => !t.startsWith('tiene:')) : []);
   const marca = (c: string | undefined, importa: boolean) => { let n = 0; if (importa) for (const v of varsDe(c)) if (!importan.has(v)) { importan.add(v); n++; } return n; };
