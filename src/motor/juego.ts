@@ -7,7 +7,7 @@ import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, type DatosAudio } from './audio';
 import { actualizaPartida, aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles } from '../logica/logica';
-import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto } from '../logica/tipos';
+import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto, Plano } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
 import { viajes, haceViaje, type Viaje } from '../logica/viaje';
@@ -406,6 +406,27 @@ export class Juego {
     if (ac.arte !== hoja) { this.ponHoja(ac, hoja); this.r.reparte(); }
     ac.voltea = def && Math.hypot((def.x ?? x) - x, (def.y ?? y) - y) < 3 ? def.espejo : x > x0;
   }
+  /** Escena corta: oculta los actores, enseña cada plano (hoja con sus pies en x, y) y los devuelve; lo que quede lo dicen los comandos siguientes. */
+  private async pelicula(planos: Plano[], oculta: string[] = []) {
+    if (this.rapido) return;
+    await this.asegura(planos.flatMap((q) => this.hojasDe(q.arte))).catch(() => {});
+    const ocultos = oculta.map((id) => this.actores.get(id)).filter((a): a is Actor => !!a && a.sp.malla.visible);
+    for (const a of ocultos) { a.sp.visible = false; if (a.sombra) a.sombra.visible = false; }
+    for (const q of planos) {
+      const m = this.man[q.arte]; if (!m || !this.imgs.has(q.arte)) continue;
+      const sp = this.r.sprite(this.img(q.arte), m.fw, m.fh); sp.iluminado = true; this.conPaleta(sp, q.arte); this.escena.push(sp);
+      if (q.sonido) this.audio.toca(q.sonido);
+      const T = q.ms / 1000, cuadros = q.cuadros ?? [0], an = (m.anims as Record<string, Anim>).quieto ?? { fila: 0, col: 0 }; let t = 0;
+      await this.anima((dt) => {
+        t = Math.min(T, t + dt); const f = T ? t / T : 1, x = q.x + ((q.a?.[0] ?? q.x) - q.x) * f, y = q.y + ((q.a?.[1] ?? q.y) - q.y) * f;
+        const e = this.escalaEn(y) * (q.s ?? 1) * (m.zoom ?? 1), bote = q.bote && t < T ? Math.abs(Math.sin(t * Math.PI * 3)) * 1.6 : 0;
+        sp.escalaVista = e; sp.cuadro((an.col ?? 0) + cuadros[Math.floor(t * (q.fps ?? 4)) % cuadros.length], an.fila);
+        sp.pon(x - (sp.fw / 2) * e, y - sp.fh * e - bote, y, e, q.espejo); return t >= T;
+      });
+      sp.quita(); this.escena = this.escena.filter((s) => s !== sp);
+    }
+    for (const a of ocultos) { a.sp.visible = true; if (a.sombra) a.sombra.visible = true; }
+  }
   private sincronizaVista() { this.vista = { inv: [...this.estado.inv], vars: { ...this.estado.vars } }; this.refresca(); }
   private puntos(): Punto[] { const s = { ...this.estado, inv: this.vista.inv, vars: this.vista.vars }; return this.pantalla.puntos.filter((p) => cumple(s, p.si)); }
 
@@ -545,6 +566,7 @@ export class Juego {
       else if (e.t === 'disco') await this.mueveDisco(e.fase);
       else if (e.t === 'rueda') await this.rueda(e.id);
       else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
+      else if (e.t === 'pelicula') await this.pelicula(e.planos, e.oculta);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
       else if (e.t === 'cartel' && /^acto\d/.test(e.clave) && this.man.menu_ui) { // pantalla de acto: se pasa con un clic o un toque
         const fa = 'fondo_' + e.clave, il = this.man[fa] ? (this.idioma !== 'es' && this.man[fa + '_' + this.idioma] ? fa + '_' + this.idioma : fa) : null;
