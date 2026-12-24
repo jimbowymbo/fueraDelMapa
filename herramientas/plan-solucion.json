@@ -83,7 +83,6 @@
  ["ve", "casilla_salida"],
  ["usa", "flecha"],
  ["ve", "pasillo_reglas"],
- ["mira", "regla"],
  ["usa", "norma"],
  ["op", "letra pequeña"],
  ["op", "ceder"],
