@@ -246,6 +246,7 @@ ESPALDA = dict(archivo='espalda_quieto.png', medio=258, cuello=(256, 250), pelo_
 
 
 class Frontal:
+    AMP = 28.0  # ±28 uds de lámina: el pie que apoya retrocede por la pantalla al ritmo del suelo (antes ±7: los pies patinaban)
     def __init__(self, c):
         self.c = c; im = carga(os.path.join(F, c['archivo'])); self.im = im; self.suelo = base(im); self.caras = {}; f = im.shape[:2]; xm = c['medio']
         cabeza = suave(8, -8, YY - c['cuello'][1]); pelo = cabeza * suave(c['pelo_y'] + 30, c['pelo_y'] - 12, YY)
@@ -291,14 +292,14 @@ class Frontal:
         return a_cuadro(l, FW, FH)
 
     def pisada(self, f):
-        s = self.c['sentido']; f %= 1.0
-        if f < 0.5: prof = 1 - 4 * f; return {'dy': 7 * prof * s, 's': 1 + 0.035 * prof * s}
+        s = self.c['sentido']; f %= 1.0; A = self.AMP  # A: cuánto corre el pie por la pantalla al apoyarse (en vertical, escorzo de la zancada)
+        if f < 0.5: prof = 1 - 4 * f; return {'dy': A * prof * s, 's': 1 + 0.05 * prof * s}
         v = (f - 0.5) / 0.5; prof = -1 + 2 * (suave(0, 1, v) * 0.7 + v * 0.3); sube = math.sin(math.pi * min(1, v * 1.05)) ** 0.9
-        return {'dy': 7 * prof * s - 44 * sube, 's': 1 + 0.035 * prof * s, 'rodilla': 24 * sube, 'abre': 4 * sube, 'sy': 1 + 0.12 * sube * s}
+        return {'dy': A * prof * s - 34 * sube, 's': 1 + 0.05 * prof * s, 'rodilla': 24 * sube, 'abre': 4 * sube, 'sy': 1 + 0.12 * sube * s}
 
     def andar(self, t):
         m = self.c['mano_bolsa']; ai, ad = (0.4, 1.0) if m == 0 else (1.0, 0.4); s = self.c['sentido']
-        p = {'dy': 15 + 9 * cos(2 * (t - 0.085)), 'dx': -10 * sen(t - 0.02), 'inclina': -1.8 * sen(t - 0.04), 'sy': 1 - 0.022 * cos(2 * (t - 0.085)), 'cabeza': 1.5 * sen(t - 0.1), 'cab_dy': 2.5 * cos(2 * (t - 0.17)),
+        p = {'dy': 15 + 9 * cos(2 * (t - 0.085)), 'dx': -5 * sen(t - 0.02), 'inclina': -1.8 * sen(t - 0.04), 'sy': 1 - 0.022 * cos(2 * (t - 0.085)), 'cabeza': 1.5 * sen(t - 0.1), 'cab_dy': 2.5 * cos(2 * (t - 0.17)),
              'pelo_dy': 5 * cos(2 * (t - 0.24)), 'pelo_sy': 1 - 0.03 * cos(2 * (t - 0.24)), 'bolsa_dy': 7 * cos(2 * (t - 0.22)), 'bolsa': 1.2 * sen(t - 0.15),
              'brazo_i': -3 * ai * cos(t - 0.04), 'brazo_i_sy': 1 - 0.07 * ai * s * cos(t - 0.04), 'brazo_d': -3 * ad * cos(t - 0.04), 'brazo_d_sy': 1 + 0.07 * ad * s * cos(t - 0.04),
              'capa': 1.6 * sen(t - 0.2), 'capa_sy': 1 - 0.015 * cos(2 * (t - 0.2))}
@@ -370,7 +371,7 @@ def genera(nombre, rev=None):
     filas = [['andar_der'], ['andar_abajo', 'quieto_abajo'], ['andar_arriba', 'quieto_arriba'], ['quieto_der', 'hablar_der'], ['hablar_abajo', 'coger_abajo'], ['coger_der', 'coger_arriba'], ['pose_der', 'pose_abajo']]
     hoja = np.zeros((FH * len(filas), FW * 16, 4), np.float32); anims = {}
     ciclo = 4 * Perfil.ZANCADA * E / 2 / K  # avance por ciclo en unidades lógicas del fotograma
-    extra = {'andar_der': {'ciclo': round(ciclo, 2)}, 'andar_abajo': {'ciclo': round(ciclo * 0.8, 2)}, 'andar_arriba': {'ciclo': round(ciclo * 0.8, 2)},
+    extra = {'andar_der': {'ciclo': round(ciclo, 2)}, 'andar_abajo': {'ciclo': round(ciclo * 0.6, 2)}, 'andar_arriba': {'ciclo': round(ciclo * 0.6, 2)},
              'quieto_der': {'parpadeo': True}, 'quieto_abajo': {'parpadeo': True}, 'hablar_der': {'bocas': 4}, 'hablar_abajo': {'bocas': 4},
              'coger_der': {'fps': 14, 'una': True, 'clave': 4}, 'pose_der': {'fps': 10, 'una': True, 'clave': 3}, 'pose_abajo': {'fps': 10, 'una': True, 'clave': 3}, 'coger_abajo': {'fps': 13, 'una': True, 'clave': 3}, 'coger_arriba': {'fps': 13, 'una': True, 'clave': 3}}
     for j, fila in enumerate(filas):

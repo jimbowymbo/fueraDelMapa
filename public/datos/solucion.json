@@ -2132,11 +2132,6 @@
  },
  {
   "t": "punto",
-  "id": "regla",
-  "modo": "mirar"
- },
- {
-  "t": "punto",
   "id": "norma",
   "modo": "usar"
  },
