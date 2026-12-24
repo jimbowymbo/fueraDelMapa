@@ -889,12 +889,24 @@
    "Elven stars are not the ones you know. They are worth a close look before you touch the mirrors."
   ]
  },
- "espejos|espejos": {
+ "espejos|suelo": {
   "es": [
-   "Cada espejo tiene una figura en el marco, y el cielo dice adónde apunta cada una."
+   "Los elfos no dejaban nada al azar, ni siquiera el suelo que pisaban. Antes de tocar los espejos, mira dónde estás de pie."
   ],
   "en": [
-   "Each mirror has a figure on its frame, and the sky says where each one points."
+   "Elves left nothing to chance, not even the floor they walked on. Before you touch the mirrors, look at what you are standing on."
+  ]
+ },
+ "espejos|espejo_pluma": {
+  "es": [
+   "Cada espejo lleva en la cresta una figura del cielo. La luz tiene que pasar por ellas en el orden de la hilera de estrellas.",
+   "Las runas del suelo avisan de que el espejo cuenta el cielo al revés, pero el Alba y la Puerta no se mueven: la luz sigue entrando por el sol y acabando en la puerta.",
+   "Sigue la luz desde donde entra y gira solo el espejo al que llega. Si la puerta la escupe, el orden de en medio está mal."
+  ],
+  "en": [
+   "Each mirror carries a figure from the sky on its crest. The light has to pass through them in the order of the string of stars.",
+   "The floor runes warn that a mirror tells the sky backwards, but the Dawn and the Door stay put: the light still comes in at the sun and ends at the door.",
+   "Follow the light from where it comes in and only turn the mirror it reaches. If the door spits it out, the order in the middle is wrong."
   ]
  },
  "cerradura3|cerradura#3": {

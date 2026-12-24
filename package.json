@@ -21,6 +21,7 @@
     "test:pistas": "tsx herramientas/prueba-pistas.ts",
     "test:partida-tactil": "tsx herramientas/partida-tactil.ts",
     "test:vuelta": "tsx herramientas/prueba-vuelta.ts",
+    "test:espejos": "tsx herramientas/prueba-espejos.ts",
     "test:mapa": "tsx herramientas/prueba-mapa.ts",
     "mapa": "python3 herramientas/mapa/genera.py",
     "test:musica": "tsx herramientas/prueba-musica.ts"

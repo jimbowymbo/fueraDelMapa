@@ -1,5 +1,5 @@
 // Lógica pura del juego: sin render ni sonido. La usan el motor, el verificador y el jugador automático.
-import type { Accion, Cmd, Datos, Estado, Evento, Opcion, Punto } from './tipos';
+import type { Accion, Cmd, Datos, Espejos, Estado, Evento, Opcion, Punto } from './tipos';
 
 export function estadoInicial(d: Datos): Estado {
   return { pantalla: d.inicio.pantalla, inv: [...d.inicio.inventario], vars: {}, dlg: null, usadas: {}, n: 0 };
@@ -26,7 +26,7 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('dar' in c) { if (!s.inv.includes(c.dar)) s.inv.push(c.dar); ev.push({ t: 'inv', inv: [...s.inv] }); }
     else if ('quitar' in c) { s.inv = s.inv.filter((o) => o !== c.quitar); ev.push({ t: 'inv', inv: [...s.inv] }); }
     else if ('set' in c) { if (c.valor === false) delete s.vars[c.set]; else s.vars[c.set] = true; ev.push({ t: 'refrescar', vars: { ...s.vars } }); }
-    else if ('ir' in c) { const desde = s.pantalla; s.pantalla = c.ir; ev.push({ t: 'ir', pantalla: c.ir, desde }); alEntrar(d, s, ev); }
+    else if ('ir' in c) { const desde = s.pantalla; s.pantalla = c.ir; delete s.giros; /* los espejos giratorios vuelven a su sitio al salir */ ev.push({ t: 'ir', pantalla: c.ir, desde }); alEntrar(d, s, ev); }
     else if ('si' in c) ejecutar(d, s, cumple(s, c.si) ? c.entonces : c.sino ?? [], ev);
     else if ('dialogo' in c) { s.dlg = { id: c.dialogo, nodo: d.dialogos[c.dialogo].inicio }; ev.push({ t: 'dialogo' }); }
     else if ('sonido' in c) ev.push({ t: 'sonido', id: c.sonido });
@@ -42,11 +42,43 @@ function ejecutar(d: Datos, s: Estado, cmds: Cmd[], ev: Evento[]) {
     else if ('estatua' in c) ev.push({ t: 'estatua', ids: c.estatua });
     else if ('disco' in c) ev.push({ t: 'disco', fase: c.disco });
     else if ('rueda' in c) ev.push({ t: 'rueda', id: c.rueda });
+    else if ('gira' in c) gira(d, s, c.gira, ev);
+    else if ('apunta' in c) { const e = d.pantallas[s.pantalla].espejos; const q = e?.lista[c.apunta]; if (e && q) ev.push({ t: 'decir', quien: 'elio', clave: e.textos.apunta[q.objetivos[posicion(s, e, c.apunta)]] }); }
     else if ('cartel' in c) ev.push({ t: 'cartel', clave: c.cartel });
     else if ('pelicula' in c) ev.push({ t: 'pelicula', planos: c.pelicula, oculta: c.oculta });
     else if ('camina' in c) ev.push({ t: 'camina', id: c.camina, x: c.x, y: c.y, desde: c.desde, arte: c.arte });
     else if ('fin' in c) { s.vars.fin_porcion = true; if (typeof c.fin === 'string') { s.vars['final_' + c.fin] = true; ev.push({ t: 'fin', final: c.fin }); } else ev.push({ t: 'fin' }); }
   }
+}
+// ---- Espejos giratorios (Pantalla.espejos) ----
+/** Objetivo al que apunta cada espejo cuando la puerta ya está abierta: el que sigue en el orden; el último, a la puerta. */
+export function girosResueltos(e: Espejos): Record<string, number> {
+  const r: Record<string, number> = {}; e.orden.forEach((id, i) => { r[id] = e.lista[id].objetivos.indexOf(e.orden[i + 1] ?? 'puerta'); }); return r;
+}
+/** Índice del objetivo de un espejo: con la puerta abierta, el de la solución. */
+export function posicion(s: Estado, e: Espejos, id: string): number { return s.vars[e.ok] ? girosResueltos(e)[id] : (s.giros?.[id] ?? 0); }
+/** Recorrido de la luz: el primer espejo y lo que va tocando; acaba en «puerta», «pudo» o en un espejo repetido (da vueltas). */
+export function rayo(e: Espejos, pos: (id: string) => number): string[] {
+  const r = [e.primero], vistos = new Set(r);
+  for (;;) { const id = r[r.length - 1], o = e.lista[id].objetivos[pos(id)]; r.push(o); if (!e.lista[o] || vistos.has(o)) return r; vistos.add(o); }
+}
+function gira(d: Datos, s: Estado, id: string, ev: Evento[]) {
+  const e = d.pantallas[s.pantalla].espejos, q = e?.lista[id]; if (!e || !q || s.vars[e.ok]) return;
+  const g = { ...(s.giros ?? {}) }, desde = g[id] ?? 0, hasta = (desde + 1) % q.objetivos.length; g[id] = hasta; s.giros = g;
+  const r = rayo(e, (k) => g[k] ?? 0);
+  if (r[r.length - 1] !== 'puerta') { ev.push({ t: 'espejos', id, desde, hasta }); return; }
+  if (r.slice(0, -1).join() === e.orden.join()) {
+    s.vars[e.ok] = true; ev.push({ t: 'espejos', id, desde, hasta, fin: 'abre' }, { t: 'refrescar', vars: { ...s.vars } });
+    for (const k of e.textos.abre) ev.push({ t: 'decir', quien: 'elio', clave: k });
+  } else { delete s.giros; ev.push({ t: 'espejos', id, desde, hasta, fin: 'rechaza' }); for (const k of e.textos.rechaza) ev.push({ t: 'decir', quien: 'elio', clave: k }); }
+}
+/** Para el verificador: desde el estado s, en una pantalla con espejos, el primer estado (por el menor número de giros) con la puerta abierta. */
+export function resuelveEspejos(d: Datos, s: Estado): Estado | null {
+  const e = d.pantallas[s.pantalla].espejos; if (!e || s.dlg) return null; if (s.vars[e.ok]) return s;
+  const giran = puntosVisibles(d, s).filter((p) => JSON.stringify(p.usar ?? []).includes('"gira"')).map((p) => ({ t: 'punto', id: p.id, modo: 'usar' }) as Accion);
+  const k = (u: Estado) => JSON.stringify(Object.keys(e.lista).map((id) => u.giros?.[id] ?? 0)), vistos = new Set([k(s)]), cola = [s];
+  while (cola.length) { const u = cola.shift()!; for (const a of giran) { const r = aplicar(d, u, a, false).estado; if (r.vars[e.ok]) return r; const kr = k(r); if (!vistos.has(kr) && r.pantalla === s.pantalla) { vistos.add(kr); cola.push(r); } } }
+  return null;
 }
 function alEntrar(d: Datos, s: Estado, ev: Evento[]) { const p = d.pantallas[s.pantalla]; if (p.alEntrar) ejecutar(d, s, p.alEntrar, ev); }
 
@@ -132,7 +164,7 @@ export function gastados(d: Datos, s: Estado): string[] {
 
 /** Aplica una acción. Devuelve el estado nuevo y los eventos que el motor debe representar. Una muerte deja el estado intacto. */
 export function aplicar(d: Datos, s0: Estado, a: Accion, poda = true): { estado: Estado; eventos: Evento[] } {
-  const s: Estado = { pantalla: s0.pantalla, inv: [...s0.inv], vars: { ...s0.vars }, dlg: s0.dlg ? { ...s0.dlg } : null, usadas: { ...s0.usadas }, n: s0.n }; const ev: Evento[] = [];
+  const s: Estado = { pantalla: s0.pantalla, inv: [...s0.inv], vars: { ...s0.vars }, dlg: s0.dlg ? { ...s0.dlg } : null, usadas: { ...s0.usadas }, n: s0.n, ...(s0.giros ? { giros: { ...s0.giros } } : {}) }; const ev: Evento[] = [];
   try {
     if (a.t === 'opcion') {
       if (!s.dlg) return { estado: s0, eventos: [] };
@@ -176,7 +208,7 @@ export function acciones(d: Datos, s: Estado): Accion[] {
 }
 /** Clave canónica del estado, sin el contador de frases genéricas. */
 export function clave(s: Estado): string {
-  return JSON.stringify([s.pantalla, [...s.inv].sort(), Object.keys(s.vars).sort(), s.dlg, Object.keys(s.usadas).sort()]);
+  return JSON.stringify([s.pantalla, [...s.inv].sort(), Object.keys(s.vars).sort(), s.dlg, Object.keys(s.usadas).sort(), ...(s.giros ? [s.giros] : [])]);
 }
 export function entrarInicial(d: Datos, s: Estado): Evento[] { const ev: Evento[] = []; alEntrar(d, s, ev); return ev; }
 

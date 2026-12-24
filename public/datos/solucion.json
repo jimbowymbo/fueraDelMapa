@@ -1553,7 +1553,47 @@
  },
  {
   "t": "punto",
-  "id": "espejos",
+  "id": "suelo",
+  "modo": "mirar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_alba",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_ojo",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_ojo",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_llave",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_llave",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_pluma",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_pluma",
+  "modo": "usar"
+ },
+ {
+  "t": "punto",
+  "id": "espejo_pluma",
   "modo": "usar"
  },
  {

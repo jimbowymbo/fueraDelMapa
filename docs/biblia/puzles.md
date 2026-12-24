@@ -69,7 +69,7 @@
 | P333 | El último verso | 71 | P331, P332 | O58 | Decir en escena el verso final que falta a los fantasmas |
 | P334 | Un libro que no existe | 72 | P331 | O59, O62 | Dictar a Lirio el viaje propio eligiendo solo hechos ciertos |
 | P335 | El puente de luz | 73 | P334, O59, O19 | | Lente élfica y escudo llevan el sol al primer espejo |
-| P336 | Las constelaciones | 74 | P335 | | Mirar el cielo (tres figuras) y alinear los tres espejos. Mirar el espejo de lo que pudo ser es la muerte 5 |
+| P336 | Las constelaciones | 74 | P335 | | El cielo une con una hilera Alba, Pluma, Llave, Ojo cerrado y Puerta; las runas del suelo dicen que el espejo cuenta el cielo al revés salvo el Alba y la Puerta. La luz entra por el espejo del sol y hay que girar uno a uno los espejos de la pluma, la llave y el ojo (cada uno apunta por turnos al espejo del centro, a otros espejos o a la puerta) para que pase por Ojo, Llave y Pluma antes de la puerta. Si llega por otro orden, la puerta la rechaza y todos vuelven a mirar al del centro. Mirar el espejo de lo que pudo ser es la muerte 5 |
 | P337 | No lo sé | 75 | P336, P333 | O60 | A «¿quién escribió la profecía?» se responde «no lo sé» |
 | P340 | La tercera llave gira | 46 | O52, P328, O60 | | Al abrir la última Cerradura, sea cual sea, se abre la Grieta: Giro 2 |
 | P401 | El descenso | 76 | P340, O56 | | Clavar el rezón reparado en el saliente y bajar por su cabo |

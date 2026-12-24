@@ -18,6 +18,8 @@ export type Cmd =
   | { esperar: number }
   | { estatua: string[] } // los actores se vuelven de piedra y caen a su sitio de estatua (ActorDef.piedra)
   | { disco: true | 'ofrenda' | 'premio' } // puerta redonda (Pantalla.disco): se abre; 'ofrenda' deja el objeto en su bandeja; 'premio' Elio recoge lo de dentro
+  | { gira: string } // espejo giratorio (Pantalla.espejos): pasa a su siguiente objetivo y se mira por dónde va la luz
+  | { apunta: string } // Elio dice hacia dónde mira ahora ese espejo (Pantalla.espejos.textos.apunta)
   | { rueda: string } // Elio va a la rueda (Pantalla.ruedas) y la gira; «vuelven» = todas a su sitio; «fin» = Elio vuelve al suelo
   | { cartel: string }
   /** Enseña una pieza de decorado marcada con `muestra` (y esconde las otras) hasta salir de la pantalla; no cambia el estado. */
@@ -45,6 +47,10 @@ export interface Pantalla {
   id: string; nombre: string; fondo: string; mascara: string; musica?: string;
   /** Ruedas que Elio gira: `rect` de la rueda (se rota la elipse inscrita) y `pie` = dónde se planta. Con `abiertas` cumplida se ven giradas. */
   ruedas?: { abiertas: string; lista: Record<string, { rect: [number, number, number, number]; pie: [number, number] }> };
+  /** Espejos que Elio gira uno a uno. La luz entra por `origen`, da en `primero` y sigue al objetivo de cada espejo (otro espejo, «puerta» o
+   *  «pudo», el espejo del centro, que se la traga). Si llega a la puerta tras pasar por `orden`, se pone `ok`; si llega por otro camino, la puerta
+   *  la rechaza y todos vuelven al objetivo 0. La posición de cada espejo vive en Estado.giros y se olvida al salir de la pantalla. */
+  espejos?: Espejos;
   capas?: string[]; luz?: number[]; escala: { y0: number; e0: number; y1: number; e1: number; tramos?: [number, number][] };
   /** `escalera`: al llegar andando, Elio baja por estos puntos (como los de «sube», de arriba abajo) hasta la entrada. */
   entradas: Record<string, { x: number; y: number; dir: Dir; escalera?: Paso[] }>;
@@ -66,6 +72,12 @@ export interface Pantalla {
   /** Luz según el estado: la primera que se cumple multiplica los colores del fondo y la luz de los personajes (sala a oscuras, etc.). */
   luces?: { si: string; luz: number[] }[];
 }
+export interface Espejos {
+  ok: string; origen: [number, number]; primero: string; orden: string[]; puerta: [number, number]; pudo: [number, number];
+  /** `cristal`: donde da la luz; `arte`: hoja de fotogramas (capa_*: x, y, base, fw, fh, n, pasos fotogramas de un objetivo al siguiente). */
+  lista: Record<string, { cristal: [number, number]; base: number; arte: string; objetivos: string[] }>;
+  textos: { abre: string[]; rechaza: string[]; apunta: Record<string, string> };
+}
 export interface Objeto { nombre: string; nombreSi?: { si: string; nombre: string }; icono: string; /** Otro icono mientras se cumple la condición (carta abierta, mapa sin lacre). */ iconoSi?: { si: string; icono: string }; mirar: Cmd[]; con?: Record<string, Cmd[]>;
   /** Usar el objeto sobre el propio Elio (ponerse la capa, embrazar el escudo, copiar la pose de la estatuilla). */ elio?: Cmd[] }
 export interface Opcion { texto: string; si?: string; unaVez?: boolean; hacer: Cmd[]; ir?: string }
@@ -78,13 +90,15 @@ export interface Datos {
 export interface Estado {
   pantalla: string; inv: string[]; vars: Record<string, boolean>;
   dlg: { id: string; nodo: string } | null; usadas: Record<string, boolean>; n: number;
+  /** Posición (índice del objetivo) de cada espejo giratorio de la pantalla actual; falta = 0. */
+  giros?: Record<string, number>;
 }
 export type Evento =
   | { t: 'decir'; quien: string; clave: string }
   | { t: 'inv'; inv: string[] } | { t: 'refrescar'; vars: Record<string, boolean> }
   | { t: 'ir'; pantalla: string; desde: string }
   | { t: 'sonido'; id: string } | { t: 'primerplano'; arte: string }
-  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] } | { t: 'disco'; fase: true | 'ofrenda' | 'premio' } | { t: 'rueda'; id: string }
+  | { t: 'muerte'; clave: string } | { t: 'anim'; id: string } | { t: 'sube'; pts: Paso[] } | { t: 'baja' } | { t: 'salta'; pos: number[] } | { t: 'esperar'; ms: number } | { t: 'estatua'; ids: string[] } | { t: 'disco'; fase: true | 'ofrenda' | 'premio' } | { t: 'rueda'; id: string } | { t: 'espejos'; id: string; desde: number; hasta: number; fin?: 'abre' | 'rechaza' }
   | { t: 'dialogo' } | { t: 'fin'; final?: string } | { t: 'cartel'; clave: string } | { t: 'muestra'; arte: string } | { t: 'travesia' }
   | { t: 'camina'; id: string; x: number; y: number; desde?: [number, number]; arte?: string }
   | { t: 'pelicula'; planos: Plano[]; oculta?: string[] };

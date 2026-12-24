@@ -6,7 +6,7 @@ import { Capa2D } from './capa2d';
 import { Caminos } from './caminos';
 import { Efectos, type Efecto } from './efectos';
 import { Audio, TARJETAS, type DatosAudio } from './audio';
-import { actualizaPartida, aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles } from '../logica/logica';
+import { actualizaPartida, aplicar, clave, cumple, entrarInicial, estadoInicial, iconoDe, nombreDe, opcionesVisibles, posicion, rayo } from '../logica/logica';
 import type { Accion, ActorDef, Datos, Dir, Estado, Evento, Pantalla, Paso, Punto, Plano } from '../logica/tipos';
 
 import { analiza, objetivo, claveMeta, type Meta } from '../logica/pistas';
@@ -170,7 +170,7 @@ export class Juego {
       if (d.muestra) { sp.visible = false; this.muestras.set(d.arte, sp); }
       else this.condicionales.push({ sp, si: d.si, aparece: d.aparece, vuelo: d.vuelo, retira: d.retira ? { x: d.x, y: d.y, base: d.base ?? d.y + this.img(d.arte).h / K } : undefined });
     }
-    this.montaDisco(p);
+    this.montaDisco(p); this.montaEspejos(p);
     for (const q of p.puntos) if (q.sprite) this.condicionales.push({ sp: pon(q.sprite.arte, q.sprite.x, q.sprite.y, q.sprite.base ?? q.sprite.y + this.img(q.sprite.arte).h / K), si: q.si });
     for (const a of p.actores ?? []) { const ac = this.creaActor(this.estado && a.arteSi && cumple(this.estado, a.arteSi.si) ? { ...a, arte: a.arteSi.arte } : a); if (a.si) this.condicionales.push({ sp: ac.sp, si: a.si }); }
     const e = pos ?? p.entradas[desde ?? 'inicio'] ?? Object.values(p.entradas)[0];
@@ -281,6 +281,54 @@ export class Juego {
     el.anim = 'quieto';
   }
   private apareceAl(p: Paso) { this.elio.x = p[0]; this.elio.y = p[1]; }
+  // ------------------------------------------------------------ espejos giratorios (Pantalla.espejos)
+  /** Sprites de los espejos, el fotograma en que está cada uno, los trozos del rayo de luz y sus colores (índices de la paleta del fondo). */
+  private espejos: { sp: Record<string, Sprite>; cuadro: Record<string, number>; rayos: Sprite[]; luz: number[]; roja: number[] } | null = null;
+  private rayoImg: Record<string, Imagen> = {};
+  private montaEspejos(p: Pantalla) {
+    this.espejos = null; const e = p.espejos; if (!e) return;
+    const pal = (this.man[p.fondo]?.pal ?? []) as number[][], cerca = (c: number[]) => { let m = Infinity, k = 1; pal.forEach((q, i) => { const d = (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 + (q[2] - c[2]) ** 2; if (d < m) { m = d; k = i + 1; } }); return k; };
+    const q = (this.espejos = { sp: {} as Record<string, Sprite>, cuadro: {} as Record<string, number>, rayos: [] as Sprite[], luz: [cerca([255, 250, 225]), cerca([246, 214, 140]), cerca([214, 160, 84])], roja: [cerca([255, 200, 170]), cerca([226, 110, 70]), cerca([150, 60, 40])] });
+    for (const [id, x] of Object.entries(e.lista)) {
+      const m = this.man[x.arte], s = this.r.sprite(this.img(x.arte), m.fw, m.fh); s.iluminado = true; this.escena.push(s); s.pon(m.x, m.y, x.base); q.sp[id] = s;
+      this.ponCuadro(id, (this.estado ? posicion(this.estado, e, id) : 0) * m.pasos);
+    }
+    this.pintaRayo();
+  }
+  private ponCuadro(id: string, n: number) { const q = this.espejos!, x = this.pantalla.espejos!.lista[id], m = this.man[x.arte]; q.cuadro[id] = ((n % m.n) + m.n) % m.n; q.sp[id].cuadro(q.cuadro[id], 0); }
+  /** Un trozo de rayo: imagen de 1 x 7 píxeles (borde, halo, centro) estirada de (x0, y0) a (x1, y1). */
+  private trozoRayo(x0: number, y0: number, x1: number, y1: number, orden: number, cols: number[]) {
+    const clave = cols.join(','); let img = this.rayoImg[clave];
+    if (!img) { const [a, b, c] = cols; img = this.rayoImg[clave] = { w: 4, h: 7, d: new Uint8Array([c, c, c, c, b, b, b, b, a, a, a, a, a, a, a, a, a, a, a, a, b, b, b, b, c, c, c, c]) }; }
+    const s = this.r.sprite(img); this.escena.push(s); s.pon(0, 0, orden);
+    const L = Math.hypot(x1 - x0, y1 - y0), g = Math.atan2(y1 - y0, x1 - x0), h = 7 / K, co = Math.cos(g), si = Math.sin(g);
+    s.malla.scale.set(Math.max(0.01, L), h, 1); s.malla.rotation.z = g; s.malla.position.set(x0 + (h / 2) * si, y0 - (h / 2) * co, 0);
+    return s;
+  }
+  /** Dibuja el recorrido de la luz; con `roja`, el último trozo (el que llega a la puerta) sale rojo: la puerta lo rechaza.
+   *  Cada trozo va por delante de los dos espejos que une (y de lo que esté más al fondo que ellos), por detrás de lo que esté más cerca. */
+  private pintaRayo(roja = false) {
+    const q = this.espejos, e = this.pantalla.espejos; if (!q || !e) return;
+    for (const s of q.rayos) { s.quita(); this.escena = this.escena.filter((x) => x !== s); } q.rayos = [];
+    const pos = (id: string) => Math.round(q.cuadro[id] / this.man[e.lista[id].arte].pasos) % e.lista[id].objetivos.length;
+    const punto = (id: string): [number, number, number] => (id === 'puerta' ? [...e.puerta, 128] : id === 'pudo' ? [...e.pudo, 151] : [...e.lista[id].cristal, e.lista[id].base]);
+    let [x0, y0, b0] = [...e.origen, 131]; const pts = rayo(e, pos).map(punto);
+    pts.forEach(([x1, y1, b1], i) => { q.rayos.push(this.trozoRayo(x0, y0, x1, y1, Math.max(b0, b1) + 0.5, roja && i === pts.length - 1 ? q.roja : q.luz)); [x0, y0, b0] = [x1, y1, b1]; });
+  }
+  private async giraEspejo(ev: Extract<Evento, { t: 'espejos' }>) {
+    const q = this.espejos, e = this.pantalla.espejos; if (!q || !e) return;
+    const m = (id: string) => this.man[e.lista[id].arte], P = m(ev.id).pasos;
+    const giro = (id: string, desde: number, pasos: number, T: number) => { let t = 0; return this.anima((dt) => { t = Math.min(1, t + dt / T); this.ponCuadro(id, desde + Math.round(pasos * t)); this.pintaRayo(); return t >= 1; }); };
+    this.audio.toca('rueda'); await giro(ev.id, ev.desde * P, ((ev.hasta - ev.desde + e.lista[ev.id].objetivos.length) % e.lista[ev.id].objetivos.length) * P, 0.55);
+    this.ponCuadro(ev.id, ev.hasta * P); this.pintaRayo();
+    if (ev.fin === 'abre') { this.audio.toca('barrera'); this.temblor = Math.max(this.temblor, 1.2); await this.espera(700, false); return; }
+    if (ev.fin === 'rechaza') {
+      for (let i = 0; i < 3; i++) { this.pintaRayo(true); await this.espera(160, false); this.pintaRayo(); await this.espera(120, false); }
+      this.audio.toca('sello'); this.temblor = Math.max(this.temblor, 0.8);
+      await Promise.all(Object.keys(e.lista).map((id) => { const n = e.lista[id].objetivos.length, c = q.cuadro[id], vuelta = (n * m(id).pasos - c) % (n * m(id).pasos); return vuelta ? giro(id, c, vuelta, 0.7) : Promise.resolve(); }));
+      for (const id of Object.keys(e.lista)) this.ponCuadro(id, 0); this.pintaRayo();
+    }
+  }
   // ------------------------------------------------------------ puerta redonda (Pantalla.disco)
   private disco: { d: NonNullable<Pantalla['disco']>; camara: Sprite; disco: Sprite; llave?: Sprite; cerrojos: Sprite[]; ofrenda?: Sprite; premio?: Sprite; base: number } | null = null;
   private montaDisco(p: Pantalla) {
@@ -565,6 +613,7 @@ export class Juego {
       else if (e.t === 'estatua') await this.estatuas(e.ids);
       else if (e.t === 'disco') await this.mueveDisco(e.fase);
       else if (e.t === 'rueda') await this.rueda(e.id);
+      else if (e.t === 'espejos') await this.giraEspejo(e);
       else if (e.t === 'camina') await this.camina(e.id, e.x, e.y, e.desde, e.arte);
       else if (e.t === 'pelicula') await this.pelicula(e.planos, e.oculta);
       else if (e.t === 'muerte') { this.audio.musica('muerte'); this.r.tinte = [1, 0.35, 0.35]; this.cartel = ['', ...this.capa.parte(this.T(e.clave), 240), '', this.T('ui.muerte')]; await this.clic(); this.cartel = null; this.r.tinte = [1, 1, 1]; this.audio.musica(this.pantalla.musica ?? null, this.pantalla.id); }
