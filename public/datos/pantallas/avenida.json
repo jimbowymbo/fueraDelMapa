@@ -302,6 +302,13 @@
  },
  "decorado": [
   {
+   "arte": "capa_avenida_verja_izq",
+   "x": 219,
+   "y": 78,
+   "base": 131,
+   "si": "fuente_ok"
+  },
+  {
    "arte": "capa_avenida_verja",
    "x": 221,
    "y": 63,
@@ -314,33 +321,6 @@
    "y": 57,
    "base": 125,
    "si": "!fuente_ok"
-  }
- ],
- "suelos": [
-  {
-   "si": "fuente_ok",
-   "pol": [
-    [
-     217,
-     124
-    ],
-    [
-     240,
-     124
-    ],
-    [
-     252,
-     140
-    ],
-    [
-     252,
-     146
-    ],
-    [
-     219,
-     127
-    ]
-   ]
   }
  ]
 }

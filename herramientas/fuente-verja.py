@@ -1,4 +1,4 @@
-# Arte por código del jardín y la avenida (0 $): agua que corre, pájaro que sale volando y verja de plata cerrada.
+# Arte por código del jardín (0 $): agua que corre y pájaro que sale volando. La verja de la avenida está en verja-doble.py.
 # Usa los fondos ya paletizados de arte-manual/ y escribe capas con la misma paleta. Se ejecuta una vez, desde la raíz:
 #   python3 herramientas/fuente-verja.py      (parte de los PNG sin retocar: `git checkout` antes de repetirlo)
 import json, math
@@ -99,43 +99,6 @@ for fr in range(N):
     tira[:, W * fr:W * (fr + 1)] = np.array(f)
 guarda('capa_jardin_agua', tira, X0 // 4, Y0 // 4, base=145)
 
-# ---------------------------------------------------------------- avenida: verja cerrada
-pa = pal('fondo_avenida'); av = lee('fondo_avenida'); hojav = lee('capa_avenida_verja'); mv = json.load(open(R + 'capa_avenida_verja.json'))
-vx, vy = mv['x'] * 4, mv['y'] * 4; h, w = hojav.shape
-hierro = np.zeros((800, 1280), np.uint8); hierro[vy:vy+h, vx:vx+w] = (hojav > 0) * 255
-col = rgb(av, pa)
-pie = mascara((1280, 800), [(888,578), (1004,562), (1008,584), (893,606)]) > 0   # el bajo de la hoja que la capa no recoge
-bajo = pie & (col.astype(int).sum(-1) < 230); hierro[bajo] = 255
-# el filo de tinta que rodea el hierro también se va
-tocado = cv2.dilate(hierro, np.ones((5, 5), np.uint8))
-tocado[:, 1010:] &= hierro[:, 1010:]   # el pilar no se toca
-vacio = cv2.inpaint(col, tocado, 4, cv2.INPAINT_TELEA)
-# Por encima de la hoja cerrada y por debajo de ella, el inpintado deja manchas: se trae bosque y pavimento de al lado
-def clona(pol, dx, dy):
-    m = cv2.dilate(mascara((1280, 800), pol), np.ones((9, 9), np.uint8)); m[:, 1012:] = 0
-    ys, xs = np.nonzero(m); centro = (int(xs.min() + xs.max() + 1) // 2, int(ys.min() + ys.max() + 1) // 2)
-    otro = np.roll(col, (-dy, -dx), (0, 1))
-    return cv2.seamlessClone(otro, vacio, m, centro, cv2.NORMAL_CLONE)   # iguala la luz en los bordes
-PARCHES = [[(880,234), (956,240), (982,285), (1006,315), (1006,348), (882,350)], [(880,506), (1000,582), (1008,592), (996,612), (880,612)]]
-vacio = clona(PARCHES[0], -132, 0)
-vacio = clona(PARCHES[1], -128, 44)
-# Hoja cerrada: la misma hoja, proyectada del pilar derecho al poste pequeño
-src = np.float32([(890,262), (1006,345), (1006,578), (890,600)])
-dst = np.float32([(877,330), (1011,345), (1011,578), (877,503)])
-H_ = cv2.getPerspectiveTransform(src, dst)
-rec = cv2.dilate(hierro, np.ones((3, 3), np.uint8))
-rec[(hierro == 0) & (col.astype(int).sum(-1) > 270)] = 0   # del margen solo el trazo oscuro
-al = cv2.warpPerspective(rec, H_, (1280, 800), flags=cv2.INTER_LINEAR)
-ce = cv2.warpPerspective(col, H_, (1280, 800), flags=cv2.INTER_LINEAR)
-final = vacio.copy(); final[al > 110] = ce[al > 110]
-usa = (tocado > 0) | (al > 110)
-for pol in PARCHES: usa |= cv2.dilate(mascara((1280, 800), pol), np.ones((13, 13), np.uint8)) > 0
-usa[:, 1012:] &= tocado[:, 1012:] > 0
-gozne = (hierro > 0) & (np.arange(1280)[None, :] >= 1005); final[gozne] = col[gozne]; usa |= gozne
-cer_ix = np.where(usa, cuantiza(final, pa), 0).astype(np.uint8)
-ys, xs = np.nonzero(usa); x0, y0, x1, y1 = xs.min() // 4 * 4, ys.min() // 4 * 4, (xs.max() // 4 + 1) * 4, (ys.max() // 4 + 1) * 4
-guarda('capa_avenida_verja_cerrada', cer_ix[y0:y1, x0:x1], int(x0) // 4, int(y0) // 4, base=125)
-prev = col.copy(); prev[usa] = pa[cer_ix[usa]]; Image.fromarray(prev).crop((760, 200, 1100, 640)).resize((1020, 1320)).save('/tmp/w/verja.png')
 j = rgb(sin, pj); ag = tira[:, :W]; r = j[Y0:Y0+H, X0:X0+W]; r[ag > 0] = pj[ag[ag > 0]]
 Image.fromarray(j).crop((470,160,830,560)).resize((1080,1200)).save('/tmp/w/agua.png')
 v = np.full((48, 256, 3), 220, np.uint8); v[ix > 0] = pj[ix[ix > 0]]; Image.fromarray(v).resize((1024,192), 0).save('/tmp/w/vuelo.png')
