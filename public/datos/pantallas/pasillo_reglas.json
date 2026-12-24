@@ -71,9 +71,6 @@
    "mirar": [
     {
      "decir": "pasillo_reglas.2"
-    },
-    {
-     "set": "regla_vista"
     }
    ],
    "dir": "der"
@@ -261,5 +258,10 @@
  ],
  "capas": [
   "capa_pasillo_reglas_o0"
+ ],
+ "alEntrar": [
+  {
+   "set": "regla_vista"
+  }
  ]
 }
