@@ -263,6 +263,7 @@ if (INICIO_ETAPA) {
   for (const e of semillas) { const c: Record<string, boolean> = {}; for (const v of pasivas) if (e.vars[v]) { c[v] = true; delete e.vars[v]; } combos.set(JSON.stringify(Object.keys(c).sort()), c);
     delete e.vars.fin_porcion; e.pantalla = INICIO_ETAPA; entrarInicial(datos, e); const n = normal(e); unicas.set(huella(reducida(n)), n); }
   // PARTE=k/n: esta ejecución explora solo una de cada n semillas (para repartir la etapa entre varios procesos)
+  if (process.env.SEMILLAS) { const U = [...unicas.values()], cl = new Map<string, number>(); for (const e of U) for (const k of [...e.inv.map((o) => 'o:' + o), ...Object.keys(e.vars).filter((v) => importan.has(v) && e.vars[v]).map((v) => 'v:' + v), ...Object.keys(e.usadas).filter((u) => !inertes.has(u)).map((u) => 'u:' + u)]) cl.set(k, (cl.get(k) ?? 0) + 1); console.error('SEMILLAS', U.length, [...cl].filter(([, n]) => n < U.length).map(([k, n]) => k + '=' + n).join(' ')); }
   [...unicas.values()].forEach((e, i) => { if (!PARTE || PARTE[0].includes(i % PARTE[1])) alta(e); });
   pasivasCombos = [...combos.values()];
   console.error(`etapa ${ETAPA}: ${semillas.length} llegadas, ${pasivas.size} variables pasivas (${[...pasivas].join(', ')}), ${pasivasCombos.length} combinaciones, ${est.length} semillas tras quitarlas`);
