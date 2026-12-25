@@ -91,7 +91,7 @@ export class Juego {
     if (!todo) {
       for (const p of Object.values(this.datos.pantallas)) for (const id of this.fondosDe(p.id)) this.perezosos.add(id);
       for (const id of Object.keys(man)) if (id.startsWith('fondo_intro_') || id.startsWith('fondo_acto') || id.startsWith('pnj_')) this.perezosos.add(id);
-      for (const id of ['elio_capa', 'elio_escudo', 'elio_capa_escudo']) for (const x of this.hojasDe(id)) this.perezosos.add(x);
+      for (const id of ['elio_capa', 'elio_escudo', 'elio_capa_escudo', 'elio_desc', 'elio_desc_capa', 'elio_desc_escudo', 'elio_desc_capa_escudo']) for (const x of this.hojasDe(id)) this.perezosos.add(x);
       for (const id of [...this.fondosDe('mojon'), ...this.fondosDe(estadoInicial(this.datos).pantalla)]) this.perezosos.delete(id);
     }
     const ya = Object.keys(man).filter((id) => !this.perezosos.has(id));
@@ -184,8 +184,8 @@ export class Juego {
    *  cuando hacen falta; mientras llegan, la de siempre. */
   private arteElio(): string {
     const v = this.vista?.vars ?? this.estado?.vars ?? {}, viste = !v.llegada;
-    const id = 'elio' + (viste && v.lleva_capa ? '_capa' : '') + (viste && v.lleva_escudo ? '_escudo' : '');
-    if (id === 'elio' || !this.man[id]) return 'elio';
+    const id = 'elio' + (v.descalzo && !v.paso_pasarelas ? '_desc' : '') + (viste && v.lleva_capa ? '_capa' : '') + (viste && v.lleva_escudo ? '_escudo' : '');
+    if (id === 'elio' || !this.man[id]) return 'elio'; // descalzo: el fango se quedó con una bota hasta que Elio se calza la vieja
     const faltan = this.hojasDe(id).filter((x) => !this.imgs.has(x));
     if (faltan.length) { void this.asegura(faltan).then(() => this.refresca()).catch(() => {}); return 'elio'; }
     return id;

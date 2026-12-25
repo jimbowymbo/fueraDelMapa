@@ -57,10 +57,52 @@ def boca(im, c, rx, ry, dientes=False, recorte=None):
 def lienzo(): return np.zeros((2 * FH, 2 * FW, 4), np.float32)
 
 
+# ------------------------------------------------------------------ pie descalzo (el fango se queda con una bota)
+SOMBRA_PIEL = (214, 168, 128)
+
+
+def descalza(im, vista, lado=None):
+    """Lámina sin una bota: se borra la bota (y su caña) y en su lugar se pinta, por código, un tobillo y un pie desnudo con contorno.
+    vista: 'perfil' | 'frente' | 'espalda'; lado: en frente/espalda, índice (0 izquierda, 1 derecha de la pantalla) del pie descalzo; en perfil, el único bulto de botas."""
+    rgb = np.ascontiguousarray(im[..., :3]).astype(np.uint8); hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    m = ((hsv[..., 0] <= 15) & (hsv[..., 1] >= 128) & (hsv[..., 2] >= 55) & (im[..., 3] > 127)); m[:835] = 0
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    _, _, st, _ = cv2.connectedComponentsWithStats(m); cajas = sorted([tuple(int(v) for v in s[:4]) for s in st[1:] if s[4] > 800], key=lambda b: b[0])
+    caja = cajas[0 if lado is None else min(lado, len(cajas) - 1)]
+    bx, by, bw, bh = caja; out = im.copy(); X0, X1 = max(0, bx - 6), bx + bw + 6
+    out[836:, X0:X1, 3] = 0  # fuera la bota, con su borde oscuro
+    S = 4; H, W = im.shape[:2]  # solo la franja del pie, al cuádruple
+    top = 800; cap = np.zeros(((H - top) * S, (X1 - X0) * S, 4), np.uint8)
+    P = lambda pts: np.array([[(x - X0) * S, (y - top) * S] for x, y in pts], np.int32)
+    suelo = by + bh - 4; cx = bx + bw / 2
+    if vista == 'perfil':
+        h0 = bx + 0.14 * bw; pts = [(h0 + 10, 826), (h0 + 62, 826), (h0 + 66, suelo - 62), (bx + 0.62 * bw, suelo - 36), (bx + 0.88 * bw, suelo - 24), (bx + 0.99 * bw, suelo - 10), (bx + 0.97 * bw, suelo + 1),
+                                    (h0 + 14, suelo + 1), (h0 - 6, suelo - 14), (h0 - 2, suelo - 60), (h0 + 6, suelo - 100)]
+    elif vista == 'frente':
+        a = 0.2 * bw; pts = [(cx - a, 826), (cx + a, 826), (cx + a + 2, suelo - 66), (cx + 0.43 * bw, suelo - 44), (cx + 0.47 * bw, suelo - 18), (cx + 0.38 * bw, suelo + 1), (cx - 0.38 * bw, suelo + 1), (cx - 0.47 * bw, suelo - 18), (cx - 0.43 * bw, suelo - 44), (cx - a - 2, suelo - 66)]
+    else:
+        a = 0.2 * bw; pts = [(cx - a, 826), (cx + a, 826), (cx + a + 1, suelo - 60), (cx + 0.3 * bw, suelo - 32), (cx + 0.28 * bw, suelo - 6), (cx + 0.14 * bw, suelo + 1), (cx - 0.14 * bw, suelo + 1), (cx - 0.28 * bw, suelo - 6), (cx - 0.3 * bw, suelo - 32), (cx - a - 1, suelo - 60)]
+    poli = P(pts); cv2.fillPoly(cap, [poli], PIEL + (255,), cv2.LINE_AA)
+    # sombra del lado de abajo y dedos
+    if vista == 'perfil':
+        dedos = [(bx + 0.99 * bw - 2 - 11 * k, suelo - 9 + 2.5 * k, 11 - 2 * k) for k in range(4)]
+        cv2.polylines(cap, [P([(h0 + 62, 826), (h0 + 66, suelo - 62)])], False, SOMBRA_PIEL + (255,), 5 * S // 2, cv2.LINE_AA)
+    elif vista == 'frente':
+        dedos = [(cx - 0.34 * bw + 0.17 * bw * k, suelo - 4 - (4 if k in (0, 4) else 0), 0.075 * bw) for k in range(5)]
+    else: dedos = []
+    for (dx, dy, r) in dedos: cv2.circle(cap, (int((dx - X0) * S), int((dy - top) * S)), int(r * S), LINEA + (255,), 1 * S // 2 + 1, cv2.LINE_AA)
+    cv2.polylines(cap, [poli], True, LINEA + (255,), int(2.6 * S), cv2.LINE_AA)
+    cap = cv2.resize(cap, (X1 - X0, H - top), interpolation=cv2.INTER_AREA).astype(np.float32); a = cap[..., 3:4] / 255.0
+    bajo = out[top:, X0:X1]; ab = bajo[..., 3:4] / 255.0; res = bajo.copy()
+    res[..., :3] = bajo[..., :3] * ab + cap[..., :3] * (1 - ab)  # el pantalón queda por encima del tobillo
+    tot = ab + a * (1 - ab); res[..., :3] = np.where(tot > 0, res[..., :3] / np.maximum(tot, 1e-6), 0); res[..., 3] = tot[..., 0] * 255
+    out[top:, X0:X1] = res; return out
+
+
 # ------------------------------------------------------------------ atuendo de héroe (capa y escudo), por código
 # La capa y el escudo salen de sus propios iconos (fuentes/atuendo, los mismos dibujos que en la bolsa) llevados con una
 # perspectiva a su sitio en cada lámina y colgados de los huesos: así se ven iguales en todas las vistas y fotogramas.
-ATUENDO = set()  # 'capa', 'escudo': lo que lleva puesto la hoja que se está generando
+ATUENDO = set()  # 'capa', 'escudo', 'descalzo': lo que lleva puesto la hoja que se está generando
 ATU = os.path.join(aqui, 'fuentes', 'atuendo')
 CAPA_SRC = [(190, 120), (322, 120), (464, 465), (47, 465)]  # trapecio de la capa en su icono, sin el cuello dorado
 ESC_SRC = [(91, 49), (419, 49), (419, 464), (91, 464)]
@@ -151,8 +193,9 @@ class Perfil:
         rgb = cv2.inpaint(im[..., :3].astype(np.uint8), tapa, 6, cv2.INPAINT_TELEA).astype(np.float32)
         pierna = np.dstack([rgb, np.where(YY >= 632, im[..., 3], 0)]); pierna[560:646] = pierna[646]
         pierna[..., 3] *= ((YY > 612) | (np.hypot(XX - 245, YY - 612) < 46)).astype(np.float32)
-        self.pierna = Capa(pierna)
-        self.pierna.pesos({'muslo': 1 - suave(737, 793, YY), 'espinilla': suave(737, 793, YY) * (1 - suave(884, 912, YY)), 'pie': suave(884, 912, YY)})
+        pesos = {'muslo': 1 - suave(737, 793, YY), 'espinilla': suave(737, 793, YY) * (1 - suave(884, 912, YY)), 'pie': suave(884, 912, YY)}
+        self.pierna = Capa(pierna); self.pierna.pesos(pesos); self.pierna_d = self.pierna
+        if 'descalzo' in ATUENDO: self.pierna_d = Capa(descalza(pierna, 'perfil')); self.pierna_d.pesos(pesos)  # la pierna cercana va sin bota
         self.l1 = np.linalg.norm(self.ROD - self.CAD); self.l2 = np.linalg.norm(self.TOB - self.ROD)
         # tronco, cabeza, bolsa, brazo y etiqueta en una sola capa
         arriba = im.copy(); arriba[..., 3] = np.where((YY < 632) | etiqueta | mano, im[..., 3], 0)
@@ -202,7 +245,7 @@ class Perfil:
         if 'escudo' in ATUENDO: atuendo().p_escudo.dibuja({'e': V @ R @ tr((238, 318), p.get('brazo_lejos', -p.get('brazo', 0)))}, l)
         for i, (tob, ang) in enumerate(piernas):
             m = self.pata(cad + (np.array([-5., -3.]) if i == 0 else 0), np.asarray(tob, float), ang)
-            self.pierna.dibuja({k: V @ M for k, M in m.items()}, l, tinte=0.66 if i == 0 else 1.0)
+            (self.pierna if i == 0 else self.pierna_d).dibuja({k: V @ M for k, M in m.items()}, l, tinte=0.66 if i == 0 else 1.0)
         self.cara(p.get('ojos', 0), p.get('boca', 0)).dibuja({k: V @ M for k, M in cu.items()}, l)
         if 'capa' in ATUENDO: atuendo().p_broche.dibuja({'t': V @ R}, l)
         return a_cuadro(l, FW, FH)
@@ -248,7 +291,9 @@ ESPALDA = dict(archivo='espalda_quieto.png', medio=258, cuello=(256, 250), pelo_
 class Frontal:
     AMP = 28.0  # ±28 uds de lámina: el pie que apoya retrocede por la pantalla al ritmo del suelo (antes ±7: los pies patinaban)
     def __init__(self, c):
-        self.c = c; im = carga(os.path.join(F, c['archivo'])); self.im = im; self.suelo = base(im); self.caras = {}; f = im.shape[:2]; xm = c['medio']
+        self.c = c; im = carga(os.path.join(F, c['archivo']))
+        if 'descalzo' in ATUENDO: im = descalza(im, 'frente' if c['sentido'] == 1 else 'espalda', 1)
+        self.im = im; self.suelo = base(im); self.caras = {}; f = im.shape[:2]; xm = c['medio']
         cabeza = suave(8, -8, YY - c['cuello'][1]); pelo = cabeza * suave(c['pelo_y'] + 30, c['pelo_y'] - 12, YY)
         mand = cabeza * np.exp(-((XX - c['mand'][0]) ** 2 / (2 * 32 ** 2) + (YY - c['mand'][1]) ** 2 / (2 * 13 ** 2))) * suave(212, 220, YY) if 'mand' in c else cabeza * 0
         bi, bd = [poligono(f, p, 5) for p in c['brazo']]; bolsa = poligono(f, c['bolsa'], 5) * (1 - (bi if c['mano_bolsa'] == 0 else bd))
@@ -309,7 +354,9 @@ class Frontal:
 # ------------------------------------------------------------------ coger (lámina de perfil con el brazo extendido)
 class Coger:
     def __init__(self):
-        im = carga(os.path.join(F, 'perfil_coger.png')); self.suelo = base(im); f = im.shape[:2]; self.capa = Capa(im)
+        im = carga(os.path.join(F, 'perfil_coger.png'))
+        if 'descalzo' in ATUENDO: im = descalza(im, 'perfil')
+        self.suelo = base(im); f = im.shape[:2]; self.capa = Capa(im)
         brazo = poligono(f, [(205, 300), (300, 300), (362, 330), (505, 270), (510, 365), (365, 410), (300, 400), (215, 365)], 6); cabeza = suave(8, -8, YY - (246 + (XX - 250) * 0.06))
         self.capa.pesos({'cuerpo': np.clip(1 - brazo - cabeza, 0, 1), 'brazo': brazo * (1 - cabeza), 'cabeza': cabeza})
 
@@ -387,7 +434,8 @@ def genera(nombre, rev=None):
 
 
 # Hojas: Elio tal cual y vestido de héroe (capa, escudo o ambos). El motor elige la hoja según lleve puesta cada cosa.
-VARIANTES = {'elio': set(), 'elio_capa': {'capa'}, 'elio_escudo': {'escudo'}, 'elio_capa_escudo': {'capa', 'escudo'}}
+VARIANTES = {'elio': set(), 'elio_capa': {'capa'}, 'elio_escudo': {'escudo'}, 'elio_capa_escudo': {'capa', 'escudo'},
+            'elio_desc': {'descalzo'}, 'elio_desc_capa': {'descalzo', 'capa'}, 'elio_desc_escudo': {'descalzo', 'escudo'}, 'elio_desc_capa_escudo': {'descalzo', 'capa', 'escudo'}}
 if __name__ == '__main__':
     rev = sys.argv[1] if len(sys.argv) > 1 else None; solo = sys.argv[2:] or list(VARIANTES)
     for n in solo: ATUENDO.clear(); ATUENDO.update(VARIANTES[n]); genera(n, rev)

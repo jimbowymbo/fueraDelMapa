@@ -155,10 +155,10 @@
    "id": "tabla",
    "nombre": "pasarelas.tabla.nombre",
    "rect": [
-    135,
-    145,
-    50,
-    35
+    165,
+    156,
+    45,
+    28
    ],
    "ir": [
     160,
@@ -205,7 +205,7 @@
     }
    ],
    "dir": "izq",
-   "si": "paso_pasarelas&!v4"
+   "si": "!v4"
   },
   {
    "id": "choza",
@@ -406,7 +406,7 @@
    "x": 80,
    "y": 186,
    "color": 253,
-   "si": "paso_pasarelas&!v4"
+   "si": "!v4"
   }
  ],
  "luz": [
