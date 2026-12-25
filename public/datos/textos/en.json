@@ -3564,5 +3564,11 @@
  "durD.15": "Then why do they want another one? You're already asleep.",
  "durD.16": "A hero's sleep lasts fifty years. Then it wears out, like those candles. So the prophecy calls another Chosen One: he comes down, signs, and lies down beside me.",
  "durD.17": "When the new one falls asleep, the old one goes out. The one before me is buried in the Temple crypt, under a stone that says he did everything right.",
- "durD.18": "And the Mark isn't on his hand any more, lad. It's on yours. Unless someone does something, the next to lie down here is you."
+ "durD.18": "And the Mark isn't on his hand any more, lad. It's on yours. Unless someone does something, the next to lie down here is you.",
+ "cruce3.castillo.nombre": "Longhaven",
+ "cruce3.castillo": "Longhaven, across the water. Postcard-pretty from here; counter-window-pretty from inside.",
+ "cruce3.fisura.nombre": "crack in the road",
+ "cruce3.fisura1": "A hairline crack in the middle of the road. I don't remember it being there. Is the ground settling, or is something pushing from below?",
+ "cruce3.fisura2": "The crack has grown: it now runs along the road and keeps widening. Ground doesn't split for no reason. What is down there, and why now?",
+ "cruce3.fisura_usar": "It's a crack, not a door. For now."
 }

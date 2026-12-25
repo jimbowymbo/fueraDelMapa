@@ -12,9 +12,46 @@
  },
  "entradas": {
   "puerta_ciudad": {
-   "x": 60,
-   "y": 186,
-   "dir": "abajo"
+   "x": 32,
+   "y": 167,
+   "dir": "abajo",
+   "escalera": [
+    [
+     44,
+     90,
+     0.3
+    ],
+    [
+     44,
+     95,
+     0.36
+    ],
+    [
+     37,
+     102,
+     0.45
+    ],
+    [
+     29,
+     110,
+     0.55
+    ],
+    [
+     24,
+     122,
+     0.68
+    ],
+    [
+     25,
+     135,
+     0.8
+    ],
+    [
+     30,
+     148,
+     0.95
+    ]
+   ]
   },
   "embarcadero": {
    "x": 230,
@@ -102,14 +139,14 @@
    "id": "ciudad",
    "nombre": "cruce3.ciudad.nombre",
    "rect": [
-    5,
-    20,
-    95,
-    50
+    18,
+    84,
+    52,
+    62
    ],
    "ir": [
-    50,
-    188
+    32,
+    167
    ],
    "cursor": "salir",
    "mirar": [
@@ -119,10 +156,70 @@
    ],
    "usar": [
     {
+     "sube": [
+      [
+       30,
+       148,
+       0.95
+      ],
+      [
+       25,
+       135,
+       0.8
+      ],
+      [
+       24,
+       122,
+       0.68
+      ],
+      [
+       29,
+       110,
+       0.55
+      ],
+      [
+       37,
+       102,
+       0.45
+      ],
+      [
+       44,
+       95,
+       0.36
+      ],
+      [
+       44,
+       90,
+       0.3
+      ]
+     ]
+    },
+    {
      "ir": "puerta_ciudad"
     }
    ],
-   "dir": "izq"
+   "dir": "arriba"
+  },
+  {
+   "id": "castillo",
+   "nombre": "cruce3.castillo.nombre",
+   "rect": [
+    12,
+    25,
+    135,
+    55
+   ],
+   "ir": [
+    50,
+    172
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cruce3.castillo"
+    }
+   ],
+   "dir": "arriba"
   },
   {
    "id": "embarcadero",
@@ -329,6 +426,60 @@
    ],
    "dir": "der",
    "si": "grieta_abierta"
+  },
+  {
+   "id": "fisura1",
+   "nombre": "cruce3.fisura.nombre",
+   "rect": [
+    138,
+    172,
+    62,
+    20
+   ],
+   "ir": [
+    168,
+    192
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cruce3.fisura1"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "cruce3.fisura_usar"
+    }
+   ],
+   "dir": "abajo",
+   "si": "grieta_f1&!grieta_f2"
+  },
+  {
+   "id": "fisura2",
+   "nombre": "cruce3.fisura.nombre",
+   "rect": [
+    95,
+    160,
+    160,
+    34
+   ],
+   "ir": [
+    150,
+    192
+   ],
+   "cursor": "mirar",
+   "mirar": [
+    {
+     "decir": "cruce3.fisura2"
+    }
+   ],
+   "usar": [
+    {
+     "decir": "cruce3.fisura_usar"
+    }
+   ],
+   "dir": "abajo",
+   "si": "grieta_f2&!grieta_abierta"
   }
  ],
  "alEntrar": [
@@ -391,6 +542,27 @@
    "y": 2,
    "si": "asta_cogida",
    "base": 0
+  },
+  {
+   "arte": "capa_cruce3_f1",
+   "x": 140,
+   "y": 175,
+   "base": 0,
+   "si": "grieta_f1"
+  },
+  {
+   "arte": "capa_cruce3_f2",
+   "x": 95,
+   "y": 142,
+   "base": 0,
+   "si": "grieta_f2"
+  },
+  {
+   "arte": "capa_cruce3_f3",
+   "x": 28,
+   "y": 118,
+   "base": 0,
+   "si": "grieta_abierta"
   },
   {
    "arte": "capa_cruce3_grieta",
