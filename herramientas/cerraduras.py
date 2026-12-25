@@ -3,6 +3,7 @@ que queda detrás y lo que se mete, se deja o se recoge en cada una. Todo sale e
 Uso: python3 herramientas/cerraduras.py   (tras «npm run arte», por los iconos; escribe arte-manual/capa_cerradura*.png/.json)"""
 import json, math, os
 import numpy as np
+import cv2
 from PIL import Image, ImageDraw, ImageFilter
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); M = os.path.join(RAIZ, 'arte-manual')
 CERROJOS = [(601.5, 200), (681, 200), (738.5, 255), (738.5, 336.5), (682, 393), (601.5, 393), (546, 336.5), (546, 255)]
@@ -33,6 +34,92 @@ def icono(nombre):
 def pol(d, pts, color, borde=S * 2): d.polygon(pts, fill=color); d.line(list(pts) + [pts[0], pts[1]], fill=TINTA, width=borde, joint='curve')
 def mezcla(a, b, t): return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
 
+def ruido(shape, sigma, rnd):
+    """Ruido suave de media 0 y desviación 1 (manchas de la piedra)."""
+    r = cv2.GaussianBlur(rnd.normal(size=shape).astype(np.float32), (0, 0), sigma)
+    return r / (r.std() + 1e-6)
+
+def sala_pintada(T, C, suelo, tam):
+    """Sala del fondo del túnel pintada a mano por código: sillares con color propio, filos, grietas y manchas; suelo de losas con perspectiva;
+    haz de luz con degradado, sombra y peana tallada con molduras y sombreado."""
+    rnd = np.random.RandomState(11); W, H = tam; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    mz = lambda a, b, t: np.asarray(a, np.float32) + (np.asarray(b, np.float32) - np.asarray(a, np.float32)) * t[..., None]
+    img = np.zeros((H, W, 3), np.float32); ys = suelo
+    # --- pared de sillares: cada uno con su tono, más claros hacia el haz de luz
+    pared = Image.new('RGB', tam, T['junta']); dp = ImageDraw.Draw(pared); sil = []
+    for f in range(9):
+        y1 = ys - (f + 1) * 17 * S; sh = 17 * S
+        for g in range(-6, 7):
+            ancho = int(32.4 * S); xa = C + (g * 34 + (17 if f % 2 else 0)) * S
+            sil.append((xa, y1, xa + ancho, y1 + sh - int(1.4 * S)))
+    tono = np.zeros((H, W), np.float32); borde = np.zeros((H, W), np.float32)
+    for (xa, y1, xb, y2) in sil:
+        t = rnd.uniform(-.18, .18); tono[int(max(y1, 0)):int(max(y2, 0)), int(max(xa, 0)):int(max(xb, 0))] = t
+        borde[int(max(y1, 0)):int(max(y1 + 2.2 * S, 0)), int(max(xa, 0)):int(max(xb, 0))] = 1       # filo iluminado arriba
+        borde[int(max(y2 - 2.6 * S, 0)):int(max(y2, 0)), int(max(xa, 0)):int(max(xb, 0))] = -1       # sombra abajo
+        borde[int(max(y1, 0)):int(max(y2, 0)), int(max(xa, 0)):int(max(xa + 1.8 * S, 0))] += .6
+    junta = np.ones((H, W), np.float32)
+    for (xa, y1, xb, y2) in sil: junta[int(max(y1, 0)):int(max(y2, 0)), int(max(xa, 0)):int(max(xb, 0))] = 0
+    dist = np.clip(np.hypot((xx - C) / S, (yy - (C - 22 * S)) / S) / 100, 0, 1)
+    luz = 1 - dist ** 1.2; base = mz(T['pared'][1], T['pared'][0], np.clip(luz * 1.05, 0, 1))
+    mancha = ruido((H, W), 7 * S, rnd) * .045 + ruido((H, W), 1.0 * S, rnd) * .045
+    k = (1 + tono + mancha + borde * .10)[..., None]; img = np.clip(base * k, 0, 255)
+    img = np.where(junta[..., None] > .5, np.array(T['junta'], np.float32) * (.65 + .3 * luz[..., None]), img)
+    # grietas y descascarillados
+    gr = Image.new('L', tam); dg = ImageDraw.Draw(gr)
+    for _ in range(9):
+        x, y = rnd.uniform(C - 80 * S, C + 80 * S), rnd.uniform(ys - 140 * S, ys - 10 * S); pts = [(x, y)]
+        for _ in range(rnd.randint(3, 6)): x += rnd.uniform(-9, 9) * S; y += rnd.uniform(3, 11) * S; pts.append((x, y))
+        dg.line(pts, fill=255, width=int(1.1 * S), joint='curve')
+    gr = np.array(gr.filter(ImageFilter.GaussianBlur(.5 * S))).astype(np.float32)[..., None] / 255
+    img = img * (1 - .55 * gr) + np.array(TINTA, np.float32) * .55 * gr
+    # --- suelo de losas con perspectiva
+    sue = yy > ys; pro = np.clip((yy - ys) / (62 * S), 0, 1)
+    losa = np.zeros((H, W), np.float32); fil = (np.floor((yy - ys) / (14 * S)))
+    col = np.floor((xx - C) / ((14 + 22 * pro) * S) + .5 * (fil % 2))
+    h = ((fil * 73 + col * 37) % 11) / 11 - .5
+    suelo_c = np.array(T['suelo'], np.float32) * (1 + h[..., None] * .22 + ruido((H, W), 1.3 * S, rnd)[..., None] * .05) * (.72 + .28 * (1 - pro[..., None]))
+    img = np.where(sue[..., None], suelo_c, img)
+    sa = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); e = ImageDraw.Draw(sa)
+    for g in range(-7, 8): e.line([C + g * 13 * S, ys, C + g * 34 * S, ys + 62 * S], fill=T['junta'], width=int(1.4 * S))
+    for t in (10, 27): e.line([0, ys + t * S, W, ys + t * S], fill=T['junta'], width=int(1.4 * S))
+    e.line([0, ys, W, ys], fill=TINTA, width=2 * S)
+    # rodapié: sombra del muro sobre el suelo
+    sombra = Image.new('L', tam); ImageDraw.Draw(sombra).rectangle([0, ys, W, ys + 6 * S], fill=110); sa.paste(Image.new('RGB', tam, TINTA), (0, 0), sombra.filter(ImageFilter.GaussianBlur(3 * S)))
+    # --- haz de luz: degradado cálido que se abre hacia el suelo, y charco de luz
+    haz = np.zeros((H, W), np.float32); ay = np.clip(yy / max(ys + 22 * S, 1), 0, 1); semi = (14 + 26 * ay) * S
+    haz = np.where((yy <= ys + 22 * S) & (np.abs(xx - C) < semi), np.clip(1 - np.abs(xx - C) / semi, 0, 1) ** .8 * (.25 + .5 * ay), 0).astype(np.float32)
+    A = np.array(sa).astype(np.float32); cal = np.array((255, 234, 150), np.float32)
+    A = A * (1 - haz[..., None] * .75) + cal * haz[..., None] * .75
+    pool = np.clip(1 - np.hypot((xx - C) / (44 * S), (yy - (ys + 21 * S)) / (13 * S)), 0, 1) ** .55
+    A = A * (1 - pool[..., None] * .92) + np.array((252, 214, 126), np.float32) * pool[..., None] * .92
+    # sombra de la peana en el suelo, hacia la izquierda y abajo
+    som = np.clip(1 - np.hypot((xx - C - 8 * S) / (27 * S), (yy - (ys + 24 * S)) / (6 * S)), 0, 1) ** .7
+    A = A * (1 - som[..., None] * .6) + np.array(TINTA, np.float32) * som[..., None] * .6
+    sa = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).convert('RGBA'); e = ImageDraw.Draw(sa)
+    # --- peana tallada: zócalo, fuste con panel hundido y estrías, cornisa, losa superior con la muesca
+    P = lambda x, y: (C + x * S, ys + y * S); cl = lambda c, t: tuple(int(max(0, min(255, v * t))) for v in c)
+    pe = T['peana']; luzc, medio, oscuro = pe[3], pe[1], pe[2]
+    def prisma(x0, x1, y0, y1, c, bisel=2.0):
+        """Bloque visto de frente: cara con degradado de izquierda (luz) a derecha (sombra), filo claro arriba y a la izquierda, sombra abajo."""
+        w, h = int((x1 - x0) * S), int((y1 - y0) * S); gx = np.linspace(1.14, .78, w)[None, :, None] * np.ones((h, 1, 1)); gy = np.linspace(1.06, .9, h)[:, None, None]
+        tex = 1 + ruido((h, w), 1.0 * S, rnd)[..., None] * .05; cara = np.clip(np.array(c, np.float32) * gx * gy * tex, 0, 255).astype(np.uint8)
+        blk = Image.fromarray(cara).convert('RGBA'); d2 = ImageDraw.Draw(blk); b = int(bisel * S)
+        d2.rectangle([0, 0, w, b], fill=cl(c, 1.32)); d2.rectangle([0, 0, b, h], fill=cl(c, 1.22)); d2.rectangle([0, h - b, w, h], fill=cl(c, .6)); d2.rectangle([w - b, 0, w, h], fill=cl(c, .66))
+        d2.rectangle([0, 0, w - 1, h - 1], outline=TINTA, width=int(1.3 * S)); sa.paste(blk, (int(C + x0 * S), int(ys + y0 * S)))
+    prisma(-24, 24, 17, 24, pe[0], 1.6); prisma(-20, 20, 11, 17, medio, 1.6)                 # zócalo en dos escalones
+    prisma(-15, 15, -15, 11, medio, 2.0)                                                       # fuste
+    # panel hundido y estrías talladas
+    e.rectangle([*P(-10, -9), *P(10, 6)], outline=cl(oscuro, .75), width=int(1.6 * S)); e.line([P(-10, 6), P(10, 6)], fill=cl(luzc, .9), width=int(1.2 * S)); e.line([P(10, -9), P(10, 6)], fill=cl(luzc, .85), width=int(1.0 * S))
+    for gx_ in (-5, 0, 5): e.line([P(gx_, -7), P(gx_, 4)], fill=cl(oscuro, .85), width=int(.9 * S))
+    e.polygon([P(-3, -4), P(0, -7), P(3, -4), P(0, -1)], outline=cl(luzc, 1.0), fill=cl(oscuro, .8))                 # rombo grabado
+    prisma(-20, 20, -22, -15, pe[3], 1.8)                                                      # cornisa
+    prisma(-17, 17, -29, -22, pe[4], 1.8)                                                      # losa superior
+    e.rectangle([*P(-17, -29), *P(17, -27.6)], fill=cl(pe[4], 1.12))
+    e.ellipse([C - 7 * S, ys - 27.5 * S, C + 7 * S, ys - 23 * S], fill=TINTA)                  # muesca del pasador
+    e.arc([C - 7 * S, ys - 27.5 * S, C + 7 * S, ys - 23 * S], 0, 180, fill=cl(pe[4], 1.15), width=int(.8 * S))
+    return sa
+
 def camara(T):
     """Túnel corto de dovelas y, al fondo, una sala redonda con luz propia y una peana con la muesca del pasador."""
     C = L * S / 2; im = Image.new('RGBA', (L * S, L * S)); d = ImageDraw.Draw(im); rnd = np.random.RandomState(7)
@@ -47,23 +134,7 @@ def camara(T):
             pol(d, [pt(r, dy, a) for a in A] + [pt(r2, dy2, a) for a in A[::-1]], col)
             filo = mezcla(col, T['filo'], .45); d.line([pt(r2 + 2.6, dy2, a) for a in A[1:-1]], fill=filo, width=int(2.4 * S))
     r, dy = fin; caja = [C - r * S, C + (dy - r) * S, C + r * S, C + (dy + r) * S]
-    sala = Image.new('RGBA', im.size); e = ImageDraw.Draw(sala); suelo = C + (dy + 34) * S
-    e.rectangle([0, 0, L * S, suelo], fill=T['pared'][1])
-    for f in range(8):                                                             # sillares de la pared, más claros hacia el centro
-        y1 = suelo - (f + 1) * 17 * S
-        for g in range(-5, 6):
-            xa = C + (g * 34 + (17 if f % 2 else 0)) * S; dist = math.hypot((xa + 17 * S - C) / S, (y1 - C) / S + 22) / 95
-            e.rectangle([xa, y1, xa + 34 * S, y1 + 17 * S], fill=mezcla(*T['pared'], min(1, dist)), outline=T['junta'], width=int(1.4 * S))
-    e.rectangle([0, suelo, L * S, L * S], fill=T['suelo'])
-    for g in range(-7, 8): e.line([C + g * 13 * S, suelo, C + g * 34 * S, suelo + 62 * S], fill=T['junta'], width=int(1.4 * S))
-    for t in (10, 27): e.line([0, suelo + t * S, L * S, suelo + t * S], fill=T['junta'], width=int(1.4 * S))
-    e.line([0, suelo, L * S, suelo], fill=TINTA, width=2 * S)
-    haz = Image.new('RGBA', im.size); ImageDraw.Draw(haz).polygon([(C - 14 * S, 0), (C + 14 * S, 0), (C + 40 * S, suelo + 22 * S), (C - 40 * S, suelo + 22 * S)], fill=(255, 236, 160, 120)); sala.alpha_composite(haz)
-    ImageDraw.Draw(sala).ellipse([C - 40 * S, suelo + 10 * S, C + 40 * S, suelo + 32 * S], fill=(250, 208, 120, 255))
-    e = ImageDraw.Draw(sala); P = lambda x, y: (C + x * S, suelo + y * S)          # peana con la muesca del pasador, vacía
-    pol(e, [P(-22, 22), P(22, 22), P(22, 14), P(-22, 14)], T['peana'][0]); pol(e, [P(-15, 14), P(15, 14), P(13, -14), P(-13, -14)], T['peana'][1])
-    e.polygon([P(4, 13), P(14, 13), P(12, -13), P(4, -13)], fill=T['peana'][2]); pol(e, [P(-20, -14), P(20, -14), P(20, -21), P(-20, -21)], T['peana'][3]); pol(e, [P(-20, -21), P(20, -21), P(15, -28), P(-15, -28)], T['peana'][4])
-    e.ellipse([C - 7 * S, suelo - 27 * S, C + 7 * S, suelo - 22 * S], fill=TINTA)
+    suelo = C + (dy + 34) * S; sala = sala_pintada(T, C, suelo, im.size)
     masc = Image.new('L', im.size); ImageDraw.Draw(masc).ellipse(caja, fill=255); im.paste(sala, (0, 0), masc); d.ellipse(caja, outline=TINTA, width=int(2.5 * S))
     d.ellipse([C - (R - 1) * S, C - (R - 1) * S, C + (R - 1) * S, C + (R - 1) * S], outline=TINTA, width=int(2.5 * S))
     idx = cuantiza(im); guarda('camara', np.where(dentro, idx, 0).astype(np.uint8))
