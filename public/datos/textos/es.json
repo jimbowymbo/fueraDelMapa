@@ -3564,5 +3564,11 @@
  "durD.15": "¿Y para qué quieren a otro? Tú ya estás dormido.",
  "durD.16": "El sueño de un héroe dura cincuenta años. Luego se gasta, como esas velas. Entonces la profecía llama a otro Elegido: baja, firma y se tumba a mi lado.",
  "durD.17": "Cuando el nuevo se duerme, el viejo se apaga. Al de antes de mí lo enterraron en la cripta del Templo, con una lápida que dice que lo hizo todo bien.",
- "durD.18": "Y la Marca ya no está en su mano, chico. Está en la tuya. Si nadie lo remedia, el siguiente en tumbarse aquí eres tú."
+ "durD.18": "Y la Marca ya no está en su mano, chico. Está en la tuya. Si nadie lo remedia, el siguiente en tumbarse aquí eres tú.",
+ "cruce3.castillo.nombre": "Puertoluengo",
+ "cruce3.castillo": "Puertoluengo, al otro lado del agua. Desde aquí parece de postal; desde dentro, de ventanilla.",
+ "cruce3.fisura.nombre": "raja en el camino",
+ "cruce3.fisura1": "Una raja fina, como un pelo, en medio del camino. No recuerdo que estuviera. ¿Se asienta el terreno, o algo empuja desde abajo?",
+ "cruce3.fisura2": "La raja ha crecido: ahora recorre el camino y se ensancha. El suelo no se rompe sin motivo. ¿Qué hay debajo, y por qué ahora?",
+ "cruce3.fisura_usar": "Es una raja, no una puerta. De momento."
 }

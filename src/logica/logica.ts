@@ -229,6 +229,8 @@ export function actualizaPartida(s: Estado) {
   if (s.inv.includes('turno_9') || s.vars.sabe_avales) s.inv = s.inv.filter((o) => o !== 'sello' && o !== 'sello_entintado');
   // El libro de la biblioteca se revelaba con el polvo; ahora con la tiza, que antes se gastaba en los peldaños.
   if (s.vars.peldanos && !s.vars.verso_leido && !s.inv.includes('tiza')) s.inv.push('tiza');
+  // La grieta del Cruce se ensancha con cada Cerradura abierta (grieta_f1 con una, grieta_f2 con dos).
+  { const n = ['cerradura1_abierta', 'cerradura2_abierta', 'cerradura3_abierta'].filter((v) => s.vars[v]).length; if (n >= 1) s.vars.grieta_f1 = true; if (n >= 2) s.vars.grieta_f2 = true; }
   // Al Notario ahora hay que preguntarle primero quién es.
   if (s.vars.sabe_recurso) s.vars.liche_presentado = true;
 }

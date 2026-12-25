@@ -152,6 +152,25 @@
         "set": "cerradura1_abierta"
        },
        {
+        "set": "grieta_f1"
+       },
+       {
+        "si": "cerradura2_abierta",
+        "entonces": [
+         {
+          "set": "grieta_f2"
+         }
+        ]
+       },
+       {
+        "si": "cerradura3_abierta",
+        "entonces": [
+         {
+          "set": "grieta_f2"
+         }
+        ]
+       },
+       {
         "sonido": "campana"
        },
        {
