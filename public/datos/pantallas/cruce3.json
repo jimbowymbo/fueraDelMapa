@@ -12,8 +12,8 @@
  },
  "entradas": {
   "puerta_ciudad": {
-   "x": 32,
-   "y": 167,
+   "x": 36,
+   "y": 176,
    "dir": "abajo",
    "escalera": [
     [
@@ -145,8 +145,8 @@
     62
    ],
    "ir": [
-    32,
-    167
+    36,
+    176
    ],
    "cursor": "salir",
    "mirar": [
