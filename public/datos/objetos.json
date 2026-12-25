@@ -134,16 +134,24 @@
   "con": {
    "vinagre": [
     {
-     "quitar": "tintero_hollin"
-    },
-    {
-     "dar": "tinta"
-    },
-    {
-     "sonido": "pluma"
-    },
-    {
-     "decir": "obj.1"
+     "si": "!tinta_hecha",
+     "entonces": [
+      {
+       "quitar": "tintero_hollin"
+      },
+      {
+       "dar": "tinta"
+      },
+      {
+       "set": "tinta_hecha"
+      },
+      {
+       "sonido": "pluma"
+      },
+      {
+       "decir": "obj.1"
+      }
+     ]
     }
    ]
   }
@@ -159,19 +167,27 @@
   "con": {
    "hollin": [
     {
-     "quitar": "tintero_vinagre"
-    },
-    {
-     "quitar": "hollin"
-    },
-    {
-     "dar": "tinta"
-    },
-    {
-     "sonido": "pluma"
-    },
-    {
-     "decir": "obj.1"
+     "si": "!tinta_hecha",
+     "entonces": [
+      {
+       "quitar": "tintero_vinagre"
+      },
+      {
+       "quitar": "hollin"
+      },
+      {
+       "dar": "tinta"
+      },
+      {
+       "set": "tinta_hecha"
+      },
+      {
+       "sonido": "pluma"
+      },
+      {
+       "decir": "obj.1"
+      }
+     ]
     }
    ]
   }
